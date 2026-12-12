@@ -138,6 +138,15 @@ test("all artifact JavaScript and CSS files return their actual content types", 
   }
 });
 
+test("private configuration files are inaccessible", async ({ request }) => {
+  // Apache can deny access before the site's 404 rewrite runs.
+  for (const path of ["/.htaccess", "/.env"]) {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect([403, 404], path).toContain(response.status());
+    expect(await response.text(), path).not.toContain('<div id="root">');
+  }
+});
+
 test("missing documents and assets are genuine 404 responses", async ({
   page,
   request,
@@ -151,8 +160,6 @@ test("missing documents and assets are genuine 404 responses", async ({
     }),
   ).toBeVisible();
   for (const path of [
-    "/.htaccess",
-    "/.env",
     "/missing-chunk.js",
     "/assets/missing.css",
     "/storybook/assets/missing.js",
