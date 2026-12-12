@@ -27,6 +27,7 @@ export function LabPage() {
   return (
     <Stack gap="lg" renderAs={<article />} className="page">
       <PageHeader
+        className="mn-header"
         title={localize(lab.title, locale)}
         actions={
           lab.renderer.type === "storybook" ? (
@@ -44,7 +45,7 @@ export function LabPage() {
         breadcrumb={<Link to={returnTo}>{strings.backToCatalog}</Link>}
       />
       {localize(lab.explanation, locale).map((paragraph) => (
-        <p className="page-lede" key={paragraph}>
+        <p className="page-lede mn-copy" key={paragraph}>
           {paragraph}
         </p>
       ))}

@@ -46,6 +46,7 @@ export function ReferencePage({
   return (
     <Stack gap="xl" className="page">
       <PageHeader
+        className="mn-header"
         title={strings.directories[kind].title}
         description={strings.directories[kind].description}
       />

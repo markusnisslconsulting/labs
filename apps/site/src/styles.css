@@ -1,8 +1,4 @@
 @layer overrides {
-  .site-shell {
-    --uix-measure-app: 64rem;
-  }
-
   .site-header {
     background: var(--uix-bg-surface);
     border-bottom: 1px solid var(--uix-border-subtle);
@@ -65,7 +61,6 @@
     transform: translateY(0);
   }
   .page-lede {
-    font-size: var(--uix-font-size-400);
     color: var(--uix-text-secondary);
     max-width: 68ch;
     margin: 0;
@@ -95,8 +90,7 @@
   .lab-card-title,
   .directory-card-title {
     margin: 0;
-    font-size: var(--uix-font-size-400);
-    line-height: var(--uix-line-height-tight);
+
     text-wrap: balance;
   }
   .lab-card-title a,
@@ -110,7 +104,6 @@
   .lab-card-summary {
     margin: 0;
     color: var(--uix-text-secondary);
-    font-size: var(--uix-font-size-200);
   }
   .link-row {
     font-size: var(--uix-font-size-200);

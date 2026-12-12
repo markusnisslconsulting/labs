@@ -46,7 +46,7 @@ for (const theme of ["light", "dark"]) {
 test("the tag filter reports its state to assistive technology", async ({
   page,
 }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/demos", { waitUntil: "networkidle" });
   const all = page.getByRole("button", { name: "All", exact: true });
   await expect(all).toHaveAttribute("aria-pressed", "true");
 
@@ -58,7 +58,14 @@ test("the tag filter reports its state to assistive technology", async ({
 
 test("every lab card is reachable from the keyboard", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  const expected = entries.map((entry) => `/${entry.slug}`).sort();
+  const expected = entries
+    .filter(
+      (entry) =>
+        entry.kind === "demo" &&
+        entry.resources.some((item) => item.kind === "article"),
+    )
+    .map((entry) => `/${entry.slug}`)
+    .sort();
   const seen = new Set<string>();
   const stops = await page
     .locator("a[href], button, input, select, textarea, [tabindex]")

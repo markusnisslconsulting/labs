@@ -9,6 +9,7 @@ export function NotFoundPage() {
   return (
     <Stack gap="lg" align="start" className="page">
       <PageHeader
+        className="mn-header"
         title={strings.notFound}
         description={strings.notFoundDescription}
       />

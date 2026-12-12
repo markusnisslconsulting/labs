@@ -1,17 +1,24 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { Cluster } from "@labs/ui/components/Cluster";
 import { Container } from "@labs/ui/components/Container";
 import { Stack } from "@labs/ui/components/Stack";
 import { useSiteStrings } from "../i18n/SiteStrings";
 import { Navigation } from "./Navigation";
 import { RouteMetadata } from "./RouteMetadata";
+import { catalogBySlug, storybookHref } from "../catalog";
+import { directoryAt } from "../catalog/directories";
 import { DirectoryNav } from "../components/DirectoryNav";
 
+const workbench = catalogBySlug("workbench")?.renderer;
+const storybookUrl =
+  workbench?.type === "storybook" ? storybookHref(workbench) : "/storybook/";
+
 export function SiteShell({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
   const { strings, locale } = useSiteStrings();
   return (
-    <div className="site-shell" lang={locale}>
+    <div className="site-shell mn-frame" lang={locale}>
       <Navigation />
       <RouteMetadata />
       <a className="skip-link" href="#main">
@@ -30,14 +37,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
               className="site-nav"
               aria-label={strings.primaryNavigation}
             >
-              <Link to="/workbench">{strings.storybook}</Link>
+              <a href={storybookUrl}>{strings.storybook}</a>
               <a href="https://github.com/markusnisslconsulting/labs">
                 {strings.source}
               </a>
               <a href="https://www.markusnissl.com/blog">{strings.writing}</a>
             </Cluster>
           </Cluster>
-          <DirectoryNav />
+          {directoryAt(pathname) && <DirectoryNav />}
         </Container>
       </header>
       <Container renderAs={<main />} id="main" tabIndex={-1}>

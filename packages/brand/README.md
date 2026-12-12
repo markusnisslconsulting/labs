@@ -47,9 +47,17 @@ For Tailwind 4, replace the duplicated identity declarations in the main site's
 @import "@labs/brand/tailwind.css";
 ```
 
-Remove its separate font-face import after adopting this adapter. Business
-content, layout, type scale, analytics and integrations remain application-owned.
-The main-site checkout has not been migrated by this package change.
+For sites that already serve these faces from local font URLs, import the generated
+`site.css` instead. It includes the same theme and responsive editorial values.
+The consulting site keeps a checked-in copy of that file so independent builds
+work without a Labs checkout. Its `pnpm brand <built-site.css>` checks byte parity.
+Append `--write` to update the copy.
+
+The consulting site and public Labs pages share `consulting.editorial` and
+`consulting.narrow`. Edit these in `src/index.ts`, regenerate both adapters, and
+inspect **Foundations / Typography / Public Pages** in Storybook. The UI adapter
+`@labs/ui/styles/editorial.css` scopes the public hierarchy to opt-in classes.
+Embedded tools and control labels keep their UI sizes.
 
 ## Colour mapping
 

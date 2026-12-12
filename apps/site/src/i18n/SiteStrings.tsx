@@ -4,8 +4,7 @@ export const english = {
   brand: "Labs",
   socialImageAlt: "Markus Nissl logo",
   pageTitle: (title: string) => `${title} · Labs · Markus Nissl`,
-  javascriptRequired:
-    "Enable JavaScript to use search and interactive demos. You can still browse every entry and read its description.",
+  javascriptRequired: "Enable JavaScript to run the demos and use search.",
   demoReady: "Enable JavaScript to load the interactive demo.",
   primaryNavigation: "Primary",
   directoryNavigation: "Explore Labs",
@@ -55,11 +54,10 @@ export const english = {
   mainSite: "Markus Nissl Consulting",
   legal: "Legal notice",
   privacy: "Privacy policy",
-  footerDescription:
-    "Interactive examples and reusable UI from Markus Nissl Consulting.",
-  catalogTitle: "Demos and UI workbench",
+  footerDescription: "Labs by Markus Nissl Consulting.",
+  catalogTitle: "Interactive examples",
   catalogDescription:
-    "Explore interactive examples, inspect component states, and follow the articles behind them. Some scenarios need browser features that are not available on every device.",
+    "Try the demos from Markus Nissl’s articles, then read how each one works.",
   search: "Search the labs",
   filterTags: "Filter by tag",
   allTags: "All",
@@ -79,6 +77,7 @@ export const english = {
     "Try a different search or clear the filters to see all entries.",
   clearFilters: "Clear the filters",
   tags: "Tags",
+  openDemo: "Open demo",
   openLab: "Open the lab",
   readArticle: "Read the article",
   backToCatalog: "Back to the catalog",

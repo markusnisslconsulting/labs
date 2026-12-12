@@ -79,9 +79,18 @@ test("initial route documents have distinct content, canonical metadata and iden
     await page
       .getByRole("link", { name: "Back to the catalog", exact: true })
       .click();
+    for (const slug of ["chat-box", "on-device-ai", "webmcp"]) {
+      await expect(page.locator(`#catalog-open-${slug}`)).toHaveAttribute(
+        "href",
+        `/${slug}`,
+      );
+    }
     await expect(
-      page.locator(".lab-card-title a, .directory-card-title a"),
-    ).toHaveCount(readManifest().routes.length - 1);
+      page.getByRole("link", { name: "Storybook", exact: true }),
+    ).toHaveAttribute(
+      "href",
+      "/storybook/index.html?path=/docs/introduction--docs",
+    );
   } finally {
     await context.close();
   }
@@ -113,7 +122,7 @@ test("missing routes deliver a complete noindex 404 document without JavaScript"
       .getByRole("link", { name: "Back to the catalog", exact: true })
       .click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Demos and UI workbench",
+      "Interactive examples",
     );
   } finally {
     await context.close();
@@ -213,9 +222,7 @@ test("client navigation updates one set of metadata and removes canonical URLs o
     await page.title(),
   );
   await page.goBack();
-  await expect(page).toHaveTitle(
-    "Demos and UI workbench · Labs · Markus Nissl",
-  );
+  await expect(page).toHaveTitle("Interactive examples · Labs · Markus Nissl");
   await page.evaluate(() => {
     history.pushState(null, "", "/missing-client-route");
     dispatchEvent(new PopStateEvent("popstate"));

@@ -2,8 +2,8 @@
 
 Running companions to the articles on
 [markusnissl.com/blog](https://www.markusnissl.com/blog), hosted at
-[labs.markusnissl.com](https://labs.markusnissl.com). The catalog contains
-interactive article companions, reusable UI components and composition patterns.
+[labs.markusnissl.com](https://labs.markusnissl.com). The homepage pairs each demo with its article. The header opens
+[Storybook](https://labs.markusnissl.com/storybook/index.html?path=/docs/introduction--docs) directly.
 
 | Lab                                                                    | Article                                                                                                     |
 | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
@@ -202,7 +202,7 @@ edits replace the current history entry; opening an example keeps a return
 link to that filtered catalog. Browser Back restores the focused card and
 scroll position within the mounted application.
 
-The overview links to `/demos`, `/components`, `/patterns` and `/foundations`.
+The directory URLs `/demos`, `/components`, `/patterns` and `/foundations` remain available directly.
 Demos and patterns use the manifest catalog. Components use inventory metadata
 and offer search and status filters; Foundations discovers available foundation
 and guide pages from Storybook. Reference links open the full-size workbench.

@@ -135,12 +135,12 @@ test("a page failure can retry and focus the restored main content", async ({
   await page.evaluate(() => Reflect.set(window, "recoveryFixtureFails", false));
   await retry.click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Demos and UI workbench",
+    "Interactive examples",
   );
   await expect(page.getByRole("main")).toBeFocused();
 });
 
-test("navigation to a different page clears a page failure", async ({
+test("the Storybook link still opens the full manager after a page failure", async ({
   page,
 }) => {
   await failPage(page);
@@ -152,9 +152,12 @@ test("navigation to a different page clears a page failure", async ({
     .getByRole("navigation", { name: "Primary", exact: true })
     .getByRole("link", { name: "Storybook", exact: true })
     .click();
-  await expect(page).toHaveURL(/\/workbench$/);
-  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
-  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(page).toHaveURL(/\/storybook\//);
+  await expect(
+    page
+      .frameLocator("#storybook-preview-iframe")
+      .getByRole("heading", { level: 1, name: /Labs UI$/ }),
+  ).toBeVisible();
 });
 
 test("the page fallback returns to the catalog with a fresh document", async ({
@@ -170,7 +173,7 @@ test("the page fallback returns to the catalog with a fresh document", async ({
     .getByRole("link", { name: "Back to the catalog", exact: true })
     .click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Demos and UI workbench",
+    "Interactive examples",
   );
 });
 

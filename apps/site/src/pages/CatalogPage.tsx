@@ -19,7 +19,6 @@ import {
 import { LabCard } from "../components/LabCard";
 import { useSiteStrings } from "../i18n/SiteStrings";
 import { useHydrated } from "../hydration";
-import { DirectoryCards } from "../components/DirectoryCards";
 
 export function CatalogPage({
   directory,
@@ -32,11 +31,20 @@ export function CatalogPage({
   const location = useLocation();
   const hydrated = useHydrated();
   const filters = readFilters(hydrated ? params : new URLSearchParams());
+  // Keep bookmarked catalog searches usable without showing filters on the homepage.
+  const home =
+    !directory && !filters.query && !filters.tag && !filters.execution;
   const entries = directory
     ? catalog.filter(
         (entry) => entry.kind === (directory === "demos" ? "demo" : "pattern"),
       )
-    : catalog;
+    : home
+      ? catalog.filter(
+          (entry) =>
+            entry.kind === "demo" &&
+            entry.resources.some((resource) => resource.kind === "article"),
+        )
+      : catalog;
   const allTags = [...new Set(entries.flatMap((entry) => entry.tags))].sort();
   const visible = filterCatalog(entries, filters, locale);
   // History changes before React finishes a route transition. Read that URL
@@ -53,6 +61,7 @@ export function CatalogPage({
   return (
     <Stack gap="xl" className="page">
       <PageHeader
+        className="mn-header"
         title={
           directory
             ? strings.directories[directory].title
@@ -64,70 +73,80 @@ export function CatalogPage({
             : strings.catalogDescription
         }
       />
-      {!directory ? <DirectoryCards /> : null}
-      <Stack gap="md" role="search" aria-label={strings.search}>
-        <Columns min="md" gap="md">
-          <SearchInput
-            ref={searchRef}
-            name="catalog-search"
-            placeholder={strings.search}
-            label={strings.search}
-            hideLabel={false}
-            disabled={!hydrated}
-            value={filters.query}
-            onChange={(event) => change("q", event.currentTarget.value)}
-          />
-          <Select
-            name="catalog-execution"
-            label={strings.filterExecution}
-            disabled={!hydrated}
-            value={filters.execution}
-            onChange={(event) => change("execution", event.currentTarget.value)}
-            options={[
-              { value: "", label: strings.allExecutions },
-              ...executionModes.map((value) => ({
-                value,
-                label: strings.execution[value],
-              })),
-            ]}
-          />
-        </Columns>
-        <Cluster gap="xs" role="group" aria-label={strings.filterTags}>
-          <Chip
-            interactive
-            disabled={!hydrated}
-            active={!filters.tag}
-            onActiveChange={() => change("tag", "")}
-          >
-            {strings.allTags}
-          </Chip>
-          {allTags.map((tag) => (
-            <Chip
-              key={tag}
-              interactive
-              disabled={!hydrated}
-              active={filters.tag === tag}
-              onActiveChange={() =>
-                change(
-                  "tag",
-                  readFilters(currentParams()).tag === tag ? "" : tag,
-                )
-              }
-            >
-              {tag}
-            </Chip>
-          ))}
-        </Cluster>
-      </Stack>
-      <p className="count-line" role="status">
-        {strings.count(visible.length, entries.length)}
-      </p>
+      {!home && (
+        <>
+          <Stack gap="md" role="search" aria-label={strings.search}>
+            <Columns min="md" gap="md">
+              <SearchInput
+                ref={searchRef}
+                name="catalog-search"
+                placeholder={strings.search}
+                label={strings.search}
+                hideLabel={false}
+                disabled={!hydrated}
+                value={filters.query}
+                onChange={(event) => change("q", event.currentTarget.value)}
+              />
+              <Select
+                name="catalog-execution"
+                label={strings.filterExecution}
+                disabled={!hydrated}
+                value={filters.execution}
+                onChange={(event) =>
+                  change("execution", event.currentTarget.value)
+                }
+                options={[
+                  { value: "", label: strings.allExecutions },
+                  ...executionModes.map((value) => ({
+                    value,
+                    label: strings.execution[value],
+                  })),
+                ]}
+              />
+            </Columns>
+            <Cluster gap="xs" role="group" aria-label={strings.filterTags}>
+              <Chip
+                interactive
+                disabled={!hydrated}
+                active={!filters.tag}
+                onActiveChange={() => change("tag", "")}
+              >
+                {strings.allTags}
+              </Chip>
+              {allTags.map((tag) => (
+                <Chip
+                  key={tag}
+                  interactive
+                  disabled={!hydrated}
+                  active={filters.tag === tag}
+                  onActiveChange={() =>
+                    change(
+                      "tag",
+                      readFilters(currentParams()).tag === tag ? "" : tag,
+                    )
+                  }
+                >
+                  {tag}
+                </Chip>
+              ))}
+            </Cluster>
+          </Stack>
+          <p className="count-line" role="status">
+            {strings.count(visible.length, entries.length)}
+          </p>
+        </>
+      )}
       {visible.length ? (
-        <Columns min="lg" renderAs={<ul />} className="lab-list plain-list">
+        <Columns
+          min={home ? "md" : "lg"}
+          renderAs={<ul />}
+          className="lab-list plain-list"
+        >
           {visible.map((entry) => (
             <li key={entry.slug}>
               <LabCard
                 entry={entry}
+                showMetadata={!home}
                 returnTo={location.pathname + (hydrated ? location.search : "")}
               />
             </li>

@@ -15,16 +15,16 @@ export function DirectoryCards() {
     >
       {directories.map((directory) => (
         <li key={directory}>
-          <Card className="lab-card">
+          <Card className="lab-card mn-card">
             <Card.Header>
-              <h2 className="directory-card-title">
+              <h2 className="directory-card-title mn-card-title">
                 <Link to={`/${directory}`}>
                   {strings.directories[directory].title}
                 </Link>
               </h2>
             </Card.Header>
             <Card.Body>
-              <p className="lab-card-summary">
+              <p className="lab-card-summary mn-copy">
                 {strings.directories[directory].description}
               </p>
             </Card.Body>

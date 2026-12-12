@@ -1,0 +1,56 @@
+/* Opt in on public pages. Embedded tools keep their own UI scale. */
+@layer overrides {
+  .mn-frame {
+    --uix-page-gutter: var(--mn-gutter);
+    /* Container includes its padding. The brand measure excludes it. */
+    --uix-measure-app: calc(var(--mn-interior) + 2 * var(--mn-gutter));
+  }
+  .mn-frame .uix-site-band {
+    --uix-page-gutter: var(--mn-gutter);
+    --uix-measure-app: calc(var(--mn-measure) + 2 * var(--mn-gutter));
+    font-size: var(--mn-body);
+    line-height: var(--mn-body-leading);
+  }
+  .mn-frame .uix-site-band[data-spacing="section"] > .uix-container {
+    padding-block: var(--mn-space);
+  }
+  .mn-header .uix-pageheader-title,
+  .mn-frame .uix-site-band .uix-pageheader-title {
+    font-size: var(--mn-display);
+    line-height: var(--mn-display-leading);
+    font-weight: var(--mn-display-weight);
+    letter-spacing: var(--mn-display-tracking);
+    overflow-wrap: anywhere;
+  }
+  .mn-header .uix-pageheader-description,
+  .mn-frame .uix-site-band .uix-pageheader-description {
+    font-size: var(--mn-lead);
+    line-height: var(--mn-lead-leading);
+    max-inline-size: 44ch;
+  }
+  .mn-section > .uix-section-header .uix-section-title,
+  .mn-frame .uix-site-band .uix-section-title {
+    font-size: var(--mn-heading);
+    line-height: var(--mn-heading-leading);
+    font-weight: var(--mn-display-weight);
+    letter-spacing: var(--mn-display-tracking);
+  }
+  .mn-card > :is(.uix-card-header, .uix-card-body),
+  .mn-frame :is(.uix-service-card, .uix-article-card) > .uix-card-body {
+    padding-inline: var(--mn-card-inset);
+  }
+  .mn-card-title,
+  .mn-frame :is(.uix-article-card, .uix-service-card) :is(h2, h3, h4, h5, h6) {
+    font-size: var(--mn-card-title);
+    font-weight: var(--mn-card-weight);
+    line-height: var(--mn-card-leading);
+    letter-spacing: var(--mn-card-tracking);
+    overflow-wrap: anywhere;
+  }
+  .mn-copy {
+    font-size: var(--mn-body);
+    line-height: var(--mn-body-leading);
+    max-inline-size: var(--mn-reading);
+    margin: 0;
+  }
+}

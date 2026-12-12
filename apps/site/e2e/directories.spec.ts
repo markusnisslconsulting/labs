@@ -8,19 +8,51 @@ const catalog = loadCatalog().entries;
 const workbench = loadWorkbench();
 const cards = ".lab-card-title a";
 
-test("overview links to four distinct directories with active navigation", async ({
+test("the homepage pairs each article demo with its article and opens Storybook directly", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page.locator(".directory-card-title a")).toHaveCount(4);
+  const demos = catalog.filter(
+    (entry) =>
+      entry.kind === "demo" &&
+      entry.resources.some((resource) => resource.kind === "article"),
+  );
+  await expect(page.locator(cards)).toHaveCount(demos.length);
+  for (const entry of demos) {
+    const card = page
+      .locator(".lab-card")
+      .filter({ has: page.locator(`#catalog-${entry.slug}`) });
+    await expect(
+      card.getByRole("link", { name: "Open demo", exact: true }),
+    ).toHaveAttribute("href", `/${entry.slug}`);
+    await expect(
+      card.getByRole("link", { name: "Read the article", exact: true }),
+    ).toHaveAttribute(
+      "href",
+      entry.resources.find((resource) => resource.kind === "article")!.href,
+    );
+  }
+  await expect(page.getByRole("search")).toHaveCount(0);
+  await expect(
+    page.locator(".directory-nav, .directory-card-title, iframe"),
+  ).toHaveCount(0);
+  await page.getByRole("link", { name: "Storybook", exact: true }).click();
+  await expect(
+    page
+      .frameLocator("#storybook-preview-iframe")
+      .getByRole("heading", { level: 1, name: /Labs UI$/ }),
+  ).toBeVisible();
+});
+
+test("bookmarked directories retain active navigation", async ({ page }) => {
   for (const directory of directories) {
-    await page.locator(`.directory-card-title a[href="/${directory}"]`).click();
+    await page.goto(`/${directory}`);
     await expect(
       page.locator(`.directory-nav a[href="/${directory}"]`),
     ).toHaveAttribute("aria-current", "page");
-    await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
     await expect(page.locator(".site-shell iframe")).toHaveCount(0);
     await page.locator('.directory-nav a[href="/"]').click();
+    await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
   }
 });
 

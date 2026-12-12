@@ -10,6 +10,7 @@ apps/site/src/labs/chat-box/spec/*.json
 
 # Generated brand adapters are checked against their source.
 packages/brand/src/labs.css
+packages/brand/src/site.css
 packages/brand/src/tailwind.css
 # Preserve upstream font license text.
 packages/brand/src/licenses/*.txt

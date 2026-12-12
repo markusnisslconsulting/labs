@@ -6,6 +6,7 @@ import { BrowserRouter } from "react-router";
 // style; the shell adds layout on top.
 import "@labs/ui/styles.css";
 import "@labs/brand/labs.css";
+import "@labs/ui/styles/editorial.css";
 import "./styles.css";
 
 // Load the layer-order declaration before App imports component CSS.

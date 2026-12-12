@@ -1,3 +1,4 @@
+import "../styles/editorial.css";
 import { ArrowRight, ArrowUp } from "lucide-react";
 import { ConsultingLogo } from "../../.storybook/brand/ConsultingLogo";
 import { exampleHref } from "../../.storybook/examplePages";
@@ -316,7 +317,7 @@ export function Articles({ lang }: { lang: Language }) {
 export function MainPage({ lang }: { lang: Language }) {
   const de = lang === "de";
   return (
-    <div lang={lang}>
+    <div lang={lang} className="mn-frame">
       <Masthead lang={lang} />
       <main>
         <SiteBand>

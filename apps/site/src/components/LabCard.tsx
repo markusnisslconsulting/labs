@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { Button } from "@labs/ui/components/Button";
 import { Badge } from "@labs/ui/components/Badge";
 import { Card } from "@labs/ui/components/Card";
 import { Chip } from "@labs/ui/components/Chip";
@@ -12,9 +13,11 @@ import { useSiteStrings } from "../i18n/SiteStrings";
 export function LabCard({
   entry,
   returnTo,
+  showMetadata,
 }: {
   entry: CatalogEntry;
   returnTo: string;
+  showMetadata: boolean;
 }) {
   const { strings, locale } = useSiteStrings();
   const href = `/${entry.slug}`;
@@ -23,15 +26,17 @@ export function LabCard({
   );
   const state = { catalogReturn: returnTo };
   return (
-    <Card className="lab-card">
+    <Card className="lab-card mn-card">
       <Card.Header>
         <Stack gap="md">
-          <Cluster gap="xs">
-            {entryExecutions(entry).map((mode) => (
-              <Badge key={mode}>{strings.execution[mode]}</Badge>
-            ))}
-          </Cluster>
-          <h2 className="lab-card-title">
+          {showMetadata && (
+            <Cluster gap="xs">
+              {entryExecutions(entry).map((mode) => (
+                <Badge key={mode}>{strings.execution[mode]}</Badge>
+              ))}
+            </Cluster>
+          )}
+          <h2 className="lab-card-title mn-card-title">
             <Link id={`catalog-${entry.slug}`} to={href} state={state}>
               {localize(entry.title, locale)}
             </Link>
@@ -40,26 +45,35 @@ export function LabCard({
       </Card.Header>
       <Card.Body className="lab-card-body">
         <Stack gap="lg">
-          <p className="lab-card-summary">{localize(entry.summary, locale)}</p>
-          <Cluster
-            gap="xs"
-            renderAs={<ul />}
-            className="plain-list"
-            aria-label={strings.tags}
-          >
-            {entry.tags.map((tag) => (
-              <li key={tag}>
-                <Chip>{tag}</Chip>
-              </li>
-            ))}
-          </Cluster>
+          <p className="lab-card-summary mn-copy">
+            {localize(entry.summary, locale)}
+          </p>
+          {showMetadata && (
+            <Cluster
+              gap="xs"
+              renderAs={<ul />}
+              className="plain-list"
+              aria-label={strings.tags}
+            >
+              {entry.tags.map((tag) => (
+                <li key={tag}>
+                  <Chip>{tag}</Chip>
+                </li>
+              ))}
+            </Cluster>
+          )}
         </Stack>
       </Card.Body>
       <Card.Footer>
         <Cluster gap="md">
-          <Link id={`catalog-open-${entry.slug}`} to={href} state={state}>
-            {strings.openLab}
-          </Link>
+          <Button
+            size="sm"
+            renderAs={
+              <Link id={`catalog-open-${entry.slug}`} to={href} state={state} />
+            }
+          >
+            {entry.kind === "demo" ? strings.openDemo : strings.openLab}
+          </Button>
           {article ? (
             <a href={article.href} target="_blank" rel="noopener noreferrer">
               {strings.readArticle}

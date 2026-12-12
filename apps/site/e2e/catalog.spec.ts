@@ -8,7 +8,7 @@ const cards = ".lab-card-title a";
 test("filters survive refresh, detail navigation, return links and browser history", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/demos");
   const search = page.getByRole("searchbox", {
     name: "Search the labs",
     exact: true,
@@ -55,7 +55,7 @@ test("back restores the card and scroll position on a narrow screen", async ({
 }) => {
   await page.setViewportSize({ width: 390, height: 700 });
   await page.goto("/");
-  const link = page.locator("#catalog-workbench");
+  const link = page.locator("#catalog-webmcp");
   await link.scrollIntoViewIfNeeded();
   await link.focus();
   const before = await page.evaluate(() => window.scrollY);
@@ -74,13 +74,15 @@ test("empty results can be cleared without losing unrelated URL parameters", asy
   page,
 }) => {
   await page.goto(
-    "/?q=missing-example&tag=absent&execution=native&context=article",
+    "/demos?q=missing-example&tag=absent&execution=native&context=article",
   );
   await expect(page.locator(cards)).toHaveCount(0);
   await page
     .getByRole("button", { name: "Clear the filters", exact: true })
     .click();
-  await expect(page.locator(cards)).toHaveCount(entries.length);
+  await expect(page.locator(cards)).toHaveCount(
+    entries.filter((entry) => entry.kind === "demo").length,
+  );
   await expect(
     page.getByRole("searchbox", { name: "Search the labs", exact: true }),
   ).toBeFocused();
