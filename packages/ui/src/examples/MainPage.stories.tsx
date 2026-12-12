@@ -18,6 +18,9 @@ export const English: StoryObj = {
   render: () => <MainPage lang="en" />,
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("main")).toBeVisible();
+    await expect(
+      canvas.getByRole("link", { name: "Book an intro call" }),
+    ).toBeVisible();
   },
 };
 export const German: StoryObj = {

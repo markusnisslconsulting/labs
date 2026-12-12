@@ -17,25 +17,25 @@ export const English: StoryObj = {
     <Stack>
       <ArticleCard
         variant="featured"
-        title="How long does a commit wait?"
+        title="The Chat Box Is a Log"
         href={exampleHref("article", "components-articlecard--english")}
-        meta="Analysis · 6 min"
+        meta="User interfaces"
       >
-        Trace queue time across ten builds.
+        Where can your team see which changes still need approval?
       </ArticleCard>
       <ArticleCard
         variant="list"
-        title="Separate test data"
+        title="Declare Your Product's Verbs"
         href={exampleHref("article", "components-articlecard--english")}
-        meta="Guide · 4 min"
+        meta="Product development"
       >
-        Run two builds in parallel.
+        Define the actions an AI agent can take in your application.
       </ArticleCard>
     </Stack>
   ),
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("link", { name: "How long does a commit wait?" }),
+      canvas.getByRole("link", { name: "The Chat Box Is a Log" }),
     ).toBeVisible();
   },
 };
@@ -50,7 +50,7 @@ export const Keyboard: StoryObj = {
   render: English.render,
   play: async ({ canvas }) => {
     const links = canvas.getAllByRole("link");
-    canvas.getByRole("link", { name: "How long does a commit wait?" }).focus();
+    canvas.getByRole("link", { name: "The Chat Box Is a Log" }).focus();
     await userEvent.tab();
     await expect(links[1]).toHaveFocus();
   },
@@ -58,9 +58,9 @@ export const Keyboard: StoryObj = {
 export const Standard: StoryObj<typeof meta> = {
   parameters: { chromatic: { disableSnapshot: true } },
   args: {
-    title: "A clean test database",
+    title: "On-Device AI in Chrome: What You Can Ship Today",
     href: "./iframe.html?id=examples-main-page--english&viewMode=story#articles",
-    meta: "Guide · 4 min",
-    children: "Compare schema copies with transaction rollback.",
+    meta: "Browser AI",
+    children: "Which AI tasks can run directly on a user’s device?",
   },
 };

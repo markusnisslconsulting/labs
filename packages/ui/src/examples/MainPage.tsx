@@ -1,4 +1,5 @@
-import { ArrowRight, ArrowDown, ArrowUp } from "lucide-react";
+import { ArrowRight, ArrowUp } from "lucide-react";
+import { ConsultingLogo } from "../../.storybook/brand/ConsultingLogo";
 import { exampleHref } from "../../.storybook/examplePages";
 import { Accordion } from "../components/Accordion";
 import { ArticleCard } from "../components/ArticleCard";
@@ -18,32 +19,18 @@ import { Stack } from "../components/Stack";
 export type Language = "de" | "en";
 const page = (lang: Language) =>
   `./iframe.html?id=examples-main-page--${lang === "de" ? "german" : "english"}&viewMode=story`;
-const mark = (
-  <span>
-    <svg
-      aria-hidden="true"
-      width="32"
-      height="24"
-      viewBox="0 0 32 24"
-      style={{ verticalAlign: "middle" }}
-    >
-      <path
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-        d="M2 3l7 17 7-14 7 14 7-17"
-      />
-    </svg>{" "}
-    Werkform
-  </span>
-);
+const email = "contact@markusnissl.com";
 
 export function Masthead({ lang }: { lang: Language }) {
   const de = lang === "de";
   return (
     <SiteHeader
       lang={lang}
-      logo={<a href={page(lang)}>{mark}</a>}
+      logo={
+        <a href={page(lang)}>
+          <ConsultingLogo />
+        </a>
+      }
       menuLabel={de ? "Menü" : "Menu"}
       navigationLabel={de ? "Hauptnavigation" : "Primary"}
       languages={
@@ -84,7 +71,13 @@ export function Colophon({ lang }: { lang: Language }) {
   return (
     <SiteFooter
       lang={lang}
-      identity={mark}
+      identity={
+        <span style={{ display: "grid", gap: "var(--uix-gap-sm)" }}>
+          <ConsultingLogo />
+          <span>Markus Nissl Consulting GmbH</span>
+          <span>{email}</span>
+        </span>
+      }
       navigationLabel={de ? "Fußnavigation" : "Footer"}
     >
       <a href={page(lang) + "#questions"}>{de ? "Fragen" : "Questions"}</a>
@@ -104,18 +97,18 @@ export function Introduction({ lang }: { lang: Language }) {
       variant="hero"
       breadcrumb={
         <Badge tone="eyebrow">
-          {de ? "Softwareentwicklung · Wien" : "Software engineering · Vienna"}
+          {de ? "KI-Beratung · Wien" : "AI consulting · Vienna"}
         </Badge>
       }
       title={
         de
-          ? "Warum dauert ein Release drei Tage?"
-          : "Why does a release take three days?"
+          ? "Was darf Ihr KI-Agent selbst entscheiden?"
+          : "What can your AI agent decide on its own?"
       }
       description={
         de
-          ? "Wir verfolgen eine Änderung vom ersten Commit bis zum Betrieb. Ihr Team sieht, wo es wartet und welche Prüfung sich automatisieren lässt."
-          : "We trace one change from the first commit to production. Your team sees where work stalls and which checks it can automate."
+          ? "Mit Unternehmen und Softwareteams in Österreich kläre ich, welche Daten ein Agent lesen darf und wann ein Mensch eine Aktion freigeben muss."
+          : "I help businesses and software teams across Austria decide which data an agent can read and which actions need human approval."
       }
       actions={
         <>
@@ -123,11 +116,10 @@ export function Introduction({ lang }: { lang: Language }) {
             size="lg"
             renderAs={
               // eslint-disable-next-line jsx-a11y/anchor-has-content -- Button supplies the link text.
-              <a href={page(lang) + "#services"} />
+              <a href={page(lang) + "#contact"} />
             }
-            trailing={<ArrowDown size={18} />}
           >
-            {de ? "Leistungen" : "Services"}
+            {de ? "Erstgespräch vereinbaren" : "Book an intro call"}
           </Button>
           <Button
             variant="link"
@@ -148,36 +140,56 @@ export function Introduction({ lang }: { lang: Language }) {
 const services = {
   en: [
     [
-      "Delivery review",
-      "Compare queue time with build time across the last ten releases.",
-      "Trace a release",
+      "Enterprise AI & RAG",
+      "We check whether your chatbot finds the current version of a policy and cites the right passage.",
+      "Discuss document search",
     ],
     [
-      "Test design",
-      "Identify tests that share data and run them in isolation.",
-      "Review test data",
+      "AI agents in production",
+      "We set permissions so an agent can draft an order but needs approval to send it.",
+      "Discuss agent permissions",
     ],
     [
-      "Deployment rehearsal",
-      "Practise rolling back a database change in a test environment.",
-      "Plan a rehearsal",
+      "Knowledge Graph consulting",
+      "We connect products, parts and suppliers so your team can find every product affected by a delayed delivery.",
+      "Discuss knowledge graphs",
+    ],
+    [
+      "Agentic Engineering workshop for developer teams",
+      "Your developers practise giving a coding agent a small task, checking its changes and testing the result.",
+      "Plan a team workshop",
+    ],
+    [
+      "Independent AI second opinion",
+      "I review the proposed architecture with your IT team and flag what to test before choosing a vendor.",
+      "Discuss an architecture review",
     ],
   ],
   de: [
     [
-      "Releaseanalyse",
-      "Wir vergleichen Wartezeit und Build-Dauer der letzten zehn Releases.",
-      "Ablauf prüfen",
+      "Enterprise-KI-Architektur und RAG",
+      "Wir prüfen, ob Ihr Chatbot die aktuelle Fassung einer Richtlinie findet und die richtige Stelle zitiert.",
+      "Dokumentensuche besprechen",
     ],
     [
-      "Testdesign",
-      "Wir trennen Tests, die dieselben Daten verändern.",
-      "Testdaten prüfen",
+      "KI-Agenten zuverlässig in Produktion",
+      "Wir richten die Rechte so ein, dass ein Agent eine Bestellung vorbereiten kann, sie aber erst nach Freigabe abschickt.",
+      "Zugriffsrechte besprechen",
     ],
     [
-      "Probelauf",
-      "Das Team nimmt eine Datenbankänderung in der Testumgebung zurück.",
-      "Probelauf planen",
+      "Knowledge-Graph-Beratung",
+      "Wir verknüpfen Produkte, Bauteile und Lieferanten. So sieht Ihr Team, welche Produkte von einer Lieferverzögerung betroffen sind.",
+      "Wissensgraph besprechen",
+    ],
+    [
+      "KI-Workshop für Entwicklerteams",
+      "Ihr Team übt, einem Coding-Agenten eine Aufgabe zu stellen, seine Änderungen zu prüfen und das Ergebnis zu testen.",
+      "Workshop planen",
+    ],
+    [
+      "Unabhängige KI-Zweitmeinung",
+      "Ich prüfe die vorgeschlagene Architektur mit Ihrer IT und zeige, was Sie vor der Anbieterwahl testen sollten.",
+      "Architekturprüfung besprechen",
     ],
   ],
 } as const;
@@ -190,7 +202,7 @@ export function Services({ lang }: { lang: Language }) {
           title={title}
           index={String(i + 1).padStart(2, "0")}
           action={action}
-          href={page(lang) + ["#case", "#articles", "#questions"][i]}
+          href={page(lang) + "#contact"}
         >
           {summary}
         </ServiceCard>
@@ -204,7 +216,9 @@ export function CaseStudy({ lang }: { lang: Language }) {
     <PracticeCase
       lang={lang}
       title={
-        de ? "Eine Warteschlange für sechs Teams" : "One queue for six teams"
+        de
+          ? "Warum die Suche wichtige Urteile übersieht"
+          : "Why a legal search misses relevant judgments"
       }
       eyebrow={de ? "Aus der Praxis" : "Case study"}
       labels={
@@ -214,18 +228,18 @@ export function CaseStudy({ lang }: { lang: Language }) {
       }
       situation={
         de
-          ? "Sechs Teams teilen sich eine Testumgebung."
-          : "Six teams share a test environment."
+          ? "Eine Kanzlei testet die Suche mit Fragen aus dem Alltag. In der Trefferliste fehlen Urteile, die das Team kennt."
+          : "A law firm tests its search tool with everyday questions. Judgments the team knows are relevant are missing."
       }
       finding={
         de
-          ? "Jeder Testlauf sperrt die Datenbank, auch wenn er nur Daten liest."
-          : "Every test run locks the database, even when it only reads data."
+          ? "Gerichte verwenden andere Begriffe als die Fragenden. Die Ähnlichkeitssuche allein erkennt den Zusammenhang nicht immer."
+          : "Courts use different terms for the same issue. Similarity search alone can miss the connection."
       }
     >
       {de
-        ? "Wir trennen Lesezugriffe von Schreibzugriffen und messen die Wartezeit pro Team."
-        : "We separate reads from writes and measure queue time for each team."}
+        ? "Die Kanzlei ordnet Alltagsbegriffen die passenden Rechtsbegriffe zu. An bekannten Fällen prüft sie, ob die kombinierte Suche die fehlenden Urteile findet."
+        : "The team pairs everyday phrases with legal terms and reruns the same searches to check whether the missing judgments appear."}
     </PracticeCase>
   );
 }
@@ -277,30 +291,24 @@ export function Articles({ lang }: { lang: Language }) {
     <Stack lang={lang} gap="xl">
       <ArticleCard
         variant="featured"
-        title={
-          de ? "Wie lange wartet ein Commit?" : "How long does a commit wait?"
-        }
+        title={<span lang="en">The Chat Box Is a Log</span>}
         href={href}
-        meta={de ? "Analyse · 6 Minuten" : "Analysis · 6 min"}
+        meta={de ? "Benutzeroberflächen · Englisch" : "User interfaces"}
         cover={<Cover />}
       >
         {de
-          ? "Drei Zeitstempel zeigen, ob die Warteschlange oder der Build den Release verzögert."
-          : "Three timestamps tell you whether the queue or the build delays a release."}
+          ? "Der Chat zeigt den Gesprächsverlauf. Wo sieht das Team, welche Änderungen noch auf Freigabe warten?"
+          : "Chat shows what was said. Where can your team see which changes still need approval?"}
       </ArticleCard>
       <ArticleCard
         variant="list"
-        title={
-          de
-            ? "Getrennte Testdaten für parallele Builds"
-            : "Separate test data for parallel builds"
-        }
+        title={<span lang="en">Declare Your Product&apos;s Verbs</span>}
         href={href}
-        meta={de ? "Anleitung · 4 Minuten" : "Guide · 4 min"}
+        meta={de ? "Produktentwicklung · Englisch" : "Product development"}
       >
         {de
-          ? "Jeder Testlauf erhält ein eigenes Schema."
-          : "Give each test run its own database schema."}
+          ? "Wie Sie festlegen, welche Aktionen ein KI-Agent in Ihrer Anwendung ausführen darf."
+          : "How to define the actions an AI agent can take in your application."}
       </ArticleCard>
     </Stack>
   );
@@ -341,18 +349,18 @@ export function MainPage({ lang }: { lang: Language }) {
                 {
                   id: "setup",
                   title: de
-                    ? "Was brauchen wir für den Probelauf?"
-                    : "What do we need for a rehearsal?",
+                    ? "Was sollen wir zum Erstgespräch mitbringen?"
+                    : "What should we bring to the intro call?",
                   body: de
-                    ? "Eine isolierte Datenbank mit Beispieldaten und das letzte Release."
-                    : "An isolated database with sample data and the previous release.",
+                    ? "Ein anonymisiertes Beispiel genügt. Beschreiben Sie, was die KI tun sollte und was stattdessen passiert ist."
+                    : "Bring one anonymised example. Describe what you expected the AI to do and what happened instead.",
                 },
                 {
                   id: "people",
-                  title: de ? "Wer nimmt teil?" : "Who takes part?",
+                  title: de ? "Wer nimmt teil?" : "Who should join?",
                   body: de
-                    ? "Je eine Person aus Entwicklung und Betrieb."
-                    : "One developer and one operations engineer.",
+                    ? "Laden Sie eine Person ein, die den Ablauf im Alltag kennt, und eine aus der IT, die die Systeme betreut."
+                    : "Invite someone who knows the day-to-day process and someone from IT who knows the systems involved.",
                 },
               ]}
             />
@@ -361,9 +369,9 @@ export function MainPage({ lang }: { lang: Language }) {
         <SiteBand surface="tint">
           <Section
             id="contact"
-            title={de ? "Release besprechen" : "Discuss a release"}
+            title={de ? "Erstgespräch vereinbaren" : "Book an intro call"}
           >
-            <span>release@werkform.example</span>
+            <span>{email}</span>
           </Section>
         </SiteBand>
       </main>

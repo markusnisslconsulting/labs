@@ -236,20 +236,20 @@ export const CallsToAction: StoryObj = {
             <Button
               renderAs={
                 // eslint-disable-next-line jsx-a11y/anchor-has-content -- Button supplies the link text.
-                <a href="./iframe.html?id=examples-main-page--english&viewMode=story" />
+                <a href="./iframe.html?id=examples-main-page--english&viewMode=story#contact" />
               }
             >
-              View services
+              Book an intro call
             </Button>
             <Button
               variant="outline"
               lang="de"
               renderAs={
                 // eslint-disable-next-line jsx-a11y/anchor-has-content -- Button supplies the link text.
-                <a href="./iframe.html?id=examples-main-page--german&viewMode=story" />
+                <a href="./iframe.html?id=examples-main-page--german&viewMode=story#contact" />
               }
             >
-              Leistungen
+              Erstgespräch vereinbaren
             </Button>
             <Button
               variant="link"

@@ -14,24 +14,24 @@ export const English: StoryObj = {
   render: () => (
     <div lang="en">
       <SiteBand surface="paper" spacing="section">
-        Release notes
+        AI consulting in Vienna
       </SiteBand>
       <SiteBand surface="white" spacing="compact">
-        Changes
+        Enterprise AI &amp; RAG
       </SiteBand>
       <SiteBand surface="tint" spacing="compact">
-        Review
+        Independent AI second opinion
       </SiteBand>
       <SiteBand surface="field" spacing="compact">
-        Testing
+        AI agents in production
       </SiteBand>
       <SiteBand surface="navy" spacing="compact">
-        Contact
+        Book an intro call
       </SiteBand>
     </div>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByText("Release notes")).toBeVisible();
+    await expect(canvas.getByText("AI consulting in Vienna")).toBeVisible();
   },
 };
 export const German: StoryObj = {
@@ -39,19 +39,19 @@ export const German: StoryObj = {
   render: () => (
     <div lang="de">
       <SiteBand surface="paper" spacing="section">
-        Versionshinweise
+        KI-Beratung in Wien
       </SiteBand>
       <SiteBand surface="white" spacing="compact">
-        Änderungen
+        Enterprise-KI-Architektur und RAG
       </SiteBand>
       <SiteBand surface="tint" spacing="compact">
-        Prüfung
+        Unabhängige KI-Zweitmeinung
       </SiteBand>
       <SiteBand surface="field" spacing="compact">
-        Tests
+        KI-Agenten zuverlässig in Produktion
       </SiteBand>
       <SiteBand surface="navy" spacing="compact">
-        Kontakt
+        Erstgespräch vereinbaren
       </SiteBand>
     </div>
   ),

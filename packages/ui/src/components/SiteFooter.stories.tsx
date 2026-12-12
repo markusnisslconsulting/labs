@@ -17,6 +17,9 @@ export const English: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false, modes: { ...NARROW } } },
   render: () => <Colophon lang="en" />,
   play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("img", { name: "Markus Nissl" }),
+    ).toBeVisible();
     await expect(canvas.getByRole("link", { name: "Questions" })).toBeVisible();
   },
 };

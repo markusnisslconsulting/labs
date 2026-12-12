@@ -14,7 +14,7 @@ export const English: StoryObj = {
   render: () => <Services lang="en" />,
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("link", { name: /Trace a release/ }),
+      canvas.getByRole("link", { name: /Discuss document search/ }),
     ).toBeVisible();
   },
 };
@@ -29,7 +29,7 @@ export const Keyboard: StoryObj = {
   render: English.render,
   play: async ({ canvas }) => {
     const links = canvas.getAllByRole("link");
-    canvas.getByRole("link", { name: /Trace a release/ }).focus();
+    canvas.getByRole("link", { name: /Discuss document search/ }).focus();
     await userEvent.tab();
     await expect(links[1]).toHaveFocus();
   },
