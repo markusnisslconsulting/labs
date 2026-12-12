@@ -31,8 +31,6 @@ test("every generated introduction reference resolves through the assembled mana
   page,
   request,
 }) => {
-  // Each reference requires a round trip through the assembled Storybook manager.
-  test.slow();
   const index = (await (await request.get("/storybook/index.json")).json()) as {
     entries: Record<string, { id: string; type: string }>;
   };
