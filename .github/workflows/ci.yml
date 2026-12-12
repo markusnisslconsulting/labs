@@ -30,6 +30,8 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           browser: "true"
+      - name: Install WebKit for UI browser tests
+        run: pnpm exec playwright install --with-deps webkit
       - name: Restore the Nx cache
         uses: actions/cache@v4
         with:
