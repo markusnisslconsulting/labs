@@ -70,9 +70,9 @@ checks do not replace visual or assistive-technology review. Include the checks
 run and any unverified behavior in the pull request.
 
 Chromatic reports visual differences in a separate workflow. Its pull-request
-job fails on unaccepted differences; main runs refresh the baseline. The weekly
-full dependency report is separate. High/critical production findings also fail
-`pnpm gates`; the audit requires registry access.
+job fails on unaccepted differences. Main runs refresh the baseline.
+`pnpm gates` requires registry access and fails on high or critical findings
+in any dependency. Run the `Dependency audit` workflow for an on-demand check.
 
 Successful main CI runs retain the verified release archive. Deployment selects
 that successful run's exact artifact, validates its source SHA and file hashes,

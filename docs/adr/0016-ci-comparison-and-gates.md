@@ -53,7 +53,7 @@ three-project fixture and checks that both changed projects are selected.
 
 ## Limits
 
-The weekly full dependency report is separate; production audit also runs inside
-`pnpm gates`. Deployment's dependency on
+`pnpm gates` audits the full dependency tree. The same audit can run on demand
+through the `Dependency audit` workflow. Deployment's dependency on
 successful gates and an exact tested artifact is a separate release concern.
 Shared setup alone does not establish that dependency.

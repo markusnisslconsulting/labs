@@ -6,6 +6,5 @@
 - Scope: the labs site, the design system packages and the Storybook
   build. The deployed sites contain no user accounts and no stored
   secrets; report anything beyond that with reproduction steps.
-- Dependencies are audited weekly (GitHub Action
-  `Dependency audit`); high/critical findings in production
-  dependencies block.
+- CI audits all dependencies, including development dependencies. High and
+  critical findings block CI. The `Dependency audit` workflow also runs on demand.
