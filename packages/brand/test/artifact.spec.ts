@@ -60,7 +60,7 @@ it("preserves the library's current accessible palette and adds no semantic role
   const read = (name: string) =>
     new RegExp(`--uix-${name}:\\s*([^;]+);`).exec(css)?.[1]?.trim();
   expect(consulting.labs).toEqual({
-    accent: { light: read("red-600"), dark: read("red-400") },
+    accent: { light: read("navy-900"), dark: read("sky-300") },
     page: { light: read("grey-25"), dark: read("grey-900") },
     surface: { light: read("white"), dark: read("grey-800") },
     subtle: { light: read("grey-100"), dark: read("grey-700") },

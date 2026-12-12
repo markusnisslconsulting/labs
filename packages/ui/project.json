@@ -8,6 +8,7 @@
       "cache": true,
       "dependsOn": ["^build"],
       "options": {
+        "env": { "NODE_ENV": "production" },
         "commands": [
           "vite build --config packages/ui/vite.config.ts",
           "tsc -p packages/ui/tsconfig.build.json",
@@ -25,6 +26,7 @@
     "build-storybook": {
       "executor": "nx:run-commands",
       "options": {
+        "env": { "NODE_ENV": "production" },
         "command": "storybook build -c packages/ui/.storybook --output-dir dist/packages/ui-storybook --stats-json",
         "cwd": "."
       },

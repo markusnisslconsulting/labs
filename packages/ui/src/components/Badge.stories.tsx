@@ -102,11 +102,17 @@ export const Matrix: StoryObj = {
         alignItems: "center",
       }}
     >
-      {(["neutral", "accent", "success", "danger"] as const).map((tone) => (
-        <Badge key={tone} tone={tone}>
-          {tone}
-        </Badge>
-      ))}
+      {(["neutral", "accent", "success", "danger", "eyebrow"] as const).map(
+        (tone) => (
+          <Badge key={tone} tone={tone}>
+            {tone}
+          </Badge>
+        ),
+      )}
     </div>
   ),
+};
+export const Eyebrow: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { tone: "eyebrow", lang: "de", children: "Aus der Praxis" },
 };

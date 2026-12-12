@@ -324,6 +324,33 @@ interface Pairing {
 }
 
 const PAIRINGS: Pairing[] = [
+  ...["--uix-text-primary", "--uix-text-secondary", "--uix-accent"].map(
+    (fg) => ({ what: "text on tint", fg, bg: "--uix-bg-tint", target: 4.5 }),
+  ),
+  {
+    what: "white on navy",
+    fg: "--uix-text-on-masthead",
+    bg: "--uix-bg-masthead",
+    target: 7,
+  },
+  {
+    what: "navigation action on navy",
+    fg: "--uix-accent-on-dark",
+    bg: "--uix-bg-masthead",
+    target: 4.5,
+  },
+  {
+    what: "tint on navy",
+    fg: "--uix-sky-100",
+    bg: "--uix-bg-masthead",
+    target: 4.5,
+  },
+  {
+    what: "navy on sky",
+    fg: "--uix-bg-masthead",
+    bg: "--uix-sky-300",
+    target: 7,
+  },
   {
     what: "body text on the page",
     fg: "--uix-text-primary",

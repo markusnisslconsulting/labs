@@ -53,22 +53,14 @@ The main-site checkout has not been migrated by this package change.
 
 ## Colour mapping
 
-The main site uses decorative red `#e5173f`, text red `#c41235`, dark-background
-red `#ff6b83` and paper `#f5f6f8`. Labs retains its tested accent pair
-`#b31234` / `#ff6b85` and page pair `#f7f9fc` / `#101828`. Its surface and subtle
-roles also retain their existing light/dark values. The shared navy is `#172b4d`.
-
-Decorative red is not assigned to a Labs text/button role. There is no new
-semantic token: the mapping targets existing roles and is checked against the
-library's accessible palette. Brand artwork may use identity colours; ordinary
-text, controls and focus indicators use the UI roles.
+Consulting uses navy `#172b4d` on paper `#f5f6f8` and sky `#a8cef9` on dark surfaces. Tint `#dce8f8` and field `#e8eef6` separate sections. Red is reserved for danger states.
 
 ## Logo
 
 Preserve the supplied 600:291 aspect ratio, leave clear space, and use at least
 24 CSS pixels of height in digital layouts. The main-site brand reference defines
 clear space by the height of one peak. Use navy on light surfaces, white on dark
-surfaces, and red as artwork where suitable. Do not stretch, rotate or add shadows.
+surfaces, and black for single-colour reproduction. Do not stretch, rotate or add shadows.
 Give a standalone image a meaningful name; use empty alt text when adjacent text
 already names the same link. A monochrome mask may follow the text role for theme
 and forced-colour compatibility.

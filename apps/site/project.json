@@ -57,6 +57,7 @@
       "dependsOn": ["^build", "catalog-check"],
       "outputs": ["{projectRoot}/dist", "{projectRoot}/.out/prerender"],
       "options": {
+        "env": { "NODE_ENV": "production" },
         "commands": [
           "vite build --config apps/site/vite.config.ts",
           "vite build --config apps/site/vite.config.ts --ssr scripts/prerender-entry.tsx --outDir .out/prerender",

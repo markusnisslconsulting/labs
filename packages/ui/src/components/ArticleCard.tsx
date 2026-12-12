@@ -1,0 +1,55 @@
+import type { ComponentPropsWithRef, ReactNode } from "react";
+import { cx } from "../cx";
+import { Card } from "./Card";
+import { Heading, nextHeadingLevel, useHeadingLevel } from "../heading";
+import { Stack } from "./Stack";
+import "./ArticleCard.css";
+
+interface ArticleCardOwnProps {
+  title: ReactNode;
+  href: string;
+  meta: ReactNode;
+  /** Optional cover artwork. */
+  cover?: ReactNode;
+  variant?: "standard" | "featured" | "list";
+  children: ReactNode;
+}
+export type ArticleCardProps = ArticleCardOwnProps &
+  Omit<ComponentPropsWithRef<"article">, keyof ArticleCardOwnProps>;
+
+/**
+ * **Use it for** an article teaser with a linked heading and publication details. **Reach for something else when** a service needs a separate action. List rows omit the cover.
+ *
+ * Accessibility: The title names the link. Supply meaningful alternative text for informative covers.
+ */
+export function ArticleCard({
+  title,
+  href,
+  meta,
+  cover,
+  variant = "standard",
+  children,
+  className,
+  ...rest
+}: ArticleCardProps) {
+  return (
+    <Card
+      className={cx("uix-article-card", className)}
+      data-variant={variant}
+      {...rest}
+    >
+      {cover && variant !== "list" && (
+        <Card.Media ratio="20 / 9">{cover}</Card.Media>
+      )}
+      <Card.Body>
+        <Stack gap="sm">
+          <div>{meta}</div>
+          <Heading level={nextHeadingLevel(useHeadingLevel())}>
+            <a href={href}>{title}</a>
+          </Heading>
+          <div>{children}</div>
+        </Stack>
+      </Card.Body>
+    </Card>
+  );
+}

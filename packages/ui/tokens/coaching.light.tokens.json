@@ -14,7 +14,7 @@
       },
       "control": {
         "$type": "dimension",
-        "$value": "1rem",
+        "$value": "{primitive.radius.l}",
         "$description": "An interactive box"
       },
       "surface": {

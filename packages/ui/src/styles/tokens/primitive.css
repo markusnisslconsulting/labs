@@ -5,10 +5,9 @@
 @layer tokens {
   :root {
     /* Palette */
-    /* Darkened from the original seal red (#e5173f): that value
-       reached only 4.39:1 on paper and ~4:1 under white labels. At
-       #b31234 both directions clear WCAG AA with room to spare. */
-    --uix-red-600: #b31234;
+    --uix-sky-300: #a8cef9;
+    --uix-sky-100: #dce8f8;
+    --uix-font-weight-medium: 600;
     --uix-teal-600: #0f5f6b;
     --uix-red-700: #8f0e29;
     --uix-navy-900: #172b4d;
@@ -16,7 +15,7 @@
     --uix-slate-500: #5b6880;
     --uix-grey-300: #d5dbe6;
     --uix-grey-100: #e8eef6;
-    --uix-grey-25: #f7f9fc;
+    --uix-grey-25: #f5f6f8;
     --uix-white: #ffffff;
     --uix-black: #000000;
     --uix-green-700: #14691f;
@@ -49,13 +48,13 @@
     --uix-line-height-tight: 1.15;
     --uix-line-height-normal: 1.55;
     --uix-line-height-loose: 1.7;
-    --uix-tracking-tight: -0.01em;
+    --uix-tracking-tight: -0.035em;
     --uix-tracking-none: 0;
     --uix-tracking-wide: 0.14em;
 
     /* Radii */
-    --uix-radius-s: 0.5rem;
-    --uix-radius-m: 0.7rem;
+    --uix-radius-s: 0.25rem;
+    --uix-radius-m: 0.25rem;
     --uix-radius-l: 1rem;
 
     /* Spacing */

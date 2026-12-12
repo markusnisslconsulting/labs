@@ -1,0 +1,36 @@
+@layer components {
+  .uix-service-card {
+    overflow-wrap: anywhere;
+    display: flex;
+  }
+  .uix-service-card > .uix-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uix-gap-md);
+    width: 100%;
+    color: var(--uix-text-secondary);
+  }
+  .uix-service-card .uix-card-body > span {
+    font-family: var(--uix-font-display);
+    font-size: var(--uix-text-display);
+    font-variant-numeric: tabular-nums;
+  }
+  .uix-service-card :is(h2, h3, h4, h5, h6) {
+    color: var(--uix-text-primary);
+    margin: 0;
+    font-size: var(--uix-text-heading);
+  }
+  .uix-service-card a {
+    margin-block-start: auto;
+    padding-block-start: var(--uix-gap-lg);
+    font-weight: var(--uix-weight-ui);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--uix-gap-sm);
+    align-self: flex-start;
+  }
+  .uix-service-card:focus-within,
+  .uix-service-card:hover {
+    border-color: var(--uix-accent);
+  }
+}

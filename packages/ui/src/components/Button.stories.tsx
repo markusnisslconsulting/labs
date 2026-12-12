@@ -2,6 +2,8 @@ import { exampleHref } from "../../.storybook/examplePages";
 import { expect, userEvent } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "./Button";
+import { SiteBand } from "./SiteBand";
+import { Cluster } from "./Cluster";
 
 const meta = {
   title: "Components/Button",
@@ -11,7 +13,7 @@ const meta = {
   argTypes: {
     variant: {
       control: "radio",
-      options: ["solid", "outline", "ghost"],
+      options: ["solid", "outline", "ghost", "link"],
       table: { category: "Appearance", defaultValue: { summary: "solid" } },
     },
     tone: {
@@ -21,7 +23,7 @@ const meta = {
       // Nested here it never rendered, and it took the docs page down
       // with "t.startsWith is not a function".
       description:
-        "Fill family for the solid variant; outline and ghost record it without changing their look.",
+        "Fill family for the solid variant; outline, ghost and link record it without changing their look.",
       table: { category: "Appearance", defaultValue: { summary: "accent" } },
     },
     size: {
@@ -94,12 +96,12 @@ export const Disabled: Story = {
   },
 };
 
-const variants = ["solid", "outline", "ghost"] as const;
+const variants = ["solid", "outline", "ghost", "link"] as const;
 const tones = ["accent", "neutral"] as const;
 const sizes = ["sm", "md", "lg"] as const;
 
 /**
- * The full matrix: three variants x two tones x three sizes. Every
+ * The full matrix: four variants x two tones x three sizes. Every
  * cell is themed by component tokens; if a combination ever looks
  * wrong, the fix belongs in tokens, not in this story.
  */
@@ -223,4 +225,50 @@ export const Loading: Story = {
     await expect(button).toHaveAttribute("aria-disabled", "true");
     await expect(button).not.toBeDisabled();
   },
+};
+export const CallsToAction: StoryObj = {
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <>
+      {(["paper", "navy"] as const).map((surface) => (
+        <SiteBand key={surface} surface={surface}>
+          <Cluster gap="lg">
+            <Button
+              renderAs={
+                // eslint-disable-next-line jsx-a11y/anchor-has-content -- Button supplies the link text.
+                <a href="./iframe.html?id=examples-main-page--english&viewMode=story" />
+              }
+            >
+              View services
+            </Button>
+            <Button
+              variant="outline"
+              lang="de"
+              renderAs={
+                // eslint-disable-next-line jsx-a11y/anchor-has-content -- Button supplies the link text.
+                <a href="./iframe.html?id=examples-main-page--german&viewMode=story" />
+              }
+            >
+              Leistungen
+            </Button>
+            <Button
+              variant="link"
+              trailing="→"
+              renderAs={
+                // eslint-disable-next-line jsx-a11y/anchor-has-content -- Button supplies the link text.
+                <a
+                  href={exampleHref(
+                    "article",
+                    "components-button--calls-to-action",
+                  )}
+                />
+              }
+            >
+              Read article
+            </Button>
+          </Cluster>
+        </SiteBand>
+      ))}
+    </>
+  ),
 };

@@ -320,4 +320,34 @@ export const SCREEN_READER_MATRIX: Array<{
   },
   { component: "Panel", why: "the same, one level down", cells: blank() },
   { component: "Divider", why: "separator or presentation", cells: blank() },
+  {
+    component: "SiteBand",
+    why: "The wrapper is silent. Provide a heading inside each named section.",
+    cells: blank(),
+  },
+  {
+    component: "SiteHeader",
+    why: "Label the primary navigation and the language links. Escape closes the mobile disclosure and returns focus to its summary.",
+    cells: blank(),
+  },
+  {
+    component: "SiteFooter",
+    why: "Place the content information landmark outside main and give its navigation a distinct name.",
+    cells: blank(),
+  },
+  {
+    component: "ArticleCard",
+    why: "The title names the link. Supply meaningful alternative text for informative covers.",
+    cells: blank(),
+  },
+  {
+    component: "ServiceCard",
+    why: "Give each link a distinct destination name. The decorative index is hidden.",
+    cells: blank(),
+  },
+  {
+    component: "PracticeCase",
+    why: "The terms and descriptions are read in sequence. Supply a distinct heading.",
+    cells: blank(),
+  },
 ];

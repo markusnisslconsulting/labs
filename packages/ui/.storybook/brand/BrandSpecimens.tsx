@@ -3,7 +3,6 @@ import { useState, type CSSProperties } from "react";
 import { consulting } from "@labs/brand";
 import navyLogo from "@labs/brand/logos/navy.webp";
 import whiteLogo from "@labs/brand/logos/white.webp";
-import redLogo from "@labs/brand/logos/red.webp";
 import blackLogo from "@labs/brand/logos/black.webp";
 import { Columns } from "../../src/components/Columns";
 import { Stack } from "../../src/components/Stack";
@@ -32,13 +31,6 @@ export function LogoSpecimens() {
       background: palette.navy,
       colour: palette.paper,
       use: "Dark backgrounds",
-    },
-    {
-      name: "Red",
-      src: redLogo,
-      background: palette.paper,
-      colour: palette.navy,
-      use: "Brand artwork",
     },
     {
       name: "Black",
@@ -242,20 +234,27 @@ export const colourPairs = [
     background: palette.paper,
   },
   {
-    name: "Decorative red on paper",
-    foreground: palette.red,
+    name: "Navy on tint",
+    foreground: palette.navy,
+    background: palette.tint,
+  },
+  {
+    name: "Muted on paper",
+    foreground: palette.muted,
     background: palette.paper,
   },
   {
-    name: "Text red on paper",
-    foreground: palette.redText,
-    background: palette.paper,
+    name: "Muted on white",
+    foreground: palette.muted,
+    background: labs.surface.light,
   },
+  { name: "Navy on sky", foreground: palette.navy, background: palette.sky },
   {
-    name: "Red on dark",
-    foreground: palette.redOnDark,
+    name: "White on navy",
+    foreground: labs.surface.light,
     background: palette.navy,
   },
+  { name: "Sky on navy", foreground: palette.sky, background: palette.navy },
   {
     name: "Labs accent on light page",
     foreground: labs.accent.light,

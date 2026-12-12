@@ -8,7 +8,7 @@ import { Spinner } from "./Spinner";
 
 import "./Button.css";
 
-type Variant = "solid" | "outline" | "ghost";
+type Variant = "solid" | "outline" | "ghost" | "link";
 type Tone = "accent" | "neutral";
 type Size = "sm" | "md" | "lg";
 

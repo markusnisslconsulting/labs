@@ -120,6 +120,32 @@ export declare function AppShell({
 export {};
 ```
 
+## ArticleCard
+
+```ts
+interface ArticleCardOwnProps {
+  title: ReactNode;
+  href: string;
+  meta: ReactNode;
+  cover?: ReactNode;
+  variant?: "standard" | "featured" | "list";
+  children: ReactNode;
+}
+export type ArticleCardProps = ArticleCardOwnProps &
+  Omit<ComponentPropsWithRef<"article">, keyof ArticleCardOwnProps>;
+export declare function ArticleCard({
+  title,
+  href,
+  meta,
+  cover,
+  variant,
+  children,
+  className,
+  ...rest
+}: ArticleCardProps): import("react").JSX.Element;
+export {};
+```
+
 ## Avatar
 
 ```ts
@@ -174,7 +200,7 @@ export {};
 ```ts
 interface BadgeOwnProps {
   renderAs?: Renderable;
-  tone?: "accent" | "neutral" | "danger" | "success";
+  tone?: "accent" | "neutral" | "danger" | "success" | "eyebrow";
   children: ReactNode;
 }
 export type BadgeProps = BadgeOwnProps &
@@ -248,7 +274,7 @@ export {};
 ## Button
 
 ```ts
-type Variant = "solid" | "outline" | "ghost";
+type Variant = "solid" | "outline" | "ghost" | "link";
 type Tone = "accent" | "neutral";
 type Size = "sm" | "md" | "lg";
 interface ButtonOwnProps {
@@ -1146,6 +1172,7 @@ export {};
 
 ```ts
 interface PageHeaderOwnProps {
+  variant?: "standard" | "hero";
   title: ReactNode;
   description?: ReactNode;
   breadcrumb?: ReactNode;
@@ -1155,6 +1182,7 @@ interface PageHeaderOwnProps {
 export type PageHeaderProps = PageHeaderOwnProps &
   Omit<ComponentPropsWithRef<"div">, keyof PageHeaderOwnProps>;
 export declare function PageHeader({
+  variant,
   title,
   description,
   breadcrumb,
@@ -1256,6 +1284,36 @@ export declare function Popover({
   align,
   ...rest
 }: PopoverProps): import("react").JSX.Element;
+export {};
+```
+
+## PracticeCase
+
+```ts
+interface PracticeCaseOwnProps {
+  title: ReactNode;
+  eyebrow: ReactNode;
+  labels: {
+    situation: ReactNode;
+    finding: ReactNode;
+    approach: ReactNode;
+  };
+  situation: ReactNode;
+  finding: ReactNode;
+  children: ReactNode;
+}
+export type PracticeCaseProps = PracticeCaseOwnProps &
+  Omit<ComponentPropsWithRef<"article">, keyof PracticeCaseOwnProps>;
+export declare function PracticeCase({
+  title,
+  eyebrow,
+  labels,
+  situation,
+  finding,
+  children,
+  className,
+  ...rest
+}: PracticeCaseProps): import("react").JSX.Element;
 export {};
 ```
 
@@ -1467,6 +1525,96 @@ export declare namespace Select {
   var Option: (props: SelectOptionProps) => import("react").JSX.Element;
   var Group: (props: SelectGroupProps) => import("react").JSX.Element;
 }
+```
+
+## ServiceCard
+
+```ts
+interface ServiceCardOwnProps {
+  title: ReactNode;
+  href: string;
+  index?: ReactNode;
+  action: ReactNode;
+  children: ReactNode;
+}
+export type ServiceCardProps = ServiceCardOwnProps &
+  Omit<ComponentPropsWithRef<"article">, keyof ServiceCardOwnProps>;
+export declare function ServiceCard({
+  title,
+  href,
+  index,
+  action,
+  children,
+  className,
+  ...rest
+}: ServiceCardProps): import("react").JSX.Element;
+export {};
+```
+
+## SiteBand
+
+```ts
+interface SiteBandOwnProps {
+  surface?: "paper" | "white" | "tint" | "navy" | "field";
+  spacing?: "section" | "compact";
+  children: ReactNode;
+}
+export type SiteBandProps = SiteBandOwnProps &
+  Omit<ComponentPropsWithRef<"div">, keyof SiteBandOwnProps>;
+export declare function SiteBand({
+  surface,
+  spacing,
+  children,
+  className,
+  ...rest
+}: SiteBandProps): import("react").JSX.Element;
+export {};
+```
+
+## SiteFooter
+
+```ts
+interface SiteFooterOwnProps {
+  identity: ReactNode;
+  navigationLabel: string;
+  children: ReactNode;
+}
+export type SiteFooterProps = SiteFooterOwnProps &
+  Omit<ComponentPropsWithRef<"footer">, keyof SiteFooterOwnProps>;
+export declare function SiteFooter({
+  identity,
+  navigationLabel,
+  children,
+  className,
+  ...rest
+}: SiteFooterProps): import("react").JSX.Element;
+export {};
+```
+
+## SiteHeader
+
+```ts
+interface SiteHeaderOwnProps {
+  logo: ReactNode;
+  languages: ReactNode;
+  action: ReactNode;
+  menuLabel: ReactNode;
+  navigationLabel: string;
+  children: ReactNode;
+}
+export type SiteHeaderProps = SiteHeaderOwnProps &
+  Omit<ComponentPropsWithRef<"header">, keyof SiteHeaderOwnProps>;
+export declare function SiteHeader({
+  logo,
+  languages,
+  action,
+  menuLabel,
+  navigationLabel,
+  children,
+  className,
+  ...rest
+}: SiteHeaderProps): import("react").JSX.Element;
+export {};
 ```
 
 ## Skeleton

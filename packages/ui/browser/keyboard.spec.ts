@@ -1169,3 +1169,19 @@ test(`DatePicker: Home ${DATE_HOME.expectation}`, async ({ page }) => {
     "Home did not use the locale's own first day of the week",
   ).toBe("2026-08-31");
 });
+
+const mobileHeader = row("SiteHeader", "Escape");
+test(mobileHeader.expectation, async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 720 });
+  await openStory(page, mobileHeader.story);
+  const summary = page.locator(".uix-mobile-nav summary");
+  await tabTo(page, summary);
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("link", { name: "Services", exact: true }),
+  ).toBeFocused();
+  await page.keyboard.press(mobileHeader.key);
+  await expect(summary).toBeFocused();
+  await expect(page.locator(".uix-mobile-nav")).not.toHaveAttribute("open", "");
+});

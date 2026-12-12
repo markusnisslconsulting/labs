@@ -4,18 +4,19 @@
   :root:not([data-brand]), [data-brand="consulting"] {
     --uix-font-body: "Atkinson Hyperlegible", "Segoe UI", Helvetica, Arial, sans-serif;
     --uix-font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
-    --uix-bg-page: light-dark(#f7f9fc, #101828);
+    --uix-bg-page: light-dark(#f5f6f8, #101828);
     --uix-bg-surface: light-dark(#ffffff, #1d2939);
     --uix-bg-subtle: light-dark(#e8eef6, #2c3a4f);
-    --uix-accent: light-dark(#b31234, #ff6b85);
+    --uix-accent: light-dark(#172b4d, #a8cef9);
   }
   [data-brand="consulting"] {
+    --uix-accent-on-dark: #a8cef9;
     --uix-font-ui: var(--uix-font-sans);
     --uix-radius-inset: var(--uix-radius-s);
     --uix-radius-control: var(--uix-radius-m);
-    --uix-radius-surface: var(--uix-radius-m);
-    --uix-radius-container: var(--uix-radius-l);
-    --uix-weight-display: var(--uix-font-weight-bold);
+    --uix-radius-surface: var(--uix-radius-s);
+    --uix-radius-container: var(--uix-radius-s);
+    --uix-weight-display: var(--uix-font-weight-medium);
     --uix-leading-display: var(--uix-line-height-tight);
     --uix-leading-body: var(--uix-line-height-normal);
     --uix-tracking-display: var(--uix-tracking-tight);

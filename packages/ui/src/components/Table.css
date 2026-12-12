@@ -44,7 +44,7 @@
   /* The wrapper is focusable now, so it needs a visible focus ring — a
      focusable element without one is a keyboard user losing their place. */
   .uix-table-wrap:focus-visible {
-    outline: 2px solid var(--uix-focus-ring);
-    outline-offset: 2px;
+    outline: var(--uix-focus-width) solid var(--uix-focus-ring);
+    outline-offset: var(--uix-focus-offset);
   }
 }

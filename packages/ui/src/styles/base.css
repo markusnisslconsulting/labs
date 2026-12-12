@@ -93,6 +93,8 @@
   ):focus-visible {
     outline: var(--uix-focus-width) solid var(--uix-focus-ring);
     outline-offset: var(--uix-focus-offset);
+    box-shadow: 0 0 0 calc(var(--uix-focus-width) + var(--uix-focus-offset))
+      var(--uix-focus-halo);
     /* Follows the element's own corner instead of imposing one. A ring
        with its own radius sat square around a pill. */
     border-radius: inherit;

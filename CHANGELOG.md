@@ -29,6 +29,11 @@ cut at the first release.
 
 ### breaking
 
+- **Consulting colours** — replace the retired red palette and Tailwind seal
+  keys with navy, sky or tint. Use `--uix-accent` for actions and
+  `--uix-status-danger` for errors in place of `--uix-red-600`. The choice
+  depends on the meaning of the control, so it requires a manual review.
+
 - **agent-stream** — callers now provide a `Scheduler`. The package no longer reads global timers, so it can run in a neutral JavaScript environment. Pass `{ set: (fn, delay) => setTimeout(fn, delay), clear: (handle) => clearTimeout(handle) }` from a browser adapter, or a queue in tests. The previous `timeoutScheduler` export has been removed; all workspace consumers already inject scheduling.
 
 ### fixed
@@ -243,6 +248,14 @@ cut at the first release.
   no stylesheet at all.
 
 ### added
+
+- **SiteBand, SiteHeader and SiteFooter** — measured section backgrounds,
+  responsive navigation and footer links. The consulting theme uses navy on
+  light backgrounds and sky on dark backgrounds.
+- **ServiceCard, ArticleCard and PracticeCase** — service summaries, article
+  previews and case descriptions with caller-supplied content.
+- **PageHeader, Badge and Button** — optional hero, eyebrow and link variants.
+  Existing prop defaults are unchanged.
 
 - **DirectionProvider** — exported from `@labs/ui` for applications to pair with
   the DOM `dir` attribute at the root or in a section with its own direction.

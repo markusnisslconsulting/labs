@@ -38,8 +38,8 @@
   }
 
   .uix-segment:focus-visible {
-    outline: 2px solid var(--uix-focus-ring);
-    outline-offset: 2px;
+    outline: var(--uix-focus-width) solid var(--uix-focus-ring);
+    outline-offset: var(--uix-focus-offset);
   }
 
   /* Colour, so the contrast script can see it: a segment's label is the

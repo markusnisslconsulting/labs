@@ -1,0 +1,41 @@
+@layer components {
+  .uix-site-band {
+    container-type: inline-size;
+    overflow-wrap: anywhere;
+    background: var(--uix-bg-page);
+    color: var(--uix-text-primary);
+    --uix-page-gutter: clamp(var(--uix-gap-lg), 5%, 4rem);
+  }
+  .uix-site-band > .uix-container {
+    padding-block: clamp(2.25rem, 5cqi, 4.5rem);
+  }
+  .uix-site-band[data-spacing="compact"] > .uix-container {
+    padding-block: var(--uix-gap-md);
+  }
+  .uix-site-band[data-uix-surface="white"] {
+    background: var(--uix-bg-surface);
+  }
+  .uix-site-band[data-uix-surface="field"] {
+    background: var(--uix-bg-subtle);
+  }
+  .uix-site-band[data-uix-surface="tint"] {
+    background: var(--uix-bg-tint);
+  }
+  .uix-site-band[data-uix-surface="navy"] {
+    /* The masthead stays dark even inside a light document. */
+    color-scheme: only dark;
+    --uix-text-primary: var(--uix-text-on-masthead);
+    --uix-text-secondary: var(--uix-text-on-masthead);
+    --uix-accent: var(--uix-accent-on-dark);
+    --uix-text-on-accent: var(--uix-bg-masthead);
+    --uix-bg-surface: var(--uix-bg-masthead);
+    --uix-bg-subtle: var(--uix-bg-masthead);
+    --uix-focus-ring: var(--uix-accent);
+    --uix-focus-halo: var(--uix-bg-masthead);
+    --uix-ink: var(--uix-text-on-masthead);
+    background: var(--uix-bg-masthead);
+  }
+  .uix-site-band .uix-section-title {
+    font-size: clamp(2rem, 4cqi, 3.6rem);
+  }
+}

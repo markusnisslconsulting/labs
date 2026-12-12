@@ -1,0 +1,9 @@
+@layer components {
+  .uix-site-footer a {
+    color: inherit;
+    text-underline-offset: 0.25em;
+  }
+  .uix-site-footer a:hover {
+    color: var(--uix-accent);
+  }
+}

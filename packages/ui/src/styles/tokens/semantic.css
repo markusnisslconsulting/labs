@@ -67,7 +67,12 @@
     );
 
     /* Intent */
-    --uix-accent: light-dark(var(--uix-red-600), var(--uix-red-400));
+    --uix-bg-tint: light-dark(var(--uix-sky-100), var(--uix-grey-700));
+    --uix-accent-on-dark: var(--uix-sky-300);
+    --uix-text-on-masthead: var(--uix-white);
+    --uix-bg-masthead: var(--uix-navy-900);
+    --uix-focus-halo: light-dark(var(--uix-sky-300), var(--uix-navy-900));
+    --uix-accent: light-dark(var(--uix-navy-900), var(--uix-sky-300));
     --uix-accent-soft: color-mix(in srgb, var(--uix-accent) 16%, transparent);
     --uix-focus-ring: var(--uix-accent);
     /* The ring's geometry, not only its colour. Both are roles because
@@ -75,8 +80,8 @@
        able to change: a 2px ring is the floor, and a reader who needs a
        heavier indicator gets it from one declaration rather than from a
        search through thirteen component files. */
-    --uix-focus-width: 2px;
-    --uix-focus-offset: 2px;
+    --uix-focus-width: 3px;
+    --uix-focus-offset: 3px;
     --uix-status-ok: light-dark(var(--uix-green-700), var(--uix-green-400));
     --uix-status-warn: light-dark(var(--uix-amber-700), var(--uix-amber-400));
     --uix-status-off: light-dark(var(--uix-slate-600), var(--uix-slate-400));
@@ -127,8 +132,8 @@
        that is exactly what kept the brand axis on colour alone. */
     --uix-radius-inset: var(--uix-radius-s);
     --uix-radius-control: var(--uix-radius-m);
-    --uix-radius-surface: var(--uix-radius-m);
-    --uix-radius-container: var(--uix-radius-l);
+    --uix-radius-surface: var(--uix-radius-s);
+    --uix-radius-container: var(--uix-radius-s);
     /* A chip, a badge, a status pill and a search field are round
        because the brand says so, and a squarer brand re-points this one
        token. An avatar and a spinner are round because they are circles,
@@ -153,7 +158,7 @@
     --uix-leading-body: var(--uix-line-height-normal);
     --uix-tracking-display: var(--uix-tracking-tight);
     --uix-tracking-ui: var(--uix-tracking-wide);
-    --uix-weight-display: var(--uix-font-weight-bold);
+    --uix-weight-display: var(--uix-font-weight-medium);
     --uix-weight-ui: var(--uix-font-weight-bold);
 
     /* Elevation by what is being lifted. A flat brand re-points all
@@ -374,7 +379,7 @@
       --uix-border-disabled: var(--uix-border-strong);
       /* A reader who asked for more contrast asked for the focus ring
          too. It is the one indicator with no fallback. */
-      --uix-focus-width: 3px;
+      --uix-focus-width: 4px;
     }
   }
 }

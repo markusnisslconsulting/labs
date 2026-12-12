@@ -12,7 +12,7 @@ interface BadgeOwnProps {
    */
   renderAs?: Renderable;
 
-  tone?: "accent" | "neutral" | "danger" | "success";
+  tone?: "accent" | "neutral" | "danger" | "success" | "eyebrow";
   /**
    * A node, not a string. A badge with an icon beside its count was
    * unreachable while this was `string`, which is the whole shape of the

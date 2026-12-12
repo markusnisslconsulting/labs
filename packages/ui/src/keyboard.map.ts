@@ -47,6 +47,13 @@ export interface KeyboardRow {
 }
 
 export const KEYBOARD_MAP: KeyboardRow[] = [
+  {
+    component: "SiteHeader",
+    story: "components-siteheader--english",
+    owner: "component",
+    key: "Escape",
+    expectation: "Closes the mobile navigation and focuses its summary.",
+  },
   /* Tabs. The pattern has two variants and the docs used to name
      neither: with automatic activation an arrow key changes the panel,
      with manual activation it only moves focus and Enter or Space

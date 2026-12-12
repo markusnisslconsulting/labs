@@ -1,36 +1,159 @@
 {
   "$description": "Generated from packages/ui/src/tokens.registry.ts. Do not edit: run `nx run ui:tokens-dtcg-write`. Theme: light.",
   "primitive": {
-    "red": {
-      "400": {
+    "sky": {
+      "100": {
         "$type": "color",
-        "$value": "#ff6b85",
-        "$description": "Accent on dark surfaces",
+        "$value": "#dce8f8",
+        "$description": "Blue tint",
         "$extensions": {
           "com.markusnissl.labs": {
-            "cssVariable": "--uix-red-400",
+            "cssVariable": "--uix-sky-100",
             "tier": "primitive"
           }
         }
       },
-      "600": {
+      "300": {
         "$type": "color",
-        "$value": "#b31234",
-        "$description": "Brand accent red (AA on paper and under white)",
+        "$value": "#a8cef9",
+        "$description": "Sky blue",
         "$extensions": {
           "com.markusnissl.labs": {
-            "cssVariable": "--uix-red-600",
+            "cssVariable": "--uix-sky-300",
+            "tier": "primitive"
+          }
+        }
+      }
+    },
+    "font": {
+      "weight-medium": {
+        "$type": "fontWeight",
+        "$value": "600",
+        "$description": "Display semibold",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-font-weight-medium",
             "tier": "primitive"
           }
         }
       },
-      "700": {
-        "$type": "color",
-        "$value": "#8f0e29",
-        "$description": "Destructive red",
+      "sans": {
+        "$type": "dimension",
+        "$value": "\"Atkinson Hyperlegible\", -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif",
+        "$description": "Font sans",
         "$extensions": {
           "com.markusnissl.labs": {
-            "cssVariable": "--uix-red-700",
+            "cssVariable": "--uix-font-sans",
+            "tier": "primitive"
+          }
+        }
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+        "$description": "Font mono",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-font-mono",
+            "tier": "primitive"
+          }
+        }
+      },
+      "serif": {
+        "$type": "fontFamily",
+        "$value": "Charter, \"Iowan Old Style\", \"Hoefler Text\", Palatino, Georgia, serif",
+        "$description": "Font serif",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-font-serif",
+            "tier": "primitive"
+          }
+        }
+      },
+      "size-100": {
+        "$type": "dimension",
+        "$value": "0.75rem",
+        "$description": "Caption size",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-font-size-100",
+            "tier": "primitive"
+          }
+        }
+      },
+      "size-200": {
+        "$type": "dimension",
+        "$value": "0.875rem",
+        "$description": "Small size",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-font-size-200",
+            "tier": "primitive"
+          }
+        }
+      },
+      "size-300": {
+        "$type": "dimension",
+        "$value": "1rem",
+        "$description": "Body size",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-font-size-300",
+            "tier": "primitive"
+          }
+        }
+      },
+      "size-400": {
+        "$type": "dimension",
+        "$value": "1.15rem",
+        "$description": "Large body size",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-font-size-400",
+            "tier": "primitive"
+          }
+        }
+      },
+      "size-500": {
+        "$type": "dimension",
+        "$value": "1.35rem",
+        "$description": "Heading size",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-font-size-500",
+            "tier": "primitive"
+          }
+        }
+      },
+      "size-600": {
+        "$type": "dimension",
+        "$value": "1.75rem",
+        "$description": "Display size",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-font-size-600",
+            "tier": "primitive"
+          }
+        }
+      },
+      "weight-regular": {
+        "$type": "fontWeight",
+        "$value": "400",
+        "$description": "Regular weight",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-font-weight-regular",
+            "tier": "primitive"
+          }
+        }
+      },
+      "weight-bold": {
+        "$type": "fontWeight",
+        "$value": "700",
+        "$description": "Bold weight",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-font-weight-bold",
             "tier": "primitive"
           }
         }
@@ -55,6 +178,30 @@
         "$extensions": {
           "com.markusnissl.labs": {
             "cssVariable": "--uix-teal-600",
+            "tier": "primitive"
+          }
+        }
+      }
+    },
+    "red": {
+      "400": {
+        "$type": "color",
+        "$value": "#ff6b85",
+        "$description": "Danger on dark surfaces",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-red-400",
+            "tier": "primitive"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#8f0e29",
+        "$description": "Destructive red",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-red-700",
             "tier": "primitive"
           }
         }
@@ -122,7 +269,7 @@
     "grey": {
       "25": {
         "$type": "color",
-        "$value": "#f7f9fc",
+        "$value": "#f5f6f8",
         "$description": "Paper grey",
         "$extensions": {
           "com.markusnissl.labs": {
@@ -257,129 +404,6 @@
         }
       }
     },
-    "font": {
-      "sans": {
-        "$type": "dimension",
-        "$value": "\"Atkinson Hyperlegible\", -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif",
-        "$description": "Font sans",
-        "$extensions": {
-          "com.markusnissl.labs": {
-            "cssVariable": "--uix-font-sans",
-            "tier": "primitive"
-          }
-        }
-      },
-      "mono": {
-        "$type": "fontFamily",
-        "$value": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
-        "$description": "Font mono",
-        "$extensions": {
-          "com.markusnissl.labs": {
-            "cssVariable": "--uix-font-mono",
-            "tier": "primitive"
-          }
-        }
-      },
-      "serif": {
-        "$type": "fontFamily",
-        "$value": "Charter, \"Iowan Old Style\", \"Hoefler Text\", Palatino, Georgia, serif",
-        "$description": "Font serif",
-        "$extensions": {
-          "com.markusnissl.labs": {
-            "cssVariable": "--uix-font-serif",
-            "tier": "primitive"
-          }
-        }
-      },
-      "size-100": {
-        "$type": "dimension",
-        "$value": "0.75rem",
-        "$description": "Caption size",
-        "$extensions": {
-          "com.markusnissl.labs": {
-            "cssVariable": "--uix-font-size-100",
-            "tier": "primitive"
-          }
-        }
-      },
-      "size-200": {
-        "$type": "dimension",
-        "$value": "0.875rem",
-        "$description": "Small size",
-        "$extensions": {
-          "com.markusnissl.labs": {
-            "cssVariable": "--uix-font-size-200",
-            "tier": "primitive"
-          }
-        }
-      },
-      "size-300": {
-        "$type": "dimension",
-        "$value": "1rem",
-        "$description": "Body size",
-        "$extensions": {
-          "com.markusnissl.labs": {
-            "cssVariable": "--uix-font-size-300",
-            "tier": "primitive"
-          }
-        }
-      },
-      "size-400": {
-        "$type": "dimension",
-        "$value": "1.15rem",
-        "$description": "Large body size",
-        "$extensions": {
-          "com.markusnissl.labs": {
-            "cssVariable": "--uix-font-size-400",
-            "tier": "primitive"
-          }
-        }
-      },
-      "size-500": {
-        "$type": "dimension",
-        "$value": "1.35rem",
-        "$description": "Heading size",
-        "$extensions": {
-          "com.markusnissl.labs": {
-            "cssVariable": "--uix-font-size-500",
-            "tier": "primitive"
-          }
-        }
-      },
-      "size-600": {
-        "$type": "dimension",
-        "$value": "1.75rem",
-        "$description": "Display size",
-        "$extensions": {
-          "com.markusnissl.labs": {
-            "cssVariable": "--uix-font-size-600",
-            "tier": "primitive"
-          }
-        }
-      },
-      "weight-regular": {
-        "$type": "fontWeight",
-        "$value": "400",
-        "$description": "Regular weight",
-        "$extensions": {
-          "com.markusnissl.labs": {
-            "cssVariable": "--uix-font-weight-regular",
-            "tier": "primitive"
-          }
-        }
-      },
-      "weight-bold": {
-        "$type": "fontWeight",
-        "$value": "700",
-        "$description": "Bold weight",
-        "$extensions": {
-          "com.markusnissl.labs": {
-            "cssVariable": "--uix-font-weight-bold",
-            "tier": "primitive"
-          }
-        }
-      }
-    },
     "line": {
       "height-tight": {
         "$type": "number",
@@ -418,7 +442,7 @@
     "tracking": {
       "tight": {
         "$type": "dimension",
-        "$value": "-0.01em",
+        "$value": "-0.035em",
         "$description": "Tracking, tight",
         "$extensions": {
           "com.markusnissl.labs": {
@@ -453,7 +477,7 @@
     "radius": {
       "s": {
         "$type": "dimension",
-        "$value": "0.5rem",
+        "$value": "0.25rem",
         "$description": "Small radius",
         "$extensions": {
           "com.markusnissl.labs": {
@@ -464,7 +488,7 @@
       },
       "m": {
         "$type": "dimension",
-        "$value": "0.7rem",
+        "$value": "0.25rem",
         "$description": "Medium radius",
         "$extensions": {
           "com.markusnissl.labs": {
@@ -648,6 +672,17 @@
           }
         }
       },
+      "on-masthead": {
+        "$type": "color",
+        "$value": "{primitive.white}",
+        "$description": "Text on a fixed dark background",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-text-on-masthead",
+            "tier": "semantic"
+          }
+        }
+      },
       "on-inverse": {
         "$type": "color",
         "$value": "{semantic.paper}",
@@ -770,6 +805,28 @@
             "tier": "semantic"
           }
         }
+      },
+      "tint": {
+        "$type": "color",
+        "$value": "{primitive.sky.100}",
+        "$description": "Tinted section",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-bg-tint",
+            "tier": "semantic"
+          }
+        }
+      },
+      "masthead": {
+        "$type": "color",
+        "$value": "{primitive.navy.900}",
+        "$description": "Deep navigation surface",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-bg-masthead",
+            "tier": "semantic"
+          }
+        }
       }
     },
     "border": {
@@ -809,7 +866,7 @@
     },
     "accent": {
       "$type": "color",
-      "$value": "{primitive.red.600}",
+      "$value": "{primitive.navy.900}",
       "$description": "Brand accent; the coaching brand re-points it to teal",
       "$extensions": {
         "com.markusnissl.labs": {
@@ -830,6 +887,17 @@
       }
     },
     "focus": {
+      "halo": {
+        "$type": "color",
+        "$value": "{primitive.sky.300}",
+        "$description": "Inner focus halo",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-focus-halo",
+            "tier": "semantic"
+          }
+        }
+      },
       "ring": {
         "$type": "color",
         "$value": "{semantic.accent}",
@@ -843,8 +911,8 @@
       },
       "width": {
         "$type": "dimension",
-        "$value": "2px",
-        "$description": "Focus ring thickness; 3px under prefers-contrast: more",
+        "$value": "3px",
+        "$description": "Focus ring thickness; 4px under prefers-contrast: more",
         "$extensions": {
           "com.markusnissl.labs": {
             "cssVariable": "--uix-focus-width",
@@ -854,7 +922,7 @@
       },
       "offset": {
         "$type": "dimension",
-        "$value": "2px",
+        "$value": "3px",
         "$description": "Gap between the element and its focus ring",
         "$extensions": {
           "com.markusnissl.labs": {
@@ -1111,7 +1179,7 @@
       },
       "surface": {
         "$type": "dimension",
-        "$value": "{primitive.radius.m}",
+        "$value": "{primitive.radius.s}",
         "$description": "A floating or banded surface",
         "$extensions": {
           "com.markusnissl.labs": {
@@ -1122,7 +1190,7 @@
       },
       "container": {
         "$type": "dimension",
-        "$value": "{primitive.radius.l}",
+        "$value": "{primitive.radius.s}",
         "$description": "A container that holds content",
         "$extensions": {
           "com.markusnissl.labs": {
@@ -1240,7 +1308,7 @@
     "weight": {
       "display": {
         "$type": "fontWeight",
-        "$value": "{primitive.font.weight-bold}",
+        "$value": "{primitive.font.weight-medium}",
         "$description": "Heading weight",
         "$extensions": {
           "com.markusnissl.labs": {

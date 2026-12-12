@@ -8,6 +8,8 @@ import { PageHeader } from "./PageHeader";
 import { Section } from "./Section";
 import { Stack } from "./Stack";
 import { StatusPill } from "./StatusPill";
+import { Introduction } from "../examples/MainPage";
+import { SiteBand } from "./SiteBand";
 
 const meta = {
   title: "Components/PageHeader",
@@ -23,6 +25,11 @@ export const Matrix: StoryObj = {
   render: () => (
     <Stack gap="2xl">
       <PageHeader title="Suppliers" />
+      <PageHeader
+        variant="hero"
+        title="Release planning"
+        description="Trace a change from review to production."
+      />
       <PageHeader
         title="Suppliers"
         description="Every supplier with an active contract."
@@ -154,5 +161,21 @@ export const ADetailPage: Story = {
       meta={<StatusPill tone="ok">Active</StatusPill>}
       actions={<Button size="sm">Edit</Button>}
     />
+  ),
+};
+export const Hero: StoryObj = {
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <SiteBand surface="paper">
+      <Introduction lang="en" />
+    </SiteBand>
+  ),
+};
+export const NavyHero: StoryObj = {
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <SiteBand surface="navy">
+      <Introduction lang="de" />
+    </SiteBand>
   ),
 };

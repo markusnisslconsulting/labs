@@ -36,8 +36,8 @@
   }
 
   button.uix-chip:focus-visible {
-    outline: 2px solid var(--uix-focus-ring);
-    outline-offset: 2px;
+    outline: var(--uix-focus-width) solid var(--uix-focus-ring);
+    outline-offset: var(--uix-focus-offset);
   }
 
   /* A high contrast theme replaces every background with one of its own,

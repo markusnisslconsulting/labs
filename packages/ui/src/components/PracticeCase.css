@@ -1,0 +1,28 @@
+@layer components {
+  .uix-practice-case {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uix-gap-xl) 5%;
+    padding: clamp(1.25rem, 3%, 2.25rem);
+    background: var(--uix-bg-page);
+    color: var(--uix-text-primary);
+    border-radius: var(--uix-radius-container);
+    overflow-wrap: anywhere;
+  }
+  .uix-practice-case > .uix-stack {
+    flex: 1 1 15rem;
+  }
+  .uix-practice-case :is(h2, h3, h4, h5, h6) {
+    font-size: var(--uix-text-display);
+    margin: 0;
+  }
+  .uix-practice-case dl {
+    flex: 2 1 30rem;
+  }
+  .uix-practice-case dt {
+    font-weight: var(--uix-weight-ui);
+  }
+  .uix-practice-case dd + dt {
+    padding-block-start: var(--uix-gap-md);
+  }
+}

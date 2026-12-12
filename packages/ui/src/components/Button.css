@@ -20,8 +20,8 @@
   }
 
   .uix-button:focus-visible {
-    outline: 2px solid var(--uix-focus-ring);
-    outline-offset: 2px;
+    outline: var(--uix-focus-width) solid var(--uix-focus-ring);
+    outline-offset: var(--uix-focus-offset);
   }
 
   .uix-button[data-size="sm"] {
@@ -48,7 +48,7 @@
     background: color-mix(
       in srgb,
       var(--uix-button-accent-bg, var(--uix-accent)) 90%,
-      var(--uix-ink)
+      var(--uix-paper)
     );
   }
 
@@ -166,5 +166,18 @@
       color: GrayText;
       border-color: GrayText;
     }
+  }
+
+  .uix-button[data-variant="link"] {
+    color: var(--uix-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    padding-inline: var(--uix-gap-xs);
+  }
+  .uix-button[data-variant="link"]:hover {
+    text-decoration-thickness: 2px;
+  }
+  a.uix-button:not([data-variant="link"]) {
+    text-decoration: none;
   }
 }

@@ -1,0 +1,38 @@
+@layer components {
+  .uix-article-card {
+    overflow-wrap: anywhere;
+    color: var(--uix-text-secondary);
+  }
+  .uix-article-card :is(h2, h3, h4, h5, h6) {
+    font-size: var(--uix-text-heading);
+    margin: 0;
+  }
+  .uix-article-card a {
+    text-decoration: none;
+  }
+  .uix-article-card a:hover {
+    text-decoration: underline;
+  }
+  .uix-article-card[data-variant="featured"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    background: var(--uix-bg-tint);
+  }
+  .uix-article-card[data-variant="featured"] > * {
+    flex: 1 1 21rem;
+    min-inline-size: 0;
+  }
+  .uix-article-card[data-variant="featured"] a {
+    font-size: var(--uix-text-display);
+  }
+  .uix-article-card[data-variant="list"] {
+    background: transparent;
+    border: 0;
+    border-block-start: 1px solid var(--uix-border-subtle);
+    border-radius: 0;
+  }
+  .uix-article-card[data-variant="list"] > .uix-card-body {
+    padding-inline: var(--uix-gap-sm);
+  }
+}

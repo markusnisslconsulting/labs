@@ -94,6 +94,32 @@
       "accessibility": "`header`, `nav`, `main` and `footer` as real elements, so the landmarks come from the markup rather than from `role` attributes on `div`s. Content inside `main` starts at heading level 1"
     },
     {
+      "component": "ArticleCard",
+      "props": [
+        { "name": "title", "type": "ReactNode", "required": true },
+        { "name": "href", "type": "string", "required": true },
+        { "name": "meta", "type": "ReactNode", "required": true },
+        {
+          "name": "cover",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Optional cover artwork."
+        },
+        {
+          "name": "variant",
+          "type": "\"standard\" | \"featured\" | \"list\"",
+          "required": false
+        },
+        { "name": "children", "type": "ReactNode", "required": true }
+      ],
+      "parts": [],
+      "slots": [],
+      "status": "stable",
+      "useFor": "an article teaser with a linked heading and publication details",
+      "insteadWhen": "a service needs a separate action",
+      "accessibility": "The title names the link. Supply meaningful alternative text for informative covers"
+    },
+    {
       "component": "Avatar",
       "props": [
         {
@@ -173,7 +199,7 @@
         },
         {
           "name": "tone",
-          "type": "\"accent\" | \"neutral\" | \"danger\" | \"success\"",
+          "type": "\"accent\" | \"neutral\" | \"danger\" | \"success\" | \"eyebrow\"",
           "required": false
         },
         {
@@ -1311,6 +1337,12 @@
       "component": "PageHeader",
       "props": [
         {
+          "name": "variant",
+          "type": "\"standard\" | \"hero\"",
+          "required": false,
+          "doc": "Hero places actions below a fluid display heading and lead."
+        },
+        {
           "name": "title",
           "type": "ReactNode",
           "required": true,
@@ -1470,6 +1502,33 @@
       "useFor": "detail or a small form without blocking the page",
       "insteadWhen": "the task must be completed first (Dialog)",
       "accessibility": "Base UI wires the trigger's `aria-haspopup` and `aria-expanded`, moves focus into the popup, traps it while open, closes on Escape and returns focus to the trigger. The popup is labelled by its title when there is one. It is non-modal: the page behind stays readable, which is the difference from Dialog"
+    },
+    {
+      "component": "PracticeCase",
+      "props": [
+        { "name": "title", "type": "ReactNode", "required": true },
+        { "name": "eyebrow", "type": "ReactNode", "required": true },
+        {
+          "name": "labels",
+          "type": "{ situation: ReactNode; finding: ReactNode; approach: ReactNode }",
+          "required": true,
+          "doc": "Localized terms for the situation, finding and approach."
+        },
+        { "name": "situation", "type": "ReactNode", "required": true },
+        { "name": "finding", "type": "ReactNode", "required": true },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "doc": "How the team addressed the finding."
+        }
+      ],
+      "parts": [],
+      "slots": [],
+      "status": "stable",
+      "useFor": "a short case with a finding and an approach",
+      "insteadWhen": "the reader should follow an ArticleCard to a full report",
+      "accessibility": "The terms and descriptions are read in sequence. Supply a distinct heading"
     },
     {
       "component": "ProgressBar",
@@ -1707,6 +1766,85 @@
       "useFor": "one value from a short fixed list",
       "insteadWhen": "someone would rather type than scan (`Combobox`), or when the popup itself has to be yours — grouped rows, a second line per option, a checkmark, anything drawn",
       "accessibility": "a native `select`, so the picker, the typeahead, the keyboard and the form participation are the platform's. The chevron is `aria-hidden` decoration over the real control rather than a replacement for it, and the hint is linked with `aria-describedby` rather than left floating near the field"
+    },
+    {
+      "component": "ServiceCard",
+      "props": [
+        { "name": "title", "type": "ReactNode", "required": true },
+        { "name": "href", "type": "string", "required": true },
+        { "name": "index", "type": "ReactNode", "required": false },
+        { "name": "action", "type": "ReactNode", "required": true },
+        { "name": "children", "type": "ReactNode", "required": true }
+      ],
+      "parts": [],
+      "slots": [],
+      "status": "stable",
+      "useFor": "a numbered service summary in Columns",
+      "insteadWhen": "a Card has several destinations",
+      "accessibility": "Give each link a distinct destination name. The decorative index is hidden"
+    },
+    {
+      "component": "SiteBand",
+      "props": [
+        {
+          "name": "surface",
+          "type": "\"paper\" | \"white\" | \"tint\" | \"navy\" | \"field\"",
+          "required": false
+        },
+        {
+          "name": "spacing",
+          "type": "\"section\" | \"compact\"",
+          "required": false
+        },
+        { "name": "children", "type": "ReactNode", "required": true }
+      ],
+      "parts": [],
+      "slots": [],
+      "status": "stable",
+      "useFor": "a full-width background around a measured Container",
+      "insteadWhen": "a bare Container is enough",
+      "accessibility": "The wrapper is silent. Provide a heading inside each named section"
+    },
+    {
+      "component": "SiteFooter",
+      "props": [
+        { "name": "identity", "type": "ReactNode", "required": true },
+        { "name": "navigationLabel", "type": "string", "required": true },
+        { "name": "children", "type": "ReactNode", "required": true }
+      ],
+      "parts": [],
+      "slots": [],
+      "status": "stable",
+      "useFor": "closing site links and a publisher credit outside main",
+      "insteadWhen": "actions belong to a single Card",
+      "accessibility": "Place the content information landmark outside main and give its navigation a distinct name"
+    },
+    {
+      "component": "SiteHeader",
+      "props": [
+        {
+          "name": "logo",
+          "type": "ReactNode",
+          "required": true,
+          "doc": "Home link with a wordmark or an image with alternative text."
+        },
+        { "name": "languages", "type": "ReactNode", "required": true },
+        { "name": "action", "type": "ReactNode", "required": true },
+        { "name": "menuLabel", "type": "ReactNode", "required": true },
+        { "name": "navigationLabel", "type": "string", "required": true },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "doc": "Primary links, shared by the inline and disclosure layouts."
+        }
+      ],
+      "parts": [],
+      "slots": [],
+      "status": "stable",
+      "useFor": "a site banner with language links and a primary action",
+      "insteadWhen": "a workspace needs AppShell",
+      "accessibility": "Label the primary navigation and the language links. Escape closes the mobile disclosure and returns focus to its summary"
     },
     {
       "component": "Skeleton",

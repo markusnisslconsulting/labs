@@ -9,10 +9,8 @@ const palette = {
   navy: "#172b4d",
   muted: "#4b5870",
   rule: "#d5dbe6",
-  red: "#e5173f",
-  redText: "#c41235",
-  redSoft: "#fde6eb",
-  redOnDark: "#ff6b83",
+  sky: "#a8cef9",
+  tint: "#dce8f8",
 } as const;
 
 /** Brand identity and the existing Labs accessibility mapping. */
@@ -20,18 +18,19 @@ export const consulting = {
   fonts,
   palette,
   labs: {
-    page: { light: "#f7f9fc", dark: "#101828" },
+    page: { light: palette.paper, dark: "#101828" },
     surface: { light: "#ffffff", dark: "#1d2939" },
     subtle: { light: palette.field, dark: "#2c3a4f" },
-    accent: { light: "#b31234", dark: "#ff6b85" },
+    accent: { light: palette.navy, dark: palette.sky },
   },
   layout: {
+    "accent-on-dark": palette.sky,
     "font-ui": "var(--uix-font-sans)",
     "radius-inset": "var(--uix-radius-s)",
     "radius-control": "var(--uix-radius-m)",
-    "radius-surface": "var(--uix-radius-m)",
-    "radius-container": "var(--uix-radius-l)",
-    "weight-display": "var(--uix-font-weight-bold)",
+    "radius-surface": "var(--uix-radius-s)",
+    "radius-container": "var(--uix-radius-s)",
+    "weight-display": "var(--uix-font-weight-medium)",
     "leading-display": "var(--uix-line-height-tight)",
     "leading-body": "var(--uix-line-height-normal)",
     "tracking-display": "var(--uix-tracking-tight)",

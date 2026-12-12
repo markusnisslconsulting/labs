@@ -5,11 +5,12 @@
 @layer tokens {
   [data-brand="coaching"] {
     /* Accent aliases resolve locally in semantic.css. */
+    --uix-accent-on-dark: var(--uix-teal-400);
     --uix-accent: light-dark(var(--uix-teal-600), var(--uix-teal-400));
 
     /* Shape */
     --uix-radius-inset: 0.5rem;
-    --uix-radius-control: 1rem;
+    --uix-radius-control: var(--uix-radius-l);
     --uix-radius-surface: 1rem;
     --uix-radius-container: 1.5rem;
 

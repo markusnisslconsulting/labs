@@ -1,0 +1,37 @@
+@layer components {
+  .uix-wordmark {
+    font-family: var(--uix-font-display);
+    font-weight: var(--uix-weight-display);
+    font-size: var(--uix-text-heading);
+    letter-spacing: var(--uix-tracking-display);
+  }
+  .uix-site-header a:not(.uix-button) {
+    color: inherit;
+    text-decoration: none;
+  }
+  .uix-site-header a:is(:hover, [aria-current]) {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  .uix-mobile-nav {
+    display: none;
+    inline-size: 100%;
+    border-block-start: 1px solid var(--uix-border-strong);
+    padding-block-start: var(--uix-gap-sm);
+  }
+  .uix-mobile-nav summary {
+    cursor: pointer;
+    font-weight: var(--uix-weight-ui);
+  }
+  .uix-mobile-nav nav {
+    padding-block: var(--uix-gap-lg);
+  }
+  @container (max-width: 56rem) {
+    .uix-wide-nav {
+      display: none;
+    }
+    .uix-mobile-nav {
+      display: block;
+    }
+  }
+}

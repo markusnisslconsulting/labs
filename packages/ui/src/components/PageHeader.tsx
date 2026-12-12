@@ -5,6 +5,8 @@ import { Heading } from "../heading";
 import "./PageHeader.css";
 
 interface PageHeaderOwnProps {
+  /** Hero places actions below a fluid display heading and lead. */
+  variant?: "standard" | "hero";
   /** The page's name. Rendered as the heading at this position. */
   title: ReactNode;
   /** One line saying what the page is for. */
@@ -57,6 +59,7 @@ export type PageHeaderProps = PageHeaderOwnProps &
  * `h2` inside a section without anyone passing a number.
  */
 export function PageHeader({
+  variant = "standard",
   title,
   description,
   breadcrumb,
@@ -66,7 +69,11 @@ export function PageHeader({
   ...rest
 }: PageHeaderProps) {
   return (
-    <div className={cx("uix-pageheader", className)} {...rest}>
+    <div
+      data-variant={variant}
+      className={cx("uix-pageheader", className)}
+      {...rest}
+    >
       {breadcrumb ? (
         <div className="uix-pageheader-breadcrumb">{breadcrumb}</div>
       ) : null}
