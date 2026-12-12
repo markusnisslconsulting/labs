@@ -39,6 +39,8 @@ export function apacheRules(routes: string[], releasePath: string) {
     "</If>",
     "RewriteEngine On",
     "RewriteRule (^|/)\\. - [R=404,END]",
+    // Older deployments can leave build metadata in the shared public root.
+    "RewriteRule ^(?:catalog-routes|storybook/(?:project|preview-stats))\\.json$ - [R=404,END]",
     "RewriteRule ^storybook$ /storybook/ [R=308,END]",
     "RewriteRule ^storybook/$ storybook/index.html [END]",
     ...(names.length
