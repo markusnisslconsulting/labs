@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EventSchemas, RunAgentInputSchema } from "@ag-ui/core";
+import { EventSchemas, RunAgentInputSchema } from "@ag-ui/core/schemas";
 import { createTicketService } from "./ticket";
 import {
   initialAgentView,

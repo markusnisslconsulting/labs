@@ -5,8 +5,8 @@
   "type": "module",
   "dependencies": {
     "@labs/ui-catalog": "workspace:*",
-    "@modelcontextprotocol/sdk": "^1.30.0",
-    "zod": "^4.4.3"
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@labs/ui": "workspace:*"

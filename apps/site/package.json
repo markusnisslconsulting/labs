@@ -4,13 +4,13 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@ag-ui/core": "0.0.58",
+    "@ag-ui/core": "1.0.5",
     "@labs/reorder-desk": "workspace:*",
     "@labs/ui": "workspace:*",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router": "^8.3.0",
-    "zod": "^4.4.3",
+    "react-router": "^8.5.4",
+    "zod": "^4.6.7",
     "@labs/brand": "workspace:*"
   },
   "devDependencies": {

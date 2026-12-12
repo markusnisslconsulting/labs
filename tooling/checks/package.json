@@ -11,9 +11,9 @@
     "@labs/ui-catalog": "workspace:*",
     "eslint": "^9.39.5",
     "typescript": "~5.9.3",
-    "zod": "^4.4.3",
-    "@nx/devkit": "23.1.1",
+    "zod": "^4.6.7",
+    "@nx/devkit": "23.3.3",
     "yaml": "^2.9.0",
-    "nx": "23.1.1"
+    "nx": "23.3.3"
   }
 }

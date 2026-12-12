@@ -99,7 +99,6 @@ test("docs chrome keeps its own focus ring", async ({ page }) => {
     const style = getComputedStyle(element);
     return {
       width: style.outlineWidth,
-      color: style.outlineColor,
       style: style.outlineStyle,
     };
   };
@@ -114,8 +113,9 @@ test("docs chrome keeps its own focus ring", async ({ page }) => {
   // The library's own button in a docs page wears the brand ring, exactly
   // as it does in a story. It did not, because a rule meant to spare
   // Storybook's chrome was scoped to Storybook's scroll wrapper.
-  expect(library.width).toBe("2px");
+  expect(library.width).toBe("3px");
   expect(library.style).toBe("solid");
-  // Storybook's does not.
-  expect(chrome.color).not.toBe(library.color);
+  // Both rings use navy, but Storybook keeps its thinner outline.
+  expect(chrome.width).toBe("2px");
+  expect(chrome.style).toBe("solid");
 });

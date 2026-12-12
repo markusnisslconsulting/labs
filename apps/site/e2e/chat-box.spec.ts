@@ -1,4 +1,4 @@
-import { RunAgentInputSchema } from "@ag-ui/core";
+import { RunAgentInputSchema } from "@ag-ui/core/schemas";
 import { z } from "zod";
 import { expect, test, type Page } from "@playwright/test";
 async function start(

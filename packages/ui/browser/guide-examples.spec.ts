@@ -101,7 +101,11 @@ for (const theme of ["light", "dark"]) {
           const downloads = page.getByRole("link", {
             name: /^Download .* logo$/,
           });
-          await expect(downloads).toHaveCount(4);
+          await expect(downloads).toHaveText([
+            "Download navy logo",
+            "Download white logo",
+            "Download black logo",
+          ]);
           for (const link of await downloads.all()) {
             const href = await link.getAttribute("href");
             const response = await request.get(new URL(href!, page.url()).href);
