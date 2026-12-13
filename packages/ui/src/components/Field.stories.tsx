@@ -5,7 +5,8 @@ import { Field } from "./Field";
 const meta = {
   args: { required: false, hideLabel: false },
 
-  title: "Components/Field",
+  id: "components-field",
+  title: "Components/Forms/Field",
   component: Field,
   tags: ["autodocs", "stable"],
   parameters: { layout: "padded" },
@@ -67,7 +68,9 @@ export const AroundACustomControl: Story = {
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "1.2rem", maxWidth: "22rem" }}>
+    <div
+      style={{ display: "grid", gap: "var(--uix-gap-xl)", maxWidth: "22rem" }}
+    >
       {[
         { label: "Rest" },
         { label: "With hint", hint: "One line of guidance." },

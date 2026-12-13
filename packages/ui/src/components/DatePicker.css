@@ -43,6 +43,7 @@
 
   .uix-datepicker-input:focus {
     outline: none;
+    box-shadow: none;
   }
 
   .uix-datepicker-toggle,
@@ -105,7 +106,20 @@
     padding-block-end: var(--uix-gap-xs);
   }
 
+  .uix-datepicker-month select {
+    background: var(--uix-bg-surface);
+    color: inherit;
+    border: 1px solid var(--uix-border-subtle);
+    border-radius: var(--uix-radius-control);
+    padding: var(--uix-gap-xs);
+    font: inherit;
+    cursor: pointer;
+  }
   .uix-datepicker-month {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--uix-gap-sm);
     font-size: var(--uix-font-size-200);
     font-weight: var(--uix-weight-ui);
     color: var(--uix-text-primary);
@@ -131,7 +145,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    block-size: var(--uix-control-sm);
+    min-block-size: var(--uix-control-sm);
     border-radius: var(--uix-radius-inset);
     font-size: var(--uix-font-size-200);
     font-variant-numeric: tabular-nums;

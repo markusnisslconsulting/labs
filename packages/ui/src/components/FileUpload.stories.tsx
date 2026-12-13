@@ -7,7 +7,8 @@ import { FileUpload, type UploadItem } from "./FileUpload";
 import { Form } from "./Form";
 
 const meta = {
-  title: "Components/FileUpload",
+  id: "components-fileupload",
+  title: "Components/Forms/FileUpload",
   component: FileUpload,
   tags: ["autodocs", "beta"],
   parameters: { layout: "padded" },
@@ -44,7 +45,9 @@ const ITEMS: UploadItem[] = [
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "1.5rem", maxWidth: "30rem" }}>
+    <div
+      style={{ display: "grid", gap: "var(--uix-gap-xl)", maxWidth: "30rem" }}
+    >
       <FileUpload label="Contract" accept="application/pdf" />
       <FileUpload
         label="Attachments"
@@ -234,7 +237,13 @@ export const RowsRenderedByTheCaller: Story = {
       items={ITEMS.slice(0, 2)}
       onRemove={() => {}}
       item={(entry) => (
-        <span style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+        <span
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "var(--uix-gap-sm)",
+          }}
+        >
           <span
             aria-hidden
             style={{

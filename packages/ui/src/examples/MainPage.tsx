@@ -1,20 +1,23 @@
+import { Card } from "../components/Card";
+import { Container } from "../components/Container";
+import { Heading, nextHeadingLevel, useHeadingLevel } from "../heading";
 import "../styles/editorial.css";
-import { ArrowRight, ArrowUp } from "lucide-react";
+import { ArrowRight, ArrowUp, Menu, X } from "lucide-react";
 import { ConsultingLogo } from "../../.storybook/brand/ConsultingLogo";
 import { exampleHref } from "../../.storybook/examplePages";
 import { Accordion } from "../components/Accordion";
-import { ArticleCard } from "../components/ArticleCard";
+import "../components/ArticleCard.css";
 import { Badge } from "../components/Badge";
 import { Button } from "../components/Button";
 import { Cluster } from "../components/Cluster";
 import { Columns } from "../components/Columns";
 import { PageHeader } from "../components/PageHeader";
-import { PracticeCase } from "../components/PracticeCase";
+import "../components/PracticeCase.css";
 import { Section } from "../components/Section";
-import { ServiceCard } from "../components/ServiceCard";
-import { SiteBand } from "../components/SiteBand";
-import { SiteFooter } from "../components/SiteFooter";
-import { SiteHeader } from "../components/SiteHeader";
+import "../components/ServiceCard.css";
+import "../components/SiteBand.css";
+import "../components/SiteFooter.css";
+import "../components/SiteHeader.css";
 import { Stack } from "../components/Stack";
 
 export type Language = "de" | "en";
@@ -24,69 +27,128 @@ const email = "contact@markusnissl.com";
 
 export function Masthead({ lang }: { lang: Language }) {
   const de = lang === "de";
-  return (
-    <SiteHeader
-      lang={lang}
-      logo={
-        <a href={page(lang)}>
-          <ConsultingLogo />
-        </a>
-      }
-      menuLabel={de ? "Menü" : "Menu"}
-      navigationLabel={de ? "Hauptnavigation" : "Primary"}
-      languages={
-        <Cluster>
-          {(["de", "en"] as const).map((locale) => (
-            <a
-              key={locale}
-              lang={locale}
-              hrefLang={locale}
-              href={page(locale)}
-              aria-current={lang === locale ? "page" : undefined}
-            >
-              {locale.toUpperCase()}
-            </a>
-          ))}
-        </Cluster>
-      }
-      action={
-        <Button
-          renderAs={
-            // eslint-disable-next-line jsx-a11y/anchor-has-content -- Button supplies the link text.
-            <a href={page(lang) + "#contact"} />
-          }
-        >
-          {de ? "Kontakt" : "Contact"}
-        </Button>
-      }
-    >
+  const links = (
+    <>
       <a href={page(lang) + "#services"}>{de ? "Leistungen" : "Services"}</a>
       <a href={page(lang) + "#case"}>{de ? "Praxis" : "Case study"}</a>
       <a href={page(lang) + "#articles"}>{de ? "Artikel" : "Articles"}</a>
-    </SiteHeader>
+    </>
+  );
+  const navigationLabel = de ? "Hauptnavigation" : "Primary";
+  return (
+    <header lang={lang} className="uix-site-header">
+      <div
+        className="uix-site-band"
+        data-uix-surface="navy"
+        data-spacing="compact"
+      >
+        <Container>
+          <Cluster justify="between" gap="lg">
+            <div className="uix-wordmark">
+              <a href={page(lang)}>
+                <ConsultingLogo />
+              </a>
+            </div>
+            <nav aria-label={navigationLabel} className="uix-wide-nav">
+              <Cluster gap="xl">{links}</Cluster>
+            </nav>
+            <Cluster className="uix-header-tools" gap="lg">
+              <Cluster className="uix-languages">
+                {(["en", "de"] as const).map((locale) => (
+                  <a
+                    key={locale}
+                    lang={locale}
+                    hrefLang={locale}
+                    href={page(locale)}
+                    aria-current={lang === locale ? "page" : undefined}
+                  >
+                    {locale.toUpperCase()}
+                  </a>
+                ))}
+              </Cluster>
+              <Button
+                variant="outline"
+                trailing={<ArrowRight aria-hidden size={16} />}
+                renderAs={
+                  // eslint-disable-next-line jsx-a11y/anchor-has-content -- Button supplies the link text.
+                  <a href={page(lang) + "#contact"} />
+                }
+              >
+                {de ? "Erstgespräch" : "Book a call"}
+              </Button>
+              <details
+                className="uix-mobile-nav"
+                onKeyDownCapture={(event) => {
+                  if (event.key === "Escape") {
+                    event.currentTarget.open = false;
+                    event.currentTarget.querySelector("summary")?.focus();
+                  }
+                }}
+              >
+                <summary tabIndex={0}>
+                  <span className="uix-visually-hidden">
+                    {de ? "Menü" : "Menu"}
+                  </span>
+                  <Menu aria-hidden />
+                  <X aria-hidden />
+                </summary>
+                <nav
+                  aria-label={navigationLabel}
+                  onClickCapture={(event) => {
+                    if (
+                      event.target instanceof Element &&
+                      event.target.closest("a")
+                    )
+                      event.currentTarget
+                        .closest("details")
+                        ?.removeAttribute("open");
+                  }}
+                >
+                  <Stack>{links}</Stack>
+                </nav>
+              </details>
+            </Cluster>
+          </Cluster>
+        </Container>
+      </div>
+    </header>
   );
 }
 
 export function Colophon({ lang }: { lang: Language }) {
   const de = lang === "de";
   return (
-    <SiteFooter
-      lang={lang}
-      identity={
-        <span style={{ display: "grid", gap: "var(--uix-gap-sm)" }}>
-          <ConsultingLogo />
-          <span>Markus Nissl Consulting GmbH</span>
-          <span>{email}</span>
-        </span>
-      }
-      navigationLabel={de ? "Fußnavigation" : "Footer"}
-    >
-      <a href={page(lang) + "#questions"}>{de ? "Fragen" : "Questions"}</a>
-      <a href={page(lang)}>
-        {de ? "Nach oben" : "Back to top"}{" "}
-        <ArrowUp size={16} aria-hidden="true" />
-      </a>
-    </SiteFooter>
+    <footer lang={lang} className="uix-site-footer">
+      <div
+        className="uix-site-band"
+        data-uix-surface="navy"
+        data-spacing="compact"
+      >
+        <Container>
+          <Cluster justify="between" gap="xl">
+            <span>© Markus Nissl Consulting GmbH</span>
+            <nav aria-label={de ? "Fußnavigation" : "Footer"}>
+              <Cluster gap="xl">
+                <a href={page(lang) + "#contact"}>{email}</a>
+                <a href={page(lang) + "#services"}>
+                  {de ? "Leistungen" : "Services"}
+                </a>
+                <a href={page(lang) + "#articles"}>
+                  {de ? "Artikel" : "Articles"}
+                </a>
+                <a href={page(lang) + "#questions"}>
+                  {de ? "Fragen" : "Questions"}
+                </a>
+                <a href={page(lang)}>
+                  {de ? "Nach oben" : "Back to top"}{" "}
+                  <ArrowUp size={16} aria-hidden />
+                </a>
+              </Cluster>
+            </nav>
+          </Cluster>
+        </Container>
+      </div>
+    </footer>
   );
 }
 
@@ -195,53 +257,59 @@ const services = {
   ],
 } as const;
 export function Services({ lang }: { lang: Language }) {
+  const level = nextHeadingLevel(useHeadingLevel());
   return (
     <Columns lang={lang}>
       {services[lang].map(([title, summary, action], i) => (
-        <ServiceCard
-          key={title}
-          title={title}
-          index={String(i + 1).padStart(2, "0")}
-          action={action}
-          href={page(lang) + "#contact"}
-        >
-          {summary}
-        </ServiceCard>
+        <Card key={title} className="uix-service-card">
+          <Card.Body>
+            <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <Heading level={level}>{title}</Heading>
+            <div>{summary}</div>
+            <a href={page(lang) + "#contact"}>
+              {action}
+              <ArrowRight size={18} aria-hidden="true" />
+            </a>
+          </Card.Body>
+        </Card>
       ))}
     </Columns>
   );
 }
 export function CaseStudy({ lang }: { lang: Language }) {
+  const level = nextHeadingLevel(useHeadingLevel());
   const de = lang === "de";
   return (
-    <PracticeCase
-      lang={lang}
-      title={
-        de
-          ? "Warum die Suche wichtige Urteile übersieht"
-          : "Why a legal search misses relevant judgments"
-      }
-      eyebrow={de ? "Aus der Praxis" : "Case study"}
-      labels={
-        de
-          ? { situation: "Situation", finding: "Befund", approach: "Vorgehen" }
-          : { situation: "Situation", finding: "Finding", approach: "Approach" }
-      }
-      situation={
-        de
-          ? "Eine Kanzlei testet die Suche mit Fragen aus dem Alltag. In der Trefferliste fehlen Urteile, die das Team kennt."
-          : "A law firm tests its search tool with everyday questions. Judgments the team knows are relevant are missing."
-      }
-      finding={
-        de
-          ? "Gerichte verwenden andere Begriffe als die Fragenden. Die Ähnlichkeitssuche allein erkennt den Zusammenhang nicht immer."
-          : "Courts use different terms for the same issue. Similarity search alone can miss the connection."
-      }
-    >
-      {de
-        ? "Die Kanzlei ordnet Alltagsbegriffen die passenden Rechtsbegriffe zu. An bekannten Fällen prüft sie, ob die kombinierte Suche die fehlenden Urteile findet."
-        : "The team pairs everyday phrases with legal terms and reruns the same searches to check whether the missing judgments appear."}
-    </PracticeCase>
+    <article lang={lang} className="uix-practice-case">
+      <Stack gap="sm">
+        <Badge tone="eyebrow">{de ? "Aus der Praxis" : "Case study"}</Badge>
+        <Heading level={level}>
+          {de
+            ? "Warum die Suche wichtige Urteile übersieht"
+            : "Why a legal search misses relevant judgments"}
+        </Heading>
+      </Stack>
+      <dl>
+        <dt>Situation</dt>
+        <dd>
+          {de
+            ? "Eine Kanzlei testet die Suche mit Fragen aus dem Alltag. In der Trefferliste fehlen Urteile, die das Team kennt."
+            : "A law firm tests its search tool with everyday questions. Judgments the team knows are relevant are missing."}
+        </dd>
+        <dt>{de ? "Befund" : "Finding"}</dt>
+        <dd>
+          {de
+            ? "Gerichte verwenden andere Begriffe als die Fragenden. Die Ähnlichkeitssuche allein erkennt den Zusammenhang nicht immer."
+            : "Courts use different terms for the same issue. Similarity search alone can miss the connection."}
+        </dd>
+        <dt>{de ? "Vorgehen" : "Approach"}</dt>
+        <dd>
+          {de
+            ? "Die Kanzlei ordnet Alltagsbegriffen die passenden Rechtsbegriffe zu. An bekannten Fällen prüft sie, ob die kombinierte Suche die fehlenden Urteile findet."
+            : "The team pairs everyday phrases with legal terms and reruns the same searches to check whether the missing judgments appear."}
+        </dd>
+      </dl>
+    </article>
   );
 }
 function Cover() {
@@ -281,6 +349,7 @@ function Cover() {
   );
 }
 export function Articles({ lang }: { lang: Language }) {
+  const level = nextHeadingLevel(useHeadingLevel());
   const de = lang === "de";
   const href = exampleHref(
     "article",
@@ -290,27 +359,47 @@ export function Articles({ lang }: { lang: Language }) {
   );
   return (
     <Stack lang={lang} gap="xl">
-      <ArticleCard
-        variant="featured"
-        title={<span lang="en">The Chat Box Is a Log</span>}
-        href={href}
-        meta={de ? "Benutzeroberflächen · Englisch" : "User interfaces"}
-        cover={<Cover />}
-      >
-        {de
-          ? "Der Chat zeigt den Gesprächsverlauf. Wo sieht das Team, welche Änderungen noch auf Freigabe warten?"
-          : "Chat shows what was said. Where can your team see which changes still need approval?"}
-      </ArticleCard>
-      <ArticleCard
-        variant="list"
-        title={<span lang="en">Declare Your Product&apos;s Verbs</span>}
-        href={href}
-        meta={de ? "Produktentwicklung · Englisch" : "Product development"}
-      >
-        {de
-          ? "Wie Sie festlegen, welche Aktionen ein KI-Agent in Ihrer Anwendung ausführen darf."
-          : "How to define the actions an AI agent can take in your application."}
-      </ArticleCard>
+      <Card className="uix-article-card" data-variant="featured">
+        <Card.Media ratio="20 / 9">
+          <Cover />
+        </Card.Media>
+        <Card.Body>
+          <Stack gap="sm">
+            <div>
+              {de ? "Benutzeroberflächen · Englisch" : "User interfaces"}
+            </div>
+            <Heading level={level}>
+              <a href={href}>
+                <span lang="en">The Chat Box Is a Log</span>
+              </a>
+            </Heading>
+            <div>
+              {de
+                ? "Der Chat zeigt den Gesprächsverlauf. Wo sieht das Team, welche Änderungen noch auf Freigabe warten?"
+                : "Chat shows what was said. Where can your team see which changes still need approval?"}
+            </div>
+          </Stack>
+        </Card.Body>
+      </Card>
+      <Card className="uix-article-card" data-variant="list">
+        <Card.Body>
+          <Stack gap="sm">
+            <div>
+              {de ? "Produktentwicklung · Englisch" : "Product development"}
+            </div>
+            <Heading level={level}>
+              <a href={href}>
+                <span lang="en">Declare Your Product&apos;s Verbs</span>
+              </a>
+            </Heading>
+            <div>
+              {de
+                ? "Wie Sie festlegen, welche Aktionen ein KI-Agent in Ihrer Anwendung ausführen darf."
+                : "How to define the actions an AI agent can take in your application."}
+            </div>
+          </Stack>
+        </Card.Body>
+      </Card>
     </Stack>
   );
 }
@@ -320,61 +409,110 @@ export function MainPage({ lang }: { lang: Language }) {
     <div lang={lang} className="mn-frame">
       <Masthead lang={lang} />
       <main>
-        <SiteBand>
-          <Introduction lang={lang} />
-        </SiteBand>
-        <SiteBand surface="field">
-          <Section
-            gap="2xl"
-            id="services"
-            title={de ? "Leistungen" : "Services"}
-          >
-            <Services lang={lang} />
-          </Section>
-        </SiteBand>
-        <SiteBand surface="white" id="case">
-          <CaseStudy lang={lang} />
-        </SiteBand>
-        <SiteBand>
-          <Section gap="2xl" id="articles" title={de ? "Artikel" : "Articles"}>
-            <Articles lang={lang} />
-          </Section>
-        </SiteBand>
-        <SiteBand surface="white">
-          <Section
-            title={de ? "Häufige Fragen" : "Common questions"}
-            id="questions"
-          >
-            <Accordion
-              items={[
-                {
-                  id: "setup",
-                  title: de
-                    ? "Was sollen wir zum Erstgespräch mitbringen?"
-                    : "What should we bring to the intro call?",
-                  body: de
-                    ? "Ein anonymisiertes Beispiel genügt. Beschreiben Sie, was die KI tun sollte und was stattdessen passiert ist."
-                    : "Bring one anonymised example. Describe what you expected the AI to do and what happened instead.",
-                },
-                {
-                  id: "people",
-                  title: de ? "Wer nimmt teil?" : "Who should join?",
-                  body: de
-                    ? "Laden Sie eine Person ein, die den Ablauf im Alltag kennt, und eine aus der IT, die die Systeme betreut."
-                    : "Invite someone who knows the day-to-day process and someone from IT who knows the systems involved.",
-                },
-              ]}
-            />
-          </Section>
-        </SiteBand>
-        <SiteBand surface="tint">
-          <Section
-            id="contact"
-            title={de ? "Erstgespräch vereinbaren" : "Book an intro call"}
-          >
-            <span>{email}</span>
-          </Section>
-        </SiteBand>
+        <div
+          className="uix-site-band"
+          data-uix-surface="paper"
+          data-spacing="section"
+        >
+          <Container>
+            <Introduction lang={lang} />
+          </Container>
+        </div>
+        <div
+          className="uix-site-band"
+          data-uix-surface="field"
+          data-spacing="section"
+        >
+          <Container>
+            <Section
+              gap="2xl"
+              id="services"
+              title={de ? "Leistungen" : "Services"}
+            >
+              <Services lang={lang} />
+            </Section>
+          </Container>
+        </div>
+        <div
+          className="uix-site-band"
+          data-uix-surface="white"
+          data-spacing="section"
+          id="case"
+        >
+          <Container>
+            <CaseStudy lang={lang} />
+          </Container>
+        </div>
+        <div
+          className="uix-site-band"
+          data-uix-surface="paper"
+          data-spacing="section"
+        >
+          <Container>
+            <Section
+              gap="2xl"
+              id="articles"
+              title={de ? "Artikel" : "Articles"}
+            >
+              <Articles lang={lang} />
+            </Section>
+          </Container>
+        </div>
+        <div
+          className="uix-site-band"
+          data-uix-surface="white"
+          data-spacing="section"
+        >
+          <Container>
+            <Section
+              title={de ? "Häufige Fragen" : "Common questions"}
+              id="questions"
+            >
+              <Accordion>
+                <Accordion.Item value="setup">
+                  <Accordion.Trigger>
+                    {de
+                      ? "Was sollen wir zum Erstgespräch mitbringen?"
+                      : "What should we bring to the intro call?"}
+                  </Accordion.Trigger>
+                  <Accordion.Panel>
+                    <p>
+                      {de
+                        ? "Ein anonymisiertes Beispiel genügt. Beschreiben Sie, was die KI tun sollte und was stattdessen passiert ist."
+                        : "Bring one anonymised example. Describe what you expected the AI to do and what happened instead."}
+                    </p>
+                  </Accordion.Panel>
+                </Accordion.Item>
+                <Accordion.Item value="people">
+                  <Accordion.Trigger>
+                    {de ? "Wer nimmt teil?" : "Who should join?"}
+                  </Accordion.Trigger>
+                  <Accordion.Panel>
+                    <p>
+                      {de
+                        ? "Laden Sie eine Person ein, die den Ablauf im Alltag kennt, und eine aus der IT, die die Systeme betreut."
+                        : "Invite someone who knows the day-to-day process and someone from IT who knows the systems involved."}
+                    </p>
+                  </Accordion.Panel>
+                </Accordion.Item>
+              </Accordion>{" "}
+            </Section>
+          </Container>
+        </div>
+        <div
+          className="uix-site-band"
+          data-uix-surface="tint"
+          data-spacing="section"
+        >
+          <Container>
+            <Section
+              id="contact"
+              title={de ? "Erstgespräch vereinbaren" : "Book an intro call"}
+            >
+              <span>{email}</span>
+            </Section>
+          </Container>
+        </div>
       </main>
       <Colophon lang={lang} />
     </div>

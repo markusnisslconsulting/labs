@@ -30,25 +30,28 @@ async function appearance(panel: Locator) {
 }
 
 for (const theme of ["light", "dark"]) {
-  test(`brand sections retain their appearance inside either page brand in ${theme}`, async ({
+  test(`brand sections retain their appearance inside each page brand in ${theme}`, async ({
     page,
   }) => {
     const samples: Record<string, Awaited<ReturnType<typeof appearance>>[]> =
       {};
-    for (const rootBrand of ["default", "coaching"]) {
+    for (const rootBrand of ["default", "coaching", "modern"]) {
       await openStory(page, "foundations-brands--comparison", {
-        globals: `theme:${theme}${rootBrand === "default" ? "" : ";brand:coaching"}`,
+        globals: `theme:${theme}${rootBrand === "default" ? "" : `;brand:${rootBrand}`}`,
       });
       samples[rootBrand] = [];
-      for (const name of ["Consulting", "Coaching"]) {
+      for (const name of ["Consulting", "Coaching", "Modern"]) {
         samples[rootBrand]!.push(
           await appearance(page.getByRole("region", { name, exact: true })),
         );
       }
     }
+    expect(samples.modern).toEqual(samples.default);
+    expect(samples.default![2]!.density).toBe("1.05");
+    expect(samples.default![2]!.elevation).toContain("3px 4px");
     expect(samples.coaching).toEqual(samples.default);
     expect(samples.default![0]!.density).toBe("1");
-    expect(samples.default![1]!.density).toBe("1.12");
+    expect(samples.default![1]!.density).toBe("1.2");
     for (const sample of samples.default!) {
       expect(sample.focus).toBe(sample.accent);
       expect(sample.soft).toContain(sample.accent);

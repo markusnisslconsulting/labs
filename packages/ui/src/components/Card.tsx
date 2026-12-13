@@ -1,10 +1,15 @@
-import type { ComponentPropsWithRef, CSSProperties } from "react";
+import type { ComponentPropsWithRef, CSSProperties, ReactNode } from "react";
 
 import { cx } from "../cx";
 import "./Card.css";
 
 export type CardProps = ComponentPropsWithRef<"article">;
 export type CardSlotProps = ComponentPropsWithRef<"div">;
+
+export interface CardHeaderProps extends CardSlotProps {
+  /** Trailing controls wrap below the heading on narrow screens. */
+  actions?: ReactNode;
+}
 
 export interface CardMediaProps extends ComponentPropsWithRef<"div"> {
   /**
@@ -26,18 +31,15 @@ export interface CardMediaProps extends ComponentPropsWithRef<"div"> {
 /**
  * **Use it for** a summary that links somewhere else. **Reach for something else when** the surface is a section of this page (Panel).
  *
- * Generic surface with compound slots.
+ * Use `Card.Media` for an optional banner, then `Card.Header`,
+ * `Card.Body` and `Card.Footer` in reading order. Place a status badge or
+ * controls beside the title with the header’s `actions` prop.
  *
- * Pattern: compound components rendering in place — NOT
- * children-type-filtering (`child.type === Title`), which breaks when
- * a slot gets wrapped, and breaks across duplicate package copies
- * where the type is a different function reference.
+ * Accessibility: name the article with `aria-labelledby` pointing to the
+ * heading in `Card.Header`. Keep controls outside that heading. Every slot
+ * forwards native attributes and refs.
  *
- * Accessibility: `article` with an optional labelled header. Every
- * slot forwards its attributes, so `aria-label`, `id` and `role` can
- * be set where they belong instead of being unreachable.
- *
- * Theming:
+ * ### Theming
  *
  * | Token | Default | Meaning |
  * | --- | --- | --- |
@@ -56,10 +58,20 @@ export function Card({ children, className, ...rest }: CardProps) {
   );
 }
 
-function HeaderBase({ children, className, ...rest }: CardSlotProps) {
+function HeaderBase({
+  children,
+  actions,
+  className,
+  ...rest
+}: CardHeaderProps) {
   return (
-    <div className={cx("uix-card-header", className)} {...rest}>
+    <div
+      className={cx("uix-card-header", className)}
+      data-actions={actions != null && actions !== false ? "" : undefined}
+      {...rest}
+    >
       {children}
+      {actions}
     </div>
   );
 }

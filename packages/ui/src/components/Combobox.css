@@ -36,6 +36,7 @@
   }
 
   .uix-combobox-input {
+    align-self: stretch;
     flex: 1 1 6ch;
     min-inline-size: 6ch;
     border: 0;
@@ -46,6 +47,7 @@
   }
 
   .uix-combobox-input:focus {
+    box-shadow: none;
     outline: none;
   }
 

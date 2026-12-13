@@ -2,7 +2,7 @@
 
 import type { ReactNode, ComponentPropsWithRef } from "react";
 
-import { useState } from "react";
+import { createContext, useContext, useState } from "react";
 
 import { cx } from "../cx";
 import "./SegmentedControl.css";
@@ -29,8 +29,15 @@ interface SegmentedControlOwnProps {
   children?: ReactNode;
 }
 
+const Selection = createContext<{
+  value: string | undefined;
+  choose: (value: string) => void;
+} | null>(null);
+
 export type SegmentedOptionProps = ComponentPropsWithRef<"button"> & {
-  /** Whether this option is the selected one. */
+  /** A string value connects this button to the nearest SegmentedControl. */
+  value?: ComponentPropsWithRef<"button">["value"];
+  /** Explicit state takes precedence over the parent selection. */
   selected?: boolean;
 };
 
@@ -87,20 +94,26 @@ export function SegmentedControl({
       aria-label={label}
       {...rest}
     >
-      {children ??
-        (options ?? []).map((option) => (
-          <Option
-            key={option.value}
-            selected={selected === option.value}
-            disabled={option.disabled}
-            onClick={() => {
-              if (!isControlled) setUncontrolled(option.value);
-              onValueChange?.(option.value);
-            }}
-          >
-            {option.label}
-          </Option>
-        ))}
+      <Selection.Provider
+        value={{
+          value: selected,
+          choose(next) {
+            if (!isControlled) setUncontrolled(next);
+            onValueChange?.(next);
+          },
+        }}
+      >
+        {children ??
+          options?.map((option) => (
+            <Option
+              key={option.value}
+              value={option.value}
+              disabled={option.disabled}
+            >
+              {option.label}
+            </Option>
+          ))}
+      </Selection.Provider>
     </div>
   );
 }
@@ -109,12 +122,25 @@ export function SegmentedControl({
  * One option. A native button with `aria-pressed`, so the state reaches
  * assistive technology without a hidden radio hack.
  */
-function Option({ selected, className, ...rest }: SegmentedOptionProps) {
+function Option({
+  selected,
+  className,
+  value,
+  onClick,
+  ...rest
+}: SegmentedOptionProps) {
+  const group = useContext(Selection);
+  const linked = group && typeof value === "string";
   return (
     <button
       type="button"
       className={cx("uix-segment", className)}
-      aria-pressed={selected}
+      value={value}
+      aria-pressed={selected ?? (linked ? group.value === value : undefined)}
+      onClick={(event) => {
+        onClick?.(event);
+        if (linked && !event.defaultPrevented) group.choose(value);
+      }}
       {...rest}
     />
   );

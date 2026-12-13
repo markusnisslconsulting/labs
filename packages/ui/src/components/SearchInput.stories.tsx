@@ -7,7 +7,8 @@ const meta = {
 
   args: { hideLabel: true, showLabel: false, required: false },
 
-  title: "Components/SearchInput",
+  id: "components-searchinput",
+  title: "Components/Forms/SearchInput",
   component: SearchInput,
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof SearchInput>;
@@ -28,7 +29,9 @@ export const Default: Story = {
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "1.2rem", maxWidth: "22rem" }}>
+    <div
+      style={{ display: "grid", gap: "var(--uix-gap-xl)", maxWidth: "22rem" }}
+    >
       <SearchInput label="Rest" placeholder="Search the labs" />
       <SearchInput label="Filled" defaultValue="reorder point" />
       <SearchInput label="Required" required hideLabel={false} />

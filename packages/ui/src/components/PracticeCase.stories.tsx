@@ -4,19 +4,24 @@ import { NARROW } from "../../.storybook/modes";
 import { PracticeCase } from "./PracticeCase";
 import { CaseStudy } from "../examples/MainPage";
 const meta = {
-  title: "Components/PracticeCase",
+  id: "components-practicecase",
+  title: "Patterns/Website/PracticeCase",
   component: PracticeCase,
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof PracticeCase>;
 export default meta;
 export const English: StoryObj = {
-  parameters: { chromatic: { disableSnapshot: false, modes: { ...NARROW } } },
+  parameters: {
+    chromatic: { disableSnapshot: false, modes: { ...NARROW } },
+  },
   render: () => <CaseStudy lang="en" />,
   play: async ({ canvas }) => {
     await expect(canvas.getByText("Finding")).toBeVisible();
   },
 };
 export const German: StoryObj = {
-  parameters: { chromatic: { disableSnapshot: true } },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
   render: () => <CaseStudy lang="de" />,
 };

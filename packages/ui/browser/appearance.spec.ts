@@ -205,7 +205,9 @@ test("the density toolbar updates coaching controls and restores the brand defau
     );
   }
   expect(sizes[1]!).toBeLessThan(sizes[0]!);
-  expect(sizes[2]!).toBeGreaterThan(sizes[0]!);
+  // Coaching defaults to 1.2, above the explicit comfortable scale of 1.15.
+  expect(sizes[0]).toBe(24);
+  expect(sizes[2]).toBe(23);
   expect(sizes[3]).toBe(sizes[0]);
 });
 
@@ -264,10 +266,13 @@ for (const theme of ["light", "dark"]) {
           sizes.compact![name]![part],
           `${name}: compact ${part}`,
         ).toBeLessThan(sizes.default![name]![part]);
-        expect(
+        const comfortable = expect(
           sizes.comfortable![name]![part],
           `${name}: comfortable ${part}`,
-        ).toBeGreaterThan(sizes.default![name]![part]);
+        );
+        if (name === "Coaching density")
+          comfortable.toBeLessThan(sizes.default![name]![part]);
+        else comfortable.toBeGreaterThan(sizes.default![name]![part]);
       }
       for (const part of [
         "button",

@@ -4,13 +4,16 @@ import { NARROW } from "../../.storybook/modes";
 import { ServiceCard } from "./ServiceCard";
 import { Services } from "../examples/MainPage";
 const meta = {
-  title: "Components/ServiceCard",
+  id: "components-servicecard",
+  title: "Patterns/Website/ServiceCard",
   component: ServiceCard,
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof ServiceCard>;
 export default meta;
 export const English: StoryObj = {
-  parameters: { chromatic: { disableSnapshot: false, modes: { ...NARROW } } },
+  parameters: {
+    chromatic: { disableSnapshot: false, modes: { ...NARROW } },
+  },
   render: () => <Services lang="en" />,
   play: async ({ canvas }) => {
     await expect(
@@ -19,7 +22,9 @@ export const English: StoryObj = {
   },
 };
 export const German: StoryObj = {
-  parameters: { chromatic: { disableSnapshot: true } },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
   render: () => <Services lang="de" />,
 };
 

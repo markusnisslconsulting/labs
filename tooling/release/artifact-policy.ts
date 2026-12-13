@@ -25,6 +25,7 @@ const publicFiles = new Set([
   "storybook/font-licenses/bricolagegrotesque-OFL.txt",
 ]);
 const generatedFiles = [
+  /^storybook\/fonts\/(?:atkinsonhyperlegible|bricolagegrotesque)-[\w-]+\.woff2$/,
   /^(?:storybook\/)?assets\/[^/]+-[\w-]{8,}\.(?:js|css|svg|png|jpe?g|webp|gif|ico|woff2?)$/,
   /^storybook\/(?:sb-common-assets\/)?nunito-sans-(?:regular|italic|bold|bold-italic)\.woff2$/,
   /^storybook\/sb-common-assets\/favicon(?:-wrapper)?\.svg$/,

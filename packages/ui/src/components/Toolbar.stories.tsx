@@ -8,7 +8,8 @@ import { SplitButton } from "./SplitButton";
 import { Toolbar } from "./Toolbar";
 
 const meta = {
-  title: "Components/Toolbar",
+  id: "components-toolbar",
+  title: "Components/Actions/Toolbar",
   component: Toolbar,
   tags: ["autodocs", "beta"],
   parameters: { layout: "padded" },
@@ -29,7 +30,13 @@ type Story = StoryObj<typeof meta>;
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "2rem", justifyItems: "start" }}>
+    <div
+      style={{
+        display: "grid",
+        gap: "var(--uix-gap-2xl)",
+        justifyItems: "start",
+      }}
+    >
       <Toolbar label="Table actions">
         <Button>Export</Button>
         <Button variant="outline">Archive</Button>

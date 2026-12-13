@@ -9,7 +9,11 @@ export function ConsultingLogo() {
       alt="Markus Nissl"
       width={consulting.logo.width}
       height={consulting.logo.height}
-      style={{ display: "block", height: "3rem", width: "auto" }}
+      style={{
+        display: "block",
+        height: "auto",
+        width: "var(--mn-logo-width, 6.185rem)",
+      }}
     />
   );
 }

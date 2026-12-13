@@ -1,0 +1,38 @@
+@layer tokens {
+  [data-brand="modern"] {
+    --uix-bg-page: light-dark(#f1f0fc, #171931);
+    --uix-bg-surface: light-dark(#fdfdff, #232442);
+    --uix-bg-subtle: light-dark(#e2dff7, #323259);
+    --uix-bg-masthead: #272953;
+    --uix-text-primary: light-dark(#242349, #f2f1ff);
+    --uix-text-secondary: light-dark(#55557b, #c6c6e7);
+    --uix-accent: light-dark(#484397, #c7c1ff);
+    --uix-accent-on-dark: #ffcf91;
+    --uix-text-on-accent: light-dark(#fff, #171931);
+    --uix-border-subtle: light-dark(#cac9e5, #515077);
+    --uix-border-strong: light-dark(#69689b, #acabe6);
+    --uix-bg-disabled: var(--uix-bg-subtle);
+    --uix-text-disabled: var(--uix-text-secondary);
+    --uix-border-disabled: var(--uix-border-subtle);
+    --uix-bg-tint: var(--uix-bg-subtle);
+    --uix-focus-halo: var(--uix-bg-page);
+    --uix-radius-inset: 0.5rem;
+    --uix-radius-control: 0.5rem;
+    --uix-radius-surface: var(--uix-radius-l);
+    --uix-font-body: var(--uix-font-sans);
+    --uix-radius-container: var(--uix-radius-l);
+    --uix-font-display: "Bricolage Grotesque", var(--uix-font-sans);
+    --uix-weight-display: 680;
+    --uix-leading-display: 1.02;
+    --uix-leading-body: 1.48;
+    --uix-tracking-display: -0.045em;
+    --uix-focus-offset: 2px;
+    --uix-elevation-raised: 3px 4px 0 var(--uix-border-subtle);
+    --uix-elevation-overlay: 4px 5px 0 var(--uix-border-subtle);
+    --uix-elevation-modal: 6px 7px 0 var(--uix-border-subtle);
+  }
+
+  [data-brand="modern"]:not([data-density], [data-density] *) {
+    --uix-density: 1.05;
+  }
+}

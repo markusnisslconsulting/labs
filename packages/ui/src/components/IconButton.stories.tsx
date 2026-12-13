@@ -5,7 +5,8 @@ import { Settings, X } from "lucide-react";
 import { IconButton } from "./IconButton";
 
 const meta = {
-  title: "Components/IconButton",
+  id: "components-iconbutton",
+  title: "Components/Actions/IconButton",
   component: IconButton,
   tags: ["autodocs", "stable"],
   argTypes: grouped(
@@ -86,14 +87,14 @@ export const Small: Story = {
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "1rem" }}>
+    <div style={{ display: "grid", gap: "var(--uix-gap-lg)" }}>
       {(["solid", "outline", "ghost"] as const).map((variant) => (
         <div
           key={variant}
           style={{
             display: "flex",
             flexWrap: "wrap",
-            gap: "0.6rem",
+            gap: "var(--uix-gap-sm)",
             alignItems: "center",
           }}
         >
@@ -109,7 +110,13 @@ export const Matrix: StoryObj = {
           ))}
         </div>
       ))}
-      <div style={{ display: "flex", gap: "0.6rem", alignItems: "center" }}>
+      <div
+        style={{
+          display: "flex",
+          gap: "var(--uix-gap-sm)",
+          alignItems: "center",
+        }}
+      >
         {(["solid", "outline", "ghost"] as const).map((variant) => (
           <IconButton
             key={variant}

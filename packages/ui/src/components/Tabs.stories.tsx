@@ -5,8 +5,10 @@ import { Badge } from "./Badge";
 import { Tabs } from "./Tabs";
 
 const meta = {
-  title: "Components/Tabs",
+  id: "components-tabs",
+  title: "Components/Navigation/Tabs",
   component: Tabs,
+  subcomponents: { List: Tabs.List, Tab: Tabs.Tab, Panel: Tabs.Panel },
   tags: ["autodocs", "stable"],
   args: {
     label: "Sample details",
@@ -26,18 +28,28 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/**
- * The shorthand, with the second panel open from the first frame.
- *
- * `defaultActiveIndex` had no example, and this story had no args of its
- * own — so it rendered the same picture as the matrix below it minus one
- * tab, which is the "what is the difference between these two" report
- * again. A tab set whose first tab is not the open one is both a real
- * state and a different picture.
- */
+/** Match each tab to its panel by value. */
 export const ThreePanels: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
-  args: { defaultActiveIndex: 1 },
+  args: { tabs: undefined, defaultValue: "row" },
+  render: (args) => (
+    <Tabs {...args}>
+      <Tabs.List aria-label="Sample details">
+        <Tabs.Tab value="transcript">Transcript</Tabs.Tab>
+        <Tabs.Tab value="row">Product row</Tabs.Tab>
+        <Tabs.Tab value="events">Events</Tabs.Tab>
+      </Tabs.List>
+      <Tabs.Panel value="transcript">
+        <p>The log view.</p>
+      </Tabs.Panel>
+      <Tabs.Panel value="row">
+        <p>The write lands here.</p>
+      </Tabs.Panel>
+      <Tabs.Panel value="events">
+        <p>The AG-UI vocabulary.</p>
+      </Tabs.Panel>
+    </Tabs>
+  ),
 };
 
 /**
@@ -49,23 +61,29 @@ export const Matrix: Story = {
   parameters: {
     chromatic: { disableSnapshot: false, modes: { ...NARROW_AND_RTL } },
   },
-  args: {
-    label: "Sample details",
-    tabs: [
-      { id: "transcript", label: "Transcript", content: <p>The log view.</p> },
-      {
-        id: "row",
-        label: "Product row",
-        content: <p>The write lands here.</p>,
-      },
-      {
-        id: "audit",
-        label: "Audit (disabled)",
-        content: <p>Unavailable for this sample.</p>,
-        disabled: true,
-      },
-    ],
-  },
+  render: () => (
+    <Tabs
+      label="Sample details"
+      tabs={[
+        {
+          id: "transcript",
+          label: "Transcript",
+          content: <p>The log view.</p>,
+        },
+        {
+          id: "row",
+          label: "Product row",
+          content: <p>The write lands here.</p>,
+        },
+        {
+          id: "audit",
+          label: "Audit (disabled)",
+          content: <p>Unavailable for this sample.</p>,
+          disabled: true,
+        },
+      ]}
+    />
+  ),
 };
 
 /**

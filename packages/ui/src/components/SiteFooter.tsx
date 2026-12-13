@@ -26,9 +26,9 @@ export function SiteFooter({
 }: SiteFooterProps) {
   return (
     <footer className={cx("uix-site-footer", className)} {...rest}>
-      <SiteBand surface="navy">
+      <SiteBand surface="navy" spacing="compact">
         <Cluster justify="between" gap="xl">
-          <strong>{identity}</strong>
+          <span>{identity}</span>
           <nav aria-label={navigationLabel}>
             <Cluster gap="xl">{children}</Cluster>
           </nav>

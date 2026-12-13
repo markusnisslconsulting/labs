@@ -18,29 +18,37 @@ import "@labs/ui/styles.css";
 import "@labs/brand/labs.css";
 ```
 
-The adapter loads the local fonts and applies consulting roles to an unbranded
-root. Use `data-brand="consulting"` when that mapping needs its own scope inside
-another brand. The core UI package can also be used without the adapter when an
-application supplies its own font delivery and brand mapping.
+The adapter loads the local fonts and sets the base palette on an unbranded
+root. Set `data-brand="consulting"` to apply the complete brand, including
+corner radii, heading weight and elevation. Storybook uses this setting by default.
+
+For Coaching or Modern, import the corresponding stylesheet after the shared styles.
+Use `data-brand="coaching"` or `data-brand="modern"` on the root or section.
+The toolbar switches brands independently of light and dark mode.
+
+```tsx
+import "@labs/ui/styles/brands/coaching.css";
+import "@labs/ui/styles/brands/modern.css";
+```
 
 ## Choose a theme
 
 Set the theme and writing direction on the document root:
 
 ```html
-<html lang="en" dir="ltr" data-theme="auto"></html>
+<html lang="en" dir="ltr" data-brand="consulting" data-theme="auto"></html>
 ```
 
 `auto` follows the operating system. `light` and `dark` select a fixed scheme;
 omitting the attribute selects light. The theme applies to the document. A
 `data-theme` attribute on a nested panel does not provide an independent theme.
 
-| Axis      | Attribute      | Supported settings                                                           |
-| --------- | -------------- | ---------------------------------------------------------------------------- |
-| Brand     | `data-brand`   | consulting default; explicit `consulting` with the brand adapter; `coaching` |
-| Theme     | `data-theme`   | `light`, `dark`, `auto` on the root                                          |
-| Density   | `data-density` | omit to inherit; `default`, `compact`, `comfortable`                         |
-| Direction | `dir`          | `ltr`, `rtl`                                                                 |
+| Axis      | Attribute      | Supported settings                                     |
+| --------- | -------------- | ------------------------------------------------------ |
+| Brand     | `data-brand`   | `consulting` (Storybook default), `coaching`, `modern` |
+| Theme     | `data-theme`   | `light`, `dark`, `auto` on the root                    |
+| Density   | `data-density` | omit to inherit; `default`, `compact`, `comfortable`   |
+| Direction | `dir`          | `ltr`, `rtl`                                           |
 
 ## Scope a brand or density
 

@@ -5,8 +5,10 @@ import { Select } from "./Select";
 const meta = {
   args: { required: false, hideLabel: false },
 
-  title: "Components/Select",
+  id: "components-select",
+  title: "Components/Essentials/Select",
   component: Select,
+  subcomponents: { Option: Select.Option, Group: Select.Group },
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof Select>;
 
@@ -14,22 +16,25 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const SupplierRegion: Story = {
+  name: "Coffee origin",
   parameters: { chromatic: { disableSnapshot: true } },
   args: {
-    label: "Supplier region",
-    hint: "Determines delivery windows.",
-    options: [
-      { value: "eu", label: "European Union" },
-      { value: "uk", label: "United Kingdom" },
-      { value: "us", label: "United States" },
-    ],
+    label: "Coffee origin",
+    hint: "Choose the beans for your tasting.",
   },
+  render: (args) => (
+    <Select {...args}>
+      <Select.Option value="et">Ethiopia</Select.Option>
+      <Select.Option value="co">Colombia</Select.Option>
+      <Select.Option value="br">Brazil</Select.Option>
+    </Select>
+  ),
 };
 
-const REGIONS = [
-  { value: "eu", label: "European Union" },
-  { value: "uk", label: "United Kingdom" },
-  { value: "us", label: "United States" },
+const ORIGINS = [
+  { value: "et", label: "Ethiopia" },
+  { value: "co", label: "Colombia" },
+  { value: "br", label: "Brazil" },
 ];
 
 /**
@@ -38,15 +43,17 @@ const REGIONS = [
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "1.2rem", maxWidth: "22rem" }}>
-      <Select label="Rest" options={REGIONS} />
+    <div
+      style={{ display: "grid", gap: "var(--uix-gap-xl)", maxWidth: "22rem" }}
+    >
+      <Select label="Rest" options={ORIGINS} />
       <Select
         label="With hint"
-        hint="Determines delivery windows."
-        options={REGIONS}
+        hint="Choose the beans for your tasting."
+        options={ORIGINS}
       />
-      <Select label="Required" required options={REGIONS} />
-      <Select label="Disabled" options={REGIONS} disabled />
+      <Select label="Required" required options={ORIGINS} />
+      <Select label="Disabled" options={ORIGINS} disabled />
     </div>
   ),
 };
@@ -62,6 +69,7 @@ export const KeyboardReachable: Story = {
      kept in the test run by the default `test` tag. */
   tags: ["!dev"],
   args: SupplierRegion.args,
+  render: SupplierRegion.render,
   parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvas }) => {
     await userEvent.tab();
@@ -83,13 +91,13 @@ export const RequiredWithError: Story = {
      is what asked the question. */
   parameters: { chromatic: { disableSnapshot: true } },
   args: {
-    label: "Supplier region",
+    label: "Coffee origin",
     required: true,
-    hint: "Determines delivery windows.",
-    error: "That region has no active contract.",
+    hint: "Choose the beans for your tasting.",
+    error: "That origin is sold out. Choose another.",
     options: [
-      { value: "eu", label: "European Union" },
-      { value: "uk", label: "United Kingdom" },
+      { value: "et", label: "Ethiopia" },
+      { value: "co", label: "Colombia" },
     ],
   },
 };

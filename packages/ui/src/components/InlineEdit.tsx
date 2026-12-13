@@ -199,10 +199,6 @@ export function InlineEdit({
           ref={trigger}
           type="button"
           className="uix-inlineedit-trigger"
-          /* The name carries what it does *and* what it edits. "Supplier
-             name" alone would announce as a value; "Edit supplier name"
-             says it is a control and which one. */
-          aria-label={strings.editValue(label)}
           disabled={disabled}
           onClick={open}
         >
@@ -211,6 +207,9 @@ export function InlineEdit({
             data-empty={!current || undefined}
           >
             {current ? (display ? display(current) : current) : placeholder}
+          </span>
+          <span className="uix-visually-hidden">
+            {strings.editValue(label)}
           </span>
           <Pencil size={14} className="uix-inlineedit-pencil" aria-hidden />
         </button>

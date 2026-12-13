@@ -163,7 +163,7 @@
       "400": {
         "$type": "color",
         "$value": "#72cbd4",
-        "$description": "Coaching brand accent, dark theme",
+        "$description": "Light teal",
         "$extensions": {
           "com.markusnissl.labs": {
             "cssVariable": "--uix-teal-400",
@@ -174,7 +174,7 @@
       "600": {
         "$type": "color",
         "$value": "#0f5f6b",
-        "$description": "Coaching brand accent, light theme",
+        "$description": "Deep teal",
         "$extensions": {
           "com.markusnissl.labs": {
             "cssVariable": "--uix-teal-600",
@@ -867,7 +867,7 @@
     "accent": {
       "$type": "color",
       "$value": "{primitive.navy.900}",
-      "$description": "Brand accent; the coaching brand re-points it to teal",
+      "$description": "Brand accent for actions and focus",
       "$extensions": {
         "com.markusnissl.labs": {
           "cssVariable": "--uix-accent",
@@ -1549,7 +1549,7 @@
       },
       "neutral-bg": {
         "$type": "color",
-        "$value": "{semantic.surface.inverse}",
+        "$value": "{semantic.bg.tint}",
         "$description": "Solid button background, neutral tone",
         "$extensions": {
           "com.markusnissl.labs": {
@@ -1560,7 +1560,7 @@
       },
       "neutral-fg": {
         "$type": "color",
-        "$value": "{semantic.text.on-inverse}",
+        "$value": "{semantic.text.primary}",
         "$description": "Solid button label, neutral tone",
         "$extensions": {
           "com.markusnissl.labs": {

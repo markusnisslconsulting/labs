@@ -300,13 +300,10 @@
           "token": "--uix-button-ghost-hover-bg",
           "default": "var(--uix-bg-subtle)"
         },
-        {
-          "token": "--uix-button-neutral-bg",
-          "default": "var(--uix-surface-inverse)"
-        },
+        { "token": "--uix-button-neutral-bg", "default": "var(--uix-bg-tint)" },
         {
           "token": "--uix-button-neutral-fg",
-          "default": "var(--uix-text-on-inverse)"
+          "default": "var(--uix-text-primary)"
         },
         {
           "token": "--uix-button-outline-bg",
@@ -332,7 +329,7 @@
       "status": "stable",
       "useFor": "anything that performs an action",
       "insteadWhen": "the control navigates: pass `renderAs={<a href=\"…\" />}` so it stays a link",
-      "accessibility": "a native `<button>` by default; the focus ring is `focus-visible` only. `loading` sets `aria-busy` and `aria-disabled` rather than the native `disabled`, because a disabled button leaves the tab order — a user tabbing a form would lose their place the moment a button started loading. ### Theming Override slots for this component. None is declared: each is referenced with its semantic default inlin"
+      "accessibility": "During `loading`, activation is blocked and focus stays on the button. Screen readers receive `aria-busy` and `aria-disabled`. Use `disabled` to remove an unavailable action from the tab order. ### Theming Override slots for this component. None is declared: each is referenced with its semantic default inline, so a slot costs nothing until something fills it. Set one on any ancestor. | Token | Def"
     },
     {
       "component": "Card",
@@ -343,7 +340,7 @@
       "status": "stable",
       "useFor": "a summary that links somewhere else",
       "insteadWhen": "the surface is a section of this page (Panel)",
-      "accessibility": "`article` with an optional labelled header. Every slot forwards its attributes, so `aria-label`, `id` and `role` can be set where they belong instead of being unreachable. Theming: | Token | Default | Meaning | | --- | --- | --- | | `--uix-card-media-ratio` | `16 / 9` | Box a card's banner image is cropped to | The ratio is a slot as well as a prop because a brand usually wants one answer for ever"
+      "accessibility": "name the article with `aria-labelledby` pointing to the heading in `Card.Header`. Keep controls outside that heading. Every slot forwards native attributes and refs. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-card-media-ratio` | `16 / 9` | Box a card's banner image is cropped to | The ratio is a slot as well as a prop because a brand usually wants one answer for every c"
     },
     {
       "component": "Checkbox",
@@ -1429,7 +1426,7 @@
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "doc": "Compose richer headers with <PanelHeader>/<PanelBody>."
+          "doc": "Compose richer headers with Panel.Header and Panel.Body."
         }
       ],
       "parts": ["Panel.Header", "Panel.Body"],
@@ -1453,7 +1450,7 @@
       "status": "stable",
       "useFor": "a titled region of this page",
       "insteadWhen": "the surface summarises something that lives elsewhere (Card)",
-      "accessibility": "`label` names the section (aria-label). For richer content, compose PanelHeader/PanelBody and label the header heading instead — pass `labelledBy` then. Slots: `Panel.Header` and `Panel.Body` map to styled subcomponents, the way enterprise systems expose anatomy without extra props. ### Theming Override slots for this component. None is declared: each is referenced with its semantic default inline"
+      "accessibility": "`label` names the section (aria-label). For richer content, give the heading in `Panel.Header` an id and pass it to `aria-labelledby` on Panel. Place controls in `actions` outside the heading. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-panel-accent` | `var(--uix-accent)` | Panel label dot | | `--uix-panel-bg` | `var(--uix-bg-surface)` | Panel background | | `--uix-panel"
     },
     {
       "component": "Popover",
@@ -2125,7 +2122,8 @@
     {
       "component": "Stepper",
       "props": [
-        { "name": "steps", "type": "StepperStep[]", "required": true },
+        { "name": "steps", "type": "StepperStep[]", "required": false },
+        { "name": "children", "type": "ReactNode", "required": false },
         {
           "name": "current",
           "type": "number",
@@ -2163,7 +2161,7 @@
           "doc": "Render the circle yourself."
         }
       ],
-      "parts": [],
+      "parts": ["Stepper.Step"],
       "slots": [],
       "status": "beta",
       "useFor": "a task split into a fixed sequence where the reader needs to know how far along they are and what is left",

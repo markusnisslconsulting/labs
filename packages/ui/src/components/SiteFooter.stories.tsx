@@ -4,26 +4,31 @@ import { NARROW } from "../../.storybook/modes";
 import { SiteFooter } from "./SiteFooter";
 import { Colophon } from "../examples/MainPage";
 const meta = {
-  title: "Components/SiteFooter",
+  id: "components-sitefooter",
+  title: "Patterns/Website/SiteFooter",
   component: SiteFooter,
   tags: ["autodocs", "stable"],
   parameters: {
     layout: "fullscreen",
-    docs: { story: { inline: false, height: "650px" } },
+    docs: { story: { inline: false, height: "174px" } },
   },
 } satisfies Meta<typeof SiteFooter>;
 export default meta;
 export const English: StoryObj = {
-  parameters: { chromatic: { disableSnapshot: false, modes: { ...NARROW } } },
+  parameters: {
+    chromatic: { disableSnapshot: false, modes: { ...NARROW } },
+  },
   render: () => <Colophon lang="en" />,
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("img", { name: "Markus Nissl" }),
+      canvas.getByText("© Markus Nissl Consulting GmbH"),
     ).toBeVisible();
     await expect(canvas.getByRole("link", { name: "Questions" })).toBeVisible();
   },
 };
 export const German: StoryObj = {
-  parameters: { chromatic: { disableSnapshot: true } },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
   render: () => <Colophon lang="de" />,
 };

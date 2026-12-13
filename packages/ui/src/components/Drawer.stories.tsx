@@ -1,3 +1,4 @@
+import { booleanState } from "../../.storybook/booleanState";
 import { useState } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -6,7 +7,8 @@ import { Button } from "./Button";
 import { Drawer } from "./Drawer";
 
 const meta = {
-  title: "Components/Drawer",
+  id: "components-drawer",
+  title: "Components/Overlays/Drawer",
   component: Drawer,
   tags: ["autodocs", "beta"],
   parameters: { layout: "padded" },
@@ -14,6 +16,36 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
+  decorators: [booleanState("open", "onOpenChange")],
+  argTypes: { open: { control: "boolean" }, defaultOpen: { control: false } },
+  args: {
+    open: false,
+    defaultOpen: false,
+    title: "House blend",
+    side: "inline-end",
+    modal: true,
+    description: "Medium roast · 250 g",
+  },
+  render: (args) => (
+    <>
+      <Button onClick={() => args.onOpenChange?.(true)}>View coffee</Button>
+      <Drawer
+        {...args}
+        footer={
+          <Button onClick={() => args.onOpenChange?.(false)}>Done</Button>
+        }
+      >
+        <p>
+          Chocolate, toasted almond and brown sugar. Brew 18 g with 300 ml of
+          water.
+        </p>
+      </Drawer>
+    </>
+  ),
+};
 
 /**
  * Every side, open, with the page behind it.
@@ -23,9 +55,10 @@ type Story = StoryObj<typeof meta>;
  * on and that is not a fixed edge of the screen.
  */
 export const Matrix: StoryObj = {
+  tags: ["standalone"],
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "0.75rem" }}>
+    <div style={{ display: "grid", gap: "var(--uix-gap-md)" }}>
       <p>
         The page behind. Under a modal drawer this is inert: not tabbable, not
         clickable, and absent from the accessibility tree.
@@ -91,10 +124,11 @@ export const Matrix: StoryObj = {
  * swallows the clicks it looks like it is inviting.
  */
 export const NonModalFilterPanel: Story = {
+  tags: ["standalone"],
   parameters: { chromatic: { disableSnapshot: true } },
   args: { title: "" },
   render: () => (
-    <div style={{ display: "grid", gap: "0.75rem" }}>
+    <div style={{ display: "grid", gap: "var(--uix-gap-md)" }}>
       <Button>Still usable while the panel is open</Button>
       <Drawer
         defaultOpen

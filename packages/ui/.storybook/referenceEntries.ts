@@ -9,7 +9,7 @@ export function referenceEntries(index: StoryIndex): ReferenceEntry[] {
   for (const entry of entries) {
     if (
       !/^(Foundations|Guides)\//.test(entry.title) &&
-      entry.title !== "Components/Button"
+      !entry.id.startsWith("components-button--")
     )
       continue;
     if (entry.type !== "docs" && !entry.tags?.includes("dev")) continue;
@@ -18,7 +18,7 @@ export function referenceEntries(index: StoryIndex): ReferenceEntry[] {
   }
   const example = entries.find(
     (entry) =>
-      entry.title === "Components/Button" &&
+      entry.id.startsWith("components-button--") &&
       entry.type === "story" &&
       entry.name === "Matrix" &&
       entry.tags?.includes("dev"),

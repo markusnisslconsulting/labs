@@ -1,10 +1,98 @@
 {
   "$description": "Brand override: coaching. Theme: light. Generated.",
   "semantic": {
+    "bg": {
+      "page": {
+        "$type": "color",
+        "$value": "#f8f7fb",
+        "$description": "Page background"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#fffefd",
+        "$description": "Surface background"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "#ebe8f5",
+        "$description": "Subtle fills: chips, code"
+      },
+      "masthead": {
+        "$type": "color",
+        "$value": "#383657",
+        "$description": "Deep navigation surface"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{semantic.bg.subtle}",
+        "$description": "Fill of a control that is present and unusable"
+      },
+      "tint": {
+        "$type": "color",
+        "$value": "{semantic.bg.subtle}",
+        "$description": "Tinted section"
+      }
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "#302d47",
+        "$description": "Primary text"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "#595670",
+        "$description": "Secondary text"
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "#fff",
+        "$description": "Text on accent fills"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{semantic.text.secondary}",
+        "$description": "Text belonging to an unavailable control"
+      }
+    },
     "accent": {
       "$type": "color",
-      "$value": "{primitive.teal.600}",
-      "$description": "Brand accent; the coaching brand re-points it to teal"
+      "$value": "#58518a",
+      "$description": "Brand accent for actions and focus",
+      "on-dark": {
+        "$type": "color",
+        "$value": "#ffdaaa",
+        "$description": "Action on a fixed dark background"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$type": "color",
+        "$value": "#d5d1e4",
+        "$description": "Hairline borders"
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "#797492",
+        "$description": "Emphasised borders"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{semantic.border.subtle}",
+        "$description": "Edge of a control that is present and unusable"
+      }
+    },
+    "focus": {
+      "halo": {
+        "$type": "color",
+        "$value": "{semantic.bg.page}",
+        "$description": "Inner focus halo"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "3px",
+        "$description": "Gap between the element and its focus ring"
+      }
     },
     "radius": {
       "inset": {
@@ -14,60 +102,55 @@
       },
       "control": {
         "$type": "dimension",
-        "$value": "{primitive.radius.l}",
+        "$value": "0.875rem",
         "$description": "An interactive box"
       },
       "surface": {
         "$type": "dimension",
-        "$value": "1rem",
+        "$value": "{primitive.radius.l}",
         "$description": "A floating or banded surface"
       },
       "container": {
         "$type": "dimension",
-        "$value": "1.5rem",
+        "$value": "1.625rem",
         "$description": "A container that holds content"
       }
     },
     "font": {
       "body": {
         "$type": "fontFamily",
-        "$value": "{primitive.font.serif}",
+        "$value": "{primitive.font.sans}",
         "$description": "Running text"
       },
       "display": {
         "$type": "fontFamily",
-        "$value": "{primitive.font.serif}",
+        "$value": "\"Bricolage Grotesque\", {primitive.font.sans}",
         "$description": "Headings"
-      },
-      "ui": {
-        "$type": "fontFamily",
-        "$value": "{primitive.font.sans}",
-        "$description": "Controls, labels and fields"
       }
     },
     "weight": {
       "display": {
         "$type": "fontWeight",
-        "$value": "{primitive.font.weight-regular}",
+        "$value": "680",
         "$description": "Heading weight"
       }
     },
     "leading": {
       "display": {
         "$type": "fontFamily",
-        "$value": "{primitive.line.height-normal}",
+        "$value": "1.02",
         "$description": "Heading leading"
       },
       "body": {
         "$type": "fontFamily",
-        "$value": "{primitive.line.height-loose}",
+        "$value": "1.6",
         "$description": "Running text leading"
       }
     },
     "tracking": {
       "display": {
         "$type": "fontFamily",
-        "$value": "{primitive.tracking.none}",
+        "$value": "-0.045em",
         "$description": "Heading tracking"
       }
     },
@@ -76,10 +159,10 @@
         "$type": "shadow",
         "$value": {
           "offsetX": "0",
-          "offsetY": "2px",
-          "blur": "10px",
+          "offsetY": "8px",
+          "blur": "26px",
           "spread": "0",
-          "color": "rgba(15, 95, 107, 0.1)"
+          "color": "color-mix(in srgb, {semantic.bg.masthead} 12%, transparent)"
         },
         "$description": "Lifted off the page"
       },
@@ -90,7 +173,7 @@
           "offsetY": "12px",
           "blur": "32px",
           "spread": "0",
-          "color": "rgba(15, 95, 107, 0.14)"
+          "color": "rgb(34 30 65 / 18%)"
         },
         "$description": "Floating above the page"
       },
@@ -101,14 +184,14 @@
           "offsetY": "24px",
           "blur": "60px",
           "spread": "0",
-          "color": "rgba(15, 95, 107, 0.2)"
+          "color": "rgb(34 30 65 / 26%)"
         },
         "$description": "Above everything"
       }
     },
     "density": {
       "$type": "number",
-      "$value": "1.12",
+      "$value": "1.2",
       "$description": "Spacing multiplier; data-density=compact sets 0.72"
     }
   }

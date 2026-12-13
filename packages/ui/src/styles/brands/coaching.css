@@ -1,39 +1,39 @@
-/* Coaching maps the existing semantic roles to teal accents, softer
-   corners, serif prose and more spacious controls. Font delivery belongs
-   to the consuming application. */
-
 @layer tokens {
   [data-brand="coaching"] {
-    /* Accent aliases resolve locally in semantic.css. */
-    --uix-accent-on-dark: var(--uix-teal-400);
-    --uix-accent: light-dark(var(--uix-teal-600), var(--uix-teal-400));
-
-    /* Shape */
+    --uix-bg-page: light-dark(#f8f7fb, #1c1c2b);
+    --uix-bg-surface: light-dark(#fffefd, #2a293d);
+    --uix-bg-subtle: light-dark(#ebe8f5, #393750);
+    --uix-bg-masthead: #383657;
+    --uix-text-primary: light-dark(#302d47, #f7f5ff);
+    --uix-text-secondary: light-dark(#595670, #d0cada);
+    --uix-accent: light-dark(#58518a, #cbc4ff);
+    --uix-accent-on-dark: #ffdaaa;
+    --uix-text-on-accent: light-dark(#fff, #242139);
+    --uix-border-subtle: light-dark(#d5d1e4, #585472);
+    --uix-border-strong: light-dark(#797492, #b5afcf);
+    --uix-bg-disabled: var(--uix-bg-subtle);
+    --uix-text-disabled: var(--uix-text-secondary);
+    --uix-border-disabled: var(--uix-border-subtle);
+    --uix-bg-tint: var(--uix-bg-subtle);
+    --uix-focus-halo: var(--uix-bg-page);
     --uix-radius-inset: 0.5rem;
-    --uix-radius-control: var(--uix-radius-l);
-    --uix-radius-surface: 1rem;
-    --uix-radius-container: 1.5rem;
-
-    /* Serif prose; controls retain the shared sans stack. */
-    --uix-font-body: var(--uix-font-serif);
-    --uix-font-display: var(--uix-font-serif);
-    --uix-font-ui: var(--uix-font-sans);
-    --uix-weight-display: var(--uix-font-weight-regular);
-    --uix-leading-display: var(--uix-line-height-normal);
-    --uix-leading-body: var(--uix-line-height-loose);
-    --uix-tracking-display: var(--uix-tracking-none);
-
-    /* Depth */
-    --uix-elevation-raised: 0 2px 10px
-      light-dark(rgba(15, 95, 107, 0.1), rgba(0, 0, 0, 0.5));
-    --uix-elevation-overlay: 0 12px 32px
-      light-dark(rgba(15, 95, 107, 0.14), rgba(0, 0, 0, 0.5));
-    --uix-elevation-modal: 0 24px 60px
-      light-dark(rgba(15, 95, 107, 0.2), rgba(0, 0, 0, 0.62));
+    --uix-radius-control: 0.875rem;
+    --uix-radius-surface: var(--uix-radius-l);
+    --uix-font-body: var(--uix-font-sans);
+    --uix-radius-container: 1.625rem;
+    --uix-font-display: "Bricolage Grotesque", var(--uix-font-sans);
+    --uix-weight-display: 680;
+    --uix-leading-display: 1.02;
+    --uix-leading-body: 1.6;
+    --uix-tracking-display: -0.045em;
+    --uix-focus-offset: 3px;
+    --uix-elevation-raised: 0 8px 26px
+      color-mix(in srgb, var(--uix-bg-masthead) 12%, transparent);
+    --uix-elevation-overlay: 0 12px 32px rgb(34 30 65 / 18%);
+    --uix-elevation-modal: 0 24px 60px rgb(34 30 65 / 26%);
   }
 
-  /* An explicit density on this scope or an ancestor takes precedence. */
   [data-brand="coaching"]:not([data-density], [data-density] *) {
-    --uix-density: 1.12;
+    --uix-density: 1.2;
   }
 }

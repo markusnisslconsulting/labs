@@ -311,6 +311,9 @@ export {};
 ```ts
 export type CardProps = ComponentPropsWithRef<"article">;
 export type CardSlotProps = ComponentPropsWithRef<"div">;
+export interface CardHeaderProps extends CardSlotProps {
+  actions?: ReactNode;
+}
 export interface CardMediaProps extends ComponentPropsWithRef<"div"> {
   ratio?: number | string;
 }
@@ -327,9 +330,10 @@ export declare namespace Card {
 }
 declare function HeaderBase({
   children,
+  actions,
   className,
   ...rest
-}: CardSlotProps): import("react").JSX.Element;
+}: CardHeaderProps): import("react").JSX.Element;
 declare function BodyBase({
   children,
   className,
@@ -1221,10 +1225,11 @@ export {};
 ## Panel
 
 ```ts
-export interface PanelHeaderProps {
+export interface PanelHeaderProps extends ComponentPropsWithRef<"div"> {
+  actions?: ReactNode;
   children: ReactNode;
 }
-export interface PanelBodyProps {
+export interface PanelBodyProps extends ComponentPropsWithRef<"div"> {
   children: ReactNode;
 }
 interface PanelOwnProps {
@@ -1236,9 +1241,14 @@ export type PanelProps = PanelOwnProps &
   Omit<ComponentPropsWithRef<"section">, keyof PanelOwnProps>;
 declare function PanelHeaderBase({
   children,
+  actions,
+  className,
+  ...rest
 }: PanelHeaderProps): import("react").JSX.Element;
 declare function PanelBodyBase({
   children,
+  className,
+  ...rest
 }: PanelBodyProps): import("react").JSX.Element;
 export declare function Panel({
   label,
@@ -1390,6 +1400,11 @@ export declare namespace RadioGroup {
 declare function RadioOptionPart({
   className,
   children,
+  name,
+  disabled,
+  onChange,
+  checked,
+  defaultChecked,
   ...rest
 }: RadioOptionProps): import("react").JSX.Element;
 export {};
@@ -1464,6 +1479,7 @@ interface SegmentedControlOwnProps {
   children?: ReactNode;
 }
 export type SegmentedOptionProps = ComponentPropsWithRef<"button"> & {
+  value?: ComponentPropsWithRef<"button">["value"];
   selected?: boolean;
 };
 export type SegmentedControlProps = SegmentedControlOwnProps &
@@ -1482,6 +1498,8 @@ export declare namespace SegmentedControl {
   var Option: ({
     selected,
     className,
+    value,
+    onClick,
     ...rest
   }: SegmentedOptionProps) => import("react").JSX.Element;
 }
@@ -1832,7 +1850,8 @@ export interface StepperStep {
   disabled?: boolean;
 }
 interface StepperOwnProps {
-  steps: StepperStep[];
+  steps?: StepperStep[];
+  children?: ReactNode;
   current: number;
   label: string;
   onStepChange?: (index: number, step: StepperStep) => void;
@@ -1845,6 +1864,7 @@ export type StepperProps = StepperOwnProps &
   Omit<ComponentPropsWithRef<"nav">, keyof StepperOwnProps | "children">;
 export declare function Stepper({
   steps,
+  children,
   current,
   label,
   onStepChange,
@@ -1854,6 +1874,15 @@ export declare function Stepper({
   className,
   ...rest
 }: StepperProps): import("react").JSX.Element;
+export declare namespace Stepper {
+  var Step: ({
+    children,
+    ...props
+  }: StepperStepProps) => import("react").JSX.Element;
+}
+export type StepperStepProps = Omit<StepperStep, "label"> & {
+  children: ReactNode;
+};
 export {};
 ```
 

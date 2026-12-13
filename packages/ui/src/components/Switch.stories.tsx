@@ -22,7 +22,8 @@ import { Switch } from "./Switch";
 const meta = {
   decorators: [booleanState("checked", "onCheckedChange")],
 
-  title: "Components/Switch",
+  id: "components-switch",
+  title: "Components/Forms/Switch",
   component: Switch,
   tags: ["autodocs", "stable"],
   argTypes: {
@@ -127,7 +128,7 @@ export const TogglesWithTheKeyboard: Story = {
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false, modes: { ...RTL } } },
   render: () => (
-    <div style={{ display: "grid", gap: "1rem" }}>
+    <div style={{ display: "grid", gap: "var(--uix-gap-lg)" }}>
       <Switch label="Off" />
       <Switch label="On" defaultChecked />
       <Switch label="Disabled off" disabled />

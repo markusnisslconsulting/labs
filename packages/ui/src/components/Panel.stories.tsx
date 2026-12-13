@@ -5,7 +5,8 @@ import { Badge } from "./Badge";
 import { Panel } from "./Panel";
 
 const meta = {
-  title: "Components/Panel",
+  id: "components-panel",
+  title: "Components/Essentials/Panel",
   component: Panel,
   // Slots are part of the API, so they belong in the props table.
   subcomponents: { Header: Panel.Header, Body: Panel.Body },
@@ -20,21 +21,20 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   parameters: { chromatic: { disableSnapshot: false, modes: { ...NARROW } } },
   args: {
-    label: "Live · transcript versus control surface",
-    children: <p>Demo content sits inside the bordered surface.</p>,
+    label: "Coffee workshop",
+    children: <p>Bring your favourite beans and a hand grinder.</p>,
   },
 };
 
 /** Anatomy slots for richer headers, composed on the same surface. */
 export const WithSlots: StoryObj = {
   render: () => (
-    <Panel label="Supplier · Nordwind Logistik">
-      <Panel.Header>
-        <strong>Delivery windows</strong>
-        <Badge tone="success">Active</Badge>
+    <Panel aria-labelledby="workshop-title" aria-describedby="workshop-info">
+      <Panel.Header actions={<Badge tone="success">Confirmed</Badge>}>
+        <h2 id="workshop-title">Coffee with Markus</h2>
       </Panel.Header>
-      <Panel.Body>
-        <p>The negotiation agent drafts changes; a person commits them.</p>
+      <Panel.Body id="workshop-info">
+        <p>Saturday at 10 am · Vienna</p>
       </Panel.Body>
     </Panel>
   ),
@@ -52,7 +52,7 @@ export const DefaultBehaviour: Story = {
   play: async ({ canvas }) => {
     await expect(
       canvas.getByRole("region", {
-        name: "Live · transcript versus control surface",
+        name: "Coffee workshop",
       }),
     ).toBeVisible();
   },

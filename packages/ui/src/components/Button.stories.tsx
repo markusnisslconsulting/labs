@@ -1,12 +1,14 @@
 import { exampleHref } from "../../.storybook/examplePages";
-import { expect, userEvent } from "storybook/test";
+import { expect, userEvent, fn } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "./Button";
 import { SiteBand } from "./SiteBand";
+import { Stack } from "./Stack";
 import { Cluster } from "./Cluster";
 
 const meta = {
-  title: "Components/Button",
+  id: "components-button",
+  title: "Components/Essentials/Button",
   component: Button,
   tags: ["autodocs", "stable"],
   args: { disabled: false, loading: false },
@@ -43,7 +45,7 @@ type Story = StoryObj<typeof meta>;
 
 export const SolidAccent: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
-  args: { children: "Run the agent" },
+  args: { children: "Brew coffee" },
 };
 
 export const SolidNeutral: Story = {
@@ -64,7 +66,7 @@ export const Ghost: Story = {
 export const SmallRowPair: StoryObj = {
   parameters: { chromatic: { disableSnapshot: true } },
   render: () => (
-    <div style={{ display: "flex", gap: "0.4rem" }}>
+    <div style={{ display: "flex", gap: "var(--uix-gap-sm)" }}>
       <Button size="sm" tone="neutral">
         Accept
       </Button>
@@ -86,64 +88,53 @@ export const Disabled: Story = {
      kept in the test run by the default `test` tag. */
   tags: ["!dev"],
   parameters: { chromatic: { disableSnapshot: true } },
-  args: { children: "Run the agent", disabled: true },
+  args: { children: "Brew coffee", disabled: true },
   play: async ({ canvas }) => {
     // A disabled button stays in the DOM and keeps its accessible
     // name, so screen readers can still find the control.
-    const button = canvas.getByRole("button", { name: "Run the agent" });
+    const button = canvas.getByRole("button", { name: "Brew coffee" });
     await expect(button).toBeDisabled();
-    await expect(button).toHaveTextContent("Run the agent");
+    await expect(button).toHaveTextContent("Brew coffee");
   },
 };
 
-const variants = ["solid", "outline", "ghost", "link"] as const;
-const tones = ["accent", "neutral"] as const;
-const sizes = ["sm", "md", "lg"] as const;
+const styles = [
+  { label: "Primary", variant: "solid", tone: "accent" },
+  { label: "Secondary", variant: "solid", tone: "neutral" },
+  { label: "Outline", variant: "outline", tone: "accent" },
+  { label: "Ghost", variant: "ghost", tone: "accent" },
+  { label: "Link", variant: "link", tone: "accent" },
+] as const;
 
-/**
- * The full matrix: four variants x two tones x three sizes. Every
- * cell is themed by component tokens; if a combination ever looks
- * wrong, the fix belongs in tokens, not in this story.
- */
+/** Reserve primary emphasis for the next step. Use a neutral fill for a
+ * secondary action, an outline for an alternative and ghost for low emphasis. */
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "1.2rem" }}>
-      {variants.map((variant) => (
-        <section key={variant}>
-          <h3 style={{ margin: "0 0 0.5rem", textTransform: "capitalize" }}>
-            {variant}
+    <Stack gap="xl">
+      {styles.map(({ label, variant, tone }) => (
+        <Stack key={label} gap="sm" renderAs={<section />}>
+          <h3 style={{ margin: 0, fontSize: "var(--uix-font-size-400)" }}>
+            {label}
           </h3>
-          {tones.map((tone) => (
-            <div
-              key={tone}
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "0.5rem",
-                alignItems: "center",
-                marginBottom: "0.5rem",
-              }}
-            >
-              {sizes.map((size) => (
-                <Button key={size} variant={variant} tone={tone} size={size}>
-                  {variant} · {tone} · {size}
-                </Button>
-              ))}
-            </div>
-          ))}
-        </section>
+          <Cluster>
+            <Button variant={variant} tone={tone} size="sm">
+              Small
+            </Button>
+            <Button variant={variant} tone={tone}>
+              Medium
+            </Button>
+            <Button variant={variant} tone={tone} size="lg">
+              Large
+            </Button>
+          </Cluster>
+        </Stack>
       ))}
-      <section>
-        <h3 style={{ margin: "0 0 0.5rem" }}>States</h3>
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "0.5rem",
-            alignItems: "center",
-          }}
-        >
+      <Stack gap="sm" renderAs={<section />}>
+        <h3 style={{ margin: 0, fontSize: "var(--uix-font-size-400)" }}>
+          States
+        </h3>
+        <Cluster>
           <Button>Rest</Button>
           <Button disabled>Disabled</Button>
           <Button loading>Loading</Button>
@@ -155,9 +146,9 @@ export const Matrix: StoryObj = {
           </Button>
           <Button leading="+">Leading</Button>
           <Button trailing="→">Trailing</Button>
-        </div>
-      </section>
-    </div>
+        </Cluster>
+      </Stack>
+    </Stack>
   ),
 };
 
@@ -216,14 +207,19 @@ export const Loading: Story = {
      kept in the test run by the default `test` tag. */
   tags: ["!dev"],
   parameters: { chromatic: { disableSnapshot: true } },
-  args: { loading: true, children: "Saving" },
-  play: async ({ canvas }) => {
+  args: { loading: true, children: "Saving", onClick: fn() },
+  play: async ({ canvas, args }) => {
     const button = canvas.getByRole("button", { name: /Saving/ });
     // aria-disabled, not the native attribute: the button stays in the
     // tab order so a keyboard user does not lose their place mid-form.
     await expect(button).toHaveAttribute("aria-busy", "true");
     await expect(button).toHaveAttribute("aria-disabled", "true");
     await expect(button).not.toBeDisabled();
+    await userEvent.click(button);
+    button.focus();
+    await userEvent.keyboard("{Enter} ");
+    await expect(button).toHaveFocus();
+    await expect(args.onClick).not.toHaveBeenCalled();
   },
 };
 export const CallsToAction: StoryObj = {

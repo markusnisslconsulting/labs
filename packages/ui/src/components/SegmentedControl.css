@@ -6,6 +6,8 @@
 @layer components {
   .uix-segmented {
     display: inline-flex;
+    max-inline-size: 100%;
+    flex-wrap: wrap;
     background: var(--uix-bg-subtle);
     border-radius: var(--uix-radius-control);
     padding: var(--uix-gap-xs);
@@ -14,6 +16,7 @@
 
   .uix-segment {
     border: none;
+    overflow-wrap: anywhere;
     background: transparent;
     color: var(--uix-text-secondary);
     min-height: var(--uix-control-sm);

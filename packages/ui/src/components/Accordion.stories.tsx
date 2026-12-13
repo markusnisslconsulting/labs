@@ -5,23 +5,17 @@ import { Accordion } from "./Accordion";
 import { StatusPill } from "./StatusPill";
 
 const meta = {
-  title: "Components/Accordion",
+  id: "components-accordion",
+  title: "Components/Navigation/Accordion",
   component: Accordion,
+  subcomponents: {
+    Item: Accordion.Item,
+    Trigger: Accordion.Trigger,
+    Panel: Accordion.Panel,
+  },
   tags: ["autodocs", "stable"],
   args: {
     multiple: false,
-    items: [
-      {
-        id: "what",
-        title: "What is pinned here?",
-        body: <p>The logic packages and their transition tests.</p>,
-      },
-      {
-        id: "why",
-        title: "Why one panel open at a time?",
-        body: <p>Focus stays on one answer; multiple is a prop away.</p>,
-      },
-    ],
   },
 } satisfies Meta<typeof Accordion>;
 
@@ -32,6 +26,22 @@ type Story = StoryObj<typeof meta>;
 export const SingleOpen: Story = {
   parameters: { chromatic: { disableSnapshot: false, modes: { ...RTL } } },
   args: { defaultValue: ["what"] },
+  render: (args) => (
+    <Accordion {...args}>
+      <Accordion.Item value="what">
+        <Accordion.Trigger>What is pinned here?</Accordion.Trigger>
+        <Accordion.Panel>
+          <p>The tasting notes and the recipe for your next brew.</p>
+        </Accordion.Panel>
+      </Accordion.Item>
+      <Accordion.Item value="why">
+        <Accordion.Trigger>Why one panel open at a time?</Accordion.Trigger>
+        <Accordion.Panel>
+          <p>Turn on multiple to compare two recipes side by side.</p>
+        </Accordion.Panel>
+      </Accordion.Item>
+    </Accordion>
+  ),
 };
 
 /**
@@ -45,6 +55,7 @@ export const SingleOpen: Story = {
  * about was the one the catalogue did not show.
  */
 export const SeveralOpen: Story = {
+  render: SingleOpen.render,
   args: { multiple: true, defaultValue: ["what", "why"] },
 };
 
@@ -85,6 +96,7 @@ export const OpeningOneClosesTheOther: Story = {
      `!dev` so the catalogue lists states a reader can look at, and
      kept in the test run by the default `test` tag. */
   tags: ["!dev"],
+  render: SingleOpen.render,
   parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvas }) => {
     const second = canvas.getByRole("button", { name: /Why one panel/ });
@@ -106,6 +118,7 @@ export const KeyboardReachable: Story = {
      `!dev` so the catalogue lists states a reader can look at, and
      kept in the test run by the default `test` tag. */
   tags: ["!dev"],
+  render: SingleOpen.render,
   parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvas }) => {
     await userEvent.tab();

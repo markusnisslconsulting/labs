@@ -382,7 +382,8 @@ describe("the visual suite points at stories that exist", () => {
         const source = readFileSync(path, "utf8");
         const title = /title:\s*["'`]([^"'`]+)["'`]/.exec(source)?.[1];
         if (!title) continue;
-        const prefix = sanitize(title);
+        const metaId = /^  id:\s*["'`]([^"'`]+)["'`]/m.exec(source)?.[1];
+        const prefix = sanitize(metaId ?? title);
         for (const [, name] of source.matchAll(/^export const (\w+)[^=]*=/gm)) {
           ids.add(`${prefix}--${fromExport(name!)}`);
         }

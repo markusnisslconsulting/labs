@@ -1,5 +1,6 @@
 "use client";
 import type { ComponentPropsWithRef, ReactNode } from "react";
+import { Menu, X } from "lucide-react";
 import { cx } from "../cx";
 import { Cluster } from "./Cluster";
 import { SiteBand } from "./SiteBand";
@@ -42,36 +43,40 @@ export function SiteHeader({
           <nav aria-label={navigationLabel} className="uix-wide-nav">
             <Cluster gap="xl">{children}</Cluster>
           </nav>
-          <Cluster gap="lg">
+          <Cluster className="uix-header-tools" gap="lg">
             {languages}
             {action}
-          </Cluster>
-          <details
-            className="uix-mobile-nav"
-            onKeyDownCapture={(event) => {
-              if (event.key === "Escape") {
-                event.currentTarget.open = false;
-                event.currentTarget.querySelector("summary")?.focus();
-              }
-            }}
-          >
-            {/* Storybook's simulated Tab skips summary without an explicit tab stop. */}
-            <summary tabIndex={0}>{menuLabel}</summary>
-            <nav
-              aria-label={navigationLabel}
-              onClickCapture={(event) => {
-                if (
-                  event.target instanceof Element &&
-                  event.target.closest("a")
-                )
-                  event.currentTarget
-                    .closest("details")
-                    ?.removeAttribute("open");
+            <details
+              className="uix-mobile-nav"
+              onKeyDownCapture={(event) => {
+                if (event.key === "Escape") {
+                  event.currentTarget.open = false;
+                  event.currentTarget.querySelector("summary")?.focus();
+                }
               }}
             >
-              <Stack>{children}</Stack>
-            </nav>
-          </details>
+              {/* Storybook's simulated Tab skips summary without an explicit tab stop. */}
+              <summary tabIndex={0}>
+                <span className="uix-visually-hidden">{menuLabel}</span>
+                <Menu aria-hidden />
+                <X aria-hidden />
+              </summary>
+              <nav
+                aria-label={navigationLabel}
+                onClickCapture={(event) => {
+                  if (
+                    event.target instanceof Element &&
+                    event.target.closest("a")
+                  )
+                    event.currentTarget
+                      .closest("details")
+                      ?.removeAttribute("open");
+                }}
+              >
+                <Stack>{children}</Stack>
+              </nav>
+            </details>
+          </Cluster>
         </Cluster>
       </SiteBand>
     </header>

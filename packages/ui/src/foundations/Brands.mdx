@@ -8,11 +8,33 @@ import * as BrandStories from "./Brands.stories";
 
 The consulting brand uses Atkinson Hyperlegible for body text and controls, and
 Bricolage Grotesque for display text. Both fonts load locally from `@labs/brand`.
-Coaching keeps its existing serif body/display roles and the shared interface
-face. The same components compose both examples; the form actions change local
-fixture state only.
+Choose **Consulting**, **Coaching** or **Modern** in the brand toolbar to apply that design across stories and Docs. Light and dark mode are independent.
+
+- [Coaching](?path=/docs/foundations-coaching--docs&globals=brand:coaching) combines violet surfaces, rounded controls, generous spacing and soft shadows.
+- [Modern](?path=/docs/foundations-coaching--docs&globals=brand:modern) pairs indigo with tighter spacing, smaller corners and solid offset shadows.
 
 <Canvas of={BrandStories.Comparison} />
+
+## Use the coaching mapping
+
+Load the coaching stylesheet once and set `data-brand="coaching"` on the page or a section.
+The density toolbar can override the default spacing.
+
+```tsx
+import "@labs/ui/styles.css";
+import "@labs/brand/fonts.css";
+import "@labs/ui/styles/brands/coaching.css";
+```
+
+## Use the modern mapping
+
+Set `data-brand="modern"` on the page or a section.
+
+```tsx
+import "@labs/ui/styles.css";
+import "@labs/brand/fonts.css";
+import "@labs/ui/styles/brands/modern.css";
+```
 
 ## Use the consulting mapping
 

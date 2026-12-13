@@ -8,12 +8,19 @@ import { Menu } from "./Menu";
 const meta = {
   decorators: [booleanState("open", "onOpenChange")],
 
-  argTypes: { defaultOpen: { control: false } },
+  argTypes: { open: { control: "boolean" }, defaultOpen: { control: false } },
 
   args: { open: false, defaultOpen: false, onOpenChange: fn() },
 
-  title: "Components/Menu",
+  id: "components-menu",
+  title: "Components/Actions/Menu",
   component: Menu,
+  subcomponents: {
+    Item: Menu.Item,
+    Group: Menu.Group,
+    Separator: Menu.Separator,
+    GroupLabel: Menu.GroupLabel,
+  },
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof Menu>;
 
@@ -30,14 +37,14 @@ export const RowActions: Story = {
   /* Not photographed. The open, structured menu is the one frame that shows the item
      vocabulary; a closed trigger is a Button and Button photographs it. */
   parameters: { chromatic: { disableSnapshot: true, modes: { ...RTL } } },
-  args: {
-    label: "Row actions",
-    items: [
-      { id: "duplicate", label: "Duplicate" },
-      { id: "archive", label: "Archive" },
-      { id: "delete", label: "Delete", danger: true },
-    ],
-  },
+  args: { label: "Row actions" },
+  render: (args) => (
+    <Menu label="Row actions" {...args}>
+      <Menu.Item>Duplicate</Menu.Item>
+      <Menu.Item>Archive</Menu.Item>
+      <Menu.Item danger>Delete</Menu.Item>
+    </Menu>
+  ),
 };
 
 /**
@@ -51,6 +58,7 @@ export const KeyboardReachable: Story = {
      kept in the test run by the default `test` tag. */
   tags: ["!dev"],
   args: RowActions.args,
+  render: RowActions.render,
   parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvas }) => {
     await userEvent.tab();
@@ -63,6 +71,7 @@ export const KeyboardReachable: Story = {
 export const RowActionsBehaviour: Story = {
   tags: ["!dev"],
   args: RowActions.args,
+  render: RowActions.render,
   parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvas }) => {
     const trigger = canvas.getByRole("button", { name: /Row actions/ });
@@ -77,6 +86,8 @@ export const RowActionsBehaviour: Story = {
  * was unreachable and every picture of it was a closed button.
  */
 export const Open: Story = {
+  tags: ["standalone"],
+  render: RowActions.render,
   args: { ...RowActions.args, open: true },
 };
 
@@ -85,6 +96,7 @@ export const Open: Story = {
  * a separator, and a destructive action set apart from the rest.
  */
 export const Structured: Story = {
+  tags: ["standalone"],
   /* Photographed rather than Open: this is the frame that carries the
      group labels, the separators, the destructive item and the disabled
      one, and a disabled menu item had no picture at all — Menu accepted
@@ -118,6 +130,7 @@ export const Structured: Story = {
  * of a page runs out of room every time.
  */
 export const Placements: StoryObj = {
+  tags: ["standalone"],
   parameters: {
     /* Not photographed. Placement is exempted in the coverage script: floating-ui recalculates
      it per viewport, so a pixel baseline of it is brittle by construction. */

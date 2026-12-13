@@ -6,7 +6,8 @@ import { Columns } from "./Columns";
 import { Stack } from "./Stack";
 
 const meta = {
-  title: "Components/Columns",
+  id: "components-columns",
+  title: "Components/Layout/Columns",
   component: Columns,
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof Columns>;

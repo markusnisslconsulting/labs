@@ -57,7 +57,7 @@
     color: var(--uix-text-primary);
     font-size: var(--uix-text-heading);
     font-weight: var(--uix-weight-display);
-    line-height: 1.25;
+    line-height: var(--uix-leading-display);
   }
 
   .uix-section-description {

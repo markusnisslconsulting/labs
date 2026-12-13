@@ -77,6 +77,7 @@ import {
   Stepper,
   type StepperProps,
   type StepperStep,
+  type StepperStepProps,
 } from "./components/Stepper";
 import { Skeleton, type SkeletonProps } from "./components/Skeleton";
 import { Slider, type SliderProps } from "./components/Slider";
@@ -239,6 +240,7 @@ export {
   Stepper,
   type StepperProps,
   type StepperStep,
+  type StepperStepProps,
   Toolbar,
   type ToolbarProps,
   TagInput,

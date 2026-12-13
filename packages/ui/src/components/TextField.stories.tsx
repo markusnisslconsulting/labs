@@ -6,7 +6,8 @@ import { TextField } from "./TextField";
 const meta = {
   args: { required: false, hideLabel: false },
 
-  title: "Components/TextField",
+  id: "components-textfield",
+  title: "Components/Essentials/TextField",
   component: TextField,
   tags: ["autodocs", "stable"],
   argTypes: grouped("label", "hint", "error", "prefix", "suffix"),
@@ -24,7 +25,7 @@ export const Default: Story = {
   args: {
     label: "Order number",
     placeholder: "4711",
-    hint: "Find it in your confirmation email.",
+    hint: "Find it in your coffee order confirmation email.",
   },
   play: async ({ canvas }) => {
     // Assertions only, so the reference state stays empty: the hint is
@@ -45,7 +46,10 @@ export const TypingIntoTheLabelledField: Story = {
      `!dev` so the catalogue lists states a reader can look at, and
      kept in the test run by the default `test` tag. */
   tags: ["!dev"],
-  args: { label: "Order number", hint: "Find it in your confirmation email." },
+  args: {
+    label: "Order number",
+    hint: "Find it in your coffee order confirmation email.",
+  },
   parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvas }) => {
     const input = canvas.getByLabelText("Order number");
@@ -60,14 +64,19 @@ export const TypingIntoTheLabelledField: Story = {
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "1.2rem", maxWidth: "22rem" }}>
+    <div
+      style={{ display: "grid", gap: "var(--uix-gap-xl)", maxWidth: "22rem" }}
+    >
       <TextField label="Rest" placeholder="4711" />
-      <TextField label="With hint" hint="Find it in your confirmation email." />
+      <TextField
+        label="With hint"
+        hint="Find it in your coffee order confirmation email."
+      />
       <TextField
         label="With error"
         error="We could not find that order number."
       />
-      <TextField label="With affixes" prefix=">=" suffix="units" />
+      <TextField label="With affixes" prefix=">=" suffix="bags" />
       <TextField label="Required" required placeholder="4711" />
       <TextField label="Disabled" defaultValue="4711" disabled />
     </div>
@@ -91,7 +100,7 @@ export const WithPrefixAndSuffix: Story = {
   args: {
     label: "Reorder point",
     prefix: ">=",
-    suffix: "units",
+    suffix: "bags",
     defaultValue: 1240,
   },
 };

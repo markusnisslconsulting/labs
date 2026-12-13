@@ -4,7 +4,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Banner } from "./Banner";
 
 const meta = {
-  title: "Components/Banner",
+  id: "components-banner",
+  title: "Components/Feedback/Banner",
   component: Banner,
   tags: ["autodocs", "stable"],
   argTypes: grouped("severity", "children"),
@@ -76,7 +77,7 @@ export const InfoIsPolite: Story = {
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "1rem" }}>
+    <div style={{ display: "grid", gap: "var(--uix-gap-lg)" }}>
       {(["info", "success", "warning", "danger"] as const).map((severity) => (
         <Banner key={severity} severity={severity}>
           {severity}: the nightly sync reported this.

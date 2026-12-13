@@ -5,7 +5,8 @@ import { LabsStrings } from "../i18n";
 import { Pagination } from "./Pagination";
 
 const meta = {
-  title: "Components/Pagination",
+  id: "components-pagination",
+  title: "Components/Navigation/Pagination",
   component: Pagination,
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof Pagination>;
@@ -126,7 +127,9 @@ export const SmallCounts: StoryObj = {
        story used to show, four times over, and what nobody read as a
        defect because the compact form it collapsed into is a real
        layout. */
-    <div style={{ display: "grid", gap: "1.2rem", maxWidth: "34rem" }}>
+    <div
+      style={{ display: "grid", gap: "var(--uix-gap-xl)", maxWidth: "34rem" }}
+    >
       {/* Each landmark is named distinctly. Four navigations called
           "Pagination" is axe's landmark-unique violation, and it is not a
           story artefact: a long table has a pagination above it and
@@ -171,7 +174,9 @@ export const SmallCountsBehaviour: StoryObj = {
     }
   },
   render: () => (
-    <div style={{ display: "grid", gap: "1.2rem", maxWidth: "34rem" }}>
+    <div
+      style={{ display: "grid", gap: "var(--uix-gap-xl)", maxWidth: "34rem" }}
+    >
       <Pagination pageCount={0} label="No results" />
       <Pagination pageCount={1} label="One page" />
       <Pagination pageCount={2} label="Two pages" />

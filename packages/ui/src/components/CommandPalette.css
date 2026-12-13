@@ -60,6 +60,7 @@
      ring around it says nothing a reader does not already know and draws a
      box inside a box. The dialog itself is the focused thing on screen. */
   .uix-palette-input:focus-visible {
+    box-shadow: none;
     outline: none;
   }
 
@@ -166,6 +167,6 @@
     border-radius: var(--uix-radius-inset);
     font-family: inherit;
     font-size: inherit;
-    line-height: 1.6;
+    line-height: var(--uix-leading-body);
   }
 }

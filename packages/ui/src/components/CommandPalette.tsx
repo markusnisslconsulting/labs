@@ -6,7 +6,6 @@ import { Dialog as BaseDialog } from "@base-ui-components/react/dialog";
 import { Search } from "lucide-react";
 import {
   useCallback,
-  useEffect,
   useId,
   useMemo,
   useRef,
@@ -176,15 +175,6 @@ export function CommandPalette({
 
   useInertBackground(Boolean(popup), popup);
 
-  /* Focus the field when the popup arrives. Base UI puts focus on the popup
-     itself, which is right for a dialog and wrong for this: the whole
-     interaction is typing, and a palette that opens with focus on its own
-     container makes the first keystroke go nowhere. Keyed on the popup
-     element rather than on `open`, so it runs once the input exists. */
-  useEffect(() => {
-    if (popup) input.current?.focus();
-  }, [popup]);
-
   const choose = useCallback(
     (command: Command) => {
       if (command.disabled) return;
@@ -263,6 +253,7 @@ export function CommandPalette({
       <BaseDialog.Portal {...appearance.props}>
         <BaseDialog.Backdrop className="uix-palette-backdrop" />
         <BaseDialog.Popup
+          initialFocus={input}
           ref={setPopup}
           className={cx("uix-palette", className)}
           aria-modal

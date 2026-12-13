@@ -5,7 +5,8 @@ import { Avatar } from "./Avatar";
 const meta = {
   args: { decorative: false },
 
-  title: "Components/Avatar",
+  id: "components-avatar",
+  title: "Components/Data display/Avatar",
   component: Avatar,
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof Avatar>;
@@ -39,7 +40,13 @@ export const WithImage: Story = {
 export const Sizes: StoryObj = {
   parameters: { chromatic: { disableSnapshot: true } },
   render: () => (
-    <div style={{ display: "flex", gap: "0.6rem", alignItems: "center" }}>
+    <div
+      style={{
+        display: "flex",
+        gap: "var(--uix-gap-sm)",
+        alignItems: "center",
+      }}
+    >
       <Avatar name="Ada Lovelace" size="sm" />
       <Avatar name="Ada Lovelace" size="md" />
       <Avatar name="Ada Lovelace" size="lg" />
@@ -64,7 +71,7 @@ export const Matrix: StoryObj = {
       style={{
         display: "flex",
         flexWrap: "wrap",
-        gap: "0.6rem",
+        gap: "var(--uix-gap-sm)",
         alignItems: "center",
       }}
     >

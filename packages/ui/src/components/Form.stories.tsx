@@ -12,7 +12,8 @@ import { TextField } from "./TextField";
 const meta = {
   args: { busy: false },
 
-  title: "Components/Form",
+  id: "components-form",
+  title: "Components/Forms/Form",
   component: Form,
   tags: ["autodocs", "beta"],
   parameters: { layout: "padded" },
@@ -36,7 +37,9 @@ const REGIONS = [
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "2.5rem", maxWidth: "26rem" }}>
+    <div
+      style={{ display: "grid", gap: "var(--uix-gap-2xl)", maxWidth: "26rem" }}
+    >
       <Form>
         <TextField name="email" label="Email" placeholder="jane@example.com" />
         <Select name="region" label="Supplier region" options={REGIONS} />

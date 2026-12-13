@@ -5,7 +5,8 @@ import { useState } from "react";
 import { Alert } from "./Alert";
 
 const meta = {
-  title: "Components/Alert",
+  id: "components-alert",
+  title: "Components/Feedback/Alert",
   component: Alert,
   tags: ["autodocs", "stable"],
   argTypes: grouped(
@@ -114,7 +115,7 @@ export const Warning: Story = {
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "1rem" }}>
+    <div style={{ display: "grid", gap: "var(--uix-gap-lg)" }}>
       {(["info", "success", "warning", "danger"] as const).map((severity) => (
         <Alert key={severity} severity={severity} title={severity}>
           One line of supporting detail.

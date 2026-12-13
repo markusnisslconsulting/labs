@@ -1,9 +1,5 @@
+import { useState } from "react";
 import type { TokenDescriptor } from "../tokens.registry";
-
-/** Clicking copies the name, which is the most common next step. */
-function copyName(name: string) {
-  void navigator.clipboard?.writeText(name).catch(() => {});
-}
 
 function Preview({ token }: { token: TokenDescriptor }) {
   switch (token.type) {
@@ -63,6 +59,7 @@ function Preview({ token }: { token: TokenDescriptor }) {
               position: "absolute",
               inset: "0 auto 0 0",
               width: token.value,
+              maxWidth: "100%",
               minWidth: "3px",
               background: "var(--uix-accent)",
               borderRadius: "inherit",
@@ -142,32 +139,34 @@ function Preview({ token }: { token: TokenDescriptor }) {
  * Clicking the name copies it.
  */
 export function TokenTable({ tokens }: { tokens: TokenDescriptor[] }) {
+  const [message, setMessage] = useState("");
+  async function copyName(name: string) {
+    try {
+      await navigator.clipboard.writeText(name);
+      setMessage(`Copied ${name}`);
+    } catch {
+      setMessage(
+        `Could not copy ${name}. Select the name and copy it manually.`,
+      );
+    }
+  }
+
   return (
-    <div style={{ display: "grid", gap: "0.45rem" }}>
+    <div className="sb-unstyled labs-tokens">
+      <div role="status">{message}</div>
       {tokens.map((token) => (
-        <div
-          key={token.name}
-          style={{
-            display: "grid",
-            gridTemplateColumns:
-              "minmax(11rem, 1.1fr) minmax(4rem, 7rem) minmax(0, 1.6fr) minmax(0, 1fr)",
-            gap: "var(--uix-space-3)",
-            alignItems: "center",
-            padding: "0.35rem 0.5rem",
-            borderRadius: "var(--uix-radius-inset)",
-          }}
-        >
+        <div key={token.name} className="labs-token">
           <button
             type="button"
-            title="Click to copy the token name"
-            onClick={() => copyName(token.name)}
+            aria-label={`Copy ${token.name}`}
+            onClick={() => void copyName(token.name)}
             style={{
               background: "none",
               border: "none",
               padding: 0,
               font: "inherit",
               color: "var(--uix-text-primary)",
-              textAlign: "left",
+              textAlign: "start",
               cursor: "copy",
               fontFamily: "var(--uix-font-mono)",
               fontSize: "var(--uix-font-size-200)",

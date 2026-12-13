@@ -15,7 +15,8 @@ const meta = {
     onActiveChange: fn(),
   },
 
-  title: "Components/Chip",
+  id: "components-chip",
+  title: "Components/Data display/Chip",
   component: Chip,
   tags: ["autodocs", "stable"],
   argTypes: {
@@ -30,7 +31,7 @@ type Story = StoryObj<typeof meta>;
 /** A plain label. Renders a span; nothing here is focusable. */
 export const StaticTag: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
-  args: { children: "agentic-ui" },
+  args: { children: "Single origin" },
 };
 
 /** A filter. Native button with aria-pressed announcing the state. */
@@ -39,7 +40,7 @@ export const FilterOff: Story = {
   args: {
     interactive: true,
     active: false,
-    children: "agents",
+    children: "Light roast",
     onActiveChange: fn(),
   },
 };
@@ -49,7 +50,7 @@ export const FilterActive: Story = {
   args: {
     interactive: true,
     active: true,
-    children: "agents",
+    children: "Light roast",
     onActiveChange: fn(),
   },
 };
@@ -85,7 +86,7 @@ export const Matrix: StoryObj = {
       style={{
         display: "flex",
         flexWrap: "wrap",
-        gap: "0.6rem",
+        gap: "var(--uix-gap-sm)",
         alignItems: "center",
       }}
     >
@@ -114,7 +115,7 @@ export const FilterActiveBehaviour: Story = {
   args: FilterActive.args,
   parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvas }) => {
-    const chip = canvas.getByRole("button", { name: "agents" });
+    const chip = canvas.getByRole("button", { name: "Light roast" });
     await expect(chip).toHaveAttribute("aria-pressed", "true");
   },
 };
@@ -125,7 +126,7 @@ export const FilterOffBehaviour: Story = {
   args: FilterOff.args,
   parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvas }) => {
-    const chip = canvas.getByRole("button", { name: "agents" });
+    const chip = canvas.getByRole("button", { name: "Light roast" });
     await expect(chip).toHaveAttribute("aria-pressed", "false");
   },
 };

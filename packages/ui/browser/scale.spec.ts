@@ -96,7 +96,8 @@ function snapshotted(): string[] {
     if (!title) continue;
     // Storybook's own id scheme, so the result can be checked against
     // the built index rather than trusted.
-    const prefix = title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    const metaId = /^  id:\s*"([^"]+)"/m.exec(source)?.[1];
+    const prefix = (metaId ?? title).toLowerCase().replace(/[^a-z0-9]+/g, "-");
     for (const [, name, body] of source.matchAll(
       /export const (\w+)[^=]*=\s*\{([\s\S]*?)(?=\nexport const |$)/g,
     )) {

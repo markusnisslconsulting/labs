@@ -6,7 +6,8 @@ import { Cluster } from "./Cluster";
 import { Stack } from "./Stack";
 
 const meta = {
-  title: "Components/Cluster",
+  id: "components-cluster",
+  title: "Components/Essentials/Cluster",
   component: Cluster,
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof Cluster>;
@@ -14,14 +15,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const REGIONS = [
-  "European Union",
-  "United Kingdom",
-  "United States",
-  "Switzerland",
-  "Norway",
-  "Japan",
-  "Australia",
+const NOTES = [
+  "Dark chocolate",
+  "Brown sugar",
+  "Red berries",
+  "Bergamot",
+  "Citrus",
+  "Peach",
+  "Black tea",
 ];
 
 export const Matrix: StoryObj = {
@@ -30,7 +31,7 @@ export const Matrix: StoryObj = {
     <Stack gap="xl">
       {(["xs", "sm", "md", "lg"] as const).map((gap) => (
         <Cluster key={gap} gap={gap}>
-          {REGIONS.map((r) => (
+          {NOTES.map((r) => (
             <Chip key={r}>{r}</Chip>
           ))}
         </Cluster>
@@ -79,7 +80,7 @@ export const TheGapAppliesBetweenLines: Story = {
   render: () => (
     <div style={{ inlineSize: "16rem" }}>
       <Cluster gap="md" data-testid="wrapped">
-        {REGIONS.map((r) => (
+        {NOTES.map((r) => (
           <Chip key={r}>{r}</Chip>
         ))}
       </Cluster>
@@ -110,11 +111,11 @@ export const FiltersAboveResults: Story = {
   render: () => (
     <Stack gap="md">
       <Cluster gap="sm">
-        {REGIONS.slice(0, 5).map((r) => (
+        {NOTES.slice(0, 5).map((r) => (
           <Chip key={r}>{r}</Chip>
         ))}
       </Cluster>
-      <p>Forty-one suppliers.</p>
+      <p>Three coffees match these tasting notes.</p>
     </Stack>
   ),
 };

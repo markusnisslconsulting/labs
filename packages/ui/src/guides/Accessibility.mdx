@@ -64,6 +64,11 @@ stack. Inspect the focus indicator against the actual backgrounds it crosses.
 
 ## Check the accessible information
 
+Include visible text in the accessible name. For example, InlineEdit shows
+the current value and adds the edit action for assistive technology. A voice
+control user can refer to the value on screen, even for formatted prices.
+Storybook checks this with the axe `label-content-name-mismatch` rule.
+
 Use accessible-name and description assertions to check the label and supporting
 text. Inspect roles, states and the accessibility tree to understand the order
 of information. Those checks cannot establish what a particular screen reader

@@ -5,7 +5,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { InlineEdit } from "./InlineEdit";
 
 const meta = {
-  title: "Components/InlineEdit",
+  id: "components-inlineedit",
+  title: "Components/Forms/InlineEdit",
   component: InlineEdit,
   tags: ["autodocs", "beta"],
   parameters: { layout: "padded" },
@@ -29,24 +30,16 @@ type Story = StoryObj<typeof meta>;
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "1rem", maxWidth: "22rem" }}>
-      <InlineEdit
-        label="Supplier name"
-        value="Northwind Textiles"
-        onValueChange={() => {}}
-      />
+    <div
+      style={{ display: "grid", gap: "var(--uix-gap-lg)", maxWidth: "22rem" }}
+    >
+      <InlineEdit label="Supplier name" defaultValue="Northwind Textiles" />
       <InlineEdit
         label="Contact"
-        value=""
+        defaultValue=""
         placeholder="No contact yet"
-        onValueChange={() => {}}
       />
-      <InlineEdit
-        label="Contract number"
-        value="EU-4417"
-        onValueChange={() => {}}
-        disabled
-      />
+      <InlineEdit label="Contract number" defaultValue="EU-4417" disabled />
     </div>
   ),
 };
@@ -78,7 +71,9 @@ export const EnterCommitsAndEscapeRestores: Story = {
   },
   play: async ({ canvas }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "Edit Supplier name" }),
+      canvas.getByRole("button", {
+        name: "Northwind Textiles Edit Supplier name",
+      }),
     );
 
     const field = canvas.getByRole("textbox", { name: "Supplier name" });
@@ -92,7 +87,9 @@ export const EnterCommitsAndEscapeRestores: Story = {
       "Adria Components",
     );
     await expect(
-      canvas.getByRole("button", { name: "Edit Supplier name" }),
+      canvas.getByRole("button", {
+        name: "Adria Components Edit Supplier name",
+      }),
       "committing left focus nowhere",
     ).toHaveFocus();
 
@@ -132,7 +129,9 @@ export const TheSwitchIsAnnounced: Story = {
     await expect(canvas.getByRole("status")).toBeEmptyDOMElement();
 
     await userEvent.click(
-      canvas.getByRole("button", { name: "Edit Supplier name" }),
+      canvas.getByRole("button", {
+        name: "Northwind Textiles Edit Supplier name",
+      }),
     );
     await expect(canvas.getByRole("status")).toHaveTextContent(
       "Editing Supplier name",
@@ -176,7 +175,9 @@ export const RefusingKeepsTheDraft: Story = {
   },
   play: async ({ canvas }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "Edit Supplier name" }),
+      canvas.getByRole("button", {
+        name: "Northwind Textiles Edit Supplier name",
+      }),
     );
 
     await userEvent.clear(
@@ -234,7 +235,7 @@ export const DisplayRenderedByTheCaller: Story = {
        `test/stories.spec.ts` refuses and what made ten stories here show
        the same resting frame. The click half is the `!dev` story below. */
     await expect(
-      canvas.getByRole("button", { name: "Edit Unit price" }),
+      canvas.getByRole("button", { name: "€12.50 Edit Unit price" }),
     ).toHaveTextContent("€12.50");
   },
 };
@@ -266,7 +267,7 @@ export const TheEditorHoldsTheRawValue: Story = {
   ),
   play: async ({ canvas }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "Edit Unit price" }),
+      canvas.getByRole("button", { name: "€12.50 Edit Unit price" }),
     );
     await expect(
       canvas.getByRole("textbox", { name: "Unit price" }),
@@ -290,7 +291,7 @@ export const Uncontrolled: Story = {
   render: () => <InlineEdit label="Page title" defaultValue="Untitled" />,
   play: async ({ canvas }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "Edit Page title" }),
+      canvas.getByRole("button", { name: "Untitled Edit Page title" }),
     );
     const field = canvas.getByRole("textbox", { name: "Page title" });
     /* The editor opens on the value it is showing, which is the assertion
@@ -305,7 +306,7 @@ export const Uncontrolled: Story = {
     await userEvent.keyboard("{Enter}");
 
     await expect(
-      canvas.getByRole("button", { name: "Edit Page title" }),
+      canvas.getByRole("button", { name: "Supplier report Edit Page title" }),
       "the component did not keep its own value, so nothing was saved",
     ).toHaveTextContent("Supplier report");
   },

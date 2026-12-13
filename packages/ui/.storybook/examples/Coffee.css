@@ -1,0 +1,48 @@
+.labs-coffee {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  color: var(--uix-text-primary);
+  background: var(--uix-bg-surface);
+  border: 1px solid var(--uix-border-subtle);
+  border-radius: var(--uix-radius-container);
+  overflow: clip;
+}
+.labs-intro .labs-coffee {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  border-block-start: 0;
+}
+.labs-print {
+  background: var(--uix-accent-on-dark);
+  color: var(--uix-bg-masthead);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  padding-block: var(--uix-gap-lg) var(--uix-gap-xl);
+  text-align: center;
+}
+.labs-print svg {
+  width: 100%;
+  max-width: 22rem;
+}
+.labs-print strong,
+.labs-recipe h2 {
+  display: block;
+  font: var(--mn-display-weight)
+    var(--uix-font-size-500)/var(--mn-display-leading) var(--uix-font-display);
+  letter-spacing: var(--mn-display-tracking);
+  margin: 0;
+}
+.labs-print span {
+  display: block;
+  margin-block-start: var(--uix-gap-sm);
+  font-size: var(--uix-text-ui);
+}
+.labs-recipe {
+  padding: var(--mn-card-inset);
+  justify-content: center;
+}
+.labs-recipe .uix-segment {
+  flex: auto;
+  padding-inline: var(--uix-gap-sm);
+}

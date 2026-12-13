@@ -29,7 +29,10 @@ export function buildWorkbench(
   const components = inventory.components
     .map((component): WorkbenchReference => {
       const stories = entries.filter(
-        (entry) => entry.title === `Components/${component.component}`,
+        (entry) =>
+          (entry.title.startsWith("Components/") ||
+            entry.title.startsWith("Patterns/Website/")) &&
+          entry.title.split("/").at(-1) === component.component,
       );
       const docs = stories.filter((entry) => entry.type === "docs");
       const examples = stories.filter(

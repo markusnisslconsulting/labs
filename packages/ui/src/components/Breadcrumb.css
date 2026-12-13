@@ -11,7 +11,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--uix-gap-sm);
-    font-size: 0.92rem;
+    font-size: var(--uix-text-ui);
   }
 
   .uix-breadcrumb li:not(:last-child)::after {

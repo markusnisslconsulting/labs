@@ -1,3 +1,4 @@
+import { booleanState } from "../../.storybook/booleanState";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -6,7 +7,8 @@ import { DatePicker, type IsoDate } from "./DatePicker";
 import { Form } from "./Form";
 
 const meta = {
-  title: "Components/DatePicker",
+  id: "components-datepicker",
+  title: "Components/Forms/DatePicker",
   component: DatePicker,
   tags: ["autodocs", "beta"],
   parameters: { layout: "padded" },
@@ -15,26 +17,38 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const Playground: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
+  decorators: [booleanState("open", "onOpenChange")],
+  argTypes: { open: { control: "boolean" }, defaultOpen: { control: false } },
+  args: {
+    open: false,
+    defaultOpen: false,
+    required: false,
+    hideLabel: false,
+    range: false,
+    disabled: false,
+    label: "Coffee workshop date",
+    defaultValue: "2026-08-20",
+  },
+  render: (args) => <DatePicker {...args} />,
+};
+
 /**
  * Closed, open, a range, a locale that starts its week on Sunday, refused
  * days, disabled, and holding an error.
  *
- * The two open calendars are the frame to compare: `de-DE` starts its week
- * on Monday and `en-US` on Sunday, and that is real `Intl` locale data
- * rather than a default this component picked. A component that chose one
- * would be wrong in half the world.
+ * Open the contract period and compare its Sunday start with the Monday
+ * start in the German calendar.
  */
 export const Matrix: StoryObj = {
+  tags: ["standalone"],
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "20rem", maxWidth: "22rem" }}>
+    <div
+      style={{ display: "grid", gap: "var(--uix-gap-xl)", maxWidth: "22rem" }}
+    >
       <DatePicker label="Delivery date" locale="de-DE" />
-      <DatePicker
-        label="Delivery date"
-        locale="de-DE"
-        defaultValue="2026-08-27"
-        defaultOpen
-      />
       <DatePicker
         label="Contract period"
         locale="en-US"
@@ -54,6 +68,14 @@ export const Matrix: StoryObj = {
         required
         error="A delivery date is required."
       />
+      <div className="labs-calendar-example">
+        <DatePicker
+          label="Delivery date"
+          locale="de-DE"
+          defaultValue="2026-08-27"
+          defaultOpen
+        />
+      </div>
     </div>
   ),
 };
@@ -442,6 +464,7 @@ export const AKnownMonth: Story = {
  * `Date` would put the timezone bug straight back into the caller's code.
  */
 export const DaysRenderedByTheCaller: Story = {
+  tags: ["standalone"],
   parameters: { chromatic: { disableSnapshot: true } },
   args: { label: "" },
   render: () => (
@@ -455,17 +478,17 @@ export const DaysRenderedByTheCaller: Story = {
           style={{
             display: "grid",
             justifyItems: "center",
-            lineHeight: 1.1,
+            lineHeight: "var(--uix-leading-display)",
           }}
         >
           <span>{Number(date.slice(8))}</span>
           <span
-            aria-hidden
             style={{
-              fontSize: "0.6em",
+              minBlockSize: "1lh",
+              fontSize: "var(--uix-text-caption)",
               color: selected
                 ? "var(--uix-text-on-accent)"
-                : "var(--uix-text-caption)",
+                : "var(--uix-text-secondary)",
             }}
           >
             {date.endsWith("5") ? "€9" : ""}
@@ -481,6 +504,7 @@ export const DaysRenderedByTheCaller: Story = {
       .getAllByRole("gridcell")
       .find((one) => one.getAttribute("data-date") === "2026-08-25")!;
     await expect(cell).toHaveTextContent("25");
+    await expect(cell).toHaveAccessibleName(/25.*€9/);
     await expect(cell, "the custom body did not render").toHaveTextContent(
       "€9",
     );

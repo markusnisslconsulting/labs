@@ -11,7 +11,7 @@
   }
 
   .uix-progress-label {
-    font-size: 0.92rem;
+    font-size: var(--uix-text-ui);
     color: var(--uix-text-secondary);
   }
 

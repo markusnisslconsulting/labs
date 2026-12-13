@@ -19,6 +19,11 @@
     overflow: hidden;
   }
 
+  .uix-numberfield:has(.uix-field-input:focus-visible) {
+    outline: var(--uix-focus-width) solid var(--uix-focus-ring);
+    outline-offset: var(--uix-focus-offset);
+  }
+
   .uix-numberfield:focus-within {
     border-color: var(--uix-border-strong);
   }
@@ -58,6 +63,12 @@
   /* Colour, not opacity. The steppers are two glyphs with no text
      beside them, and the group holds the value, which somebody still has
      to read while the field is locked. */
+  .uix-numberfield[data-disabled] .uix-field-input {
+    background: var(--uix-bg-surface);
+    color: var(--uix-text-disabled);
+    border-inline: 1px solid var(--uix-border-disabled);
+  }
+
   .uix-numberfield[data-disabled],
   .uix-numberfield-step[data-disabled],
   .uix-numberfield-step:disabled {

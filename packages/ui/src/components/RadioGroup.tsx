@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentPropsWithRef } from "react";
-import { useId, type ChangeEvent, type ReactNode } from "react";
+import { createContext, useContext, useId, type ReactNode } from "react";
 
 import { cx } from "../cx";
 import { useFieldMessages } from "./Field";
@@ -38,6 +38,11 @@ interface RadioGroupOwnProps {
   required?: boolean;
   children?: ReactNode;
 }
+
+const RadioContext = createContext<Pick<
+  RadioGroupOwnProps,
+  "name" | "value" | "defaultValue" | "disabled" | "onValueChange"
+> | null>(null);
 
 export type RadioOptionProps = Omit<
   ComponentPropsWithRef<"input">,
@@ -81,7 +86,7 @@ export function RadioGroup({
   children,
   ...rest
 }: RadioGroupProps) {
-  const isControlled = value !== undefined;
+  const first = children == null ? options?.[0] : undefined;
   const baseId = useId();
   const { describedBy, invalid, messages } = useFieldMessages({
     hint,
@@ -93,13 +98,13 @@ export function RadioGroup({
        fieldset and makes it programmatically focusable — a reader landing
        there announces the legend and the error, which is a worse arrival
        than the first radio and a much better one than nowhere. */
-    focusId: options?.[0] ? `${baseId}-${options[0].value}` : baseId,
+    focusId: first ? `${baseId}-${first.value}` : baseId,
   });
 
   return (
     <fieldset
       id={baseId}
-      tabIndex={options?.[0] ? undefined : -1}
+      tabIndex={first ? undefined : -1}
       className={cx("uix-radiogroup", className)}
       /* A bare fieldset maps to `group`, which supports neither
          aria-required nor aria-invalid — axe rejected both. `radiogroup`
@@ -124,27 +129,21 @@ export function RadioGroup({
           </>
         ) : null}
       </legend>
-      {children ??
-        (options ?? []).map((option) => {
-          const id = `${baseId}-${option.value}`;
-          return (
+      <RadioContext.Provider
+        value={{ name, value, defaultValue, disabled, onValueChange }}
+      >
+        {children ??
+          options?.map((option) => (
             <RadioOptionPart
               key={option.value}
-              id={id}
-              name={name}
+              id={`${baseId}-${option.value}`}
               value={option.value}
-              {...(isControlled
-                ? { checked: value === option.value }
-                : { defaultChecked: defaultValue === option.value })}
-              onChange={(event: ChangeEvent<HTMLInputElement>) =>
-                onValueChange?.(event.target.value)
-              }
-              disabled={disabled || option.disabled}
+              disabled={option.disabled}
             >
               {option.label}
             </RadioOptionPart>
-          );
-        })}
+          ))}
+      </RadioContext.Provider>
       {messages}
     </fieldset>
   );
@@ -158,10 +157,42 @@ export function RadioGroup({
  * an option can carry a paragraph of explanation, which is the case a
  * `label: string` list could not express at all.
  */
-function RadioOptionPart({ className, children, ...rest }: RadioOptionProps) {
+function RadioOptionPart({
+  className,
+  children,
+  name,
+  disabled,
+  onChange,
+  checked,
+  defaultChecked,
+  ...rest
+}: RadioOptionProps) {
+  const group = useContext(RadioContext);
+  const option = String(rest.value ?? "on");
+  const selected =
+    group?.value === undefined ? checked : group.value === option;
   return (
     <label className={cx("uix-check", className)}>
-      <input type="radio" className="uix-radio-input" {...rest} />
+      <input
+        type="radio"
+        className="uix-radio-input"
+        {...rest}
+        name={group?.name ?? name}
+        disabled={group?.disabled || disabled}
+        checked={selected}
+        defaultChecked={
+          selected !== undefined
+            ? undefined
+            : group?.defaultValue === undefined
+              ? defaultChecked
+              : group.defaultValue === option
+        }
+        onChange={(event) => {
+          onChange?.(event);
+          if (!event.defaultPrevented)
+            group?.onValueChange?.(event.currentTarget.value);
+        }}
+      />
       <span className="uix-radio-dot" aria-hidden />
       <span className="uix-check-label">{children}</span>
     </label>

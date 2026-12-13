@@ -53,15 +53,16 @@
   }
 
   .uix-button[data-variant="solid"][data-tone="neutral"] {
-    background: var(--uix-button-neutral-bg, var(--uix-surface-inverse));
-    color: var(--uix-button-neutral-fg, var(--uix-text-on-inverse));
+    background: var(--uix-button-neutral-bg, var(--uix-bg-tint));
+    color: var(--uix-button-neutral-fg, var(--uix-text-primary));
+    border-color: var(--uix-border-strong);
   }
 
   .uix-button[data-variant="solid"][data-tone="neutral"]:hover {
     background: color-mix(
       in srgb,
-      var(--uix-button-neutral-bg, var(--uix-surface-inverse)) 90%,
-      var(--uix-paper)
+      var(--uix-button-neutral-bg, var(--uix-bg-tint)) 90%,
+      var(--uix-text-primary)
     );
   }
 
@@ -148,12 +149,7 @@
     border-color: transparent;
   }
 
-  /* Loading is not disabled, and the :not() above is how that is said. A
-     busy button keeps its variant's palette because the work is still
-     happening and the spinner is what reports it; it carries
-     aria-disabled only so the tab order skips a control that would
-     swallow the click. It is also the one state where the label has to
-     stay fully readable, because somebody is waiting on it. */
+  /* Loading blocks activation but preserves focus and a readable label. */
   .uix-button[aria-busy="true"] {
     cursor: progress;
   }

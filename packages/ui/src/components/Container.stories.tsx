@@ -5,7 +5,8 @@ import { Container } from "./Container";
 import { Stack } from "./Stack";
 
 const meta = {
-  title: "Components/Container",
+  id: "components-container",
+  title: "Components/Layout/Container",
   component: Container,
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof Container>;
@@ -18,7 +19,7 @@ const Bar = ({ children }: { children: string }) => (
     style={{
       background: "var(--uix-bg-subtle)",
       border: "1px solid var(--uix-border-subtle)",
-      padding: "0.75rem",
+      padding: "var(--uix-gap-md)",
     }}
   >
     {children}

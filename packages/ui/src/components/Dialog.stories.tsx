@@ -1,3 +1,4 @@
+import { booleanState } from "../../.storybook/booleanState";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { NARROW } from "../../.storybook/modes";
 import { useState } from "react";
@@ -6,26 +7,37 @@ import { AlertDialog, Dialog } from "./Dialog";
 import { Button } from "./Button";
 
 const meta = {
-  title: "Components/Dialog",
+  id: "components-dialog",
+  title: "Components/Overlays/Dialog",
   component: Dialog,
   tags: ["autodocs", "stable"],
   // Every story drives its own open state through render(); these satisfy
   // the required props for the args table and docs.
-  args: { open: false, title: "Edit reorder point" },
+  args: { open: false, defaultOpen: false, title: "Edit reorder point" },
 } satisfies Meta<typeof Dialog>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function DialogDemo() {
-  const [open, setOpen] = useState(false);
+function DialogDemo({
+  open: controlled,
+  onOpenChange,
+  title = "Edit reorder point",
+}: {
+  open?: boolean;
+  onOpenChange?: (value: boolean) => void;
+  title?: string;
+} = {}) {
+  const [local, setLocal] = useState(false);
+  const open = controlled ?? local;
+  const setOpen = onOpenChange ?? setLocal;
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Edit reorder point</Button>
+      <Button onClick={() => setOpen(true)}>{title}</Button>
       <Dialog
         open={open}
         onOpenChange={setOpen}
-        title="Edit reorder point"
+        title={title}
         description="The change applies to SKU 4711 from the next planning run."
         footer={
           <>
@@ -52,7 +64,15 @@ function DialogDemo() {
  */
 export const Modal: Story = {
   parameters: { chromatic: { disableSnapshot: false, modes: { ...NARROW } } },
-  render: () => <DialogDemo />,
+  decorators: [booleanState("open", "onOpenChange")],
+  argTypes: { open: { control: "boolean" }, defaultOpen: { control: false } },
+  render: (args) => (
+    <DialogDemo
+      title={args.title}
+      open={args.open}
+      onOpenChange={args.onOpenChange}
+    />
+  ),
 };
 
 function ConfirmDemo() {
@@ -138,6 +158,7 @@ export const KeyboardReachable: StoryObj = {
  * is something outside to escape to.
  */
 export const OpenWithPageBehind: Story = {
+  tags: ["standalone"],
   parameters: { chromatic: { disableSnapshot: true } },
   render: () => (
     <>

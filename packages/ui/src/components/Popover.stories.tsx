@@ -7,11 +7,12 @@ import { Popover } from "./Popover";
 const meta = {
   decorators: [booleanState("open", "onOpenChange")],
 
-  argTypes: { defaultOpen: { control: false } },
+  argTypes: { open: { control: "boolean" }, defaultOpen: { control: false } },
 
   args: { open: false, defaultOpen: false, onOpenChange: fn() },
 
-  title: "Components/Popover",
+  id: "components-popover",
+  title: "Components/Overlays/Popover",
   component: Popover,
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof Popover>;
@@ -75,6 +76,7 @@ export const DetailsBehaviour: Story = {
  * button in front of it.
  */
 export const Open: Story = {
+  tags: ["standalone"],
   /* The one photographed story: an open popover shows the popup, its
      title, its body and its close control in a single frame. */
   parameters: { chromatic: { disableSnapshot: false } },
@@ -87,6 +89,7 @@ export const Open: Story = {
  * room, and a footer control runs out of room every time.
  */
 export const AboveTheTrigger: Story = {
+  tags: ["standalone"],
   args: { ...Details.args, open: true, side: "top", align: "start" },
   /* The trigger needs room above it or the popup flips back down, which
      is correct behaviour and a useless picture: the first version of this
@@ -103,6 +106,7 @@ export const AboveTheTrigger: Story = {
 
 /** Every placement, for the same reason Menu has one. */
 export const Placements: StoryObj = {
+  tags: ["standalone"],
   parameters: {
     /* Not photographed. Placement is exempted in the coverage script; see Menu. */
     chromatic: { disableSnapshot: true },

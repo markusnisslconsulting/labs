@@ -1,6 +1,13 @@
 "use client";
 
-import type { ComponentPropsWithRef, ReactNode } from "react";
+import {
+  Children,
+  createContext,
+  useContext,
+  isValidElement,
+  type ComponentPropsWithRef,
+  type ReactNode,
+} from "react";
 
 import { cx } from "../cx";
 import "./Stepper.css";
@@ -21,7 +28,8 @@ export interface StepperStep {
 }
 
 interface StepperOwnProps {
-  steps: StepperStep[];
+  steps?: StepperStep[];
+  children?: ReactNode;
   /** Which step the person is on, by index. */
   current: number;
   /**
@@ -116,6 +124,7 @@ export type StepperProps = StepperOwnProps &
 
 export function Stepper({
   steps,
+  children,
   current,
   label,
   onStepChange,
@@ -133,75 +142,111 @@ export function Stepper({
       {...rest}
     >
       <ol className="uix-stepper-list">
-        {steps.map((step, index) => {
-          const failed = errorAt === index;
-          const state: StepperState = failed
-            ? "failed"
-            : index < current
-              ? "completed"
-              : index === current
-                ? "current"
-                : "ahead";
-
-          /* Backwards only, and never onto a disabled step. A step ahead
-             is not disabled — it is simply not reached — so it gets no
-             control at all rather than a dimmed one. */
-          const navigable =
-            Boolean(onStepChange) && index < current && !step.disabled;
-
-          const body = (
-            <>
-              <span className="uix-stepper-marker" aria-hidden>
-                {marker
-                  ? marker(step, state)
-                  : state === "completed"
-                    ? "✓"
-                    : state === "failed"
-                      ? "!"
-                      : index + 1}
-              </span>
-              <span className="uix-stepper-text">
-                <span className="uix-stepper-label">
-                  {step.label}
-                  {/* The state as text, not only as a colour and a shape.
-                      Colour alone is 1.4.1, and the mark in the circle is
-                      aria-hidden, so it cannot carry it either. */}
-                  {state === "ahead" ? null : (
-                    <span className="uix-visually-hidden">{` (${state})`}</span>
-                  )}
-                </span>
-                {step.hint ? (
-                  <span className="uix-stepper-hint">{step.hint}</span>
-                ) : null}
-              </span>
-            </>
-          );
-
-          return (
-            <li
-              key={step.id}
-              className="uix-stepper-step"
-              data-state={state}
-              data-disabled={step.disabled || undefined}
-              /* On the list item rather than on the control: the step is
-                 current whether or not it happens to be a button. */
-              aria-current={state === "current" ? "step" : undefined}
-            >
-              {navigable ? (
-                <button
-                  type="button"
-                  className="uix-stepper-control"
-                  onClick={() => onStepChange?.(index, step)}
-                >
-                  {body}
-                </button>
-              ) : (
-                <span className="uix-stepper-control">{body}</span>
-              )}
-            </li>
-          );
-        })}
+        {Children.toArray(
+          children ??
+            steps?.map((step) => (
+              <Step
+                key={step.id}
+                id={step.id}
+                hint={step.hint}
+                disabled={step.disabled}
+              >
+                {step.label}
+              </Step>
+            )),
+        ).map((child, index) => (
+          <StepContext.Provider
+            key={isValidElement(child) ? child.key : index}
+            value={{ index, current, errorAt, marker, onStepChange }}
+          >
+            {child}
+          </StepContext.Provider>
+        ))}
       </ol>
     </nav>
   );
 }
+
+const StepContext = createContext<
+  | (Pick<
+      StepperOwnProps,
+      "current" | "errorAt" | "marker" | "onStepChange"
+    > & { index: number })
+  | null
+>(null);
+export type StepperStepProps = Omit<StepperStep, "label"> & {
+  children: ReactNode;
+};
+
+function Step({ children, ...props }: StepperStepProps) {
+  const context = useContext(StepContext);
+  if (!context) throw new Error("Stepper.Step requires a Stepper parent");
+  const { index, current, errorAt, marker, onStepChange } = context;
+  const step: StepperStep = { ...props, label: children };
+  const failed = errorAt === index;
+  const state: StepperState = failed
+    ? "failed"
+    : index < current
+      ? "completed"
+      : index === current
+        ? "current"
+        : "ahead";
+
+  /* Backwards only, and never onto a disabled step. A step ahead
+             is not disabled — it is simply not reached — so it gets no
+             control at all rather than a dimmed one. */
+  const navigable = Boolean(onStepChange) && index < current && !step.disabled;
+
+  const body = (
+    <>
+      <span className="uix-stepper-marker" aria-hidden>
+        {marker
+          ? marker(step, state)
+          : state === "completed"
+            ? "✓"
+            : state === "failed"
+              ? "!"
+              : index + 1}
+      </span>
+      <span className="uix-stepper-text">
+        <span className="uix-stepper-label">
+          {step.label}
+          {/* The state as text, not only as a colour and a shape.
+                      Colour alone is 1.4.1, and the mark in the circle is
+                      aria-hidden, so it cannot carry it either. */}
+          {state === "ahead" ? null : (
+            <span className="uix-visually-hidden">{` (${state})`}</span>
+          )}
+        </span>
+        {step.hint ? (
+          <span className="uix-stepper-hint">{step.hint}</span>
+        ) : null}
+      </span>
+    </>
+  );
+
+  return (
+    <li
+      className="uix-stepper-step"
+      data-state={state}
+      data-disabled={step.disabled || undefined}
+      /* On the list item rather than on the control: the step is
+                 current whether or not it happens to be a button. */
+      aria-current={state === "current" ? "step" : undefined}
+    >
+      {navigable ? (
+        <button
+          type="button"
+          className="uix-stepper-control"
+          onClick={() => onStepChange?.(index, step)}
+        >
+          {body}
+        </button>
+      ) : (
+        <span className="uix-stepper-control">{body}</span>
+      )}
+    </li>
+  );
+}
+
+Stepper.Step = Step;

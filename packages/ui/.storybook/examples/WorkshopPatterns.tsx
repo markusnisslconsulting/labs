@@ -64,7 +64,16 @@ export function TopicCard({
 }
 
 export function Questions({ items }: { items: AccordionItem[] }) {
-  return <Accordion items={items} multiple={false} />;
+  return (
+    <Accordion>
+      {items.map(({ id, title, body }) => (
+        <Accordion.Item key={id} value={id}>
+          <Accordion.Trigger>{title}</Accordion.Trigger>
+          <Accordion.Panel>{body}</Accordion.Panel>
+        </Accordion.Item>
+      ))}
+    </Accordion>
+  );
 }
 
 export function PageFooter({ children }: { children: ReactNode }) {

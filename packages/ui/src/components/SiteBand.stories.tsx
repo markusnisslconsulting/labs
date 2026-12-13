@@ -1,10 +1,12 @@
+import { Container } from "./Container";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 import { NARROW } from "../../.storybook/modes";
 import { SiteBand } from "./SiteBand";
 
 const meta = {
-  title: "Components/SiteBand",
+  id: "components-siteband",
+  title: "Patterns/Website/SiteBand",
   component: SiteBand,
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof SiteBand>;
@@ -13,21 +15,41 @@ export const English: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false, modes: { ...NARROW } } },
   render: () => (
     <div lang="en">
-      <SiteBand surface="paper" spacing="section">
-        AI consulting in Vienna
-      </SiteBand>
-      <SiteBand surface="white" spacing="compact">
-        Enterprise AI &amp; RAG
-      </SiteBand>
-      <SiteBand surface="tint" spacing="compact">
-        Independent AI second opinion
-      </SiteBand>
-      <SiteBand surface="field" spacing="compact">
-        AI agents in production
-      </SiteBand>
-      <SiteBand surface="navy" spacing="compact">
-        Book an intro call
-      </SiteBand>
+      <div
+        className="uix-site-band"
+        data-uix-surface="paper"
+        data-spacing="section"
+      >
+        <Container>AI consulting in Vienna</Container>
+      </div>
+      <div
+        className="uix-site-band"
+        data-uix-surface="white"
+        data-spacing="compact"
+      >
+        <Container>Enterprise AI &amp; RAG</Container>
+      </div>
+      <div
+        className="uix-site-band"
+        data-uix-surface="tint"
+        data-spacing="compact"
+      >
+        <Container>Independent AI second opinion</Container>
+      </div>
+      <div
+        className="uix-site-band"
+        data-uix-surface="field"
+        data-spacing="compact"
+      >
+        <Container>AI agents in production</Container>
+      </div>
+      <div
+        className="uix-site-band"
+        data-uix-surface="navy"
+        data-spacing="compact"
+      >
+        <Container>Book an intro call</Container>
+      </div>
     </div>
   ),
   play: async ({ canvas }) => {
@@ -38,21 +60,41 @@ export const German: StoryObj = {
   parameters: { chromatic: { disableSnapshot: true } },
   render: () => (
     <div lang="de">
-      <SiteBand surface="paper" spacing="section">
-        KI-Beratung in Wien
-      </SiteBand>
-      <SiteBand surface="white" spacing="compact">
-        Enterprise-KI-Architektur und RAG
-      </SiteBand>
-      <SiteBand surface="tint" spacing="compact">
-        Unabhängige KI-Zweitmeinung
-      </SiteBand>
-      <SiteBand surface="field" spacing="compact">
-        KI-Agenten zuverlässig in Produktion
-      </SiteBand>
-      <SiteBand surface="navy" spacing="compact">
-        Erstgespräch vereinbaren
-      </SiteBand>
+      <div
+        className="uix-site-band"
+        data-uix-surface="paper"
+        data-spacing="section"
+      >
+        <Container>KI-Beratung in Wien</Container>
+      </div>
+      <div
+        className="uix-site-band"
+        data-uix-surface="white"
+        data-spacing="compact"
+      >
+        <Container>Enterprise-KI-Architektur und RAG</Container>
+      </div>
+      <div
+        className="uix-site-band"
+        data-uix-surface="tint"
+        data-spacing="compact"
+      >
+        <Container>Unabhängige KI-Zweitmeinung</Container>
+      </div>
+      <div
+        className="uix-site-band"
+        data-uix-surface="field"
+        data-spacing="compact"
+      >
+        <Container>KI-Agenten zuverlässig in Produktion</Container>
+      </div>
+      <div
+        className="uix-site-band"
+        data-uix-surface="navy"
+        data-spacing="compact"
+      >
+        <Container>Erstgespräch vereinbaren</Container>
+      </div>
     </div>
   ),
 };

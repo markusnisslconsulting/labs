@@ -1,5 +1,6 @@
 import { expect } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Card } from "./Card";
 import { Inbox } from "lucide-react";
 
 import { Button } from "./Button";
@@ -7,7 +8,8 @@ import { DataTable } from "./DataTable";
 import { EmptyState } from "./EmptyState";
 
 const meta = {
-  title: "Components/EmptyState",
+  id: "components-emptystate",
+  title: "Components/Feedback/EmptyState",
   component: EmptyState,
   tags: ["autodocs", "beta"],
   parameters: { layout: "padded" },
@@ -28,23 +30,39 @@ type Story = StoryObj<typeof meta>;
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "1.5rem" }}>
-      <EmptyState title="No suppliers yet" />
-      <EmptyState
-        title="No supplier matches this filter"
-        description="Try a shorter name, or clear the region filter."
-      />
-      <EmptyState
-        illustration={<Inbox size={40} strokeWidth={1.5} />}
-        title="Nothing in the queue"
-        description="Orders appear here as soon as a supplier confirms them. Nothing is waiting on you."
-        action={<Button>Import orders</Button>}
-      />
-      <EmptyState
-        headingLevel={2}
-        title="This section is empty"
-        description="Rendered as a real h2, for the case where the empty state replaces a section of the page."
-      />
+    <div style={{ display: "grid", gap: "var(--uix-gap-xl)" }}>
+      <Card>
+        <Card.Body>
+          <EmptyState title="No suppliers yet" />
+        </Card.Body>
+      </Card>
+      <Card>
+        <Card.Body>
+          <EmptyState
+            title="No supplier matches this filter"
+            description="Try a shorter name, or clear the region filter."
+          />
+        </Card.Body>
+      </Card>
+      <Card>
+        <Card.Body>
+          <EmptyState
+            illustration={<Inbox size={40} strokeWidth={1.5} />}
+            title="Nothing in the queue"
+            description="Orders appear here as soon as a supplier confirms them. Nothing is waiting on you."
+            action={<Button>Import orders</Button>}
+          />
+        </Card.Body>
+      </Card>
+      <Card>
+        <Card.Body>
+          <EmptyState
+            headingLevel={2}
+            title="This section is empty"
+            description="Rendered as a real h2, for the case where the empty state replaces a section of the page."
+          />
+        </Card.Body>
+      </Card>
     </div>
   ),
 };

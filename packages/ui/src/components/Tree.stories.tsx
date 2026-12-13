@@ -5,7 +5,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Tree, type TreeNode } from "./Tree";
 
 const meta = {
-  title: "Components/Tree",
+  id: "components-tree",
+  title: "Components/Navigation/Tree",
   component: Tree,
   tags: ["autodocs", "beta"],
   parameters: { layout: "padded" },
@@ -49,7 +50,9 @@ const FOLDERS: TreeNode[] = [
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "2rem", maxWidth: "22rem" }}>
+    <div
+      style={{ display: "grid", gap: "var(--uix-gap-2xl)", maxWidth: "22rem" }}
+    >
       {/* The disabled node is spelled out here rather than left inside the
           shared constant, so the photographed frame says which states it is
           showing. `ui:story-coverage` asks for exactly that: a state whose
@@ -209,9 +212,9 @@ export const LabelsRenderedByTheCaller: Story = {
       nodes={FOLDERS}
       defaultExpanded={["eu"]}
       item={(entry, depth) => (
-        <span style={{ display: "inline-flex", gap: "0.4rem" }}>
+        <span style={{ display: "inline-flex", gap: "var(--uix-gap-sm)" }}>
           {entry.label}
-          <span style={{ color: "var(--uix-text-caption)" }}>L{depth}</span>
+          <span style={{ color: "var(--uix-text-secondary)" }}>L{depth}</span>
         </span>
       )}
     />

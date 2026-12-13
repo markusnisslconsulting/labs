@@ -50,3 +50,264 @@
   background: var(--uix-bg-page);
   color: var(--uix-text-primary);
 }
+
+.sbdocs-content :is(h1, h2, h3):not(.sb-unstyled *, .docs-story *) {
+  font-family: var(--uix-font-display);
+  letter-spacing: var(--mn-card-tracking);
+  color: var(--uix-text-primary);
+}
+
+.sbdocs-content h1:not(.sb-unstyled *, .docs-story *) {
+  font-size: var(--mn-display);
+  line-height: var(--mn-display-leading);
+  font-weight: var(--mn-display-weight);
+  overflow-wrap: anywhere;
+}
+
+.sbdocs-content :is(h2, h3):not(.sb-unstyled *, .docs-story *) {
+  font-size: var(--uix-text-heading);
+  font-weight: var(--uix-weight-display);
+  line-height: var(--uix-leading-display);
+}
+
+.sbdocs-content h2:not(.sb-unstyled *, .docs-story *) {
+  font-size: var(--uix-text-display);
+  margin-block-start: var(--uix-gap-2xl);
+}
+
+.sbdocs-content p:not(.sb-unstyled *, .docs-story *) {
+  font-family: var(--uix-font-body);
+  font-size: var(--uix-text-body);
+  line-height: var(--uix-leading-body);
+  color: var(--uix-text-primary);
+}
+
+.labs-intro {
+  border-radius: var(--uix-radius-container);
+  overflow: clip;
+  margin-block-end: var(--uix-gap-lg);
+}
+.labs-intro .uix-site-band {
+  --uix-page-gutter: var(--mn-card-inset);
+}
+.labs-masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--uix-gap-xl);
+  padding-block: var(--uix-gap-lg);
+}
+.labs-masthead h1 {
+  font-family: var(--uix-font-display);
+  font-size: var(--mn-display);
+  font-weight: var(--mn-display-weight);
+  line-height: var(--mn-display-leading);
+  letter-spacing: var(--mn-display-tracking);
+  color: var(--uix-text-on-masthead);
+  margin: 0;
+}
+.labs-masthead p {
+  margin: 0 0 var(--uix-gap-xs);
+  color: var(--uix-accent-on-dark);
+  font-size: var(--uix-text-ui);
+  font-weight: var(--uix-weight-ui);
+}
+
+.labs-links {
+  display: grid;
+  margin-block-end: var(--mn-intro-space);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  column-gap: var(--uix-gap-xl);
+}
+.labs-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--uix-gap-sm);
+  padding-block: var(--uix-gap-md);
+  border-block-end: 1px solid var(--uix-border-subtle);
+  color: var(--uix-accent);
+  font-weight: var(--uix-weight-ui);
+  text-decoration: none;
+}
+.labs-links a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.labs-links:dir(rtl) svg {
+  transform: scaleX(-1);
+}
+.labs-props > summary {
+  cursor: pointer;
+  padding-block: var(--uix-gap-md);
+  font-weight: var(--uix-weight-ui);
+  border-block: 1px solid var(--uix-border-subtle);
+}
+
+@media (width < 32rem) {
+  .labs-masthead > [aria-hidden] {
+    display: none;
+  }
+}
+
+/* Reserve space only for the open popup so the following example stays visible. */
+.labs-calendar-example:has(.uix-datepicker-calendar[data-open]) {
+  padding-block-end: calc(8 * var(--uix-control-sm) + var(--uix-gap-2xl));
+}
+
+/* Wrap long token names in prose without changing the controls being demonstrated. */
+.sbdocs-content
+  :is(td, th, td code, th code):not(
+    .sb-unstyled *,
+    .docs-story *,
+    .docblock-argstable *
+  ) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.sbdocs-content :where(div):has(> pre.prismjs) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.labs-tokens {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+
+.labs-tokens [role="status"]:not(:empty) {
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--uix-bg-subtle);
+  color: var(--uix-text-primary);
+  padding: var(--uix-gap-sm);
+  z-index: 1;
+}
+
+.labs-token {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) 4rem minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--uix-gap-md);
+  padding-block: var(--uix-gap-md);
+  border-block-end: 1px solid var(--uix-border-subtle);
+}
+
+.labs-token button {
+  min-block-size: 2rem;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.labs-token code {
+  white-space: normal;
+}
+
+@container (width < 36rem) {
+  .labs-token {
+    grid-template-columns: minmax(0, 1fr) 4rem;
+  }
+
+  .labs-token > :nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width < 36rem) {
+  .sbdocs.sbdocs-wrapper {
+    padding: var(--uix-gap-xl) var(--uix-gap-md);
+  }
+
+  .sbdocs-preview .docs-story {
+    padding: var(--uix-gap-md);
+  }
+
+  .labs-props {
+    overflow-x: auto;
+  }
+}
+
+/* Storybook offsets heading links 36px into the margin. Keep them within
+   the heading when the document has a smaller gutter. */
+@media (width < 36rem) {
+  .sbdocs-content
+    :is(h1, h2, h3, h4)
+    > .sb-unstyled:has(> span > a[href^="#"]) {
+    padding-inline-end: 36px;
+  }
+
+  .sbdocs-content
+    :is(h1, h2, h3, h4)
+    > .sb-unstyled
+    > span:has(> a[href^="#"]) {
+    inset-inline: auto;
+    inline-size: 36px;
+    inset-inline-end: 0;
+  }
+}
+.labs-usage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--uix-gap-xl);
+  margin-block: var(--uix-gap-xl);
+  padding: var(--uix-gap-lg);
+  background: var(--uix-bg-subtle);
+  border-radius: var(--uix-radius-container);
+}
+.labs-usage > div {
+  min-width: 0;
+}
+.labs-usage > div > strong {
+  font-family: var(--uix-font-ui);
+  color: var(--uix-text-primary);
+}
+.labs-usage > div > p {
+  margin: var(--uix-gap-xs) 0 0;
+}
+/* Inline calendars need to escape the preview's scrolling viewport. */
+.sbdocs-preview:has(.uix-datepicker-calendar[data-open]),
+.sbdocs-preview .docs-story:has(.uix-datepicker-calendar[data-open]) {
+  overflow: visible;
+}
+.sbdocs-preview .docs-story:has(.uix-datepicker-calendar[data-open]) {
+  z-index: 5;
+}
+.labs-coaching-name,
+.labs-modern-name,
+:is([data-brand="coaching"], [data-brand="modern"]) .labs-consulting-name {
+  display: none;
+}
+[data-brand="modern"] .labs-modern-name,
+[data-brand="coaching"] .labs-coaching-name {
+  display: inline;
+}
+
+/* Keep long examples inside Storybook's keyboard-focusable scroll region. */
+.sbdocs-content
+  :is(.sbdocs-preview, .labs-sections)
+  [tabindex="0"]:has(> div > pre.prismjs) {
+  max-block-size: min(60vh, 36rem);
+  overflow: auto;
+}
+.sbdocs-content
+  :is(.sbdocs-preview, .labs-sections)
+  [tabindex="0"]:has(> div > pre.prismjs)
+  > div {
+  overflow: visible;
+}
+.labs-sections {
+  margin-block: var(--uix-gap-xl);
+  color: var(--uix-text-primary);
+  font-family: var(--uix-font-ui);
+}
+
+@media (max-width: 44rem) {
+  .sbdocs-content :is(.sbdocs-preview, .labs-sections) pre.prismjs,
+  .sbdocs-content :is(.sbdocs-preview, .labs-sections) pre.prismjs code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

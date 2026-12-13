@@ -3,7 +3,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ProgressBar } from "./ProgressBar";
 
 const meta = {
-  title: "Components/ProgressBar",
+  id: "components-progressbar",
+  title: "Components/Feedback/ProgressBar",
   component: ProgressBar,
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof ProgressBar>;
@@ -77,7 +78,7 @@ export const Indeterminate: Story = {
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "1rem" }}>
+    <div style={{ display: "grid", gap: "var(--uix-gap-lg)" }}>
       <ProgressBar label="Empty" value={0} />
       <ProgressBar label="Part way" value={64} />
       <ProgressBar label="Complete" value={100} />

@@ -5,8 +5,10 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { SegmentedControl } from "./SegmentedControl";
 
 const meta = {
-  title: "Components/SegmentedControl",
+  id: "components-segmentedcontrol",
+  title: "Components/Forms/SegmentedControl",
   component: SegmentedControl,
+  subcomponents: { Option: SegmentedControl.Option },
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof SegmentedControl>;
 
@@ -15,16 +17,13 @@ export default meta;
 function ViewSwitcherDemo() {
   const [view, setView] = useState("list");
   return (
-    <SegmentedControl
-      label="View"
-      value={view}
-      onValueChange={setView}
-      options={[
-        { value: "list", label: "List" },
-        { value: "board", label: "Board" },
-        { value: "timeline", label: "Timeline" },
-      ]}
-    />
+    <SegmentedControl label="View" value={view} onValueChange={setView}>
+      <SegmentedControl.Option value="list">List</SegmentedControl.Option>
+      <SegmentedControl.Option value="board">Board</SegmentedControl.Option>
+      <SegmentedControl.Option value="timeline">
+        Timeline
+      </SegmentedControl.Option>
+    </SegmentedControl>
   );
 }
 
@@ -41,7 +40,13 @@ export const ViewSwitcher: StoryObj = {
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false, modes: { ...RTL } } },
   render: () => (
-    <div style={{ display: "grid", gap: "1.2rem", justifyItems: "start" }}>
+    <div
+      style={{
+        display: "grid",
+        gap: "var(--uix-gap-xl)",
+        justifyItems: "start",
+      }}
+    >
       <ViewSwitcherDemo />
       <SegmentedControl
         label="With an unavailable option"
@@ -96,6 +101,13 @@ export const KeyboardReachable: StoryObj = {
     // group, not radios: the group is a toolbar of toggles.
     const target = canvas.getAllByRole("button")[0]!;
     await expect(target).toHaveFocus();
+    await userEvent.tab();
+    await userEvent.keyboard(" ");
+    await expect(canvas.getByRole("button", { name: "Board" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(target).toHaveAttribute("aria-pressed", "false");
   },
 };
 

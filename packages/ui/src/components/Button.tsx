@@ -55,18 +55,12 @@ export type ButtonProps = ButtonOwnProps &
 /**
  * **Use it for** anything that performs an action. **Reach for something else when** the control navigates: pass `renderAs={<a href="…" />}` so it stays a link.
  *
- * The one button of the design system.
+ * Use one solid action per task. Choose an outline for alternatives.
+ * Place icons in `leading` or `trailing` and keep the label visible.
  *
- * API: three coherent axes — `variant`, `tone`, `size` — every
- * combination themed by component tokens, plus `leading`/`trailing`
- * slots, a `loading` state that keeps the label readable, and `renderAs`
- * for the cases that are not a `<button>`.
- *
- * Accessibility: a native `<button>` by default; the focus ring is
- * `focus-visible` only. `loading` sets `aria-busy` and `aria-disabled`
- * rather than the native `disabled`, because a disabled button leaves
- * the tab order — a user tabbing a form would lose their place the
- * moment a button started loading.
+ * Accessibility: During `loading`, activation is blocked and focus stays on the button.
+ * Screen readers receive `aria-busy` and `aria-disabled`. Use `disabled`
+ * to remove an unavailable action from the tab order.
  *
  * ### Theming
  *
@@ -80,8 +74,8 @@ export type ButtonProps = ButtonOwnProps &
  * | `--uix-button-accent-fg` | `var(--uix-text-on-accent)` | Solid button label, accent tone |
  * | `--uix-button-ghost-fg` | `var(--uix-text-primary)` | Ghost button label |
  * | `--uix-button-ghost-hover-bg` | `var(--uix-bg-subtle)` | Ghost button hover surface |
- * | `--uix-button-neutral-bg` | `var(--uix-surface-inverse)` | Solid button background, neutral tone |
- * | `--uix-button-neutral-fg` | `var(--uix-text-on-inverse)` | Solid button label, neutral tone |
+ * | `--uix-button-neutral-bg` | `var(--uix-bg-tint)` | Solid button background, neutral tone |
+ * | `--uix-button-neutral-fg` | `var(--uix-text-primary)` | Solid button label, neutral tone |
  * | `--uix-button-outline-bg` | `var(--uix-bg-surface)` | Outline button background |
  * | `--uix-button-outline-border` | `var(--uix-border-subtle)` | Outline button border, rest |
  * | `--uix-button-outline-border-strong` | `var(--uix-border-strong)` | Button outline border strong |
@@ -103,6 +97,10 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const busy = loading && !disabled;
+  function blockActivation(event: MouseEvent<HTMLElement>) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
 
   const content = (
     <>
@@ -129,7 +127,7 @@ export function Button({
     "data-tone": tone,
     "data-size": size,
     "aria-busy": loading || undefined,
-    "aria-disabled": busy || undefined,
+    "aria-disabled": busy || (renderAs && disabled) || undefined,
   } as const;
 
   if (renderAs) {
@@ -143,11 +141,17 @@ export function Button({
         ...rest,
         ...presentation,
         className,
-        onClick: busy
-          ? (event: MouseEvent<HTMLElement>) => event.preventDefault()
-          : onClick,
+        onClick,
       },
       content,
+      // A supplied link may have its own click handler. Block activation after merging.
+      loading || disabled
+        ? {
+            ...presentation,
+            onClick: blockActivation,
+            onAuxClick: blockActivation,
+          }
+        : undefined,
     );
     if (element) return element;
   }
@@ -158,11 +162,7 @@ export function Button({
       className={cx("uix-button", className)}
       {...presentation}
       disabled={disabled}
-      onClick={
-        busy
-          ? (event: MouseEvent<HTMLButtonElement>) => event.preventDefault()
-          : onClick
-      }
+      onClick={busy ? blockActivation : onClick}
       {...rest}
     >
       {content}

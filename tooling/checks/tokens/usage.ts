@@ -283,6 +283,12 @@ if (mode === "baseline") {
  */
 const INTENTIONALLY_UNREFERENCED: Record<string, string> = {
   "--uix-duration-base": "middle step of the motion scale",
+  "--uix-font-serif": "editorial typeface in the public typography scale",
+  "--uix-font-weight-regular": "regular weight of the public typography scale",
+  "--uix-line-height-loose": "reading option in the public typography scale",
+  "--uix-tracking-none": "neutral tracking for custom brand headings",
+  "--uix-teal-400": "public dark-surface swatch retained for existing themes",
+  "--uix-teal-600": "public light-surface swatch retained for existing themes",
   "--uix-z-popover": "layer between dropdown and modal, reserved",
 };
 

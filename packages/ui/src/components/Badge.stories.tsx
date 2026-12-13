@@ -5,7 +5,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Badge } from "./Badge";
 
 const meta = {
-  title: "Components/Badge",
+  id: "components-badge",
+  title: "Components/Data display/Badge",
   component: Badge,
   tags: ["autodocs", "stable"],
   argTypes: grouped("tone", "children"),
@@ -98,7 +99,7 @@ export const Matrix: StoryObj = {
       style={{
         display: "flex",
         flexWrap: "wrap",
-        gap: "0.6rem",
+        gap: "var(--uix-gap-sm)",
         alignItems: "center",
       }}
     >

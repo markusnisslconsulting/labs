@@ -14,7 +14,9 @@ const meta = {
 } satisfies Meta<typeof MainPage>;
 export default meta;
 export const English: StoryObj = {
-  parameters: { chromatic: { disableSnapshot: false, modes: { ...NARROW } } },
+  parameters: {
+    chromatic: { disableSnapshot: false, modes: { ...NARROW } },
+  },
   render: () => <MainPage lang="en" />,
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("main")).toBeVisible();
@@ -24,6 +26,8 @@ export const English: StoryObj = {
   },
 };
 export const German: StoryObj = {
-  parameters: { chromatic: { disableSnapshot: true } },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
   render: () => <MainPage lang="de" />,
 };

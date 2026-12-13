@@ -8,7 +8,8 @@ import { Section } from "./Section";
 import { Stack } from "./Stack";
 
 const meta = {
-  title: "Components/AppShell",
+  id: "components-appshell",
+  title: "Components/Layout/AppShell",
   component: AppShell,
   tags: ["autodocs", "stable"],
   parameters: {
@@ -23,7 +24,11 @@ type Story = StoryObj<typeof meta>;
 const NAV = (
   <Stack
     gap="xs"
-    renderAs={<ul style={{ listStyle: "none", margin: 0, padding: "1rem" }} />}
+    renderAs={
+      <ul
+        style={{ listStyle: "none", margin: 0, padding: "var(--uix-gap-lg)" }}
+      />
+    }
   >
     <li>Suppliers</li>
     <li>Contracts</li>

@@ -29,10 +29,11 @@ Three tiers separate raw values, product intent and component overrides:
   `--uix-accent`, `--uix-status-*`, `--uix-density`. **This is the
   layer a product overrides** — dark mode and the density switch are
   both just semantic remaps (`data-theme="dark"`,
-  `data-density="compact"`), and a second brand is one more override
-  block. The consulting palette is the default,
-  and `data-brand="coaching"` remaps colour, shape, type, elevation
-  and density from one file.
+  `data-density="compact"`), and each brand has its own override block. The consulting palette is the default,
+  and importing `@labs/ui/styles/brands/coaching.css` enables the
+  `data-brand="coaching"` scope. It remaps colour, shape, type, elevation
+  and density from one file. Import `@labs/ui/styles/brands/modern.css`
+  for the independent `data-brand="modern"` scope.
 - **Component** — per-part bindings: `--uix-button-accent-bg`,
   `--uix-chip-active-bg`, `--uix-panel-radius`. What a product themes
   on one component without touching any other.

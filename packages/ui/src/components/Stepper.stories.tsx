@@ -5,8 +5,10 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Stepper, type StepperStep } from "./Stepper";
 
 const meta = {
-  title: "Components/Stepper",
+  id: "components-stepper",
+  title: "Components/Navigation/Stepper",
   component: Stepper,
+  subcomponents: { Step: Stepper.Step },
   tags: ["autodocs", "beta"],
   parameters: { layout: "padded" },
 } satisfies Meta<typeof Stepper>;
@@ -36,8 +38,15 @@ const STEPS: StepperStep[] = [
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "2rem" }}>
-      <Stepper label="Onboarding" current={0} steps={STEPS} />
+    <div style={{ display: "grid", gap: "var(--uix-gap-2xl)" }}>
+      <Stepper label="Onboarding" current={0}>
+        <Stepper.Step id="account">Account</Stepper.Step>
+        <Stepper.Step id="company" hint="VAT number and address">
+          Company
+        </Stepper.Step>
+        <Stepper.Step id="suppliers">Suppliers</Stepper.Step>
+        <Stepper.Step id="review">Review</Stepper.Step>
+      </Stepper>
       <Stepper label="Onboarding, midway" current={2} steps={STEPS} />
       <Stepper label="Onboarding, finished" current={4} steps={STEPS} />
       <Stepper
@@ -120,12 +129,14 @@ export const OnlyFinishedStepsAreNavigable: Story = {
     const [current, setCurrent] = useState(2);
     return (
       <>
-        <Stepper
-          label="Onboarding"
-          current={current}
-          steps={STEPS}
-          onStepChange={(index) => setCurrent(index)}
-        />
+        <Stepper label="Onboarding" current={current} onStepChange={setCurrent}>
+          <Stepper.Step id="account">Account</Stepper.Step>
+          <Stepper.Step id="company" hint="VAT number and address">
+            Company
+          </Stepper.Step>
+          <Stepper.Step id="suppliers">Suppliers</Stepper.Step>
+          <Stepper.Step id="review">Review</Stepper.Step>
+        </Stepper>
         <p data-testid="at">{current}</p>
       </>
     );

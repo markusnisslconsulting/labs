@@ -36,6 +36,19 @@
     font-weight: var(--uix-weight-ui);
   }
 
+  .uix-card-header[data-actions] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--uix-gap-md);
+  }
+
+  .uix-card-header :where(h2, h3) {
+    margin: 0;
+    font-size: var(--uix-font-size-400);
+  }
+
   .uix-card-body {
     padding: var(--uix-gap-xl);
   }

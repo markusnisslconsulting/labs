@@ -176,11 +176,7 @@ test("a brand's typography reaches prose and leaves the controls alone", async (
     return result;
   });
 
-  expect(
-    measured.coaching.proseFace,
-    "the coaching brand's prose renders in the consulting typeface",
-  ).not.toBe(measured.base.proseFace);
-  expect(measured.coaching.proseFace).toMatch(/Charter|Iowan|Hoefler|Georgia/);
+  expect(measured.coaching.proseFace).toContain("Atkinson Hyperlegible");
   expect(
     measured.coaching.proseLeading,
     "the brand's looser leading did not apply",

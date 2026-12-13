@@ -7,7 +7,8 @@ import { Combobox, type ComboboxOption } from "./Combobox";
 import { Form } from "./Form";
 
 const meta = {
-  title: "Components/Combobox",
+  id: "components-combobox",
+  title: "Components/Forms/Combobox",
   component: Combobox,
   tags: ["autodocs", "beta"],
   parameters: { layout: "padded" },
@@ -27,15 +28,15 @@ const SUPPLIERS: ComboboxOption[] = [
 /**
  * Every state, in one frame.
  *
- * Closed, open with sections, multiple with two values held, disabled, and
- * holding a field error. The open one is the frame to read: the highlight is
- * a background rather than a focus ring, because nothing in the list is
- * focused — focus is in the text field the whole time.
+ * Search for a supplier, then compare single and multiple selection,
+ * disabled, loading and validation states.
  */
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "8rem", maxWidth: "24rem" }}>
+    <div
+      style={{ display: "grid", gap: "var(--uix-gap-xl)", maxWidth: "24rem" }}
+    >
       <Combobox
         label="Supplier"
         options={SUPPLIERS}
@@ -261,8 +262,8 @@ export const RowsRenderedByTheCaller: Story = {
       options={SUPPLIERS.slice(0, 3)}
       defaultValue="Adria Components"
       item={(entry, { selected }) => (
-        <span style={{ display: "flex", gap: "0.5rem", flex: 1 }}>
-          <span style={{ color: "var(--uix-text-caption)" }}>
+        <span style={{ display: "flex", gap: "var(--uix-gap-sm)", flex: 1 }}>
+          <span style={{ color: "var(--uix-text-secondary)" }}>
             {entry.section}
           </span>
           <span>{entry.value}</span>

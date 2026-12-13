@@ -3,12 +3,13 @@ import type { ReactNode, ComponentPropsWithRef } from "react";
 import { cx } from "../cx";
 import { renderAsElement, type Renderable } from "../renderAs";
 import "./Panel.css";
-export interface PanelHeaderProps {
-  /** Typically a title plus optional actions. */
+export interface PanelHeaderProps extends ComponentPropsWithRef<"div"> {
+  /** Trailing controls wrap below the heading on narrow screens. */
+  actions?: ReactNode;
   children: ReactNode;
 }
 
-export interface PanelBodyProps {
+export interface PanelBodyProps extends ComponentPropsWithRef<"div"> {
   children: ReactNode;
 }
 
@@ -22,7 +23,7 @@ interface PanelOwnProps {
 
   /** Uppercase kicker; also the section's accessible name. */
   label?: string;
-  /** Compose richer headers with <PanelHeader>/<PanelBody>. */
+  /** Compose richer headers with Panel.Header and Panel.Body. */
   children: ReactNode;
 }
 
@@ -34,31 +35,39 @@ interface PanelOwnProps {
 export type PanelProps = PanelOwnProps &
   Omit<ComponentPropsWithRef<"section">, keyof PanelOwnProps>;
 
-function PanelHeaderBase({ children }: PanelHeaderProps) {
-  return <div className="uix-panel-header">{children}</div>;
+function PanelHeaderBase({
+  children,
+  actions,
+  className,
+  ...rest
+}: PanelHeaderProps) {
+  return (
+    <div className={cx("uix-panel-header", className)} {...rest}>
+      {children}
+      {actions}
+    </div>
+  );
 }
 
-function PanelBodyBase({ children }: PanelBodyProps) {
-  return <div className="uix-panel-body">{children}</div>;
+function PanelBodyBase({ children, className, ...rest }: PanelBodyProps) {
+  return (
+    <div className={cx("uix-panel-body", className)} {...rest}>
+      {children}
+    </div>
+  );
 }
 
 /**
  * **Use it for** a titled region of this page. **Reach for something else when** the surface summarises something that lives elsewhere (Card).
  *
- * The bordered demo surface.
+ * For a short label, pass `label`. For a heading and controls, compose
+ * `Panel.Header` and `Panel.Body`. Both slots forward native attributes and refs.
  *
  * Accessibility: `label` names the section (aria-label). For richer
- * content, compose PanelHeader/PanelBody and label the header
- * heading instead — pass `labelledBy` then.
- *
- * Slots: `Panel.Header` and `Panel.Body` map to styled subcomponents,
- * the way enterprise systems expose anatomy without extra props.
+ * content, give the heading in `Panel.Header` an id and pass it to
+ * `aria-labelledby` on Panel. Place controls in `actions` outside the heading.
  *
  * ### Theming
- *
- * Override slots for this component. None is declared: each is
- * referenced with its semantic default inline, so a slot costs
- * nothing until something fills it. Set one on any ancestor.
  *
  * | Token | Default | Meaning |
  * | --- | --- | --- |
@@ -82,7 +91,7 @@ export function Panel({
       {children}
     </>
   );
-  const props = { ...rest, className, "aria-label": label };
+  const props = { "aria-label": label, ...rest, className };
 
   return (
     renderAsElement(renderAs, "uix-panel", props, content) ?? (

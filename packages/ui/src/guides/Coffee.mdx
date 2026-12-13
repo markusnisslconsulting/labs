@@ -1,0 +1,51 @@
+import { Meta, Story, Source, AnchorMdx } from "@storybook/addon-docs/blocks";
+import * as Examples from "./Examples.stories";
+import recipe from "../../.storybook/examples/Coffee.tsx?raw";
+import art from "../../.storybook/examples/CoffeeArt.tsx?raw";
+import css from "../../.storybook/examples/Coffee.css?raw";
+
+<Meta title="Guides/Coffee studio" />
+
+# Coffee studio
+
+Try a cortado, then add a shot. The illustration and recipe read from the same
+state. **Surprise me** always picks a different drink.
+
+<div className="sb-unstyled">
+  <Story of={Examples.CoffeeStudio} />
+</div>
+
+## Assemble the controls
+
+- [SegmentedControl](?path=/docs/components-segmentedcontrol--docs) keeps the three drinks visible. Each Option supplies its own value. Tab
+  between them and press Space to choose one.
+- [Select](?path=/docs/components-select--docs) holds the milk choices. The native picker handles keyboard and touch input.
+- [Checkbox](?path=/docs/components-checkbox--docs) adds 30 ml. The recipe is a single live status so the new total and
+  ingredients are announced together.
+- [Button](?path=/docs/components-button--docs) gives Surprise me the strongest emphasis. Reset stays visible as an outline.
+
+## Resize the counter
+
+Narrow the window. The illustration stacks above the form.
+Inside the form, <AnchorMdx target="_self" href="?path=/docs/components-stack--docs">Stack</AnchorMdx> keeps inputs in reading order and <AnchorMdx target="_self" href="?path=/docs/components-cluster--docs">Cluster</AnchorMdx> lets the actions wrap.
+For a different composition, [switch between Panel and Card](?path=/docs/guides-composition--docs) in the workshop example.
+
+## Build the example
+
+Save these three files together with the shared UI and brand styles loaded.
+Switch brands in the toolbar to see the artwork pick up the masthead and accent colours.
+
+<Source
+  code={recipe.replaceAll("../../src/components/", "@labs/ui/components/")}
+  language="tsx"
+/>
+
+<details>
+  <summary>CoffeeArt.tsx</summary>
+  <Source code={art} language="tsx" />
+</details>
+
+<details>
+  <summary>Coffee.css</summary>
+  <Source code={css} language="css" />
+</details>

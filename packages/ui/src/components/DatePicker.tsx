@@ -485,7 +485,7 @@ export function DatePicker({
   /* Keep the keyboard on the cursor as it moves, including across a month
      boundary where the cell is a different element. */
   useEffect(() => {
-    if (!open) return;
+    if (!open || calendar.current?.querySelector("select:focus")) return;
     grid.current
       ?.querySelector<HTMLElement>(`[data-date="${cursor}"]`)
       ?.focus();
@@ -593,10 +593,36 @@ export function DatePicker({
               >
                 <ChevronLeft size={16} aria-hidden />
               </button>
-              {/* aria-hidden: the same words are the grid's accessible name,
-                  and announcing them twice is what makes a calendar verbose. */}
-              <div className="uix-datepicker-month" aria-hidden>
-                {monthName}
+              <div className="uix-datepicker-month">
+                <span aria-hidden>
+                  {new Intl.DateTimeFormat(resolvedLocale, {
+                    month: "short",
+                    timeZone: "UTC",
+                  }).format(monthStart)}
+                </span>
+                <select
+                  aria-label={strings.year}
+                  value={cursorParts.y}
+                  onChange={(event) =>
+                    setCursor(
+                      shiftMonth(
+                        cursor,
+                        (Number(event.target.value) - cursorParts.y) * 12,
+                      ),
+                    )
+                  }
+                >
+                  {Array.from(
+                    { length: 201 },
+                    (_, i) => cursorParts.y - 100 + i,
+                  )
+                    .filter((year) => year >= 1000 && year <= 9999)
+                    .map((year) => (
+                      <option key={year} value={year}>
+                        {year}
+                      </option>
+                    ))}
+                </select>
               </div>
               <button
                 type="button"

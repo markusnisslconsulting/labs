@@ -8,7 +8,7 @@
     display: inline-block;
     border-radius: var(--uix-radius-pill);
     padding: calc(var(--uix-gap-xs) / 2) var(--uix-gap-sm);
-    font-size: 0.8rem;
+    font-size: var(--uix-text-ui);
     font-weight: var(--uix-weight-ui);
     background: var(--uix-chip-bg, var(--uix-bg-subtle));
     color: var(--uix-chip-fg, var(--uix-text-secondary));

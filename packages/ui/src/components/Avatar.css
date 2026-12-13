@@ -18,18 +18,18 @@
   .uix-avatar[data-size="sm"] {
     width: 1.6rem;
     height: 1.6rem;
-    font-size: 0.72rem;
+    font-size: var(--uix-text-caption);
   }
 
   .uix-avatar[data-size="md"] {
     width: 2.5rem;
     height: 2.5rem;
-    font-size: 0.95rem;
+    font-size: var(--uix-text-body);
   }
 
   .uix-avatar[data-size="lg"] {
     width: 3.5rem;
     height: 3.5rem;
-    font-size: 1.3rem;
+    font-size: var(--uix-text-heading);
   }
 }

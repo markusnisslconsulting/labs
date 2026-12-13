@@ -6,7 +6,8 @@ import { Form } from "./Form";
 import { TagInput } from "./TagInput";
 
 const meta = {
-  title: "Components/TagInput",
+  id: "components-taginput",
+  title: "Components/Forms/TagInput",
   component: TagInput,
   tags: ["autodocs", "beta"],
   parameters: { layout: "padded" },
@@ -28,7 +29,9 @@ const RECIPIENTS = ["ada@example.com", "grace@example.com"];
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "1.5rem", maxWidth: "28rem" }}>
+    <div
+      style={{ display: "grid", gap: "var(--uix-gap-xl)", maxWidth: "28rem" }}
+    >
       <TagInput label="Recipients" placeholder="name@example.com" />
       <TagInput label="Recipients" defaultValue={RECIPIENTS} />
       <TagInput
@@ -258,7 +261,11 @@ export const TagsRenderedByTheCaller: Story = {
       defaultValue={["urgent", "eu-only", "needs-review"]}
       item={(value) => (
         <span
-          style={{ display: "inline-flex", alignItems: "center", gap: "0.3em" }}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "var(--uix-gap-xs)",
+          }}
         >
           <span
             aria-hidden

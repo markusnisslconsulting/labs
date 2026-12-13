@@ -12,7 +12,7 @@ for (const theme of ["light", "dark"]) {
       fonts: true,
     });
     const panels = page.locator(".brand-example");
-    await expect(panels).toHaveCount(2);
+    await expect(panels).toHaveCount(3);
     for (const panel of await panels.all()) {
       const input = panel.getByRole("textbox", {
         name: "Workshop name",

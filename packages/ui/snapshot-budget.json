@@ -1,4 +1,4 @@
 {
   "note": "Projected captures per build from explicitly snapshotted stories and their modes. This ceiling is a regression guard; actual hosted snapshot counts may differ. Update deliberately when adding or removing reference stories.",
-  "ceiling": 170
+  "ceiling": 172
 }

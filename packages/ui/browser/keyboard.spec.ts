@@ -770,7 +770,7 @@ const EDIT_ESCAPE = row("InlineEdit", "Escape");
 test(`InlineEdit: Enter ${EDIT_ENTER.expectation}`, async ({ page }) => {
   await openStory(page, EDIT_ENTER.story);
   const trigger = page.getByRole("button", {
-    name: "Edit Supplier name",
+    name: "Northwind Textiles Edit Supplier name",
     exact: true,
   });
   await trigger.click();
@@ -784,7 +784,10 @@ test(`InlineEdit: Enter ${EDIT_ENTER.expectation}`, async ({ page }) => {
 
   await expect(field, "Enter left the editor open").toHaveCount(0);
   await expect(
-    page.getByRole("button", { name: "Edit Supplier name", exact: true }),
+    page.getByRole("button", {
+      name: "Adria Components Edit Supplier name",
+      exact: true,
+    }),
     "committing left the keyboard nowhere",
   ).toBeFocused();
 });
@@ -792,7 +795,7 @@ test(`InlineEdit: Enter ${EDIT_ENTER.expectation}`, async ({ page }) => {
 test(`InlineEdit: Escape ${EDIT_ESCAPE.expectation}`, async ({ page }) => {
   await openStory(page, EDIT_ESCAPE.story);
   const trigger = page.getByRole("button", {
-    name: "Edit Supplier name",
+    name: "Northwind Textiles Edit Supplier name",
     exact: true,
   });
   const original = ((await trigger.textContent()) ?? "").trim();
@@ -807,7 +810,10 @@ test(`InlineEdit: Escape ${EDIT_ESCAPE.expectation}`, async ({ page }) => {
 
   await expect(field).toHaveCount(0);
   await expect(
-    page.getByRole("button", { name: "Edit Supplier name", exact: true }),
+    page.getByRole("button", {
+      name: "Northwind Textiles Edit Supplier name",
+      exact: true,
+    }),
     "Escape committed, so an abandoned edit is permanent",
   ).toHaveText(original);
 });

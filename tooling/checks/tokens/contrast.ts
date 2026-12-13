@@ -147,7 +147,10 @@ function collect(
         conditions.every((want) =>
           conditional.some((rule) => rule.includes(want)),
         );
-      if (matches && accept(head)) {
+      if (
+        matches &&
+        head.split(",").some((selector) => accept(selector.trim()))
+      ) {
         for (const decl of body.matchAll(/(--uix-[\w-]+)\s*:\s*([^;]+);/g)) {
           out.set(decl[1]!, decl[2]!.replace(/\s+/g, " ").trim());
         }

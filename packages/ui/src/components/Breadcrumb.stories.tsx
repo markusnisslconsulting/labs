@@ -6,8 +6,10 @@ import { Breadcrumb } from "./Breadcrumb";
 import { StatusPill } from "./StatusPill";
 
 const meta = {
-  title: "Components/Breadcrumb",
+  id: "components-breadcrumb",
+  title: "Components/Navigation/Breadcrumb",
   component: Breadcrumb,
+  subcomponents: { Crumb: Breadcrumb.Crumb },
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof Breadcrumb>;
 
@@ -18,19 +20,21 @@ export const Trail: Story = {
   parameters: {
     chromatic: { disableSnapshot: false, modes: { ...NARROW_AND_RTL } },
   },
-  args: {
-    items: [
-      {
-        label: "Labs",
-        href: exampleHref("labs", "components-breadcrumb--trail"),
-      },
-      {
-        label: "Chat box",
-        href: exampleHref("chat", "components-breadcrumb--trail"),
-      },
-      { label: "Undo machine" },
-    ],
-  },
+  render: () => (
+    <Breadcrumb>
+      <Breadcrumb.Crumb
+        href={exampleHref("labs", "components-breadcrumb--trail")}
+      >
+        Labs
+      </Breadcrumb.Crumb>
+      <Breadcrumb.Crumb
+        href={exampleHref("chat", "components-breadcrumb--trail")}
+      >
+        Chat box
+      </Breadcrumb.Crumb>
+      <Breadcrumb.Crumb current>Undo machine</Breadcrumb.Crumb>
+    </Breadcrumb>
+  ),
 };
 
 /**
@@ -43,7 +47,7 @@ export const KeyboardReachable: Story = {
      `!dev` so the catalogue lists states a reader can look at, and
      kept in the test run by the default `test` tag. */
   tags: ["!dev"],
-  args: Trail.args,
+  render: Trail.render,
   parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvas }) => {
     await userEvent.tab();
@@ -55,7 +59,7 @@ export const KeyboardReachable: Story = {
 /** TrailBehaviour, asserted. Hidden: it renders the example above again. */
 export const TrailBehaviour: Story = {
   tags: ["!dev"],
-  args: Trail.args,
+  render: Trail.render,
   parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvas }) => {
     // The current page is text, never a link to itself.

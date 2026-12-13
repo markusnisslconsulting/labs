@@ -5,7 +5,8 @@ import { NumberField } from "./NumberField";
 const meta = {
   args: { required: false, hideLabel: false, disabled: false },
 
-  title: "Components/NumberField",
+  id: "components-numberfield",
+  title: "Components/Forms/NumberField",
   component: NumberField,
   tags: ["autodocs", "beta"],
 } satisfies Meta<typeof NumberField>;
@@ -17,6 +18,7 @@ export const ReorderPoint: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
   args: {
     label: "Reorder point",
+    hint: "Bags of house blend left before restocking.",
     min: 0,
     max: 10_000,
     step: 10,
@@ -36,7 +38,9 @@ export const Stepping: Story = {
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "1.2rem", maxWidth: "22rem" }}>
+    <div
+      style={{ display: "grid", gap: "var(--uix-gap-xl)", maxWidth: "22rem" }}
+    >
       <NumberField label="Rest" defaultValue={800} step={10} />
       <NumberField label="At the minimum" min={0} defaultValue={0} />
       <NumberField label="Required" required defaultValue={800} />
@@ -101,9 +105,9 @@ export const RequiredWithError: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
   args: {
     label: "Reorder point",
+    hint: "Bags of house blend left before restocking.",
     defaultValue: 800,
     required: true,
-    hint: "Units, not cases.",
     error: "Below the minimum order quantity for this supplier.",
   },
 };

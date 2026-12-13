@@ -1,12 +1,14 @@
+import { booleanState } from "../../.storybook/booleanState";
 import { useState } from "react";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Button } from "./Button";
 import { CommandPalette, type Command } from "./CommandPalette";
 
 const meta = {
-  title: "Components/CommandPalette",
+  id: "components-commandpalette",
+  title: "Components/Overlays/CommandPalette",
   component: CommandPalette,
   tags: ["autodocs", "beta"],
   parameters: { layout: "padded" },
@@ -33,6 +35,38 @@ const COMMANDS: Command[] = [
   },
 ];
 
+export const Playground: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
+  decorators: [booleanState("open", "onOpenChange")],
+  argTypes: { open: { control: "boolean" }, defaultOpen: { control: false } },
+  args: {
+    open: false,
+    defaultOpen: false,
+    label: "Coffee commands",
+    placeholder: "Find a coffee action",
+    commands: [
+      { id: "flat", label: "Make a flat white" },
+      { id: "latte", label: "Make a latte" },
+      { id: "cortado", label: "Make a cortado" },
+    ],
+  },
+  render: function Render(args) {
+    const [action, setAction] = useState(
+      "Choose a drink with the arrow keys and press Enter.",
+    );
+    return (
+      <>
+        <Button onClick={() => args.onOpenChange?.(true)}>Open commands</Button>
+        <p role="status">{action}</p>
+        <CommandPalette
+          {...args}
+          onSelect={(command) => setAction(command.label)}
+        />
+      </>
+    );
+  },
+};
+
 /**
  * Open, with sections and a shortcut column.
  *
@@ -45,6 +79,7 @@ const COMMANDS: Command[] = [
  * exist.
  */
 export const Matrix: StoryObj = {
+  tags: ["standalone"],
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
     <div style={{ minBlockSize: "24rem" }}>
@@ -92,7 +127,7 @@ export const FocusStaysInTheField: Story = {
     const body = within(document.body);
     const field = body.getByRole("combobox", { name: "Commands" });
 
-    await expect(field).toHaveFocus();
+    await waitFor(() => expect(field).toHaveFocus());
     const first = field.getAttribute("aria-activedescendant");
     await expect(first).toBeTruthy();
     await expect(document.getElementById(first!)).toHaveTextContent(
@@ -222,6 +257,7 @@ export const EnterRunsAndDisabledRefuses: Story = {
  * highlighted match — all separate questions.
  */
 export const RowsRenderedByTheCaller: Story = {
+  tags: ["standalone"],
   parameters: { chromatic: { disableSnapshot: true } },
   args: { label: "", commands: [] },
   render: () => (
@@ -230,8 +266,8 @@ export const RowsRenderedByTheCaller: Story = {
       label="Commands"
       commands={COMMANDS.slice(0, 3)}
       item={(command) => (
-        <span style={{ display: "flex", gap: "0.5rem", flex: 1 }}>
-          <span style={{ color: "var(--uix-text-caption)" }}>
+        <span style={{ display: "flex", gap: "var(--uix-gap-sm)", flex: 1 }}>
+          <span style={{ color: "var(--uix-text-secondary)" }}>
             {command.section}
           </span>
           <span>{command.label}</span>
@@ -263,6 +299,7 @@ export const RowsRenderedByTheCaller: Story = {
  * item when we added one would rearrange somebody's footer.
  */
 export const HintsReplaced: Story = {
+  tags: ["standalone"],
   parameters: { chromatic: { disableSnapshot: true } },
   args: { label: "", commands: [] },
   render: () => (
@@ -272,7 +309,11 @@ export const HintsReplaced: Story = {
       commands={COMMANDS.slice(0, 3)}
       hints={
         <span
-          style={{ display: "flex", gap: "0.375rem", alignItems: "center" }}
+          style={{
+            display: "flex",
+            gap: "var(--uix-gap-xs)",
+            alignItems: "center",
+          }}
         >
           <kbd>⌘K</kbd>
           reopens this
@@ -322,6 +363,7 @@ export const HintsAreNotAnnounced: Story = {
 
 /** No legend at all. */
 export const HintsRemoved: Story = {
+  tags: ["standalone"],
   parameters: { chromatic: { disableSnapshot: true } },
   args: { label: "", commands: [] },
   render: () => (

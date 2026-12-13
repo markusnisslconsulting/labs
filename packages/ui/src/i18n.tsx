@@ -146,6 +146,7 @@ export interface Strings {
   /** The control that opens a date picker's calendar. */
   openCalendar: string;
   /** The month paging controls. */
+  year: string;
   previousMonth: string;
   nextMonth: string;
   /**
@@ -223,6 +224,7 @@ export const defaultStrings: Strings = {
   charactersLeft: (remaining) =>
     remaining === 1 ? "1 character left" : `${remaining} characters left`,
   openCalendar: "Open calendar",
+  year: "Year",
   previousMonth: "Previous month",
   nextMonth: "Next month",
   optionResults: (count) =>

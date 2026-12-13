@@ -16,15 +16,13 @@
  *   components  every component stylesheet
  *   overrides   reserved for the consuming product; always wins
  *
- * Adding a brand means adding a file under styles/brands/ and importing
- * it below. No other file changes.
+ * Import the chosen brand stylesheet separately in the consuming app.
  */
 @layer tokens, base, components, print, overrides;
 
 @import "./styles/tokens/typed.css";
 @import "./styles/tokens/primitive.css";
 @import "./styles/tokens/semantic.css";
-@import "./styles/brands/coaching.css";
 @import "./styles/reset.css";
 @import "./styles/base.css";
 @import "./styles/print.css";

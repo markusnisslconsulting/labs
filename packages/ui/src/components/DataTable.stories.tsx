@@ -5,7 +5,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { DataTable, type DataColumn } from "./DataTable";
 
 const meta = {
-  title: "Components/DataTable",
+  id: "components-datatable",
+  title: "Components/Data display/DataTable",
   component: DataTable,
   tags: ["autodocs", "beta"],
   parameters: { layout: "padded" },
@@ -68,7 +69,7 @@ const MANY: Supplier[] = Array.from({ length: 10_000 }, (_, index) => ({
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "2.5rem" }}>
+    <div style={{ display: "grid", gap: "var(--uix-gap-2xl)" }}>
       <DataTable
         caption="Suppliers"
         columns={COLUMNS}

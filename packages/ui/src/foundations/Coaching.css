@@ -1,0 +1,128 @@
+.coaching-stage {
+  --uix-coach-inset: clamp(1.15rem, 3.5cqi, 2.5rem);
+  --uix-coach-art-radius: 50%;
+  --uix-coach-rule: none;
+  --uix-coach-divider: none;
+  --uix-coach-section: clamp(1.5rem, 4cqi, 3rem);
+  --uix-coach-label-spacing: 0;
+  --uix-coach-question-bg: var(--uix-bg-subtle);
+  --uix-coach-question-gap: var(--uix-gap-sm);
+  --uix-coach-question-inset: var(--uix-gap-md);
+  --uix-coach-question-radius: var(--uix-radius-control);
+  --uix-panel-border: transparent;
+  --uix-button-outline-border: var(--uix-border-strong);
+  --uix-text-display: clamp(2rem, 4.8cqi, 3.35rem);
+  --uix-text-body: 1.125rem;
+  container-type: inline-size;
+}
+[data-brand="modern"] .coaching-stage {
+  --uix-coach-inset: clamp(1rem, 3cqi, 2.5rem);
+  --uix-coach-art-radius: var(--uix-radius-container);
+  --uix-coach-rule: 2px solid var(--uix-accent);
+  --uix-coach-divider: 1px dashed var(--uix-border-strong);
+  --uix-coach-section: clamp(1.25rem, 3cqi, 2rem);
+  --uix-coach-label-spacing: -0.015em;
+  --uix-coach-question-bg: transparent;
+  --uix-coach-question-gap: 0;
+  --uix-coach-question-inset: 0;
+  --uix-coach-question-radius: 0;
+  --uix-panel-border: var(--uix-border-strong);
+}
+.coaching-reflection,
+.coaching-palette {
+  color: var(--uix-text-primary);
+  background: var(--uix-bg-page);
+  padding: var(--uix-coach-inset);
+  border-radius: var(--uix-radius-container);
+  overflow-wrap: anywhere;
+  font-family: var(--uix-font-ui);
+}
+.coaching-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--uix-gap-md);
+  letter-spacing: var(--uix-coach-label-spacing);
+  color: var(--uix-accent);
+  padding-block-end: var(--uix-gap-lg);
+  margin-block-end: var(--uix-gap-xl);
+  border-block-end: var(--uix-coach-rule);
+}
+.coaching-brand svg {
+  flex: none;
+}
+.coaching-reflection :is(h2, h3, p) {
+  margin: 0;
+}
+.coaching-reflection h2,
+.coaching-note h3 {
+  font: var(--uix-weight-display)
+    var(--uix-text-display)/var(--uix-leading-display) var(--uix-font-display);
+  letter-spacing: var(--uix-tracking-display);
+  text-wrap: balance;
+}
+.coaching-reflection .coaching-note h3 {
+  font-size: var(--uix-font-size-600);
+}
+.coaching-reflection .uix-stack > p,
+.coaching-reflection .uix-accordion-item p {
+  font: var(--uix-text-body)/var(--uix-leading-body) var(--uix-font-body);
+}
+.coaching-reflection .uix-accordion-item {
+  border-block-end: var(--uix-coach-divider);
+  margin-block-end: var(--uix-coach-question-gap);
+  padding-inline: var(--uix-coach-question-inset);
+  border-radius: var(--uix-coach-question-radius);
+  background: var(--uix-coach-question-bg);
+}
+.coaching-reflection .uix-accordion-item p {
+  padding-block: var(--uix-gap-md) var(--uix-gap-lg);
+}
+.coaching-reflection > .uix-columns {
+  align-items: center;
+}
+.coaching-evening {
+  inline-size: 100%;
+  max-inline-size: 24rem;
+  place-self: center;
+  border-radius: var(--uix-coach-art-radius);
+}
+.coaching-reflection .coaching-note {
+  margin-block-start: var(--uix-coach-section);
+  box-shadow: var(--uix-elevation-raised);
+}
+.coaching-note .uix-field-row {
+  border-color: var(--uix-border-strong);
+}
+.coaching-note .uix-stack > p[role="status"],
+.coaching-reflection > p {
+  font: var(--uix-text-ui)/var(--uix-leading-body) var(--uix-font-ui);
+  color: var(--uix-text-secondary);
+}
+.coaching-reflection > p {
+  margin-block-start: var(--uix-gap-xl);
+}
+.coaching-palette .uix-stack > div {
+  height: var(--uix-control-lg);
+  border-radius: var(--uix-radius-control);
+  border: 1px solid var(--uix-border-subtle);
+}
+.coaching-inspect > summary,
+.coaching-palette summary {
+  padding-block: var(--uix-gap-lg);
+  cursor: pointer;
+  font-weight: var(--uix-weight-ui);
+}
+.coaching-palette span,
+.coaching-palette dl {
+  font-family: var(--uix-font-mono);
+  font-size: var(--uix-text-ui);
+}
+.coaching-palette dl > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  border-block-start: 1px solid var(--uix-border-subtle);
+  padding-block: var(--uix-gap-sm);
+}
+.coaching-palette dd {
+  margin: 0;
+}

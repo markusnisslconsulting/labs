@@ -50,6 +50,7 @@
   .uix-panel-header {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--uix-gap-md);
     padding-bottom: var(--uix-gap-md);

@@ -6,7 +6,8 @@ import { Split } from "./Split";
 import { Stack } from "./Stack";
 
 const meta = {
-  title: "Components/Split",
+  id: "components-split",
+  title: "Components/Layout/Split",
   component: Split,
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof Split>;

@@ -4,7 +4,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Table } from "./Table";
 
 const meta = {
-  title: "Components/Table",
+  id: "components-table",
+  title: "Components/Data display/Table",
   component: Table,
   tags: ["autodocs", "beta"],
 } satisfies Meta<typeof Table>;

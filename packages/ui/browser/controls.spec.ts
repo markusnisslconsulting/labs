@@ -34,7 +34,8 @@ test("every visible boolean control has an explicit initial value", async ({
     for (const entry of Object.values(index.entries)) {
       if (
         entry.type !== "story" ||
-        !entry.title.startsWith("Components/") ||
+        (!entry.title.startsWith("Components/") &&
+          !entry.title.startsWith("Patterns/Website/")) ||
         !entry.tags.includes("dev")
       )
         continue;
@@ -65,7 +66,7 @@ test("Button controls are toggles that change the rendered component", async ({
   await page.goto("/?path=/story/components-button--solid-accent");
   const button = page
     .frameLocator("#storybook-preview-iframe")
-    .getByRole("button", { name: "Run the agent", exact: true });
+    .getByRole("button", { name: "Brew coffee", exact: true });
   await expect(button).toBeEnabled();
   await page.getByRole("tab", { name: /^Controls/ }).click();
   await expect(
@@ -111,13 +112,14 @@ test("events stay in the Docs props table and out of Controls", async ({
   await page.goto("/?path=/story/components-checkbox--unchecked");
   await page
     .frameLocator("#storybook-preview-iframe")
-    .getByRole("checkbox", { name: "Email me updates", exact: true })
+    .getByRole("checkbox", { name: "Extra shot", exact: true })
     .waitFor();
   await page.getByRole("tab", { name: /^Controls/ }).click();
   await expect(
     page.getByRole("cell", { name: "onCheckedChange", exact: true }),
   ).toHaveCount(0);
   await page.goto("/iframe.html?id=components-checkbox--docs&viewMode=docs");
+  await page.getByText("Props and slots", { exact: true }).click();
   await expect(
     page.getByRole("cell", { name: "onCheckedChange", exact: true }),
   ).toBeVisible();

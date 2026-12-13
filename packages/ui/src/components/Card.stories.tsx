@@ -1,12 +1,13 @@
+import { consulting } from "@labs/brand";
 import { expect } from "storybook/test";
 import { NARROW } from "../../.storybook/modes";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Badge } from "./Badge";
-import { Button } from "./Button";
 import { Card } from "./Card";
 
 const meta = {
-  title: "Components/Card",
+  id: "components-card",
+  title: "Components/Essentials/Card",
   component: Card,
   // Slots are part of the API, so they belong in the props table.
   subcomponents: {
@@ -28,21 +29,22 @@ export const WithSlots: Story = {
      would have made Card the only component with two. */
   parameters: { chromatic: { disableSnapshot: true } },
   render: () => (
-    <Card>
-      <Card.Header>Supplier · Nordwind Logistik</Card.Header>
+    <Card aria-labelledby="coffee-title">
+      <Card.Header actions={<Badge tone="success">In stock</Badge>}>
+        <h2 id="coffee-title">Markus Nissl Coffee</h2>
+      </Card.Header>
       <Card.Body>
-        <p>
-          Delivery windows updated weekly. The negotiation agent drafts changes;
-          a person commits them.
-        </p>
+        <p>House blend · 250 g</p>
+        <p>Adjust the reorder point and see when the next delivery is due.</p>
       </Card.Body>
       <Card.Footer>
-        <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
-          <Badge tone="success">Active</Badge>
-          <Button variant="outline" size="sm">
-            Open desk
-          </Button>
-        </div>
+        <a
+          href="https://labs.markusnissl.com/webmcp"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open the coffee demo in a new tab
+        </a>
       </Card.Footer>
     </Card>
   ),
@@ -81,17 +83,23 @@ export const SlotsForwardTheirPropsBehaviour: Story = {
   ),
 };
 
-/* Inline rather than files: a story that fetches a photograph from a stock
-   service is a visual baseline that changes when someone else's CDN does.
-   The two sources are deliberately different shapes — 4:3 and 3:4 — because
-   the slot's whole claim is that both come out the same height. */
+// Keep the subject inside the central 16:9 crop of each source.
+const { navy, sky, tint, paper, muted } = consulting.palette;
 const LANDSCAPE =
   "data:image/svg+xml," +
   encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300">
-       <rect width="400" height="300" fill="#1f3a5f"/>
-       <circle cx="320" cy="70" r="42" fill="#f2c26b"/>
-       <path d="M0 230 L120 140 L210 205 L300 130 L400 220 L400 300 L0 300Z" fill="#2f5f7a"/>
+       <rect width="400" height="300" fill="${tint}"/>
+       <circle cx="266" cy="114" r="44" fill="${paper}"/>
+       <path fill="${sky}" d="M0 124 86 82l87 56 48-24 67 34 71-52 41 16V300H0Z"/>
+       <path fill="${muted}" d="M400 135q-135 4-228 70L0 132v168h400Z"/>
+       <path fill="${navy}" d="M0 118q184 32 400 167v15H0Z"/>
+       <g stroke="${sky}" stroke-width="2" fill="none">
+         <path d="M0 141Q130 158 300 290M0 159Q100 182 218 290M0 179Q80 210 154 290M0 204Q48 229 94 290M0 231Q24 251 47 290"/>
+       </g>
+       <g fill="${navy}">
+         <path d="M59 149Q37 95 59 73Q80 103 59 149M82 153Q66 117 82 96Q99 113 82 153M309 170Q291 131 309 107Q324 129 309 170"/>
+       </g>
      </svg>`,
   );
 
@@ -99,9 +107,18 @@ const PORTRAIT =
   "data:image/svg+xml," +
   encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400">
-       <rect width="300" height="400" fill="#3f2a4f"/>
-       <circle cx="150" cy="150" r="70" fill="#d98a6a"/>
-       <rect x="60" y="240" width="180" height="160" rx="20" fill="#6b4a7a"/>
+       <rect width="300" height="400" fill="${sky}"/>
+       <path fill="${tint}" d="M0 0h300v110L0 340Z"/>
+       <circle cx="150" cy="206" r="73" fill="${muted}"/>
+       <circle cx="150" cy="200" r="73" fill="${paper}"/>
+       <circle cx="150" cy="200" r="62" fill="${tint}"/>
+       <path stroke="${paper}" stroke-width="15" stroke-linecap="round" d="m187 221 24 13"/>
+       <circle cx="150" cy="200" r="53" fill="${paper}"/>
+       <circle cx="150" cy="200" r="47" fill="${navy}"/>
+       <g fill="${paper}" transform="rotate(32 150 200)">
+         <path d="M150 232q-3-28 0-58 3 30 0 58M150 188q-14-10 0-20 14 10 0 20"/>
+         <path d="M148 199q-23-4-16-20ZM152 199q23-4 16-20ZM148 210q-27-1-24-20ZM152 210q27-1 24-20ZM148 220q-27 4-29-15ZM152 220q27 4 29-15Z"/>
+       </g>
      </svg>`,
   );
 
@@ -119,26 +136,30 @@ export const WithMedia: Story = {
     <div
       style={{
         display: "grid",
-        gap: "1rem",
-        gridTemplateColumns: "repeat(auto-fit, minmax(14rem, 1fr))",
+        gap: "var(--uix-gap-lg)",
+        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 14rem), 1fr))",
       }}
     >
       <Card>
         <Card.Media>
           <img src={LANDSCAPE} alt="" />
         </Card.Media>
-        <Card.Header>Warehouse 3 · Hamburg</Card.Header>
+        <Card.Header>
+          <h2>Single origin</h2>
+        </Card.Header>
         <Card.Body>
-          <p>Landscape source, 4:3.</p>
+          <p>Light roast · Citrus and black tea</p>
         </Card.Body>
       </Card>
       <Card>
         <Card.Media>
           <img src={PORTRAIT} alt="" />
         </Card.Media>
-        <Card.Header>Warehouse 7 · Rotterdam</Card.Header>
+        <Card.Header>
+          <h2>House blend</h2>
+        </Card.Header>
         <Card.Body>
-          <p>Portrait source, 3:4, cropped to the same box.</p>
+          <p>Medium roast · Hazelnut and cocoa</p>
         </Card.Body>
       </Card>
     </div>
@@ -151,8 +172,8 @@ export const WithMediaBehaviour: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvas }) => {
     const headers = [
-      canvas.getByText("Warehouse 3 · Hamburg"),
-      canvas.getByText("Warehouse 7 · Rotterdam"),
+      canvas.getByText("Single origin"),
+      canvas.getByText("House blend"),
     ].map((node) => node.getBoundingClientRect().top);
     expect(Math.abs(headers[0]! - headers[1]!)).toBeLessThan(1);
   },
@@ -173,7 +194,9 @@ export const MediaRatio: Story = {
       <Card.Media ratio="1 / 1">
         <img src={PORTRAIT} alt="" />
       </Card.Media>
-      <Card.Header>Pallet strap, 5 m</Card.Header>
+      <Card.Header>
+        <h2>House blend · 250 g</h2>
+      </Card.Header>
     </Card>
   ),
 };
@@ -194,15 +217,17 @@ export const Matrix: Story = {
     <div
       style={{
         display: "grid",
-        gap: "1rem",
-        gridTemplateColumns: "repeat(auto-fit, minmax(13rem, 1fr))",
+        gap: "var(--uix-gap-lg)",
+        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 13rem), 1fr))",
         alignItems: "start",
       }}
     >
       <Card>
-        <Card.Header>Supplier · Nordwind</Card.Header>
+        <Card.Header>
+          <h2>Coffee subscription</h2>
+        </Card.Header>
         <Card.Body>
-          <p>Header, body and footer.</p>
+          <p>Two bags delivered every month.</p>
         </Card.Body>
         <Card.Footer>
           <Badge tone="success">Active</Badge>
@@ -212,25 +237,31 @@ export const Matrix: Story = {
         <Card.Media>
           <img src={LANDSCAPE} alt="" />
         </Card.Media>
-        <Card.Header>Warehouse 3 · Hamburg</Card.Header>
+        <Card.Header>
+          <h2>Single origin</h2>
+        </Card.Header>
         <Card.Body>
-          <p>Landscape source, 16:9 box.</p>
+          <p>Light roast · 250 g</p>
         </Card.Body>
       </Card>
       <Card>
         <Card.Media>
           <img src={PORTRAIT} alt="" />
         </Card.Media>
-        <Card.Header>Warehouse 7 · Rotterdam</Card.Header>
+        <Card.Header>
+          <h2>House blend</h2>
+        </Card.Header>
         <Card.Body>
-          <p>Portrait source, cropped to the same box.</p>
+          <p>Medium roast · 250 g</p>
         </Card.Body>
       </Card>
       <Card>
         <Card.Media ratio="1 / 1">
           <img src={PORTRAIT} alt="" />
         </Card.Media>
-        <Card.Header>Pallet strap, 5 m</Card.Header>
+        <Card.Header>
+          <h2>House blend · 250 g</h2>
+        </Card.Header>
       </Card>
     </div>
   ),

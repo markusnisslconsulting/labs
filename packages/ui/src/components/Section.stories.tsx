@@ -6,7 +6,8 @@ import { Section } from "./Section";
 import { Stack } from "./Stack";
 
 const meta = {
-  title: "Components/Section",
+  id: "components-section",
+  title: "Components/Layout/Section",
   component: Section,
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof Section>;

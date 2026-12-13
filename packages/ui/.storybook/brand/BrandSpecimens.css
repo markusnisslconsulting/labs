@@ -35,6 +35,11 @@
     max-inline-size: 100%;
     object-fit: contain;
   }
+  .brand-type-label {
+    color: var(--uix-text-secondary);
+    font-size: var(--uix-text-ui);
+    font-weight: var(--uix-weight-ui);
+  }
   .brand-type-display {
     font-size: var(--uix-text-display);
   }

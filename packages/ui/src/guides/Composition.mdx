@@ -1,0 +1,48 @@
+import { Meta, Canvas, Source } from "@storybook/addon-docs/blocks";
+import * as Examples from "./Examples.stories";
+import preferencesSource from "../../.storybook/examples/Preferences.tsx?raw";
+
+<Meta title="Guides/Composition" />
+
+# Composition
+
+Turn on workshop reminders, then switch from Panel to Card. The inset divider becomes a full-width rule. The section becomes an article. Your setting, the controls and their tab order stay in place.
+
+<Canvas of={Examples.LocalPreferences} />
+
+## Choose the surface
+
+Use **Panel** for a named part of the current page. Use **Card** for an
+independent item you could place in a list. Both accept the same header and body
+structure. A card can also have media above the heading and a footer below the body.
+
+## Fit the slots together
+
+- Put a real heading inside `Header`. Point the surface’s `aria-labelledby` at that heading alone so the name stays stable when the status changes.
+- Pass a button or a badge to `Header` through `actions`. Pass a `Cluster` of buttons to keep several controls together as they wrap. Keep the primary task in `Body`.
+- Use `Stack` for vertical spacing and `Cluster` for a wrapping row. Put actions that follow the task in `Card.Footer`.
+- Render slots in reading order. An optional slot can be conditional or wrapped in another component. The parent owns the value.
+
+## Connect the switch
+
+Each `SegmentedControl.Option` with a string `value` reads the current
+selection from the nearest `SegmentedControl`. It sets `aria-pressed` and
+calls the group’s `onValueChange` when activated. Use `defaultValue` for
+a self-contained switch, or `value` when another part of the screen depends
+on the choice. Keep the buttons’ labels stable as the selection changes.
+
+## Try it with a keyboard
+
+Tab to the checkbox and press Space. The status reports the change without
+moving focus. Tab once more to reach Reset preference in either layout. Try both at narrow
+widths and with right-to-left text.
+
+## Copy the example
+
+<Source
+  code={preferencesSource.replaceAll(
+    "../../src/components/",
+    "@labs/ui/components/",
+  )}
+  language="tsx"
+/>

@@ -1,17 +1,22 @@
 import { addons } from "storybook/manager-api";
-import { create } from "storybook/theming";
+import { GLOBALS_UPDATED, SET_GLOBALS } from "storybook/internal/core-events";
+import { labsTheme } from "./theme";
 
 addons.setConfig({
-  theme: create({
-    base: "light",
-    brandTitle: "Labs UI · Markus Nissl",
-    brandUrl: "https://labs.markusnissl.com",
-    colorPrimary: "#172b4d",
-    colorSecondary: "#172b4d",
-    appBg: "#f5f6f8",
-    appContentBg: "#ffffff",
-    appBorderColor: "#d5dbe6",
-    textColor: "#172b4d",
-    textMutedColor: "#4b5870",
-  }),
+  theme: labsTheme("light"),
+  sidebar: { collapsedRoots: ["foundations", "patterns", "examples"] },
+});
+
+addons.register("labs/appearance", (api) => {
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  let theme: unknown;
+  const refresh = () =>
+    api.setOptions({ theme: labsTheme(theme, system.matches) });
+  function update({ globals }: { globals?: Record<string, unknown> }) {
+    theme = globals?.["theme"];
+    refresh();
+  }
+  api.on(SET_GLOBALS, update);
+  api.on(GLOBALS_UPDATED, update);
+  system.addEventListener("change", refresh);
 });

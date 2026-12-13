@@ -14,8 +14,8 @@
   }
   .site-logo {
     display: inline-block;
-    width: calc(max(24px, 1.5rem) * 600 / 291);
-    height: max(24px, 1.5rem);
+    width: 2.5rem;
+    aspect-ratio: 600 / 291;
     background: currentColor;
     mask: url("/logo.webp") center / contain no-repeat;
   }

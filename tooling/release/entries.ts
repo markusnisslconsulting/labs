@@ -15,7 +15,7 @@ export function managerEntry(html: string, prefix: string): string {
   // These are build-generated resource URLs, including inline module imports.
   return html
     .replace(
-      /(["'])\.\/(sb-[\w/-]+\.[\w]+|favicon(?:-wrapper)?\.svg)/g,
+      /(["'])\.\/(sb-[\w/-]+\.[\w]+|fonts\/[\w-]+\.woff2|favicon(?:-wrapper)?\.svg)/g,
       `$1${prefix}/$2`,
     )
     .replace(

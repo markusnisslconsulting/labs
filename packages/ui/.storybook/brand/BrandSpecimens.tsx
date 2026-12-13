@@ -115,12 +115,12 @@ export function TypographySpecimens() {
     <Stack gap="xl" className="brand-specimens" data-brand="consulting">
       <Panel>
         <Stack gap="md">
-          <p>Display · Bricolage Grotesque</p>
+          <p className="brand-type-label">Display · Bricolage Grotesque</p>
           <h2 className="brand-type-display">A workshop with room to think</h2>
           <p className="brand-type-heading">
             Choose a small question to work through together
           </p>
-          <p>Body · Atkinson Hyperlegible</p>
+          <p className="brand-type-label">Body · Atkinson Hyperlegible</p>
           <p>
             Bring one example from your day-to-day work. Describe who uses it,
             what they need to do and where they get stuck. The session ends with
@@ -144,7 +144,7 @@ export function TypographySpecimens() {
       </Panel>
       <Panel>
         <Stack gap="md">
-          <strong>Interface · the shared sans stack</strong>
+          <p className="brand-type-label">Interface · Atkinson Hyperlegible</p>
           <TextField
             label="Workshop title"
             value={title}
@@ -213,7 +213,7 @@ export function TypographySpecimens() {
             </td>
           </tr>
           <tr>
-            <th scope="row">Controls</th>
+            <th scope="row">Hints and compact controls</th>
             <td>
               <code>--uix-font-ui</code>
             </td>

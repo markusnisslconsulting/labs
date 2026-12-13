@@ -16,9 +16,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function BrandExample({ brand }: { brand: "consulting" | "coaching" }) {
+const names = {
+  consulting: "Consulting",
+  coaching: "Coaching",
+  modern: "Modern",
+};
+function BrandExample({ brand }: { brand: keyof typeof names }) {
   const [saved, setSaved] = useState(false);
-  const name = brand === "consulting" ? "Consulting" : "Coaching";
+  const name = names[brand];
   return (
     <Panel data-brand={brand} className="brand-example" aria-label={name}>
       <Stack gap="lg">
@@ -27,17 +32,32 @@ function BrandExample({ brand }: { brand: "consulting" | "coaching" }) {
           <Badge>{name}</Badge>
         </Cluster>
         <Stack gap="sm">
-          <h2 data-face="display">Make room for better work</h2>
+          <h2 data-face="display">
+            {brand !== "coaching"
+              ? "Run a coffee tasting"
+              : "When work follows you home"}
+          </h2>
           <p data-face="body">
-            A fictional workshop helps a small team turn a question into a
-            practical next step. Body text includes clear distinctions: I l 1, O
-            0, and Ä Ö Ü.
+            {brand !== "coaching"
+              ? "Compare two roasts with the same grind and water temperature. Record the differences you taste."
+              : "You close the laptop, but part of you is still in the last meeting. Think about the first ten minutes after work."}
           </p>
           <p>
-            <em>Pause, read the evidence, then choose the next step.</em>
+            <em>
+              {brand !== "coaching"
+                ? "What changed as the cup cooled?"
+                : "What helps you leave work behind?"}
+            </em>
           </p>
         </Stack>
-        <TextField label="Workshop name" defaultValue="Harbour workshop" />
+        <TextField
+          label="Workshop name"
+          defaultValue={
+            brand !== "coaching"
+              ? "House blend tasting"
+              : "Finding an end to the workday"
+          }
+        />
         <Cluster gap="sm">
           <Button
             disabled={false}
@@ -68,9 +88,10 @@ function BrandExample({ brand }: { brand: "consulting" | "coaching" }) {
 export const Comparison: Story = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <Columns min="lg" gap="lg">
+    <Columns min="sm" gap="lg">
       <BrandExample brand="consulting" />
       <BrandExample brand="coaching" />
+      <BrandExample brand="modern" />
     </Columns>
   ),
 };

@@ -5,7 +5,8 @@ import { Stack } from "./Stack";
 import { Skeleton } from "./Skeleton";
 
 const meta = {
-  title: "Components/Skeleton",
+  id: "components-skeleton",
+  title: "Components/Feedback/Skeleton",
   component: Skeleton,
   tags: ["autodocs", "stable"],
   argTypes: grouped("shape", "width", "height"),
@@ -74,7 +75,7 @@ export const HiddenFromAssistiveTechnology: Story = {
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "1rem" }}>
+    <div style={{ display: "grid", gap: "var(--uix-gap-lg)" }}>
       {(["line", "circle", "block"] as const).map((shape) => (
         <Skeleton key={shape} shape={shape} />
       ))}

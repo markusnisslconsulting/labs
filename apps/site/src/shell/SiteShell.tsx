@@ -36,7 +36,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
         menuLabel={strings.menu}
         languages={null}
         action={
-          <Button renderAs={<a href={storybookUrl}>{strings.storybook}</a>}>
+          <Button
+            variant="outline"
+            trailing={<span aria-hidden>→</span>}
+            renderAs={<a href={storybookUrl}>{strings.storybook}</a>}
+          >
             {strings.storybook}
           </Button>
         }

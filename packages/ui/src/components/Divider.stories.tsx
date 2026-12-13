@@ -3,7 +3,8 @@ import { expect } from "storybook/test";
 import { Divider } from "./Divider";
 
 const meta = {
-  title: "Components/Divider",
+  id: "components-divider",
+  title: "Components/Layout/Divider",
   component: Divider,
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof Divider>;
@@ -49,7 +50,7 @@ export const Vertical: Story = {
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "1rem" }}>
+    <div style={{ display: "grid", gap: "var(--uix-gap-lg)" }}>
       <Divider orientation="horizontal" />
       <div style={{ display: "flex", alignItems: "center", height: "3rem" }}>
         <span>Before</span>

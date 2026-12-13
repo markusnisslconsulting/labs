@@ -2,7 +2,8 @@
    overriding these — never the primitives, never the components. */
 
 @layer tokens {
-  :root {
+  :root,
+  [data-brand="consulting"] {
     /* Text */
     --uix-text-primary: light-dark(var(--uix-navy-900), var(--uix-grey-25));
     --uix-text-secondary: light-dark(
@@ -362,13 +363,15 @@
    * the primitive gate refuses — correctly, because that is exactly how a
    * component ends up unable to follow a brand. */
   @media (prefers-reduced-transparency: reduce) {
-    :root {
+    :root,
+    [data-brand] {
       --uix-scrim: light-dark(var(--uix-navy-900), var(--uix-black));
     }
   }
 
   @media (prefers-contrast: more) {
-    :root {
+    :root,
+    [data-brand][data-brand] {
       --uix-border-subtle: var(--uix-border-strong);
       --uix-text-secondary: var(--uix-text-primary);
       --uix-text-disabled: light-dark(

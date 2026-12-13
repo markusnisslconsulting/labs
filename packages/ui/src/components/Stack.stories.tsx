@@ -6,7 +6,8 @@ import { Panel } from "./Panel";
 import { Stack } from "./Stack";
 
 const meta = {
-  title: "Components/Stack",
+  id: "components-stack",
+  title: "Components/Essentials/Stack",
   component: Stack,
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof Stack>;
@@ -26,12 +27,12 @@ export const Matrix: StoryObj = {
           >
             {gap}
           </span>
-          <Button size="sm">One</Button>
+          <Button size="sm">Single</Button>
           <Button size="sm" variant="outline">
-            Two
+            Double
           </Button>
           <Button size="sm" variant="outline">
-            Three
+            Triple
           </Button>
         </Stack>
       ))}
@@ -63,17 +64,17 @@ export const Matrix: StoryObj = {
           style={{ background: "var(--uix-bg-subtle)" }}
         >
           <span style={{ inlineSize: "4rem" }}>{justify}</span>
-          <Button size="sm">One</Button>
-          <Button size="sm">Two</Button>
+          <Button size="sm">Single</Button>
+          <Button size="sm">Double</Button>
         </Stack>
       ))}
 
       {/* Wrapping, which only shows in a box narrow enough to force it. */}
       <div style={{ inlineSize: "14rem" }}>
         <Stack direction="inline" gap="sm" wrap>
-          <Button size="sm">One</Button>
-          <Button size="sm">Two</Button>
-          <Button size="sm">Three</Button>
+          <Button size="sm">Single</Button>
+          <Button size="sm">Double</Button>
+          <Button size="sm">Triple</Button>
           <Button size="sm">Four</Button>
         </Stack>
       </div>
@@ -149,9 +150,9 @@ export const RenderedAsAList: Story = {
   args: { children: null },
   render: () => (
     <Stack gap="sm" renderAs={<ul style={{ listStyle: "none", padding: 0 }} />}>
-      <li>Northwind Textiles</li>
-      <li>Adria Components</li>
-      <li>Kestrel Metals</li>
+      <li>Cortado · 120 ml</li>
+      <li>Flat white · 180 ml</li>
+      <li>Latte · 240 ml</li>
     </Stack>
   ),
 };

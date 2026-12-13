@@ -7,7 +7,8 @@ import { Toaster, type ToastItem } from "./Toaster";
 import { Button } from "./Button";
 
 const meta = {
-  title: "Components/Toaster",
+  id: "components-toaster",
+  title: "Components/Feedback/Toaster",
   component: Toaster,
   tags: ["autodocs", "beta"],
   // Stories own the toast list through render(); these satisfy the
@@ -35,10 +36,12 @@ const initial: ToastItem[] = [
 
 function ToasterDemo({
   position,
+  visible = true,
 }: {
+  visible?: boolean;
   position?: "bottom-right" | "top-center";
 }) {
-  const [toasts, setToasts] = useState(initial);
+  const [toasts, setToasts] = useState(visible ? initial : []);
   return (
     <>
       <Button onClick={() => setToasts(initial)}>Show toasts</Button>
@@ -55,7 +58,9 @@ export const Stack: Story = {
   parameters: {
     chromatic: { disableSnapshot: false, modes: { ...NARROW_AND_RTL } },
   },
-  render: () => <ToasterDemo />,
+  render: (_, context) => (
+    <ToasterDemo visible={context.viewMode === "story"} />
+  ),
 };
 
 export const Dismissing: Story = {
@@ -75,7 +80,9 @@ export const Dismissing: Story = {
 };
 
 export const TopCentre: Story = {
-  render: () => <ToasterDemo position="top-center" />,
+  render: (_, context) => (
+    <ToasterDemo visible={context.viewMode === "story"} position="top-center" />
+  ),
 };
 
 /** Reachable from the keyboard. Interaction only, so it does not snapshot. */
@@ -121,7 +128,13 @@ export const Imperative: StoryObj = {
     function Raise() {
       const toast = useToast();
       return (
-        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+        <div
+          style={{
+            display: "flex",
+            gap: "var(--uix-gap-sm)",
+            flexWrap: "wrap",
+          }}
+        >
           <Button onClick={() => toast.success("Reorder point saved")}>
             Save
           </Button>

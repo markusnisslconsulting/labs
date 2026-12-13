@@ -1,10 +1,12 @@
+import { booleanState } from "../../.storybook/booleanState";
 import { expect } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "./Button";
 import { Tooltip } from "./Tooltip";
 
 const meta = {
-  title: "Components/Tooltip",
+  id: "components-tooltip",
+  title: "Components/Overlays/Tooltip",
   component: Tooltip,
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof Tooltip>;
@@ -12,13 +14,17 @@ const meta = {
 export default meta;
 
 /** Open state rendered deterministically for the assertion. */
-export const OnButton: StoryObj = {
+export const OnButton: StoryObj<typeof meta> = {
+  decorators: [booleanState("open", "onOpenChange")],
+  argTypes: { open: { control: "boolean" }, defaultOpen: { control: false } },
+  args: {
+    open: false,
+    defaultOpen: false,
+    content: "Applies to draft rows only",
+    children: <Button variant="outline">Bulk edit</Button>,
+  },
   parameters: { chromatic: { disableSnapshot: true } },
-  render: () => (
-    <Tooltip content="Applies to draft rows only">
-      <Button variant="outline">Bulk edit</Button>
-    </Tooltip>
-  ),
+  render: (args) => <Tooltip {...args} />,
 };
 
 /** defaultOpen mounts the popup immediately — shown here so the
@@ -27,6 +33,7 @@ export const OnButton: StoryObj = {
     the headless runner's synthetic hover does not reach it, so this
     suite asserts markup and styling only. */
 export const OpenState: StoryObj = {
+  tags: ["standalone"],
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
     // Both placements, because this is the only photographed story and a

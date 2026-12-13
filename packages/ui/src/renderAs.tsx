@@ -34,6 +34,7 @@ export function renderAsElement(
   ownClass: string,
   props: Record<string, unknown>,
   children: React.ReactNode,
+  lockedProps?: Record<string, unknown>,
 ): ReactElement | null {
   if (!element || !isValidElement(element)) return null;
 
@@ -43,6 +44,7 @@ export function renderAsElement(
   return cloneElement(element, {
     ...rest,
     ...own,
+    ...lockedProps,
     className: cx(
       ownClass,
       className as string | undefined,

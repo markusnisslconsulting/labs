@@ -17,7 +17,8 @@ const meta = {
     onCheckedChange: fn(),
   },
 
-  title: "Components/Checkbox",
+  id: "components-checkbox",
+  title: "Components/Essentials/Checkbox",
   component: Checkbox,
   tags: ["autodocs", "stable"],
   argTypes: {
@@ -38,7 +39,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Unchecked: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
-  args: { label: "Email me updates" },
+  args: { label: "Extra shot" },
 };
 
 export const Checked: Story = {
@@ -47,10 +48,10 @@ export const Checked: Story = {
      kept in the test run by the default `test` tag. */
   tags: ["!dev"],
   parameters: { chromatic: { disableSnapshot: true } },
-  args: { label: "Email me updates", checked: true },
+  args: { label: "Extra shot", checked: true },
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("checkbox", { name: "Email me updates" }),
+      canvas.getByRole("checkbox", { name: "Extra shot" }),
     ).toBeChecked();
   },
 };
@@ -71,7 +72,7 @@ export const Indeterminate: Story = {
 
 export const Disabled: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
-  args: { label: "Email me updates", disabled: true },
+  args: { label: "Extra shot", disabled: true },
 };
 
 /**
@@ -106,7 +107,7 @@ export const KeyboardReachable: Story = {
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false, modes: { ...RTL } } },
   render: () => (
-    <div style={{ display: "grid", gap: "1rem" }}>
+    <div style={{ display: "grid", gap: "var(--uix-gap-lg)" }}>
       <Checkbox label="Unchecked" />
       <Checkbox label="Checked" defaultChecked />
       <Checkbox label="Indeterminate" indeterminate />
@@ -123,7 +124,7 @@ export const RequiredWithError: Story = {
      is what asked the question. */
   parameters: { chromatic: { disableSnapshot: true } },
   args: {
-    label: "I accept the supplier terms",
+    label: "I accept the workshop terms",
     required: true,
     error: "Accept the terms to continue.",
   },

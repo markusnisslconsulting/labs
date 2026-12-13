@@ -950,6 +950,23 @@ describe("colour properties name colour tokens", () => {
         }
       });
     }
+    // Story render functions can pass token references directly to React styles.
+    for (const file of readdirSync(COMPONENTS).filter((name) =>
+      name.endsWith(".tsx"),
+    )) {
+      const source = strip(readFileSync(join(COMPONENTS, file), "utf8"));
+      for (const [, property, expression] of source.matchAll(
+        /\b(\w+)\s*:\s*([^,{};]*var\(--uix-[^,{};]*)/g,
+      )) {
+        const css = property!.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
+        if (!COLOUR_PROPERTIES.has(css)) continue;
+        for (const [, name] of expression!.matchAll(/var\((--uix-[\w-]+)/g)) {
+          const kind = typeOf.get(name!);
+          if (kind && !COLOUR_LIKE.has(kind))
+            wrong.push(`${file}: ${css} uses ${name} (${kind})`);
+        }
+      }
+    }
     expect(wrong).toEqual([]);
   });
 });

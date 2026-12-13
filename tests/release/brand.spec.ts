@@ -54,7 +54,12 @@ for (const theme of ["light", "dark"]) {
       page
         .getByRole("region", { name: "Coaching", exact: true })
         .locator('[data-face="display"]'),
-    ).not.toHaveCSS("font-family", /Bricolage Grotesque/);
+    ).toHaveCSS("font-family", /Bricolage Grotesque/);
+    await expect(
+      page
+        .getByRole("region", { name: "Coaching", exact: true })
+        .locator('[data-face="display"]'),
+    ).toHaveCSS("font-weight", "680");
     await page.keyboard.press("Tab");
     await expect(
       consulting.getByRole("textbox", { name: "Workshop name", exact: true }),

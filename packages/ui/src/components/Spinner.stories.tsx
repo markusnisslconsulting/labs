@@ -4,7 +4,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Spinner } from "./Spinner";
 
 const meta = {
-  title: "Components/Spinner",
+  id: "components-spinner",
+  title: "Components/Feedback/Spinner",
   component: Spinner,
   tags: ["autodocs", "stable"],
   argTypes: grouped("size", "label"),
@@ -31,7 +32,13 @@ export const Announced: Story = {
   tags: ["!dev"],
   parameters: { chromatic: { disableSnapshot: true } },
   render: () => (
-    <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
+    <div
+      style={{
+        display: "flex",
+        gap: "var(--uix-gap-lg)",
+        alignItems: "center",
+      }}
+    >
       <Spinner label="Loading reorder points" />
       <Spinner size="sm" label="Saving" />
     </div>
@@ -64,7 +71,7 @@ export const Matrix: StoryObj = {
       style={{
         display: "flex",
         flexWrap: "wrap",
-        gap: "0.6rem",
+        gap: "var(--uix-gap-sm)",
         alignItems: "center",
       }}
     >

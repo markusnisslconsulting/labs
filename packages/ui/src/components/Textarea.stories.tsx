@@ -5,7 +5,8 @@ import { Form } from "./Form";
 import { Textarea } from "./Textarea";
 
 const meta = {
-  title: "Components/Textarea",
+  id: "components-textarea",
+  title: "Components/Forms/Textarea",
   component: Textarea,
   tags: ["autodocs", "beta"],
   parameters: { layout: "padded" },
@@ -26,7 +27,9 @@ type Story = StoryObj<typeof meta>;
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "1.5rem", maxWidth: "26rem" }}>
+    <div
+      style={{ display: "grid", gap: "var(--uix-gap-xl)", maxWidth: "26rem" }}
+    >
       <Textarea label="Note" placeholder="Anything worth recording" />
       <Textarea
         label="Note"
@@ -158,7 +161,9 @@ export const GrowingAndFixed: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
   args: { label: "" },
   render: () => (
-    <div style={{ display: "grid", gap: "1.5rem", maxWidth: "26rem" }}>
+    <div
+      style={{ display: "grid", gap: "var(--uix-gap-xl)", maxWidth: "26rem" }}
+    >
       <Textarea
         label="Fixed"
         rows={2}

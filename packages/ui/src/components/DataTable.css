@@ -84,7 +84,7 @@
      defect as one that jumps when the rows change. */
   .uix-datatable-arrow {
     color: var(--uix-text-secondary);
-    font-size: 0.85em;
+    font-size: var(--uix-text-caption);
   }
 
   .uix-datatable-table th[aria-sort]:not([aria-sort="none"]) {

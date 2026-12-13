@@ -36,7 +36,21 @@ cut at the first release.
 
 - **agent-stream** — callers now provide a `Scheduler`. The package no longer reads global timers, so it can run in a neutral JavaScript environment. Pass `{ set: (fn, delay) => setTimeout(fn, delay), clear: (handle) => clearTimeout(handle) }` from a browser adapter, or a queue in tests. The previous `timeoutScheduler` export has been removed; all workspace consumers already inject scheduling.
 
+- **Coaching** uses a violet palette, Bricolage Grotesque headings and Atkinson
+  Hyperlegible body text. Import `@labs/ui/styles/brands/coaching.css` after
+  `@labs/ui/styles.css` to enable `data-brand="coaching"`.
+
 ### fixed
+
+- **RadioGroup.Option** inherits the group name, selection and change handler.
+
+- **Button** — neutral solid actions now use the tinted surface and primary
+  text tokens, with a defined border to distinguish them from primary actions.
+- **DatePicker** — calendar cells grow to accommodate additional content
+  such as a price at compact density.
+
+- **InlineEdit** — the trigger’s accessible name includes the visible value
+  or placeholder and the localized edit action.
 
 - **DataTable** — narrow viewports scroll horizontally while preserving readable
   column widths. Selection columns also reserve room for density-scaled padding.
@@ -248,6 +262,18 @@ cut at the first release.
   no stylesheet at all.
 
 ### added
+
+- **Modern** is available in the Storybook brand selector and through
+  `@labs/ui/styles/brands/modern.css` with `data-brand="modern"`.
+- **Stepper** accepts `Stepper.Step` children alongside the existing array API.
+
+- **SegmentedControl** — custom Option children with a string value now
+  participate in group selection. Call `preventDefault()` in the option’s
+  click handler to cancel a selection.
+
+- **Card and Panel** — both headers accept an optional `actions` slot.
+  Panel.Header and Panel.Body forward native attributes and refs. Custom
+  Panel roots preserve explicit accessible labels.
 
 - **SiteBand, SiteHeader and SiteFooter** — measured section backgrounds,
   responsive navigation and footer links. The consulting theme uses navy on

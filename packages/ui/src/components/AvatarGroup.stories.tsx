@@ -1,3 +1,5 @@
+import { Cluster } from "./Cluster";
+import { Badge } from "./Badge";
 import { expect } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
@@ -5,7 +7,8 @@ import { Avatar } from "./Avatar";
 import { AvatarGroup } from "./AvatarGroup";
 
 const meta = {
-  title: "Components/AvatarGroup",
+  id: "components-avatargroup",
+  title: "Components/Data display/AvatarGroup",
   component: AvatarGroup,
   tags: ["autodocs", "beta"],
   parameters: { layout: "padded" },
@@ -35,7 +38,13 @@ const PEOPLE = [
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "1.25rem", justifyItems: "start" }}>
+    <div
+      style={{
+        display: "grid",
+        gap: "var(--uix-gap-xl)",
+        justifyItems: "start",
+      }}
+    >
       <AvatarGroup label="Reviewers" people={PEOPLE.slice(0, 3)} size="sm" />
       <AvatarGroup label="Reviewers" people={PEOPLE.slice(0, 3)} />
       <AvatarGroup label="Reviewers" people={PEOPLE.slice(0, 3)} size="lg" />
@@ -90,43 +99,32 @@ export const TheOverflowStillNamesPeople: Story = {
   },
 };
 
-/**
- * A face rendered by the caller, which is the way out of a list of names.
- *
- * `people` describes who; `item` decides what each one looks like. A
- * presence dot, a link to the profile, a tooltip — none of those can be
- * expressed by a list of names, and a component whose only input is a list
- * can only draw what its author imagined.
- *
- * The overlap arithmetic works off the control size, so a custom face
- * should keep it. That is the one constraint, and it is why the entry is
- * handed back rather than the component being replaced wholesale.
- */
+/** Show the shared availability once. The item slot gives the host a distinct fill. */
 export const FacesRenderedByTheCaller: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
   args: { label: "", people: [] },
   render: () => (
-    <AvatarGroup
-      label="Online now"
-      people={PEOPLE.slice(0, 4)}
-      item={(entry) => (
-        <span style={{ position: "relative", display: "inline-flex" }}>
-          <Avatar name={entry.name} src={entry.src} decorative />
-          <span
-            aria-hidden
-            style={{
-              position: "absolute",
-              insetInlineEnd: 0,
-              insetBlockEnd: 0,
-              inlineSize: "0.6rem",
-              blockSize: "0.6rem",
-              borderRadius: "var(--uix-radius-pill)",
-              background: "var(--uix-status-ok)",
-              boxShadow: "0 0 0 2px var(--uix-bg-page)",
-            }}
+    <Cluster gap="md">
+      <AvatarGroup
+        label="Coffee workshop attendees"
+        people={PEOPLE.slice(0, 4)}
+        item={({ name, src }) => (
+          <Avatar
+            name={name}
+            src={src}
+            decorative
+            style={
+              name === PEOPLE[0]!.name
+                ? {
+                    background: "var(--uix-accent)",
+                    color: "var(--uix-text-on-accent)",
+                  }
+                : undefined
+            }
           />
-        </span>
-      )}
-    />
+        )}
+      />
+      <Badge tone="success">4 online</Badge>
+    </Cluster>
   ),
 };

@@ -16,8 +16,7 @@ import "@labs/brand/labs.css";
 ```
 
 The adapter uses existing semantic roles. It applies to an unbranded root and
-explicit `data-brand="consulting"` scopes. Coaching retains its serif body and
-display roles. Import `fonts.css` alone when the application supplies its own
+explicit `data-brand="consulting"` scopes. The UI package supplies the coaching palette, spacing and type metrics. Import `fonts.css` alone when the application supplies its own
 mapping. Font faces are loaded from the bundled assets, with `font-display: swap`;
 there is no font-service request at runtime.
 

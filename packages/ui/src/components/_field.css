@@ -54,7 +54,7 @@
 
   .uix-field-aside {
     font-family: var(--uix-font-ui);
-    font-size: 0.88rem;
+    font-size: var(--uix-text-ui);
     color: var(--uix-text-secondary);
     font-variant-numeric: tabular-nums;
     flex: none;
@@ -67,10 +67,6 @@
   }
 
   .uix-field-label {
-    /* A label belongs to its control, not to the prose around it. The
-       coaching brand sets its running text in a serif and its interface
-       in a sans; a field label sitting in the serif contradicted the rule
-       the brand file states. */
     font-family: var(--uix-font-ui);
     font-weight: var(--uix-weight-ui);
   }
@@ -96,6 +92,12 @@
     box-shadow: 0 0 0 3px var(--uix-accent-soft);
   }
 
+  .uix-field-row:has(.uix-field-input:focus-visible) {
+    outline: var(--uix-focus-width) solid var(--uix-focus-ring);
+    outline-offset: var(--uix-focus-offset);
+    box-shadow: none;
+  }
+
   /* Windows high contrast drops box-shadow, so the ring above simply
      disappears and a focused field looks like every other field. An
      outline survives, and Highlight is the system colour the user chose
@@ -113,6 +115,7 @@
 
   .uix-field-input {
     flex: 1;
+    align-self: stretch;
     border: none;
     background: transparent;
     padding: 0;
@@ -141,6 +144,7 @@
   }
 
   .uix-field-input:focus {
+    box-shadow: none;
     outline: none; /* the row carries the focus ring */
   }
 
@@ -159,13 +163,13 @@
 
   .uix-field-adornment {
     color: var(--uix-text-secondary);
-    font-size: 0.9rem;
+    font-size: var(--uix-text-ui);
   }
 
   .uix-field-hint,
   .uix-field-error {
     margin: 0;
-    font-size: 0.88rem;
+    font-size: var(--uix-text-ui);
   }
 
   .uix-field-hint {

@@ -10,7 +10,7 @@
 
   .uix-accordion-heading {
     margin: 0;
-    font-size: 1rem;
+    font-size: var(--uix-text-body);
   }
 
   /* The caller's content packs at the start; the indicator is pinned to

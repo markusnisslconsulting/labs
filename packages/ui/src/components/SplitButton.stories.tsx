@@ -5,8 +5,14 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { SplitButton } from "./SplitButton";
 
 const meta = {
-  title: "Components/SplitButton",
+  id: "components-splitbutton",
+  title: "Components/Actions/SplitButton",
   component: SplitButton,
+  subcomponents: {
+    Item: SplitButton.Item,
+    Group: SplitButton.Group,
+    Separator: SplitButton.Separator,
+  },
   tags: ["autodocs", "beta"],
   parameters: { layout: "padded" },
 } satisfies Meta<typeof SplitButton>;
@@ -32,8 +38,15 @@ const OPTIONS = [
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
-      <SplitButton label="Save" menuLabel="More save options" items={OPTIONS} />
+    <div
+      style={{ display: "flex", flexWrap: "wrap", gap: "var(--uix-gap-lg)" }}
+    >
+      <SplitButton label="Save" menuLabel="More save options">
+        <SplitButton.Item>Save and close</SplitButton.Item>
+        <SplitButton.Item>Save as draft</SplitButton.Item>
+        <SplitButton.Separator />
+        <SplitButton.Item danger>Discard changes</SplitButton.Item>
+      </SplitButton>
       <SplitButton
         label="Save"
         menuLabel="More save options"

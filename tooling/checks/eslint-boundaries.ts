@@ -64,6 +64,12 @@ export function importViolation(
   const development = tooling || developmentFile(path);
   const tags = owner?.tags ?? [];
 
+  if (
+    specifier === "virtual:labs-guidance" &&
+    path.startsWith("packages/ui/.storybook/")
+  )
+    return;
+
   // This module is supplied by the site's Vite plugin, not a package.
   if (specifier === "virtual:labs-workbench" && owner?.root === "apps/site")
     return;

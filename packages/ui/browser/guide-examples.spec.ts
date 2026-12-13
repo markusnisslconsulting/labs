@@ -40,7 +40,10 @@ for (const theme of ["light", "dark"]) {
     await staysWithinPage(page);
   });
 
-  test(`guide preferences and form work in ${theme}`, async ({ page }) => {
+  test(`guide preferences and form work in ${theme}`, async ({
+    page,
+    browserName,
+  }) => {
     await openStory(page, "guides-examples--local-preferences", {
       globals: `theme:${theme}`,
     });
@@ -49,12 +52,37 @@ for (const theme of ["light", "dark"]) {
       exact: true,
     });
     await expect(checkbox).not.toBeChecked();
-    await page.getByText("Workshop reminders", { exact: true }).click();
+    const workshop = { name: "Coffee with Markus", exact: true };
+    await expect(page.getByRole("region", workshop)).toBeVisible();
+    await checkbox.focus();
+    await page.keyboard.press("Space");
     await expect(checkbox).toBeChecked();
     await expect(page.getByRole("status")).toHaveText("Reminders are on.");
-    await page
-      .getByRole("button", { name: "Reset preference", exact: true })
-      .click();
+    const card = page.getByRole("button", { name: "Card", exact: true });
+    await page.evaluate(() => document.fonts.ready);
+    const layout = async () =>
+      Promise.all(
+        [
+          page.getByRole("heading", workshop),
+          page.getByRole("status"),
+          checkbox,
+          page.getByRole("button", { name: "Reset preference", exact: true }),
+          page.locator(".uix-panel, .uix-card"),
+        ].map((node) => node.boundingBox()),
+      );
+    const before = await layout();
+    await card.press("Enter");
+    await expect(card).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("article", workshop)).toBeVisible();
+    expect(await layout()).toEqual(before);
+    await expect(checkbox).toBeChecked();
+    await checkbox.focus();
+    // Safari uses Option+Tab to include buttons in sequential navigation.
+    await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+    await expect(
+      page.getByRole("button", { name: "Reset preference", exact: true }),
+    ).toBeFocused();
+    await page.keyboard.press("Enter");
     await expect(checkbox).not.toBeChecked();
 
     await openStory(page, "guides-examples--accessible-form", {
@@ -183,3 +211,96 @@ for (const theme of ["light", "dark"]) {
     });
   }
 }
+
+test("the coffee recipe responds to keyboard input and resets in place", async ({
+  page,
+}) => {
+  await openStory(page, "guides-examples--coffee-studio");
+  const recipe = page.getByRole("status");
+  const latte = page.getByRole("button", { name: "Latte", exact: true });
+  await latte.press("Space");
+  await expect(latte).toHaveAttribute("aria-pressed", "true");
+  await page
+    .getByRole("combobox", { name: "Milk", exact: true })
+    .selectOption({ label: "Oat milk" });
+  const shot = page.getByRole("checkbox", { name: "Extra shot", exact: true });
+  await shot.press("Space");
+  await expect(shot).toBeFocused();
+  await expect(recipe).toContainText("Latte · 270 ml");
+  await expect(recipe).toContainText("90 ml espresso + 180 ml oat milk");
+  await page
+    .getByRole("button", { name: "Surprise me", exact: true })
+    .press("Enter");
+  await expect(latte).toHaveAttribute("aria-pressed", "false");
+  await page.getByRole("button", { name: "Reset", exact: true }).press("Enter");
+  await expect(recipe).toContainText("Flat white · 180 ml");
+  await expect(recipe).toContainText("60 ml espresso + 120 ml whole milk");
+  await expect(shot).not.toBeChecked();
+});
+
+test("Docs opens a single command palette on request and keeps arrows in its input", async ({
+  page,
+}) => {
+  await page.goto(
+    "/iframe.html?id=components-commandpalette--docs&viewMode=docs",
+  );
+  const trigger = page.getByRole("button", {
+    name: "Open commands",
+    exact: true,
+  });
+  await expect(trigger).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await trigger.press("Enter");
+  const field = page.getByRole("combobox");
+  await expect(field).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("option", { selected: true })).toHaveText(
+    "Make a latte",
+  );
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("status")).toHaveText("Make a latte");
+});
+
+test("year selection moves the calendar without committing a date", async ({
+  page,
+}) => {
+  await page.goto("/iframe.html?id=components-datepicker--docs&viewMode=docs");
+  await page.locator(".uix-datepicker-toggle").click();
+  const year = page.getByRole("combobox", { name: "Year", exact: true });
+  await year.selectOption("2035");
+  await expect(page.getByRole("textbox")).toHaveValue("2026-08-20");
+  await page.locator('[data-date="2035-08-03"]').click();
+  await expect(page.getByRole("textbox")).toHaveValue("2035-08-03");
+});
+
+test("the page source exposes the layout and its card slots", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto(
+    "/iframe.html?id=examples-main-page--docs&viewMode=docs&globals=theme:dark",
+  );
+  const section = page.getByRole("combobox", {
+    name: "Explore the page source",
+    exact: true,
+  });
+  await section.selectOption("Articles");
+  const listing = page.locator(".labs-sections pre");
+  await expect(listing).toContainText("<Card.Media");
+  await expect(listing).toContainText("<Card.Body>");
+  await section.selectOption("Services");
+  await expect(listing).toContainText("<Columns");
+  await expect(listing).not.toContainText("<ServiceCard");
+  await page
+    .getByRole("switch", { name: "Show code", exact: true })
+    .first()
+    .click();
+  const pageCode = page.locator(".sbdocs-preview pre").first();
+  await expect(pageCode).toContainText("<Section");
+  await expect(pageCode).not.toContainText("chromatic:");
+  await expect(
+    page.frameLocator('iframe[title="English"]').locator("html"),
+  ).toHaveAttribute("data-theme", "dark");
+  await staysWithinPage(page);
+});

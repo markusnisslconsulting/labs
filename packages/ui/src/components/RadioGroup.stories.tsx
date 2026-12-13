@@ -1,10 +1,13 @@
+import { useState } from "react";
 import { expect, userEvent } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { RadioGroup } from "./RadioGroup";
 
 const meta = {
-  title: "Components/RadioGroup",
+  id: "components-radiogroup",
+  title: "Components/Forms/RadioGroup",
   component: RadioGroup,
+  subcomponents: { Option: RadioGroup.Option },
   tags: ["autodocs", "stable"],
   args: {
     required: false,
@@ -38,13 +41,20 @@ const OPTIONS = [
 export const ShippingSpeed: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (
-    <div style={{ display: "grid", gap: "1.5rem" }}>
+    <div style={{ display: "grid", gap: "var(--uix-gap-xl)" }}>
       <RadioGroup
         name="shipping"
         legend="Shipping speed"
         defaultValue="standard"
-        options={OPTIONS}
-      />
+      >
+        <RadioGroup.Option value="standard">
+          Standard (3-5 days)
+        </RadioGroup.Option>
+        <RadioGroup.Option value="express">
+          Express (1-2 days)
+        </RadioGroup.Option>
+        <RadioGroup.Option value="overnight">Overnight</RadioGroup.Option>
+      </RadioGroup>
       <RadioGroup
         name="shipping-required"
         legend="Shipping speed"
@@ -77,7 +87,31 @@ export const SelectingAnOption: Story = {
      kept in the test run by the default `test` tag. */
   tags: ["!dev"],
   parameters: { chromatic: { disableSnapshot: true } },
+  render: function Render() {
+    const [value, setValue] = useState("standard");
+    return (
+      <RadioGroup
+        name="shipping"
+        legend="Shipping speed"
+        value={value}
+        onValueChange={setValue}
+      >
+        <RadioGroup.Option value="standard">
+          Standard (3-5 days)
+        </RadioGroup.Option>
+        <RadioGroup.Option value="express">
+          Express (1-2 days)
+        </RadioGroup.Option>
+        <RadioGroup.Option value="overnight">Overnight</RadioGroup.Option>
+      </RadioGroup>
+    );
+  },
   play: async ({ canvas }) => {
+    await expect(canvas.getByLabelText("Standard (3-5 days)")).toBeChecked();
+    await expect(canvas.getByLabelText("Express (1-2 days)")).toHaveAttribute(
+      "name",
+      "shipping",
+    );
     await userEvent.click(canvas.getByLabelText("Express (1-2 days)"));
     await expect(canvas.getByLabelText("Express (1-2 days)")).toBeChecked();
     await expect(

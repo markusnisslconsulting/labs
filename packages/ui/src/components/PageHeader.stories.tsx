@@ -12,7 +12,8 @@ import { Introduction } from "../examples/MainPage";
 import { SiteBand } from "./SiteBand";
 
 const meta = {
-  title: "Components/PageHeader",
+  id: "components-pageheader",
+  title: "Components/Layout/PageHeader",
   component: PageHeader,
   tags: ["autodocs", "stable"],
 } satisfies Meta<typeof PageHeader>;
@@ -164,7 +165,9 @@ export const ADetailPage: Story = {
   ),
 };
 export const Hero: StoryObj = {
-  parameters: { chromatic: { disableSnapshot: true } },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
   render: () => (
     <SiteBand surface="paper">
       <Introduction lang="en" />
@@ -172,7 +175,9 @@ export const Hero: StoryObj = {
   ),
 };
 export const NavyHero: StoryObj = {
-  parameters: { chromatic: { disableSnapshot: true } },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
   render: () => (
     <SiteBand surface="navy">
       <Introduction lang="de" />

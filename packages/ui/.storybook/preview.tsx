@@ -1,7 +1,9 @@
+import { sources } from "virtual:labs-guidance";
 import {
+  AnchorMdx,
+  useOf,
   Title,
   Subtitle,
-  Description,
   Primary,
   ArgTypes,
   Stories,
@@ -10,25 +12,15 @@ import type { Decorator, Preview } from "@storybook/react-vite";
 import { withThemeByDataAttribute } from "@storybook/addon-themes";
 import { useEffect } from "react";
 import { DirectionProvider } from "@base-ui-components/react/direction-provider";
-import { create } from "storybook/theming";
+import { Usage } from "./Usage";
+import { LabsDocs } from "./LabsDocs";
+// Establish the layer order before PageSections imports any component CSS.
 import "../src/styles.css";
 import "@labs/brand/labs.css";
+import "../src/styles/brands/coaching.css";
+import "../src/styles/brands/modern.css";
 import "./preview.css";
-
-/** Docs pages read on the product palette, not Storybook defaults. */
-const labsTheme = create({
-  base: "light",
-  brandTitle: "Labs UI · Markus Nissl",
-  brandUrl: "https://labs.markusnissl.com",
-  brandImage: "./logo.webp",
-  colorPrimary: "#172b4d",
-  colorSecondary: "#172b4d",
-  appBg: "#f5f6f8",
-  appContentBg: "#ffffff",
-  appBorderColor: "#d5dbe6",
-  textColor: "#172b4d",
-  textMutedColor: "#4b5870",
-});
+import { PageSections } from "./PageSections";
 
 /**
  * Set a root data attribute from a toolbar global.
@@ -42,6 +34,7 @@ function withRootAttribute(attribute: string, globalKey: string): Decorator {
   return (Story, context) => {
     const value = context.globals[globalKey] as string | undefined;
     useEffect(() => {
+      if (context.viewMode === "docs") return;
       const root = document.documentElement;
       if (!value || value === "default") {
         root.removeAttribute(attribute);
@@ -49,26 +42,88 @@ function withRootAttribute(attribute: string, globalKey: string): Decorator {
       }
       root.setAttribute(attribute, value);
       return () => root.removeAttribute(attribute);
-    }, [value]);
+    }, [value, context.viewMode]);
     return <Story />;
   };
+}
+
+function ComponentProps() {
+  const { preparedMeta } = useOf("meta", ["meta"]);
+  if (
+    preparedMeta.title.startsWith("Patterns/Website/") ||
+    preparedMeta.id === "examples-main-page"
+  )
+    return null;
+  return (
+    <details className="labs-props">
+      <summary>Props and slots</summary>
+      <ArgTypes />
+    </details>
+  );
+}
+
+function InContext() {
+  const { preparedMeta } = useOf("meta", ["meta"]);
+  const component = preparedMeta.id.replace(/^components-/, "");
+  if (component === "examples-main-page") return <PageSections />;
+  const studio = [
+    "segmentedcontrol",
+    "select",
+    "checkbox",
+    "button",
+    "cluster",
+    "stack",
+  ].includes(component);
+  if (!studio && !["panel", "card", "badge"].includes(component)) return null;
+  return (
+    <p>
+      <AnchorMdx
+        target="_self"
+        href={
+          studio
+            ? "?path=/docs/guides-coffee-studio--docs"
+            : "?path=/docs/guides-composition--docs"
+        }
+      >
+        {studio
+          ? "Explore the coffee studio and its source"
+          : "Compare the coffee workshop layouts"}
+      </AnchorMdx>
+    </p>
+  );
 }
 
 const preview: Preview = {
   parameters: {
     layout: "padded",
     docs: {
-      theme: labsTheme,
-      toc: { headingSelector: "h2, h3" },
+      container: LabsDocs,
+      toc: {
+        headingSelector: "h2:not(.sb-unstyled *), h3:not(.sb-unstyled *)",
+      },
       codePanel: true,
+      source: {
+        language: "tsx",
+        transform: (code: string, context: { id: string }) =>
+          sources[context.id] ??
+          code.replace(
+            /on(\w+)Change=\{function \w+\(\)\{\}\}/g,
+            "on$1Change={set$1}",
+          ),
+      },
+      stories: {
+        filter: (story: { tags: string[] }) =>
+          story.tags.includes("dev") && !story.tags.includes("standalone"),
+      },
       page: () => (
         <>
           <Title />
           <Subtitle />
-          <Description />
           <Primary />
-          <ArgTypes />
-          <Stories />
+          <InContext />
+          <ComponentProps />
+          <Usage />
+          <Stories includePrimary={false} />
         </>
       ),
     },
@@ -87,7 +142,28 @@ const preview: Preview = {
         order: [
           "Introduction",
           "Guides",
-          ["Theming", "Accessibility", "Deprecation", "Contributing"],
+          [
+            "Coffee studio",
+            "Composition",
+            "Accessibility",
+            "Keyboard",
+            "Theming",
+            "Deprecation",
+            "Contributing",
+          ],
+          "Components",
+          [
+            "Essentials",
+            "Actions",
+            "Forms",
+            "Layout",
+            "Navigation",
+            "Feedback",
+            "Overlays",
+            "Data display",
+          ],
+          "Patterns",
+          "Examples",
           "Foundations",
           [
             "Tokens",
@@ -99,8 +175,6 @@ const preview: Preview = {
             "Writing",
             "Focus",
           ],
-          "Components",
-          "Patterns",
         ],
       },
     },
@@ -109,7 +183,10 @@ const preview: Preview = {
      * test runner asserts the same rules headless in CI, so this is a
      * gate and not a panel someone has to remember to read.
      */
-    a11y: { test: "error" },
+    a11y: {
+      test: "error",
+      options: { rules: { "label-content-name-mismatch": { enabled: true } } },
+    },
     /**
      * Three widths, named for the decision rather than a device: the
      * point is where the layout has to change, not which phone.
@@ -174,8 +251,9 @@ const preview: Preview = {
       toolbar: {
         icon: "paintbrush",
         items: [
-          { value: "default", title: "Consulting (default)" },
+          { value: "consulting", title: "Consulting" },
           { value: "coaching", title: "Coaching" },
+          { value: "modern", title: "Modern" },
         ],
         dynamicTitle: true,
       },
@@ -207,7 +285,7 @@ const preview: Preview = {
     },
   },
   initialGlobals: {
-    brand: "default",
+    brand: "consulting",
     density: "default",
     direction: "ltr",
     /*
@@ -229,6 +307,31 @@ const preview: Preview = {
     theme: import.meta.env["VITE_LABS_THEME"] ?? "light",
   },
   decorators: [
+    (Story) => {
+      // Isolated page examples have a separate document and no toolbar.
+      useEffect(() => {
+        const parent =
+          window.frameElement?.closest(".sbdocs-preview")?.ownerDocument
+            .documentElement;
+        if (!parent) return;
+        const names = ["data-theme", "data-brand", "dir", "data-density"];
+        const sync = () => {
+          for (const name of names) {
+            const value = parent.getAttribute(name);
+            if (document.documentElement.getAttribute(name) === value) continue;
+            if (value) document.documentElement.setAttribute(name, value);
+            else document.documentElement.removeAttribute(name);
+          }
+        };
+        const observer = new MutationObserver(sync);
+        const options = { attributes: true, attributeFilter: names };
+        observer.observe(parent, options);
+        observer.observe(document.documentElement, options);
+        sync();
+        return () => observer.disconnect();
+      }, []);
+      return <Story />;
+    },
     (Story, context) => (
       <DirectionProvider
         direction={context.globals["direction"] === "rtl" ? "rtl" : "ltr"}
@@ -239,6 +342,7 @@ const preview: Preview = {
     // Padding as a real container: Chromatic crops snapshots to the
     // component, and focus rings with outline-offset need the room.
     (Story, context) =>
+      context.viewMode === "docs" ||
       context.parameters.layout === "fullscreen" ? (
         <Story />
       ) : (
