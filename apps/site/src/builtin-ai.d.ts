@@ -71,16 +71,47 @@ declare global {
     destroy(): void;
   }
 
+  interface LanguageOptions {
+    expectedInputLanguages: readonly string[];
+    monitor?(target: EventTarget): void;
+  }
+  interface WritingOptions extends LanguageOptions {
+    outputLanguage: string;
+    format: "plain-text";
+  }
+  interface RewriteOptions extends WritingOptions {
+    tone: "as-is" | "more-formal" | "more-casual";
+  }
   class Writer {
-    static availability(): Promise<BuiltinAiAvailability>;
+    static availability(
+      options: WritingOptions,
+    ): Promise<BuiltinAiAvailability>;
+    static create(options: WritingOptions): Promise<Writer>;
+    write(prompt: string): Promise<string>;
+    destroy(): void;
   }
-
   class Rewriter {
-    static availability(): Promise<BuiltinAiAvailability>;
+    static availability(
+      options: RewriteOptions,
+    ): Promise<BuiltinAiAvailability>;
+    static create(options: RewriteOptions): Promise<Rewriter>;
+    rewrite(text: string): Promise<string>;
+    destroy(): void;
   }
-
   class Proofreader {
-    static availability(): Promise<BuiltinAiAvailability>;
+    static availability(
+      options: LanguageOptions,
+    ): Promise<BuiltinAiAvailability>;
+    static create(options: LanguageOptions): Promise<Proofreader>;
+    proofread(text: string): Promise<{
+      correctedInput: string;
+      corrections: Array<{
+        startIndex: number;
+        endIndex: number;
+        correction: string;
+      }>;
+    }>;
+    destroy(): void;
   }
 
   interface ModelContextTool {
@@ -90,7 +121,16 @@ declare global {
     execute(input: Record<string, unknown>): Promise<unknown> | unknown;
   }
 
-  interface ModelContext {
+  type DiscoveredTool = Pick<
+    ModelContextTool,
+    "name" | "description" | "inputSchema"
+  >;
+  interface ModelContext extends EventTarget {
+    getTools?(): Promise<DiscoveredTool[]>;
+    executeTool?(
+      tool: DiscoveredTool,
+      input: Record<string, unknown>,
+    ): Promise<unknown>;
     registerTool(
       tool: ModelContextTool,
       options?: { signal?: AbortSignal },

@@ -10,6 +10,7 @@
   "explanation": {
     "en": [
       "Start with the German message and translate it to English. Then detect its language as a separate operation. The summary and extraction exercises have their own editable inputs, matching the article.",
+      "Use Writer to draft a reply, Rewriter to adjust the tone and Proofreader to check the wording. Review each suggestion before applying it. The draft stays on this page.",
       "Each exercise shows availability for its configuration. Chrome may prepare model files after your click. If an API is unavailable, its example remains visible so you can inspect the input and requirements."
     ]
   },
@@ -82,6 +83,39 @@
       },
       "description": {
         "en": "Extract an order number and issue from an English message."
+      },
+      "execution": "native",
+      "requirements": ["native-ai"]
+    },
+    {
+      "id": "writer",
+      "title": {
+        "en": "Writer"
+      },
+      "description": {
+        "en": "Write an English reply from editable instructions."
+      },
+      "execution": "native",
+      "requirements": ["native-ai"]
+    },
+    {
+      "id": "rewriter",
+      "title": {
+        "en": "Rewriter"
+      },
+      "description": {
+        "en": "Change the tone of the current draft."
+      },
+      "execution": "native",
+      "requirements": ["native-ai"]
+    },
+    {
+      "id": "proofreader",
+      "title": {
+        "en": "Proofreader"
+      },
+      "description": {
+        "en": "Review and apply spelling and grammar corrections."
       },
       "execution": "native",
       "requirements": ["native-ai"]

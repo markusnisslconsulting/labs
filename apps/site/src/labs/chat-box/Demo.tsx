@@ -1,3 +1,9 @@
+import "./music.css";
+import { Avatar } from "@labs/ui/components/Avatar";
+import { Cluster } from "@labs/ui/components/Cluster";
+import { Playback } from "./Playback";
+import record from "./record.svg";
+import { Badge } from "@labs/ui/components/Badge";
 import { Button } from "@labs/ui/components/Button";
 import { Checkbox } from "@labs/ui/components/Checkbox";
 import { Panel } from "@labs/ui/components/Panel";
@@ -24,7 +30,12 @@ import {
   type DemoEvent,
 } from "./events";
 import { components, surfaceMessages, surfaceResult } from "./surfaces";
-import { createTicketService, type Decision } from "./ticket";
+import {
+  createTicketService,
+  type Decision,
+  type TicketId,
+  type Team,
+} from "./ticket";
 import { useStrings } from "./strings";
 type Mode = "agui" | "a2ui";
 type Entry = { direction: string; name: string; payload: unknown };
@@ -41,18 +52,22 @@ function pause(ms: number, signal: AbortSignal) {
     signal.addEventListener("abort", aborted, { once: true });
   });
 }
-function ProtocolDemo({ mode }: { mode: Mode }) {
-  const s = useStrings();
-  const service = useRef(createTicketService());
-  const [ticket, setTicket] = useState(() => createTicketService().read());
-  const [view, setView] = useState(initialAgentView);
+function ProtocolDemo({ mode, id }: { mode: Mode; id: TicketId }) {
+  const strings = useStrings();
+  const playback = id === "T-105";
+  const s = playback ? { ...strings, ...strings.playback } : strings;
+  const service = useRef(createTicketService(id));
+  const [ticket, setTicket] = useState(() => createTicketService(id).read());
+  const [view, setView] = useState(() => initialAgentView(id));
   const [surface, setSurface] = useState<Surface | null>(null);
   const surfaceRef = useRef<Surface | null>(null);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [phase, setPhase] = useState<
     "idle" | "receiving" | "review" | "saving" | "done"
   >("idle");
-  const [choose, setChoose] = useState(false);
+  const [choose, setChoose] = useState(mode === "a2ui");
+  const [playerKey, resetPlayer] = useState(0);
+  const [guess, setGuess] = useState<Team>();
   const [refuse, setRefuse] = useState(false);
   const [notice, setNotice] = useState("");
   const [editor, setEditor] = useState("");
@@ -82,13 +97,15 @@ function ProtocolDemo({ mode }: { mode: Mode }) {
   }
   function reset() {
     abort.current?.abort();
-    service.current = createTicketService();
+    service.current = createTicketService(id);
     setTicket(service.current.read());
-    setView(initialAgentView());
+    setView(initialAgentView(id));
     setSurface(null);
     surfaceRef.current = null;
     setEntries([]);
     setPhase("idle");
+    setGuess(undefined);
+    resetPlayer((key) => key + 1);
     setNotice("");
     setEditorNotice("");
     setRefuse(false);
@@ -100,8 +117,8 @@ function ProtocolDemo({ mode }: { mode: Mode }) {
     setPhase("receiving");
     setNotice("");
     if (mode === "agui") {
-      log(s.client, s.runRequest, runInput(s));
-      for (const event of proposalEvents(s)) {
+      log(s.client, s.runRequest, runInput(s, view.state));
+      for (const event of proposalEvents(s, id)) {
         if (!(await pause(110, controller.signal))) return;
         emit(event);
       }
@@ -110,7 +127,7 @@ function ProtocolDemo({ mode }: { mode: Mode }) {
         request: choose ? s.chooseRequest : s.request,
         ticketId: ticket.ticketId,
       });
-      for (const message of surfaceMessages(s, choose)) {
+      for (const message of surfaceMessages(s, choose, id)) {
         if (!(await pause(200, controller.signal))) return;
         deliver(message);
       }
@@ -167,121 +184,212 @@ function ProtocolDemo({ mode }: { mode: Mode }) {
   }
   return (
     <Stack gap="lg">
-      <p>{mode === "agui" ? s.fixedIntro : s.a2uiIntro}</p>
-      {mode === "a2ui" && (
-        <Select
-          label={s.requestLabel}
-          value={choose ? "choose" : "direct"}
-          disabled={phase !== "idle"}
-          onChange={(event) =>
-            setChoose(event.currentTarget.value === "choose")
-          }
-          options={[
-            { value: "direct", label: s.direct },
-            { value: "choose", label: s.choose },
-          ]}
-        />
-      )}
-      <blockquote>
-        {choose && mode === "a2ui" ? s.chooseRequest : s.request}
-      </blockquote>
-      <Stack direction="inline" gap="sm" wrap>
-        <Button onClick={() => void run()} disabled={phase !== "idle"}>
-          {phase === "receiving" ? s.preparing : s.run}
-        </Button>
-        <Button variant="outline" onClick={reset}>
-          {s.reset}
-        </Button>
-      </Stack>
-      <div className="demo-panes">
-        <Panel label={s.conversation}>
-          <Stack gap="md">
-            {mode === "agui" ? (
-              <>
-                <p>{view.step || view.reply || s.start}</p>
-                {view.call?.complete &&
-                  view.state.proposedTeamId &&
-                  phase !== "done" && (
-                    <Panel label={s.reviewCard}>
-                      <Stack gap="md">
-                        <p>
-                          {s.current}: {s.teams[view.state.currentTeamId]}
-                          <br />
-                          {s.proposed}:{" "}
-                          <strong>{s.teams[view.state.proposedTeamId]}</strong>
-                        </p>
-                        <Stack direction="inline" gap="sm" wrap>
-                          <Button
-                            disabled={busy}
-                            onClick={() =>
-                              void decide("save_assignment", {
-                                ticketId: JSON.parse(view.call!.args).ticketId,
-                                teamId: view.state.proposedTeamId,
-                              })
-                            }
-                          >
-                            {s.save}
-                          </Button>
-                          <Button
-                            disabled={busy}
-                            variant="outline"
-                            onClick={() =>
-                              void decide("discard_assignment", {})
-                            }
-                          >
-                            {s.discard}
-                          </Button>
-                        </Stack>
-                      </Stack>
-                    </Panel>
-                  )}
-              </>
-            ) : surface ? (
-              <A2UIRenderer
-                surface={surface}
-                busy={busy || phase === "done"}
-                onAction={userAction}
-                onEdit={(path, value) => {
-                  if (!surfaceRef.current || phase !== "review") return;
-                  const next = {
-                    ...surfaceRef.current,
-                    data: writePath(surfaceRef.current.data, path, value),
-                  };
-                  surfaceRef.current = next;
-                  setSurface(next);
-                  log(s.localEdit, path, { path, value });
-                }}
-              />
+      <p className="demo-caption">
+        {mode === "agui" ? s.fixedIntro : s.a2uiIntro}
+      </p>
+      <div className="shop-split">
+        <aside className="shop-case" aria-label={s.ticket}>
+          <img className="shop-art" src={record} alt="" />
+          <Stack className="shop-info" gap="lg">
+            {playback ? (
+              <Playback key={playerKey} />
             ) : (
-              <p>{s.noSurface}</p>
+              <>
+                <Cluster justify="between" gap="sm">
+                  <strong>Music Plus</strong>
+                  <Badge>Monthly plan</Badge>
+                </Cluster>
+                <div className="shop-ledger">
+                  {["09:41", "09:42"].map((time) => (
+                    <Cluster key={time} justify="between" gap="sm">
+                      <span className="demo-caption">12 May · {time}</span>
+                      <strong>€9.99</strong>
+                    </Cluster>
+                  ))}
+                </div>
+              </>
             )}
-            {(phase === "saving" || notice) && (
-              <p role="status">{phase === "saving" ? s.saving : notice}</p>
-            )}
+            <Stack gap="xs">
+              <span className="demo-caption">{s.savedTeam}</span>
+              <strong data-testid="saved-team" aria-live="polite">
+                {s.teams[ticket.teamId]}
+              </strong>
+            </Stack>
+            <Checkbox
+              label={s.failNext}
+              checked={refuse}
+              onCheckedChange={setRefuse}
+              disabled={busy || phase === "done"}
+            />
           </Stack>
-        </Panel>
-        <Panel label={s.ticket}>
-          <Stack gap="md">
-            <strong>{s.ticketTitle}</strong>
-            <p>
-              {s.savedTeam}:{" "}
-              <strong data-testid="saved-team">{s.teams[ticket.teamId]}</strong>
-            </p>
+        </aside>
+        <Stack gap="lg">
+          <Stack className="shop-thread" gap="lg">
+            <Cluster gap="md">
+              <Avatar name={s.customer} decorative />
+              <Stack gap="xs">
+                <strong>{s.customer}</strong>
+                <span className="demo-caption">Ticket {id} · 12 May</span>
+              </Stack>
+            </Cluster>
+            <h2 className="shop-heading">{s.ticketTitle}</h2>
+            <p>{s.message}</p>
           </Stack>
-        </Panel>
+          <Panel className="shop-compose" label={s.yourRequest}>
+            <Stack gap="lg">
+              {mode === "agui" && phase === "idle" && (
+                <Stack gap="sm">
+                  <strong>Who would you send this to?</strong>
+                  <Cluster gap="sm" role="group" aria-label="Your prediction">
+                    {(["billing", "technical-support"] as const).map((team) => (
+                      <Button
+                        key={team}
+                        variant={guess === team ? "solid" : "outline"}
+                        size="sm"
+                        aria-pressed={guess === team}
+                        onClick={() =>
+                          setGuess(guess === team ? undefined : team)
+                        }
+                      >
+                        {s.teams[team]}
+                      </Button>
+                    ))}
+                  </Cluster>
+                </Stack>
+              )}
+              {mode === "a2ui" && (
+                <Select
+                  label={s.requestLabel}
+                  value={choose ? "choose" : "direct"}
+                  disabled={phase !== "idle"}
+                  onChange={(event) =>
+                    setChoose(event.currentTarget.value === "choose")
+                  }
+                  options={[
+                    { value: "direct", label: s.direct },
+                    { value: "choose", label: s.choose },
+                  ]}
+                />
+              )}
+              {phase !== "idle" && (
+                <blockquote className="demo-quote">
+                  {choose && mode === "a2ui" ? s.chooseRequest : s.request}
+                </blockquote>
+              )}
+              <Stack direction="inline" gap="sm" wrap>
+                {(phase === "idle" || phase === "receiving") && (
+                  <Button
+                    onClick={() => void run()}
+                    disabled={phase !== "idle"}
+                  >
+                    {phase === "receiving" ? s.preparing : s.run}
+                  </Button>
+                )}
+                <Button variant="outline" onClick={reset}>
+                  {s.reset}
+                </Button>
+              </Stack>
+            </Stack>
+          </Panel>
+          {phase !== "idle" && (
+            <Panel className="shop-assistant" label={s.conversation}>
+              <Stack gap="md">
+                {mode === "agui" ? (
+                  <>
+                    {!notice && <p>{view.step || view.reply || s.start}</p>}
+                    {view.call?.complete &&
+                      view.state.proposedTeamId &&
+                      phase !== "done" && (
+                        <Panel label={s.reviewCard}>
+                          <Stack gap="md">
+                            {guess && (
+                              <p className="demo-note">
+                                {guess === view.state.proposedTeamId
+                                  ? "You and the assistant picked the same team."
+                                  : "You picked " +
+                                    s.teams[guess] +
+                                    ". Try A2UI to choose your own team."}
+                              </p>
+                            )}
+                            <p>
+                              {s.current}: {s.teams[view.state.currentTeamId]}
+                              <br />
+                              {s.proposed}:{" "}
+                              <strong>
+                                {s.teams[view.state.proposedTeamId]}
+                              </strong>
+                            </p>
+                            <Stack direction="inline" gap="sm" wrap>
+                              <Button
+                                disabled={busy}
+                                onClick={() =>
+                                  void decide("save_assignment", {
+                                    ticketId: JSON.parse(view.call!.args)
+                                      .ticketId,
+                                    teamId: view.state.proposedTeamId,
+                                  })
+                                }
+                              >
+                                {s.save}
+                              </Button>
+                              <Button
+                                disabled={busy}
+                                variant="outline"
+                                onClick={() =>
+                                  void decide("discard_assignment", {})
+                                }
+                              >
+                                {s.discard}
+                              </Button>
+                            </Stack>
+                          </Stack>
+                        </Panel>
+                      )}
+                  </>
+                ) : surface ? (
+                  <A2UIRenderer
+                    surface={surface}
+                    busy={busy || phase === "done"}
+                    onAction={userAction}
+                    onEdit={(path, value) => {
+                      if (!surfaceRef.current || phase !== "review") return;
+                      const next = {
+                        ...surfaceRef.current,
+                        data: writePath(surfaceRef.current.data, path, value),
+                      };
+                      surfaceRef.current = next;
+                      setSurface(next);
+                      log(s.localEdit, path, { path, value });
+                    }}
+                  />
+                ) : (
+                  <p>{s.noSurface}</p>
+                )}
+                {(phase === "saving" || notice) && (
+                  <p
+                    role="status"
+                    className={
+                      mode === "a2ui" && surface && notice
+                        ? "uix-visually-hidden"
+                        : undefined
+                    }
+                  >
+                    {phase === "saving" ? s.saving : notice}
+                  </p>
+                )}
+              </Stack>
+            </Panel>
+          )}
+        </Stack>
       </div>
-      <Checkbox
-        label={s.failNext}
-        checked={refuse}
-        onCheckedChange={setRefuse}
-        disabled={busy || phase === "done"}
-      />
+
       {mode === "a2ui" && (
         <details>
           <summary>{s.editor}</summary>
           <Stack gap="md">
             <p>{s.editorHelp}</p>
             <Textarea
+              className="demo-json"
               label={s.messageLabel}
               value={editor}
               rows={12}
@@ -309,14 +417,21 @@ function ProtocolDemo({ mode }: { mode: Mode }) {
         </details>
       )}
       <details>
-        <summary>{s.inspect}</summary>
+        <summary>
+          <span>{s.inspect}</span>{" "}
+          <Badge>{s.messageCount(entries.length)}</Badge>
+        </summary>
         <p>{s.inspectIntro}</p>
-        <ol>
+        <ol className="exchange">
           {entries.map((entry, index) => (
             <li key={index}>
               <details>
                 <summary>
-                  {entry.direction} · {entry.name}
+                  <span className="exchange-index" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <span className="exchange-direction">{entry.direction}</span>
+                  <code>{entry.name}</code>
                 </summary>
                 <pre className="demo-call">
                   {JSON.stringify(entry.payload, null, 2)}
@@ -334,27 +449,51 @@ function ProtocolDemo({ mode }: { mode: Mode }) {
           </details>
         )}
       </details>
-      <p className="demo-note">{s.local}</p>
+      <p className="demo-caption">{s.local}</p>
     </Stack>
   );
 }
 export default function ChatDemo() {
   const s = useStrings();
+  const [id, setId] = useState<TicketId>("T-104");
   return (
-    <Tabs
-      label={s.modes}
-      tabs={[
-        {
-          id: "agui",
-          label: s.fixed,
-          content: <ProtocolDemo key="agui" mode="agui" />,
-        },
-        {
-          id: "a2ui",
-          label: s.a2ui,
-          content: <ProtocolDemo key="a2ui" mode="a2ui" />,
-        },
-      ]}
-    />
+    <Stack gap="lg">
+      <div className="music-inbox" role="group" aria-label="Choose a ticket">
+        {(["T-104", "T-105"] as const).map((key) => {
+          const item = key === "T-104" ? s : s.playback;
+          return (
+            <button
+              type="button"
+              key={key}
+              aria-pressed={key === id}
+              onClick={() => setId(key)}
+            >
+              <Avatar decorative name={item.customer} />
+              <span>
+                <span className="demo-caption">
+                  {item.customer} · {key}
+                </span>
+                <strong>{item.ticketTitle}</strong>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <Tabs
+        label={s.modes}
+        tabs={[
+          {
+            id: "agui",
+            label: s.fixed,
+            content: <ProtocolDemo key={id + "agui"} id={id} mode="agui" />,
+          },
+          {
+            id: "a2ui",
+            label: s.a2ui,
+            content: <ProtocolDemo key={id + "a2ui"} id={id} mode="a2ui" />,
+          },
+        ]}
+      />
+    </Stack>
   );
 }

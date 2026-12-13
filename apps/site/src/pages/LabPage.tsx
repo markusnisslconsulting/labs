@@ -22,10 +22,18 @@ export function LabPage() {
   const hydrated = useHydrated();
   if (!lab) return <NotFoundPage />;
   const Demo = demoComponents[lab.slug];
+  const interactive = lab.kind === "demo";
   const state = location.state as { catalogReturn?: unknown } | null;
   const returnTo = catalogReturn(hydrated ? state?.catalogReturn : undefined);
+  const surface = Demo && (
+    <DemoSurface key={lab.slug} component={Demo} returnTo={returnTo} />
+  );
   return (
-    <Stack gap="lg" renderAs={<article />} className="page">
+    <Stack
+      gap="lg"
+      renderAs={<article />}
+      className={interactive ? "page demo-page" : "page"}
+    >
       <PageHeader
         className="mn-header"
         title={localize(lab.title, locale)}
@@ -44,40 +52,48 @@ export function LabPage() {
         }
         breadcrumb={<Link to={returnTo}>{strings.backToCatalog}</Link>}
       />
-      {localize(lab.explanation, locale).map((paragraph) => (
-        <p className="page-lede mn-copy" key={paragraph}>
-          {paragraph}
-        </p>
-      ))}
-      <Cluster
-        gap="lg"
-        renderAs={<ul />}
-        className="link-row plain-list"
-        aria-label={strings.resources}
-      >
-        {lab.resources.map((resource) => (
-          <li key={resource.href}>
-            <a href={resource.href} target="_blank" rel="noopener noreferrer">
-              {localize(resource.title, locale)} ↗
-            </a>
-          </li>
-        ))}
-      </Cluster>
-      {lab.requirements.length ? (
-        <Panel label={strings.requirements}>
-          <ul>
-            {lab.requirements.map((requirement) => (
-              <li key={requirement.id}>
-                <strong>{localize(requirement.title, locale)}</strong>:{" "}
-                {localize(requirement.detail, locale)}
+      {interactive && surface}
+      <div className={interactive ? "demo-guide" : undefined}>
+        <Stack gap="lg">
+          {interactive && <h2>{strings.howItWorks}</h2>}
+          {localize(lab.explanation, locale).map((paragraph) => (
+            <p className="page-lede mn-copy" key={paragraph}>
+              {paragraph}
+            </p>
+          ))}
+          <Cluster
+            gap="lg"
+            renderAs={<ul />}
+            className="link-row plain-list"
+            aria-label={strings.resources}
+          >
+            {lab.resources.map((resource) => (
+              <li key={resource.href}>
+                <a
+                  href={resource.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {localize(resource.title, locale)} ↗
+                </a>
               </li>
             ))}
-          </ul>
-        </Panel>
-      ) : null}
-      {Demo ? (
-        <DemoSurface key={lab.slug} component={Demo} returnTo={returnTo} />
-      ) : null}
+          </Cluster>
+        </Stack>
+        {lab.requirements.length ? (
+          <Panel label={strings.requirements}>
+            <ul>
+              {lab.requirements.map((requirement) => (
+                <li key={requirement.id}>
+                  <strong>{localize(requirement.title, locale)}</strong>:{" "}
+                  {localize(requirement.detail, locale)}
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        ) : null}
+      </div>
+      {!interactive && surface}
       {lab.renderer.type === "storybook" ? (
         <Stack gap="lg" align="start">
           <p>{strings.workbenchDescription}</p>

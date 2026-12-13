@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router";
-import { Cluster } from "@labs/ui/components/Cluster";
-import { Container } from "@labs/ui/components/Container";
-import { Stack } from "@labs/ui/components/Stack";
+import { Button } from "@labs/ui/components/Button";
+import { SiteHeader } from "@labs/ui/components/SiteHeader";
+import { SiteBand } from "@labs/ui/components/SiteBand";
+import { SiteFooter } from "@labs/ui/components/SiteFooter";
 import { useSiteStrings } from "../i18n/SiteStrings";
 import { Navigation } from "./Navigation";
 import { RouteMetadata } from "./RouteMetadata";
@@ -24,55 +25,46 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <a className="skip-link" href="#main">
         {strings.skipToContent}
       </a>
-      <header className="site-header">
-        <Container className="site-header-inner">
-          <Cluster gap="lg" justify="between" align="center">
-            <Link to="/" className="site-brand">
-              <span className="site-logo" aria-hidden="true" />
-              {strings.brand}
-            </Link>
-            <Cluster
-              gap="lg"
-              renderAs={<nav />}
-              className="site-nav"
-              aria-label={strings.primaryNavigation}
-            >
-              <a href={storybookUrl}>{strings.storybook}</a>
-              <a href="https://github.com/markusnisslconsulting/labs">
-                {strings.source}
-              </a>
-              <a href="https://www.markusnissl.com/blog">{strings.writing}</a>
-            </Cluster>
-          </Cluster>
+      <SiteHeader
+        logo={
+          <Link to="/" className="site-brand">
+            <span className="site-logo" aria-hidden="true" />
+            {strings.brand}
+          </Link>
+        }
+        navigationLabel={strings.primaryNavigation}
+        menuLabel={strings.menu}
+        languages={null}
+        action={
+          <Button renderAs={<a href={storybookUrl}>{strings.storybook}</a>}>
+            {strings.storybook}
+          </Button>
+        }
+      >
+        <a href="https://github.com/markusnisslconsulting/labs">
+          {strings.source}
+        </a>
+        <a href="https://www.markusnissl.com/blog">{strings.writing}</a>
+      </SiteHeader>
+      <main id="main" tabIndex={-1}>
+        <SiteBand>
           {directoryAt(pathname) && <DirectoryNav />}
-        </Container>
-      </header>
-      <Container renderAs={<main />} id="main" tabIndex={-1}>
-        <noscript>
-          <p>{strings.javascriptRequired}</p>
-        </noscript>
-        {children}
-      </Container>
-      <footer className="site-footer">
-        <Container>
-          <Stack gap="md">
-            <p>{strings.footerDescription}</p>
-            <Cluster
-              gap="lg"
-              renderAs={<nav />}
-              aria-label={strings.footerNavigation}
-            >
-              <a href="https://www.markusnissl.com/">{strings.mainSite}</a>
-              <a href="https://www.markusnissl.com/legal-notice">
-                {strings.legal}
-              </a>
-              <a href="https://www.markusnissl.com/privacy-policy">
-                {strings.privacy}
-              </a>
-            </Cluster>
-          </Stack>
-        </Container>
-      </footer>
+          <noscript>
+            <p>{strings.javascriptRequired}</p>
+          </noscript>
+          {children}
+        </SiteBand>
+      </main>
+      <SiteFooter
+        identity={strings.footerDescription}
+        navigationLabel={strings.footerNavigation}
+      >
+        <a href="https://www.markusnissl.com/">{strings.mainSite}</a>
+        <a href="https://www.markusnissl.com/legal-notice">{strings.legal}</a>
+        <a href="https://www.markusnissl.com/privacy-policy">
+          {strings.privacy}
+        </a>
+      </SiteFooter>
     </div>
   );
 }

@@ -9,7 +9,7 @@ async function start(
   await page.goto("/chat-box");
   if (mode === "a2ui")
     await page
-      .getByRole("tab", { name: "A2UI · component description", exact: true })
+      .getByRole("tab", { name: "A2UI · editable form", exact: true })
       .click();
   if (choose)
     await page
@@ -213,7 +213,7 @@ test("reset and mode switching cancel pending messages and saves", async ({
   expect(await payloads(page)).toHaveLength(0);
   await page.getByRole("button", { name: "Send request", exact: true }).click();
   await page
-    .getByRole("tab", { name: "A2UI · component description", exact: true })
+    .getByRole("tab", { name: "A2UI · editable form", exact: true })
     .click();
   await page.waitForTimeout(1600);
   await expect(
@@ -302,5 +302,27 @@ test("malformed bindings preserve the surface and empty picker bindings show no 
   await page
     .getByRole("button", { name: "Save assignment", exact: true })
     .click();
+  await expect(page.getByTestId("saved-team")).toHaveText("Technical Support");
+});
+
+test("the playback report routes to Technical Support in both protocols", async ({
+  page,
+}) => {
+  await page.goto("/chat-box");
+  await page.getByRole("button", { name: /Leo Klein/ }).click();
+  await page.getByRole("button", { name: "Billing", exact: true }).click();
+  await page.getByRole("button", { name: "Send request" }).click();
+  await expect(page.getByText(/You picked Billing/)).toBeVisible();
+  await page.getByRole("button", { name: "Save assignment" }).click();
+  await expect(page.getByRole("status")).toContainText("Technical Support");
+  expect((await payloads(page)).at(0)?.context).toMatchObject([
+    { value: "T-105" },
+  ]);
+  await page.getByRole("tab", { name: /A2UI/ }).click();
+  await page.getByRole("button", { name: "Send request" }).click();
+  await expect(page.getByRole("combobox", { name: "Assign to" })).toHaveValue(
+    "technical-support",
+  );
+  await page.getByRole("button", { name: "Save assignment" }).click();
   await expect(page.getByTestId("saved-team")).toHaveText("Technical Support");
 });

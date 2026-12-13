@@ -5,13 +5,18 @@ export const teamIds = [
   "technical-support",
 ] as const;
 export type Team = (typeof teamIds)[number];
-export type Ticket = { ticketId: "T-104"; teamId: Team };
+export const cases = {
+  "T-104": "billing",
+  "T-105": "technical-support",
+} as const;
+export type TicketId = keyof typeof cases;
+export type Ticket = { ticketId: TicketId; teamId: Team };
 export type Decision =
   | { kind: "saved"; ticket: Ticket }
   | { kind: "discarded" }
   | { kind: "refused" };
-export function createTicketService() {
-  let ticket: Ticket = { ticketId: "T-104", teamId: "general-support" };
+export function createTicketService(id: TicketId = "T-104") {
+  let ticket: Ticket = { ticketId: id, teamId: "general-support" };
   return {
     read: () => ({ ...ticket }),
     save(ticketId: unknown, teamId: unknown, refuse = false): Decision {

@@ -140,7 +140,7 @@ export function CatalogPage({
         <Columns
           min={home ? "md" : "lg"}
           renderAs={<ul />}
-          className="lab-list plain-list"
+          className="lab-list plain-list demo-list"
         >
           {visible.map((entry) => (
             <li key={entry.slug}>

@@ -1,6 +1,6 @@
 import { catalogId, surfaceId, type A2UIMessage, type Component } from "./a2ui";
 import type { Strings } from "./strings";
-import type { Decision } from "./ticket";
+import { cases, type TicketId, type Decision } from "./ticket";
 import { resultText } from "./events";
 export function components(s: Strings, choose: boolean): Component[] {
   return [
@@ -55,7 +55,11 @@ export function components(s: Strings, choose: boolean): Component[] {
     { id: "discard-label", component: "Text", text: s.discard },
   ];
 }
-export function surfaceMessages(s: Strings, choose: boolean): A2UIMessage[] {
+export function surfaceMessages(
+  s: Strings,
+  choose: boolean,
+  id: TicketId = "T-104",
+): A2UIMessage[] {
   return [
     { version: "v0.9.1", createSurface: { surfaceId, catalogId } },
     {
@@ -67,9 +71,9 @@ export function surfaceMessages(s: Strings, choose: boolean): A2UIMessage[] {
       updateDataModel: {
         surfaceId,
         value: {
-          ticketId: "T-104",
-          draft: { team: ["billing"] },
-          proposedLabel: `${s.proposed}: ${s.teams.billing}`,
+          ticketId: id,
+          draft: { team: [cases[id]] },
+          proposedLabel: `${s.proposed}: ${s.teams[cases[id]]}`,
           status: s.pending,
         },
       },

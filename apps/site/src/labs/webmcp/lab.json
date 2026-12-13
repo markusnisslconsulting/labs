@@ -9,9 +9,9 @@
   },
   "explanation": {
     "en": [
-      "Product 4711 starts with a reorder point of 800 units. Save 1,240 through the form first. Then use the Model Context Tool Inspector to call set_reorder_point with 900 and follow the result back to the page.",
+      "Product 4711 starts with a reorder point of 800 units. Save 1,240 through the form first. Try 900 with the browser tool if available, or call the function directly. Compare the previous and current values in the call history.",
       "Switch from JavaScript registration to an annotated HTML form to compare the two APIs. Remove a registration, try invalid input, and check which operations still work. Reset or reload restores the sample value.",
-      "The form and direct function call work in any browser. Actual WebMCP calls need a supporting Chrome configuration, such as the testing flag described in the article. No model or API key is needed for manual calls in the Inspector."
+      "The form and direct function call work in any browser. If the browser cannot invoke an annotated form, use the simulation to fill its fields locally. Native calls require WebMCP support. No model or API key is needed."
     ]
   },
   "tags": ["agents", "web-apis"],

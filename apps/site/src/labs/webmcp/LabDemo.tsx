@@ -1,11 +1,16 @@
+import { DemoFrame } from "../../components/DemoFrame";
 import Demo from "./Demo";
 import { useStrings } from "./strings";
-export default function WebMcpLabDemo() {
+
+export default function LabDemo() {
   const s = useStrings();
   return (
-    <section className="lab-demo">
-      <h2>{s.heading}</h2>
+    <DemoFrame
+      brand="Markus Nissl Coffee"
+      section="Demo · Inventory"
+      intro={s.intro}
+    >
       <Demo />
-    </section>
+    </DemoFrame>
   );
 }

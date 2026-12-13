@@ -1,28 +1,42 @@
 import { createContext, useContext } from "react";
 import type { Team } from "./ticket";
 export const english = {
-  title: "Follow the messages into the interface",
   intro:
-    "Start with AG-UI and a fixed review card. Then try A2UI: its JSON describes the controls, their data bindings, and the action sent when you click Save.",
+    "Two listeners need help. Which team would you pick for each? Compare your choice with the assistant’s, then try changing its decision in A2UI.",
+  yourRequest: "Ask the assistant",
+  customer: "Mia Berger",
+  message:
+    "I can see two payments for Music Plus a minute apart. Could you check which one went through?",
+  playback: {
+    customer: "Leo Klein",
+    message:
+      "Every time I play Night Train, the sound drops out in the same spot. Is it my headphones or the track?",
+    ticketTitle: "The music cuts out",
+    explanation:
+      "The original plays cleanly, but the reported clip has a gap. Technical Support can investigate playback.",
+  },
+  messageCount: (count: number) =>
+    count === 1 ? "1 message" : count + " messages",
   modes: "Protocol example",
   fixed: "AG-UI · fixed card",
-  a2ui: "A2UI · component description",
+  a2ui: "A2UI · editable form",
   fixedIntro:
-    "The client sends a request with the open ticket as context. The scripted agent streams progress, an explanation and proposal state, then calls a frontend review tool. Your decision returns in a second run request.",
+    "Guess a team, then send the ticket. AG-UI streams the assistant’s suggestion into a review card built by the app.",
   a2uiIntro:
-    "A scripted server sends A2UI v0.9.1 messages. A small renderer maps six catalog components to our design system. This tab shows the A2UI exchange directly; it does not wrap it in AG-UI events.",
-  request: "Move this ticket to Billing. Show me the change before saving.",
+    "A2UI sends the form itself as JSON. Pick another team or edit the message to change the controls.",
+  request:
+    "Which team should handle this? Show me your suggestion before saving.",
   chooseRequest:
     "Help me route this ticket. Let me choose the team before saving.",
   run: "Send request",
   preparing: "Receiving messages…",
   reset: "Reset example",
   requestLabel: "Request",
-  direct: "Propose Billing",
+  direct: "Suggest a team",
   choose: "Let me choose the team",
   conversation: "Assistant",
   ticket: "Ticket details",
-  ticketTitle: "T-104 · Charged twice for my subscription",
+  ticketTitle: "Charged twice for my subscription",
   savedTeam: "Saved team",
   current: "Current team",
   proposed: "Proposed team",
@@ -42,7 +56,7 @@ export const english = {
   discarded: "The proposal was discarded. The saved team is unchanged.",
   refused: "The service refused the assignment. The saved team is unchanged.",
   failNext: "Have the service refuse this save",
-  reading: "Reading ticket T-104",
+  reading: "Reading the ticket",
   toolDescription:
     "Show the ticket assignment for review and return the user's decision and the service outcome.",
   contextDescription: "The support ticket currently open in the application",
@@ -70,7 +84,7 @@ export const english = {
   catalog: "View the six-component catalog",
   noSurface: "Send a request to create the surface.",
   local:
-    "The backend responses are scripted; the message processing, component rendering, data bindings and buttons run in this page. The ticket service is in memory. Resetting, switching tabs or reloading clears the example.",
+    "The assistant follows a local script. Switching tickets or tabs resets the example.",
   teams: {
     "general-support": "General Support",
     billing: "Billing",

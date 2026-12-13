@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260">
+  <defs>
+    <linearGradient id="back" x2="1" y2=".6"><stop stop-color="#6353bc"/><stop offset="1" stop-color="#c5afff"/></linearGradient>
+    <linearGradient id="cover" x2="0" y2="1"><stop stop-color="#331c72"/><stop offset=".6" stop-color="#f1839d"/><stop offset="1" stop-color="#ffbf70"/></linearGradient>
+    <linearGradient id="disc" x2=".8" y2="1"><stop stop-color="#100e23"/><stop offset=".45" stop-color="#453956"/><stop offset=".6" stop-color="#15132a"/><stop offset="1" stop-color="#080c21"/></linearGradient>
+    <g id="wave" fill="none" stroke="#dac6ff" stroke-width="2">
+      <path d="M-20 142Q34 34 85 120T233 95t130-8 131 25"/>
+    </g>
+  </defs>
+  <path fill="url(#back)" d="M0 0h480v260H0z"/>
+  <g opacity=".54"><use href="#wave" y="-30"/><use href="#wave" y="-20"/><use href="#wave" y="-10"/><use href="#wave"/><use href="#wave" y="10"/><use href="#wave" y="20"/><use href="#wave" y="30"/><use href="#wave" y="40"/><use href="#wave" y="50"/></g>
+  <g transform="rotate(-8 240 130)">
+    <path d="M95 43h191v191H95" fill="#281854" opacity=".5"/>
+    <circle cx="298" cy="134" r="95" fill="url(#disc)"/>
+    <g fill="none" stroke="#8f82a9" opacity=".38">
+      <circle cx="298" cy="134" r="89"/><circle cx="298" cy="134" r="83"/><circle cx="298" cy="134" r="78"/><circle cx="298" cy="134" r="71"/><circle cx="298" cy="134" r="66"/><circle cx="298" cy="134" r="57"/><circle cx="298" cy="134" r="50"/><circle cx="298" cy="134" r="46"/>
+    </g>
+    <circle cx="298" cy="134" r="35" fill="#ff925f"/><circle cx="298" cy="134" r="14" fill="none" stroke="#953365"/><circle cx="298" cy="134" r="4" fill="#20112d"/>
+    <path d="M99 35h191v191H99" fill="url(#cover)"/>
+    <circle cx="198" cy="133" r="52" fill="#ffdb92"/>
+    <path d="M99 139l32-21 73 46 86-42v104H99" fill="#64368c"/>
+    <path d="M99 147l43 5 61 24 48-21 39-4v75H99" fill="#36267a"/>
+    <path d="M99 170l65 12 36 7 90-20v57H99" fill="#221845"/>
+    <path d="M154 226l55-28-19-7 32-13-19 13 32 7-42 28" fill="#ff997e"/>
+    <path d="M116 59h6m-3-3v6m130 15h10m-5-5v10M148 87h3m-1-2v4" stroke="#fff5c8" stroke-width="2"/>
+    <path d="M106 36v189" stroke="#613363" stroke-width="3"/>
+  </g>
+</svg>

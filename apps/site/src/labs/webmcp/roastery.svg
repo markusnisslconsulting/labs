@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a8cef9"/><stop offset="1" stop-color="#e8eef6"/></linearGradient>
+    <linearGradient id="bag"><stop stop-color="#243e66"/><stop offset=".08" stop-color="#385682"/><stop offset=".8" stop-color="#172b4d"/><stop offset="1" stop-color="#13233c"/></linearGradient>
+    <g id="tree" fill="currentColor"><path d="M0 0l-7 22 4-2-9 19 6-3-9 18h30L6 36l6 3-9-19 4 2z"/></g>
+    <g id="bean"><ellipse rx="12" ry="7" fill="#572e27"/><path d="M-11 0Q-5-3 0 0T11 0" stroke="#dc8d51" stroke-width="2"/></g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h480v300H0z"/>
+  <circle cx="354" cy="85" r="52" fill="#fff1b7"/>
+  <path fill="#91b3da" d="M0 129L64 64l39 34 52-45 104 88 34-32 19 10 38-25 16 8 73-58 41 22v140H0z"/>
+  <path fill="#f5f6f8" d="M40 89l24-25 22 19-17-6-6 7-5-5zm351-7 48-38 40 22-36-9-3 8-11-4z"/>
+  <path fill="#678bb3" d="M0 86l43 28 59-10 67 52 130-12 73-30 52-10 56-32v210H0z"/>
+  <path fill="#40628d" d="M0 104Q54 159 99 161t154 54q97-80 227-94v179H0z"/>
+  <g color="#294871"><use href="#tree" x="35" y="156"/><use href="#tree" x="60" y="151"/><use href="#tree" x="80" y="168"/><use href="#tree" x="357" y="148"/><use href="#tree" x="383" y="141"/><use href="#tree" x="403" y="138"/><use href="#tree" x="416" y="142"/></g>
+  <path fill="#294871" d="M0 181l220 45 260-65v120H0z"/>
+  <g color="#172b4d"><use href="#tree" transform="translate(16 93)scale(2.6)"/><use href="#tree" transform="translate(102 149)scale(1.7)"/><use href="#tree" transform="translate(444 73)scale(3)"/><use href="#tree" transform="translate(392 141)scale(1.8)"/></g>
+  <path fill="#172b4d" d="M0 193l164 43 316-52v116H0z"/>
+  <path fill="#cb8350" d="M0 237h480v63H0z"/><path d="M0 251h480M0 278h480" stroke="#ac5a38" stroke-width="2"/>
+  <ellipse cx="221" cy="259" rx="151" ry="14" fill="#7b4028" opacity=".7"/>
+  <path fill="#0e1e37" d="M174 35h128l14 42 13 171-32 15-49-91z"/>
+  <path fill="url(#bag)" d="M174 35h128l-7 43 5 185H148l16-183z"/>
+  <path d="M174 39h127m-129 6h128m-130 8h129m-134 22h130M151 254h146" stroke="#5879a3" stroke-width="2"/>
+  <path d="M165 81l25 16-28 43zm132 163-26-18 25-41z" fill="#0c1c37" opacity=".36"/>
+  <use href="#bean" transform="translate(112 258)rotate(26)"/><use href="#bean" transform="translate(130 273)rotate(-18)"/><use href="#bean" transform="translate(329 268)rotate(14)"/><use href="#bean" transform="translate(352 260)rotate(-38)"/>
+  <path d="M88 46q7-3 12 3 2-8 9-9m-37-4q5-2 9 2 2-5 7-6" stroke="#172b4d" stroke-width="2"/>
+</svg>

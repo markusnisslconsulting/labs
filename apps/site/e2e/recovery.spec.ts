@@ -38,7 +38,9 @@ async function failPage(page: Page) {
 
 async function expectShell(page: Page) {
   await expect(
-    page.getByRole("navigation", { name: "Primary", exact: true }),
+    page
+      .getByRole("banner")
+      .getByRole("link", { name: "Storybook", exact: true }),
   ).toBeVisible();
   await expect(page.getByRole("contentinfo")).toBeVisible();
   await expect(page.locator("body")).not.toContainText(diagnostic);
@@ -149,7 +151,7 @@ test("the Storybook link still opens the full manager after a page failure", asy
     page.getByRole("button", { name: "Try again", exact: true }),
   ).toBeVisible();
   await page
-    .getByRole("navigation", { name: "Primary", exact: true })
+    .getByRole("banner")
     .getByRole("link", { name: "Storybook", exact: true })
     .click();
   await expect(page).toHaveURL(/\/storybook\//);

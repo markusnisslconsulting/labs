@@ -44,6 +44,29 @@ test("the homepage pairs each article demo with its article and opens Storybook 
   ).toBeVisible();
 });
 
+test("demo headings, descriptions and actions line up across each row", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1150, height: 758 });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  for (const selector of [
+    ".lab-card-title",
+    ".lab-card-summary",
+    ".lab-card-actions a:first-child",
+  ]) {
+    const tops = await page
+      .locator(selector)
+      .evaluateAll((nodes) =>
+        nodes
+          .slice(0, 3)
+          .map((node) => Math.round(node.getBoundingClientRect().top)),
+      );
+    expect(tops, selector).toHaveLength(3);
+    expect(new Set(tops).size, selector).toBe(1);
+  }
+});
+
 test("bookmarked directories retain active navigation", async ({ page }) => {
   for (const directory of directories) {
     await page.goto(`/${directory}`);

@@ -1,21 +1,26 @@
 import { createContext, useContext } from "react";
 const english = {
-  title: "Work with a support message on this device",
   intro:
-    "Try the four examples in article order. Each operation checks its own API and configuration. A click may start Chrome's model preparation; the text is processed on this device.",
-  translation: "1. Translate a German message",
+    "Help Lena Meier track her replacement lamp. Chrome processes messages on your device and may download a model.",
+  example: "View sample output",
+  sampleNote: "For the original example. No model runs in this preview.",
+  sampleDetection: "de · German",
+  sampleSummary:
+    "The lamp arrived broken. Support shipped a replacement by express delivery and waived the return. Delivery by Friday is unconfirmed.",
+  sampleIssue: "Delivery status",
+  sharedMessage: "Message from translation",
+  translation: "Translate a customer message",
   message: "Message to translate",
   defaultMessage: "Der Kunde Meier fragt, wo Bestellung 4711 bleibt.",
   source: "Source language tag",
-  sourceHint:
-    "Start with de for German. Detection below can update this field; the target is English (en).",
+  sourceHint: "Use de for German or run language detection to fill this in.",
   translate: "Translate to English",
   translationResult: "English translation",
   translationCheck:
     "Compare the meaning with ‘Customer Meier asks where order 4711 is.’ Check that the order number survives. The translation may use different wording.",
-  detection: "2. Detect the message's language",
+  detection: "Identify the language",
   detectionIntro:
-    "This uses the message above. Detect its language, then click Translate to English to translate from that language. The two clicks keep model preparation tied to a fresh user action.",
+    "Detection updates the source language in the translation form. Select Translate to English to use it.",
   detect: "Detect language",
   detectionResult: "Detected language",
   detected: (language: string, confidence: number) =>
@@ -24,7 +29,7 @@ const english = {
     "Could not identify the language. Enter a source language tag above.",
   alreadyEnglish:
     "The source is English; the original text is shown without calling Translator.",
-  summary: "3. Summarize a conversation",
+  summary: "Summarize the conversation",
   threadLabel: "Conversation to summarize",
   thread: [
     "Customer (Mon): Order 4711 arrived damaged, the box was crushed and the lamp inside is broken. I need a replacement before Friday.",
@@ -39,7 +44,7 @@ const english = {
     { value: "tldr", label: "Brief overview" },
     { value: "teaser", label: "Teaser" },
   ],
-  summaryOptions: "Short length, plain text, English input and output.",
+  summaryOptions: "Short, plain text in English.",
   stream: "Stream the result as it arrives",
   summarize: "Summarize conversation",
   summaryResult: "Summary",
@@ -49,16 +54,42 @@ const english = {
     `Input usage: ${used} of ${limit} model input units.`,
   tooLong:
     "This conversation is too long for one call. Shorten it or select fewer messages.",
-  extraction: "4. Extract an order number with Prompt",
+  extraction: "Find the order number",
   extractionInput: "English message to extract from",
   extractionMessage: "Customer Meier asks where order 4711 is.",
   extract: "Extract order number and issue",
   extracted: "Structured result",
   extractionCheck:
     "Check orderNumber against the message. Remove the order number and try again: the instructions ask for an empty string when a field is missing. A valid JSON shape does not check the facts for you.",
-  extra: "Check the other three APIs",
-  extraNote:
-    "These checks report browser availability. Writer, Rewriter, and Proofreader are experimental; this lab has no writing exercises for them.",
+  draft:
+    "Hi Lena, your replacement lamp have shipped. You can track it with number 88231. You dont need to return the damaged lamp.",
+  brief:
+    "Write a short reply to Lena about order 4711. Her replacement lamp shipped by express, tracking 88231. No return is needed. Do not promise a delivery date.",
+  writing: {
+    writer: {
+      title: "Draft a reply",
+      action: "Generate reply",
+      sample:
+        "Hi Lena, your replacement lamp for order 4711 is on its way by express delivery. Your tracking number is 88231. You can keep the damaged lamp.",
+    },
+    rewriter: {
+      title: "Adjust the tone",
+      action: "Rewrite reply",
+      sample:
+        "Dear Lena, your replacement lamp has been dispatched. Please use tracking number 88231. There is no need to return the damaged lamp.",
+    },
+    proofreader: {
+      title: "Review spelling and grammar",
+      action: "Check reply",
+      sample:
+        "Hi Lena, your replacement lamp has shipped. You can track it with number 88231. You don’t need to return the damaged lamp.",
+    },
+  },
+  tones: [
+    { value: "more-formal", label: "More formal" },
+    { value: "more-casual", label: "More casual" },
+    { value: "as-is", label: "Keep current tone" },
+  ],
   names: {
     translator: "Translator",
     detector: "LanguageDetector",

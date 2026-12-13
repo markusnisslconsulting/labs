@@ -27,7 +27,7 @@ export function LabCard({
   const state = { catalogReturn: returnTo };
   return (
     <Card className="lab-card mn-card">
-      <Card.Header>
+      <Card.Body className="lab-card-content">
         <Stack gap="md">
           {showMetadata && (
             <Cluster gap="xs">
@@ -42,8 +42,7 @@ export function LabCard({
             </Link>
           </h2>
         </Stack>
-      </Card.Header>
-      <Card.Body className="lab-card-body">
+
         <Stack gap="lg">
           <p className="lab-card-summary mn-copy">
             {localize(entry.summary, locale)}
@@ -63,9 +62,8 @@ export function LabCard({
             </Cluster>
           )}
         </Stack>
-      </Card.Body>
-      <Card.Footer>
-        <Cluster gap="md">
+
+        <Cluster gap="md" className="lab-card-actions">
           <Button
             size="sm"
             renderAs={
@@ -80,7 +78,7 @@ export function LabCard({
             </a>
           ) : null}
         </Cluster>
-      </Card.Footer>
+      </Card.Body>
     </Card>
   );
 }

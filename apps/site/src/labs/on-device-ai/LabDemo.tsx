@@ -1,12 +1,16 @@
+import { DemoFrame } from "../../components/DemoFrame";
 import Demo from "./Demo";
 import { useStrings } from "./strings";
-export default function OnDeviceLabDemo() {
+
+export default function LabDemo() {
   const s = useStrings();
   return (
-    <section className="lab-demo">
-      <h2>{s.title}</h2>
-      <p>{s.intro}</p>
+    <DemoFrame
+      brand="Markus Nissl Home"
+      section="Demo · Order support"
+      intro={s.intro}
+    >
       <Demo />
-    </section>
+    </DemoFrame>
   );
 }

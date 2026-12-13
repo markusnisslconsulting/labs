@@ -1,22 +1,16 @@
 @layer overrides {
-  .site-header {
-    background: var(--uix-bg-surface);
-    border-bottom: 1px solid var(--uix-border-subtle);
-  }
-
-  .site-header-inner {
-    padding-block: var(--uix-gap-md);
+  .site-shell {
+    min-block-size: 100svh;
+    display: flex;
+    flex-direction: column;
   }
   .site-shell main {
-    padding-block: var(--uix-gap-2xl);
+    flex: 1;
   }
   .site-brand {
     display: inline-flex;
     align-items: center;
     gap: var(--uix-gap-sm);
-    font-weight: var(--uix-font-weight-bold);
-    color: var(--uix-text-primary);
-    text-decoration: none;
   }
   .site-logo {
     display: inline-block;
@@ -30,21 +24,11 @@
     font-size: var(--uix-text-ui);
   }
   .directory-nav {
-    padding-block-start: var(--uix-gap-lg);
+    padding-block-end: var(--uix-gap-lg);
   }
   .directory-nav a[aria-current="page"] {
     font-weight: var(--uix-font-weight-bold);
     color: var(--uix-text-primary);
-  }
-  .site-footer {
-    border-top: 1px solid var(--uix-border-subtle);
-    background: var(--uix-bg-surface);
-    color: var(--uix-text-secondary);
-    font-size: var(--uix-font-size-200);
-    padding-block: var(--uix-gap-xl);
-  }
-  .site-footer p {
-    margin: 0;
   }
   .skip-link {
     position: absolute;
@@ -87,10 +71,32 @@
   .lab-card-body {
     flex: 1;
   }
+  .lab-card-content {
+    display: grid;
+    gap: var(--uix-gap-lg);
+    grid-template-rows: auto 1fr auto;
+    flex: 1;
+  }
+  /* Share the title, summary and action rows only among cards on the same line. */
+  @supports (grid-template-rows: subgrid) {
+    .demo-list > li,
+    .demo-list .lab-card,
+    .demo-list .lab-card-content {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+    }
+  }
+  .lab-card-actions {
+    align-self: end;
+    padding-block-start: var(--uix-gap-sm);
+  }
+  .demo-list .lab-card-title a:not(:hover, :focus-visible) {
+    text-decoration: none;
+  }
   .lab-card-title,
   .directory-card-title {
     margin: 0;
-
     text-wrap: balance;
   }
   .lab-card-title a,
@@ -112,10 +118,6 @@
     width: 100%;
   }
 
-  .lab-demo {
-    margin-top: var(--uix-space-6);
-  }
-
   .lab-demo-loading {
     color: var(--uix-text-secondary);
   }
@@ -128,109 +130,233 @@
     background: var(--uix-bg-surface);
   }
 
-  /* Demo surfaces.
-     The article demos share these; they were shipping with no rules at
-     all, so every demo rendered as naked markup. */
-
-  .demo-panes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-    gap: var(--uix-gap-lg);
+  .mn-frame .demo-page .mn-header .uix-pageheader-title {
+    font-size: var(--mn-heading);
+    line-height: var(--mn-heading-leading);
+    text-wrap: balance;
   }
-
-  /* Page furniture, deliberately not a component: a muted caption under a
-     demo is not a thing the design system should have an opinion about.
-     The panes, results and tables that used to share this rule are now
-     Panel and Table. */
-  .demo-note {
-    border: 1px solid var(--uix-border-subtle);
-    border-radius: var(--uix-radius-surface);
-    padding: var(--uix-gap-md);
-    background: var(--uix-bg-subtle);
+  .demo-page .uix-pageheader-breadcrumb {
+    margin-bottom: var(--uix-gap-sm);
+  }
+  .demo-intro {
+    margin: 0;
+    max-inline-size: 88ch;
     color: var(--uix-text-secondary);
-    font-size: var(--uix-font-size-200);
   }
-
-  .demo-actions,
-  .demo-inline-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--uix-gap-sm);
-    align-items: center;
+  .lab-demo {
+    font-size: var(--uix-text-body, 1rem);
+    line-height: var(--uix-leading-body);
+    --uix-panel-pad-x: var(--mn-card-inset);
+    --uix-panel-pad-y: var(--mn-card-inset);
   }
-
-  .demo-actions {
-    margin-top: var(--uix-gap-md);
+  .lab-demo :is(p, blockquote, pre),
+  .demo-guide :is(ul, p, h2) {
+    margin: 0;
   }
-
-  .demo-events {
-    list-style: none;
-    padding: 0;
-    margin: var(--uix-gap-md) 0 0;
+  .lab-demo .uix-field {
+    max-width: none;
+  }
+  .lab-demo .uix-button {
+    align-self: flex-start;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .lab-demo .uix-tab {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    padding: var(--uix-gap-sm) var(--uix-gap-md);
+  }
+  .demo-task h2,
+  .demo-guide h2 {
+    font-family: var(--uix-font-display);
+    font-size: var(--mn-card-title);
+    font-weight: var(--mn-card-weight);
+    letter-spacing: var(--mn-card-tracking);
+    line-height: var(--mn-card-leading);
+    margin: 0;
+  }
+  .demo-task,
+  .demo-task form > .uix-stack {
     display: flex;
     flex-direction: column;
-    gap: var(--uix-gap-xs);
+    gap: var(--uix-gap-lg);
   }
-
-  .demo-event,
+  .demo-task form,
+  .demo-task form > .uix-stack {
+    flex: 1;
+    display: flex;
+  }
+  .demo-task > .uix-button,
+  .demo-task form .uix-button {
+    margin-block-start: auto;
+  }
+  .lab-demo .uix-panel-label {
+    margin-block-end: var(--uix-gap-md);
+  }
+  .demo-task > .uix-panel-label {
+    margin: 0;
+  }
+  .demo-metric {
+    font: var(--mn-display-weight)
+      var(--mn-subheading)/var(--mn-heading-leading) var(--uix-font-display);
+    font-variant-numeric: tabular-nums;
+  }
+  .demo-guide {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    gap: var(--uix-gap-xl);
+    align-items: start;
+  }
+  .demo-guide {
+    margin-block-start: var(--uix-gap-xl);
+    padding-block-start: var(--uix-gap-xl);
+    border-block-start: 1px solid var(--uix-border-subtle);
+  }
+  .demo-guide .uix-panel {
+    font-size: 1rem;
+  }
+  .demo-guide .uix-panel ul {
+    list-style: none;
+    padding: 0;
+  }
+  .demo-guide .uix-panel-label {
+    margin-block-end: var(--uix-gap-md);
+  }
+  .demo-quote,
   .demo-call,
-  .demo-status {
-    font-family: var(--uix-font-code);
-    font-size: var(--uix-font-size-100);
+  .demo-note {
+    background: var(--uix-bg-subtle);
+    border-radius: var(--uix-radius-surface);
+    padding: var(--uix-gap-lg);
+    overflow-wrap: anywhere;
+  }
+  .demo-quote {
+    border-inline-start: var(--uix-focus-width) solid var(--uix-accent);
+    font-size: var(--mn-body);
+    white-space: pre-wrap;
+  }
+  .demo-note,
+  .demo-caption,
+  .lab-demo .uix-stack > p:not(.uix-panel-label) {
     color: var(--uix-text-secondary);
   }
-
-  .demo-call {
+  .demo-note,
+  .demo-caption {
+    font-size: var(--uix-font-size-200);
+  }
+  .demo-call,
+  .demo-api,
+  .demo-json textarea {
+    font-family: var(--uix-font-code);
+    font-size: var(--uix-font-size-200);
     white-space: pre-wrap;
-    overflow-wrap: anywhere;
     min-width: 0;
   }
-
-  .demo-chat-line {
-    padding: var(--uix-gap-sm) 0;
-    border-bottom: 1px solid var(--uix-border-subtle);
+  .demo-api {
+    font-weight: var(--uix-weight-ui);
   }
-
-  .demo-old {
-    text-decoration: line-through;
-    color: var(--uix-text-secondary);
-  }
-
-  .demo-textarea {
-    width: 100%;
-    min-height: 6rem;
-    padding: var(--uix-gap-sm);
+  .lab-demo details {
     border: 1px solid var(--uix-border-subtle);
     border-radius: var(--uix-radius-surface);
     background: var(--uix-bg-surface);
-    color: inherit;
-    font: inherit;
+    padding: var(--uix-gap-lg);
   }
-
-  .demo-progress {
-    height: 0.4rem;
-    border-radius: var(--uix-radius-pill);
+  .lab-demo summary {
+    cursor: pointer;
+    font-weight: var(--uix-weight-ui);
+  }
+  .lab-demo details[open] > * + * {
+    margin-block-start: var(--uix-gap-md);
+  }
+  .lab-demo .exchange {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .exchange li > details {
+    border: 0;
+    border-radius: 0;
+    border-top: 1px solid var(--uix-border-subtle);
+    padding: 0;
+  }
+  .exchange details > summary {
+    display: grid;
+    grid-template-columns: 3ch 12rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--uix-gap-md);
+    padding: var(--uix-gap-md) var(--uix-gap-sm);
+    overflow-wrap: anywhere;
+  }
+  .exchange summary::-webkit-details-marker {
+    display: none;
+  }
+  .exchange summary::after {
+    content: "";
+    width: 0.45em;
+    height: 0.45em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    margin-inline: var(--uix-gap-sm);
+  }
+  .exchange details[open] > summary::after {
+    transform: rotate(225deg);
+  }
+  .exchange summary:hover,
+  .exchange details[open] > summary {
     background: var(--uix-bg-subtle);
-    overflow: hidden;
   }
-
-  .demo-button {
-    align-self: flex-start;
-  }
-
-  .yes {
-    color: var(--uix-status-ok);
-  }
-
-  .no {
-    color: var(--uix-status-danger);
-  }
-
-  .state-off,
-  .ghost {
+  .exchange-index,
+  .exchange-direction {
+    font-size: var(--uix-font-size-200);
     color: var(--uix-text-secondary);
+    font-weight: normal;
   }
-
+  .exchange-index {
+    text-align: end;
+  }
+  .exchange summary code {
+    font-size: var(--uix-font-size-200);
+    background: transparent;
+    padding: 0;
+  }
+  .exchange details[open] > pre.demo-call {
+    margin: 0 0 var(--uix-gap-md);
+  }
+  .lab-demo .demo-exercise > details {
+    align-self: start;
+    padding: var(--uix-gap-md);
+  }
+  .lab-demo .demo-exercise summary {
+    font-size: var(--uix-font-size-200);
+  }
+  .demo-actions {
+    margin-block-start: auto;
+  }
+  @media (max-width: 46rem) {
+    .exchange details > summary {
+      grid-template-columns: 3ch minmax(0, 1fr) auto;
+      row-gap: var(--uix-gap-xs);
+      padding-inline: 0;
+    }
+    .exchange-index,
+    .exchange summary::after {
+      grid-row: 1 / 3;
+    }
+    .exchange summary::after {
+      grid-column: 3;
+    }
+    .exchange summary code {
+      grid-column: 2;
+    }
+  }
+  @media (max-width: 52rem) {
+    .demo-guide {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .lab-card {
       transition: none;

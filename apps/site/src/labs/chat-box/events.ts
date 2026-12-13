@@ -1,13 +1,15 @@
 import type { RunAgentInput, Message } from "@ag-ui/core";
-import type { Decision, Team } from "./ticket";
+import { cases, type Decision, type Team, type TicketId } from "./ticket";
 import type { Strings } from "./strings";
 export type AgentState = {
-  ticketId: "T-104";
+  ticketId: TicketId;
   currentTeamId: Team;
   proposedTeamId: Team | null;
 };
-export const initialAgentState = (): AgentState => ({
-  ticketId: "T-104",
+export const initialAgentState = (
+  ticketId: TicketId = "T-104",
+): AgentState => ({
+  ticketId,
   currentTeamId: "general-support",
   proposedTeamId: null,
 });
@@ -31,9 +33,9 @@ export type AgentView = {
   step: string;
   call: { id: string; name: string; args: string; complete: boolean } | null;
 };
-export const initialAgentView = (): AgentView => ({
+export const initialAgentView = (ticketId: TicketId = "T-104"): AgentView => ({
   reply: "",
-  state: initialAgentState(),
+  state: initialAgentState(ticketId),
   step: "",
   call: null,
 });
@@ -102,7 +104,7 @@ export function runInput(
             type: "function",
             function: {
               name: "review_assignment",
-              arguments: '{"ticketId":"T-104"}',
+              arguments: JSON.stringify({ ticketId: state.ticketId }),
             },
           },
         ],
@@ -115,11 +117,11 @@ export function runInput(
       },
     );
   return {
-    threadId: "ticket-T-104",
+    threadId: `ticket-${state.ticketId}`,
     runId: decision ? "run-2" : "run-1",
     messages,
     state,
-    context: [{ description: s.contextDescription, value: "T-104" }],
+    context: [{ description: s.contextDescription, value: state.ticketId }],
     tools: [
       {
         name: "review_assignment",
@@ -135,10 +137,18 @@ export function runInput(
     forwardedProps: {},
   };
 }
-export function proposalEvents(s: Strings): DemoEvent[] {
+export function proposalEvents(
+  s: Strings,
+  id: TicketId = "T-104",
+): DemoEvent[] {
+  const state = initialAgentState(id);
   return [
-    { type: "RUN_STARTED", threadId: "ticket-T-104", runId: "run-1" },
-    { type: "STATE_SNAPSHOT", snapshot: initialAgentState() },
+    {
+      type: "RUN_STARTED",
+      threadId: `ticket-${state.ticketId}`,
+      runId: "run-1",
+    },
+    { type: "STATE_SNAPSHOT", snapshot: state },
     { type: "STEP_STARTED", stepName: s.reading },
     { type: "STEP_FINISHED", stepName: s.reading },
     { type: "TEXT_MESSAGE_START", messageId: "assistant-1", role: "assistant" },
@@ -155,7 +165,7 @@ export function proposalEvents(s: Strings): DemoEvent[] {
     { type: "TEXT_MESSAGE_END", messageId: "assistant-1" },
     {
       type: "STATE_DELTA",
-      delta: [{ op: "replace", path: "/proposedTeamId", value: "billing" }],
+      delta: [{ op: "replace", path: "/proposedTeamId", value: cases[id] }],
     },
     {
       type: "TOOL_CALL_START",
@@ -163,9 +173,13 @@ export function proposalEvents(s: Strings): DemoEvent[] {
       toolCallName: "review_assignment",
     },
     { type: "TOOL_CALL_ARGS", toolCallId: "review-1", delta: '{"ticketId":' },
-    { type: "TOOL_CALL_ARGS", toolCallId: "review-1", delta: '"T-104"}' },
+    { type: "TOOL_CALL_ARGS", toolCallId: "review-1", delta: `"${id}"}` },
     { type: "TOOL_CALL_END", toolCallId: "review-1" },
-    { type: "RUN_FINISHED", threadId: "ticket-T-104", runId: "run-1" },
+    {
+      type: "RUN_FINISHED",
+      threadId: `ticket-${state.ticketId}`,
+      runId: "run-1",
+    },
   ];
 }
 export function resultText(s: Strings, decision: Decision): string {
@@ -181,7 +195,11 @@ export function responseEvents(
   state: AgentState,
 ): DemoEvent[] {
   return [
-    { type: "RUN_STARTED", threadId: "ticket-T-104", runId: "run-2" },
+    {
+      type: "RUN_STARTED",
+      threadId: `ticket-${state.ticketId}`,
+      runId: "run-2",
+    },
     {
       type: "STATE_SNAPSHOT",
       snapshot: {
@@ -200,6 +218,10 @@ export function responseEvents(
       delta: resultText(s, decision),
     },
     { type: "TEXT_MESSAGE_END", messageId: "assistant-2" },
-    { type: "RUN_FINISHED", threadId: "ticket-T-104", runId: "run-2" },
+    {
+      type: "RUN_FINISHED",
+      threadId: `ticket-${state.ticketId}`,
+      runId: "run-2",
+    },
   ];
 }

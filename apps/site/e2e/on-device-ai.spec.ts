@@ -56,6 +56,21 @@ async function installApis(page: Page) {
             },
           });
         }
+        async write(text: string) {
+          state.calls.push({ api: name, method: "write", input: text });
+          return "Your parcel have shipped.";
+        }
+        async rewrite(text: string) {
+          state.calls.push({ api: name, method: "rewrite", input: text });
+          return "Your lamp have shipped.";
+        }
+        async proofread(text: string) {
+          state.calls.push({ api: name, method: "proofread", input: text });
+          return {
+            correctedInput: "Your lamp has shipped.",
+            corrections: [{ startIndex: 10, endIndex: 14, correction: "has" }],
+          };
+        }
         async prompt(text: string, options: unknown) {
           state.calls.push({
             api: name,
@@ -74,6 +89,9 @@ async function installApis(page: Page) {
       "LanguageDetector",
       "Summarizer",
       "LanguageModel",
+      "Writer",
+      "Rewriter",
+      "Proofreader",
     ])
       Object.defineProperty(window, name, {
         configurable: true,
@@ -118,6 +136,7 @@ test("translation works before detection, and detecting does not start translati
       (call) => call.api === "Translator" && call.method === "destroy",
     ),
   ).toHaveLength(1);
+  await page.getByRole("tab", { name: "Detect", exact: true }).click();
   await page
     .getByRole("button", { name: "Detect language", exact: true })
     .click();
@@ -167,6 +186,7 @@ test("summary uses the visible input, matching options, quota, and streamed chun
 }) => {
   await installApis(page);
   await page.goto("/on-device-ai");
+  await page.getByRole("tab", { name: "Summarize", exact: true }).click();
   await page
     .getByLabel("Conversation to summarize")
     .fill("A replacement was shipped.");
@@ -219,6 +239,7 @@ test("extraction has its own English input and the article's missing-field instr
 }) => {
   await installApis(page);
   await page.goto("/on-device-ai");
+  await page.getByRole("tab", { name: "Extract", exact: true }).click();
   await page
     .getByLabel("English message to extract from")
     .fill("Customer Meier asks where the delivery is.");
@@ -251,4 +272,48 @@ test("extraction has its own English input and the article's missing-field instr
       (call) => call.api === "LanguageModel" && call.method === "destroy",
     ),
   ).toHaveLength(1);
+});
+
+test("writing tools share the reviewed draft and release each session", async ({
+  page,
+}) => {
+  await installApis(page);
+  await page.goto("/on-device-ai");
+  const draft = page.getByLabel("Reply draft");
+  const original = await draft.inputValue();
+  const click = (name: string) =>
+    page.getByRole("button", { name, exact: true }).click();
+  await page.getByLabel("Instructions for Writer").fill("Confirm shipment");
+  await click("Generate reply");
+  await expect(draft).toHaveValue(original);
+  await click("Apply to draft");
+  await page.getByRole("tab", { name: "Rewriter", exact: true }).click();
+  await page.getByLabel("Reply tone").selectOption("more-casual");
+  await click("Rewrite reply");
+  await click("Apply to draft");
+  await page.getByRole("tab", { name: "Proofreader", exact: true }).click();
+  await click("Check reply");
+  await expect(page.locator(".reply-editor del")).toHaveText("have");
+  await expect(page.locator(".reply-editor ins")).toHaveText("has");
+  await expect(draft).toHaveValue("Your lamp have shipped.");
+  await click("Apply to draft");
+  await expect(draft).toHaveValue("Your lamp has shipped.");
+  const calls = (await state(page)).calls;
+  expect(
+    calls
+      .filter((c) => ["write", "rewrite", "proofread"].includes(c.method))
+      .map((c) => c.input),
+  ).toEqual([
+    "Confirm shipment",
+    "Your parcel have shipped.",
+    "Your lamp have shipped.",
+  ]);
+  expect(
+    calls.find((c) => c.api === "Rewriter" && c.method === "create")?.input,
+  ).toMatchObject({ tone: "more-casual" });
+  expect(calls.filter((c) => c.method === "destroy").map((c) => c.api)).toEqual(
+    ["Writer", "Rewriter", "Proofreader"],
+  );
+  await click("Reset draft");
+  await expect(draft).toHaveValue(original);
 });
