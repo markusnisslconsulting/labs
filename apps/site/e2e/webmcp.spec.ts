@@ -83,11 +83,12 @@ test("native setter, removal, and reset preserve the form path", async ({
   await page.goto("/webmcp");
   await expect.poll(() => names(page)).toContain("set_reorder_point");
   await page.getByText("Explore how the browser finds the tool").click();
-  await page.getByText("Inspect browser schema").click();
-  await expect(page.locator("details pre").first()).toContainText(
-    '"minimum": 0',
-  );
-  await page.getByRole("button", { name: "Call browser tool" }).click();
+  const schema = page.getByText("Inspect browser schema", { exact: true });
+  await schema.click();
+  await expect(schema.locator("~ pre.demo-call")).toContainText('"minimum": 0');
+  await page
+    .getByRole("button", { name: "Call browser tool", exact: true })
+    .click();
   await expect(page.getByTestId("reorder-point")).toHaveText("900 units");
   await invoke(page, 975);
   await expect(page.getByTestId("reorder-point")).toHaveText("975 units");
@@ -113,7 +114,7 @@ test("a declarative tool fills the form and returns a result only after submissi
   await page.getByLabel("How the page declares its tool").selectOption("form");
   await expect.poll(() => names(page)).toContain("set_reorder_point");
   await expect(
-    page.getByRole("button", { name: "Call browser tool" }),
+    page.getByRole("button", { name: "Call browser tool", exact: true }),
   ).toBeVisible();
   const pending = invoke(page, 900);
   await expect(page.getByLabel("Reorder point, in units")).toHaveValue("900");

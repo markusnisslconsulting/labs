@@ -311,18 +311,22 @@ test("the playback report routes to Technical Support in both protocols", async 
   await page.goto("/chat-box");
   await page.getByRole("button", { name: /Leo Klein/ }).click();
   await page.getByRole("button", { name: "Billing", exact: true }).click();
-  await page.getByRole("button", { name: "Send request" }).click();
+  await page.getByRole("button", { name: "Send request", exact: true }).click();
   await expect(page.getByText(/You picked Billing/)).toBeVisible();
-  await page.getByRole("button", { name: "Save assignment" }).click();
+  await page
+    .getByRole("button", { name: "Save assignment", exact: true })
+    .click();
   await expect(page.getByRole("status")).toContainText("Technical Support");
   expect((await payloads(page)).at(0)?.context).toMatchObject([
     { value: "T-105" },
   ]);
   await page.getByRole("tab", { name: /A2UI/ }).click();
-  await page.getByRole("button", { name: "Send request" }).click();
-  await expect(page.getByRole("combobox", { name: "Assign to" })).toHaveValue(
-    "technical-support",
-  );
-  await page.getByRole("button", { name: "Save assignment" }).click();
+  await page.getByRole("button", { name: "Send request", exact: true }).click();
+  await expect(
+    page.getByRole("combobox", { name: "Assign to", exact: true }),
+  ).toHaveValue("technical-support");
+  await page
+    .getByRole("button", { name: "Save assignment", exact: true })
+    .click();
   await expect(page.getByTestId("saved-team")).toHaveText("Technical Support");
 });
