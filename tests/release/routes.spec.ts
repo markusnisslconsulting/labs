@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { readManifest } from "./manifest";
 test("catalog routes render the site and requested local assets load", async ({
   page,
@@ -72,6 +72,31 @@ test("Storybook navigation and example destinations stay inside the mounted work
   ).toBeVisible();
 });
 
+// Storybook reloads the preview at its old address when a story is left before
+// its accessibility check ends, and the preview then never follows the manager.
+async function storyFinished(page: Page, id: string) {
+  await expect
+    .poll(
+      () =>
+        page
+          .frameLocator("#storybook-preview-iframe")
+          .locator("body")
+          .evaluate(() => {
+            const { currentRender } =
+              (
+                window as unknown as {
+                  __STORYBOOK_PREVIEW__?: {
+                    currentRender?: { id: string; phase?: string };
+                  };
+                }
+              ).__STORYBOOK_PREVIEW__ ?? {};
+            return `${currentRender?.id} ${currentRender?.phase}`;
+          }),
+      { timeout: 30_000 },
+    )
+    .toBe(`${id} finished`);
+}
+
 test("manager navigation keeps stable URLs while all runtime files belong to its release", async ({
   page,
 }) => {
@@ -90,10 +115,12 @@ test("manager navigation keeps stable URLs while all runtime files belong to its
   await page.goto("/storybook/?path=/story/components-button--solid-accent");
   const preview = page.frameLocator("#storybook-preview-iframe");
   await expect(preview.locator(".uix-button").first()).toBeVisible();
+  await storyFinished(page, "components-button--solid-accent");
   await page.getByRole("link", { name: "Outline", exact: true }).click();
   await expect(page).toHaveURL(
     /\/storybook\/\?path=\/story\/components-button--outline$/,
   );
+  await storyFinished(page, "components-button--outline");
   await expect(preview.locator(".uix-button").first()).toBeVisible();
   const skip = page.getByRole("link", { name: "Skip to sidebar", exact: true });
   const destination = await skip.evaluate(
