@@ -97,7 +97,8 @@ writeFileSync(
 async function minifyCss(text) {
   const { transform } = await import("esbuild");
   const out = await transform(text, { loader: "css", minify: true });
-  return out.code;
+  // Tailwind only follows an import with a space before its path.
+  return out.code.replaceAll('@import"', '@import "');
 }
 
 const copied = [];

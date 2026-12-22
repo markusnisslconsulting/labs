@@ -106,6 +106,18 @@ function build(entry) {
   };
 }
 
+// Tailwind skips an import without a space, and the tokens go with it.
+if (
+  /@import["']/.test(
+    readFileSync(
+      path.join(consumerRoot, "node_modules/@labs/ui/styles.css"),
+      "utf8",
+    ),
+  )
+) {
+  throw new Error("styles.css has an import that Tailwind does not follow.");
+}
+
 const barrel = build("barrel");
 const subpath = build("subpath");
 let failed = false;
