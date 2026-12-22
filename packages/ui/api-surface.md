@@ -46,6 +46,7 @@ export declare function Accordion({
   multiple,
   className,
   children,
+  onKeyDown,
   ...rest
 }: AccordionProps): import("react").JSX.Element;
 export declare namespace Accordion {

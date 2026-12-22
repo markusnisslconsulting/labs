@@ -43,6 +43,12 @@ cut at the first release.
 
 ### fixed
 
+- **Accordion, Checkbox, CommandPalette, Dialog, Drawer, Menu, NumberField,
+  Popover, ProgressBar, SplitButton, Switch, Tabs, Tooltip** — built on the
+  stable `@base-ui/react` instead of its deprecated pre-release. Escape closes
+  only the topmost of several open tooltips.
+- **Toaster** — each toast carries its own live region, and the stack stays
+  reachable from an open dialog.
 - **Dialog, Drawer, Menu, Popover** — popups opened inside a dialog appear above
   it. AlertDialog ignores clicks outside and makes the page inert, as Dialog
   does. With `modal={false}` or `modal="trap-focus"` the page stays operable

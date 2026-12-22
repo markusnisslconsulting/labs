@@ -581,7 +581,7 @@ describe("the layering rules the architecture depends on", () => {
       /\buse[A-Z]\w*\(/,
       /\bcreateContext\b/,
       // Base UI is client-only throughout.
-      /@base-ui-components/,
+      /@base-ui/,
       // A component that binds a handler itself.
       /\bon[A-Z]\w*=\{/,
       // A component that renders a control the caller will bind a handler

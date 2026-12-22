@@ -7,10 +7,7 @@
  * repository, three of which were written the same afternoon for one
  * slider. The rest was documentation.
  *
- * That gap is not academic. It is exactly where the Dialog defect lived:
- * the component's own docs said it wired `aria-modal` and trapped focus,
- * and measured against Base UI `1.0.0-rc.0` it did neither. A claim
- * nobody exercises is a claim that drifts.
+ * A claim nobody exercises is a claim that drifts.
  *
  * Two kinds of row, and the distinction decides how a row can be tested:
  *
@@ -115,6 +112,13 @@ export const KEYBOARD_MAP: KeyboardRow[] = [
     owner: "component",
     key: "ArrowDown",
     expectation: "moves focus to the next section's trigger",
+  },
+  {
+    component: "Accordion",
+    story: "components-accordion--single-open",
+    owner: "component",
+    key: "End",
+    expectation: "moves focus to the last section's trigger",
   },
 
   {

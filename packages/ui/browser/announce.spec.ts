@@ -117,10 +117,7 @@ test("a field reads label, control, hint, error", async ({ page }) => {
 /**
  * A dialog is announced as a dialog, with a name.
  *
- * The modal semantics of this component are ours rather than Base UI's —
- * measured against `1.0.0-rc.0` the popup had `role="dialog"` and nothing
- * else. This is the assertion that would have caught that from the
- * reader's side.
+ * The modal semantics of this component are ours rather than Base UI's.
  */
 test("a modal is announced as a named, modal dialog", async ({ page }) => {
   await openStory(page, "components-dialog--open-with-page-behind");

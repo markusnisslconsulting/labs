@@ -11,7 +11,7 @@ ourselves; a headless library delivers it already tested.
 ## Decision
 
 Interactive components (Checkbox, Switch, Accordion, Tabs, Tooltip,
-Progress) sit on `@base-ui-components/react` parts. Native platform
+Progress) sit on `@base-ui/react` parts. Native platform
 elements stay where the widget itself is the best accessibility (Button,
 RadioGroup, TextField, Select, Breadcrumb, Pagination). Styling goes
 through Base UI's `data-*` state attributes.
@@ -21,7 +21,9 @@ through Base UI's `data-*` state attributes.
 - The accessibility behaviour of interactive parts is Base UI's tested
   surface; our stories check markup, styling and semantics, not the
   interaction implementation.
-- rc risk: Slider and Combobox adoption deferred (bug #62 in story
-  environments), to be revisited at Base UI 1.0; implemented natively until
-  then.
+- Slider and Combobox are implemented natively. They predate the stable
+  release of Base UI.
+- Where Base UI leaves part of a pattern out, the component adds it: arrow
+  keys in Accordion, `aria-modal` and `inert` in Dialog and Drawer, the
+  description in Tooltip.
 - Base UI is a dependency in the product bundle (size checked).

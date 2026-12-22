@@ -34,7 +34,7 @@ const config: StorybookConfig = {
     config.optimizeDeps ??= {};
     config.optimizeDeps.include ??= [];
     config.optimizeDeps.include.push(
-      "@base-ui-components/react/direction-provider",
+      "@base-ui/react/direction-provider",
       "storybook/internal/core-events",
     );
     config.plugins ??= [];

@@ -65,7 +65,7 @@ does not require consumers to load these fonts.
 ### Headless foundation
 
 Interactive components sit on
-[`@base-ui-components/react`](https://base-ui.com) — focus
+[`@base-ui/react`](https://base-ui.com) — focus
 management, roving tabindex, ARIA wiring and tooltip positioning come
 from its tested parts; this system owns tokens and styling via
 Base UI's `data-*` state attributes.

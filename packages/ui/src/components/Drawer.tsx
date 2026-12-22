@@ -2,7 +2,7 @@
 
 import { usePortalAppearance } from "../usePortalAppearance";
 
-import { Dialog as BaseDialog } from "@base-ui-components/react/dialog";
+import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import {
   useId,
   useState,
@@ -76,10 +76,8 @@ interface DrawerOwnProps {
  * ```
  *
  * Accessibility: the modal half is this library's rather than Base UI's,
- * for the reason recorded on `Dialog` — measured against Base UI
- * `1.0.0-rc.0` the popup had `role="dialog"` and nothing else, so
- * `aria-modal` and `inert` on every sibling branch are wired here and
- * `browser/focus.spec.ts` holds them down.
+ * as on `Dialog`: `aria-modal` and `inert` on every sibling branch are
+ * wired here and `browser/focus.spec.ts` holds them down.
  *
  * `modal` matters more here than on a dialog, because a drawer has a real
  * non-modal use. A filter panel beside a list is meant to be used *with*
@@ -121,8 +119,7 @@ export function Drawer({
     ...style,
   };
 
-  /* Base UI's `modal` did nothing in this rc, so both halves of "modal"
-     are wired here: aria-modal on the popup, inert on everything else. */
+  // Base UI's `modal` sets neither aria-modal nor inert, so both are wired here.
   useInertBackground(modal === true && Boolean(popup), popup);
 
   return (

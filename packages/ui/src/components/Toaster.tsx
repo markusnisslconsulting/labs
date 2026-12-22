@@ -53,6 +53,7 @@ function Toast({
       className="uix-toast"
       data-severity={toast.severity}
       role={roleFor[toast.severity]}
+      aria-live={roleFor[toast.severity] === "alert" ? "assertive" : "polite"}
     >
       <div className="uix-toast-body">
         <strong className="uix-toast-title">{toast.title}</strong>
@@ -104,12 +105,12 @@ export function Toaster({
        * named part of the page", and it needs the name it already had.
        */
       role="region"
-      /* An open dialog hides everything without `aria-live` from assistive
-         technology. Each toast has its own role, so nothing more is said. */
-      aria-live="off"
       aria-label={labels.notifications}
       {...rest}
     >
+      {/* An open dialog hides every branch without a live region from assistive
+          technology, so an empty stack needs one to receive a later toast. */}
+      <span hidden aria-live="polite" />
       {toasts.map((toast) => (
         <ToastWithTimeout key={toast.id} toast={toast} onDismiss={onDismiss} />
       ))}

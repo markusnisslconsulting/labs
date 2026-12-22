@@ -1,4 +1,4 @@
-import { DirectionProvider } from "@base-ui-components/react/direction-provider";
+import { DirectionProvider } from "@base-ui/react/direction-provider";
 import { useState } from "react";
 import { Badge } from "../../src/components/Badge";
 import { Button } from "../../src/components/Button";

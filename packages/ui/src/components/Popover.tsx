@@ -3,7 +3,7 @@
 import { usePortalAppearance } from "../usePortalAppearance";
 
 import type { ComponentPropsWithRef, ReactNode } from "react";
-import { Popover as BasePopover } from "@base-ui-components/react/popover";
+import { Popover as BasePopover } from "@base-ui/react/popover";
 
 import { cxState } from "../cx";
 import { useStrings } from "../i18n";

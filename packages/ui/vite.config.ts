@@ -154,7 +154,7 @@ export default defineConfig({
         "react-dom",
         "react/jsx-runtime",
         "lucide-react",
-        /^@base-ui-components\//,
+        /^@base-ui\//,
       ],
       output: { preserveModules: false, entryFileNames: "[name].js" },
     },

@@ -3,7 +3,7 @@
 import { usePortalAppearance } from "../usePortalAppearance";
 
 import type { ComponentPropsWithRef, ReactNode } from "react";
-import { Menu as BaseMenu } from "@base-ui-components/react/menu";
+import { Menu as BaseMenu } from "@base-ui/react/menu";
 import { ChevronDown } from "lucide-react";
 
 import { cxState } from "../cx";

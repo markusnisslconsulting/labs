@@ -263,7 +263,7 @@ export {
 export {
   DirectionProvider,
   type DirectionProviderProps,
-} from "@base-ui-components/react/direction-provider";
+} from "@base-ui/react/direction-provider";
 export {
   QuestionList,
   type QuestionListItemProps,

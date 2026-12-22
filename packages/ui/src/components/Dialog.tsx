@@ -2,7 +2,7 @@
 
 import { usePortalAppearance } from "../usePortalAppearance";
 
-import { Dialog as BaseDialog } from "@base-ui-components/react/dialog";
+import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import {
   useId,
   useState,
@@ -27,12 +27,8 @@ interface DialogOwnProps {
   /**
    * Whether the page behind is inert while this is open.
    *
-   * `true` is the default and the reason this prop exists: the component
-   * never passed anything, Base UI's root was left on its own default, and
-   * the result was a dialog with `role="dialog"`, no `aria-modal`, nothing
-   * inert behind it and no focus trap — while this component's own
-   * documentation claimed it wired `aria-modal`. A keyboard user could tab
-   * straight out of the dialog into the page it was covering.
+   * `true` is the default: nobody can tab out of the dialog into the page
+   * it covers.
    *
    * `"trap-focus"` keeps focus inside without making the rest of the page
    * inert, which is what a non-blocking side panel wants.
@@ -61,15 +57,9 @@ export type DialogProps = DialogOwnProps &
  * `aria-labelledby`/`aria-describedby`, and closes on Escape or a
  * backdrop click.
  *
- * The modal half is ours. Measured against `1.0.0-rc.0` the popup had
- * `role="dialog"` and nothing else: no `aria-modal`, nothing inert behind
- * it, no focus trap — so a keyboard user could tab out of the dialog into
- * the page it was covering and operate it. Passing Base UI's own `modal`
- * prop changed none of that, so this component sets `aria-modal` and
- * marks every branch outside the popup `inert` while it is open, and
- * `browser/focus.spec.ts` holds that down. This paragraph previously
- * claimed the behaviour as Base UI's, which is how an unimplemented
- * guarantee survives a review.
+ * The modal half is ours: Base UI sets neither `aria-modal` nor `inert`,
+ * so this component sets `aria-modal` and marks every branch outside the popup `inert` while it is open.
+ * `browser/focus.spec.ts` holds that down.
  *
  * Performance: the popup mounts only when open.
  */
@@ -100,8 +90,7 @@ function DialogSurface({
   const [popup, setPopup] = useState<HTMLElement | null>(null);
   const popupRef = useMergedRef<HTMLDivElement>(setPopup, ref);
 
-  // Base UI's `modal` did nothing in this rc, so the two halves of "modal"
-  // are wired here: aria-modal on the popup, and inert on everything else.
+  // Base UI's `modal` sets neither aria-modal nor inert, so both are wired here.
   useInertBackground(modal === true && Boolean(popup), popup);
 
   return (

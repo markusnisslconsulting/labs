@@ -1,7 +1,7 @@
 "use client";
 
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
-import { useDirection } from "@base-ui-components/react/direction-provider";
+import { useDirection } from "@base-ui/react/direction-provider";
 import {
   useCallback,
   useEffect,

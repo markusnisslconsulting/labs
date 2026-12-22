@@ -142,6 +142,18 @@ test(`Accordion: ArrowDown ${row("Accordion", "ArrowDown").expectation}`, async 
   ).toBeFocused();
 });
 
+test(`Accordion: End ${row("Accordion", "End").expectation}`, async ({
+  page,
+}) => {
+  await openStory(page, row("Accordion", "End").story);
+  const triggers = page.getByRole("button");
+  await tabTo(page, triggers.first());
+  await page.keyboard.press("End");
+  await expect(triggers.last()).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(triggers.first(), "the keys do not wrap").toBeFocused();
+});
+
 /* ---------------------------------------------------------- QuestionList */
 
 for (const key of ["Enter", "Space"] as const) {
@@ -256,11 +268,7 @@ test(`Popover: Escape ${row("Popover", "Escape").expectation}`, async ({
  * A tooltip that nobody can hear has nothing to dismiss, so both halves
  * are asserted here.
  *
- * Measured against Base UI `1.0.0-rc.0` in the open state: the trigger's
- * attributes were `type,class,data-variant,data-tone,data-size,id,
- * data-popup-open` — no `aria-describedby` — and the popup carried no
- * role at all. The component minted an id, handed it to the popup, and
- * never referenced it. The docs said Base UI announced the hint.
+ * Base UI wires neither: the component does.
  */
 test("Tooltip: the trigger is described by the tooltip while it is open", async ({
   page,
@@ -302,10 +310,13 @@ test(`Tooltip: Escape ${row("Tooltip", "Escape").expectation}`, async ({
   page,
 }) => {
   await openStory(page, row("Tooltip", "Escape").story);
-  const popup = page.locator(".uix-tooltip-content").first();
-  await expect(popup).toBeVisible();
+  // The story shows two at once; each press closes the topmost.
+  const popups = page.locator(".uix-tooltip-content:visible");
+  await expect(popups).toHaveCount(2);
   await page.keyboard.press("Escape");
-  await expect(popup, "Escape did not dismiss the tooltip").toBeHidden();
+  await expect(popups, "Escape did not dismiss a tooltip").toHaveCount(1);
+  await page.keyboard.press("Escape");
+  await expect(popups).toHaveCount(0);
 });
 
 /* ------------------------------------------------------------------ Menu */

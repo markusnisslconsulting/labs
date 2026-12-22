@@ -5,13 +5,8 @@ import { useEffect } from "react";
 /**
  * Make everything behind a modal inert while it is open.
  *
- * This exists because the guarantee was claimed and not delivered.
- * Dialog's own documentation said it wired `aria-modal`; measured, the
- * popup had `role="dialog"`, no `aria-modal`, nothing inert behind it, and
- * no focus trap — a keyboard user could tab out of the dialog into the
- * page it was covering and operate it. Passing Base UI's `modal` prop
- * explicitly changed nothing in `1.0.0-rc.0`, so the behaviour is
- * implemented here rather than waited for.
+ * Base UI's `modal` hides the rest of the page from assistive technology
+ * but does not make it `inert`, so that is implemented here.
  *
  * `inert` is the right primitive and not a substitute for a focus trap:
  * it removes a subtree from the tab order, from the accessibility tree

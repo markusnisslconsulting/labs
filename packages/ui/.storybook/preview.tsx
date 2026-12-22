@@ -11,7 +11,7 @@ import {
 import type { Decorator, Preview } from "@storybook/react-vite";
 import { withThemeByDataAttribute } from "@storybook/addon-themes";
 import { useEffect } from "react";
-import { DirectionProvider } from "@base-ui-components/react/direction-provider";
+import { DirectionProvider } from "@base-ui/react/direction-provider";
 import { Usage } from "./Usage";
 import { LabsDocs } from "./LabsDocs";
 // Establish the layer order before PageSections imports any component CSS.

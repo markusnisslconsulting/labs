@@ -1,7 +1,7 @@
 "use client";
 
-import type { ComponentPropsWithRef } from "react";
-import { Accordion as BaseAccordion } from "@base-ui-components/react/accordion";
+import type { ComponentPropsWithRef, KeyboardEvent } from "react";
+import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import { Minus, Plus } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -36,6 +36,31 @@ export type AccordionPanelProps = ComponentPropsWithRef<
   typeof BaseAccordion.Panel
 >;
 
+/** Base UI leaves the optional arrow keys of the accordion pattern to the app. */
+function moveBetweenTriggers(event: KeyboardEvent<HTMLElement>) {
+  if (event.defaultPrevented) return;
+  // An accordion inside a panel handles its own keys.
+  const triggers = Array.from(
+    event.currentTarget.querySelectorAll<HTMLElement>(".uix-accordion-trigger"),
+  ).filter(
+    (trigger) =>
+      trigger.closest(".uix-accordion") === event.currentTarget &&
+      !trigger.matches(":disabled, [aria-disabled='true']"),
+  );
+  const current = triggers.indexOf(event.target as HTMLElement);
+  if (current < 0) return;
+  const last = triggers.length - 1;
+  const next = {
+    ArrowDown: current === last ? 0 : current + 1,
+    ArrowUp: current === 0 ? last : current - 1,
+    Home: 0,
+    End: last,
+  }[event.key];
+  if (next === undefined) return;
+  event.preventDefault();
+  triggers[next]!.focus();
+}
+
 /**
  * Accepts every prop of Base UI's BaseAccordion.Root in addition to those below;
  * `className` merges with the component's own class and the rest land
@@ -53,8 +78,8 @@ export type AccordionProps = AccordionOwnProps &
  * Disclosure sections on Base UI's accordion.
  *
  * Accessibility: Base UI renders header triggers with
- * `aria-expanded`/`aria-controls` and labelled regions, and handles
- * the keyboard (Enter/Space, Arrow navigation between triggers).
+ * `aria-expanded`/`aria-controls` and labelled regions, and Enter/Space
+ * toggle them. Arrow keys, Home and End move between the triggers.
  *
  * Performance: closed panels are unmounted — toggling costs one
  * small mount, nothing else.
@@ -81,12 +106,17 @@ export function Accordion({
   multiple = false,
   className,
   children,
+  onKeyDown,
   ...rest
 }: AccordionProps) {
   return (
     <BaseAccordion.Root
       className={cxState("uix-accordion", className)}
       multiple={multiple}
+      onKeyDown={(event) => {
+        onKeyDown?.(event);
+        moveBetweenTriggers(event);
+      }}
       {...rest}
     >
       {children ??

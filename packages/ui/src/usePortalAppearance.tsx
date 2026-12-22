@@ -1,6 +1,6 @@
 "use client";
 
-import { useDirection } from "@base-ui-components/react/direction-provider";
+import { useDirection } from "@base-ui/react/direction-provider";
 import { useLayoutEffect, useState } from "react";
 
 type Scope = {

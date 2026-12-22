@@ -162,11 +162,8 @@ export const NonModalStaysOpen: Story = {
 /**
  * Modal means inert, and non-modal means operable. Measured both ways.
  *
- * The claim `modal` makes, in the only form that can fail. Base UI's own
- * `modal` prop did nothing in `1.0.0-rc.0` — measured on `Dialog`, the popup
- * had `role="dialog"` and no more — so both halves are wired in this
- * library, and a test that only checked the attribute would pass against a
- * page that is still fully operable behind the scrim.
+ * Both halves are wired in this library, and a test that only checked the
+ * attribute would pass against a page that is still operable behind the scrim.
  */
 export const ModalMakesThePageInert: Story = {
   tags: ["!dev"],

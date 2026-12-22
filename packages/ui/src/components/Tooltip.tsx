@@ -4,7 +4,7 @@ import { usePortalAppearance } from "../usePortalAppearance";
 
 import type { ReactNode } from "react";
 
-import { Tooltip as BaseTooltip } from "@base-ui-components/react/tooltip";
+import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import { useId, useState, type ReactElement } from "react";
 
 import "./Tooltip.css";
@@ -27,12 +27,8 @@ export interface TooltipProps {
  * (floating-ui): flips at viewport edges, so it never leaves the
  * window the way absolute CSS positioning did.
  *
- * Accessibility: the announcement is **ours**, not Base UI's, and the
- * distinction is the whole reason this paragraph got rewritten. This used
- * to say Base UI announced the hint "(its own wiring)". Measured against
- * `1.0.0-rc.0` in the open state, the trigger's attributes were
- * `type,class,data-variant,data-tone,data-size,id,data-popup-open` — no
- * `aria-describedby` — and the popup carried no role. A tooltip with
+ * Accessibility: the announcement is **ours**, not Base UI's, which gives
+ * the popup no role and the trigger no `aria-describedby`. A tooltip with
  * neither is a floating box: sighted users see it, a screen reader is
  * told nothing at all.
  *
@@ -88,16 +84,7 @@ export function Tooltip({
       >
         <BaseTooltip.Trigger
           className="uix-tooltip"
-          /* The wiring that makes a tooltip a tooltip, and it was
-             missing. Measured against Base UI 1.0.0-rc.0 in the open
-             state: the trigger's attributes were
-             type,class,data-variant,data-tone,data-size,id,data-popup-open
-             — no aria-describedby anywhere, and the popup carried no
-             role. So the tooltip's text reached no screen reader at all,
-             while the component's own docs said Base UI announced it.
-             The id was already being minted and handed to the popup, and
-             then never referenced by anything: half the wiring, which is
-             how this kind of gap survives review. */
+          // Base UI does not describe the trigger by its tooltip.
           aria-describedby={isOpen ? id : undefined}
           render={children as ReactElement<Record<string, unknown>>}
         />
