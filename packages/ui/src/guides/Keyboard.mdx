@@ -46,10 +46,10 @@ The owner column distinguishes component/Base UI handlers from native browser
 behavior. Styling and wrappers can interfere with either, so both are covered
 by browser tests using trusted key events.
 
-Native Select and datalist Combobox typeahead also depend on platform pickers.
+Native Select typeahead also depends on the platform's picker.
 The test exceptions are recorded in `api.spec.ts`; DOM assertions do not verify
-the operating system's picker UI. Check those interactions on the target
-platform before relying on them in a task.
+the operating system's picker UI. Check that interaction on the target
+platform before relying on it in a task.
 
 <KeyboardTable />
 

@@ -77,9 +77,7 @@ export default tseslint.config(
     },
   },
   {
-    files: [
-      "packages/{agent-stream,undo-machine,reorder-desk,ui-catalog}/src/**/*.ts",
-    ],
+    files: ["packages/{reorder-desk,ui-catalog}/src/**/*.ts"],
     rules: {
       "no-restricted-globals": [
         "error",

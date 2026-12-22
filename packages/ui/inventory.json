@@ -1510,7 +1510,7 @@
       "status": "stable",
       "useFor": "detail or a small form without blocking the page",
       "insteadWhen": "the task must be completed first (Dialog)",
-      "accessibility": "Base UI wires the trigger's `aria-haspopup` and `aria-expanded`, moves focus into the popup, traps it while open, closes on Escape and returns focus to the trigger. The popup is labelled by its title when there is one. It is non-modal: the page behind stays readable, which is the difference from Dialog"
+      "accessibility": "Base UI wires the trigger's `aria-haspopup` and `aria-expanded`, moves focus into the popup, closes it on Escape and returns focus to the trigger. The popup is labelled by its title when there is one. It is non-modal: the page behind stays readable, which is the difference from Dialog"
     },
     {
       "component": "PracticeCase",
@@ -2495,7 +2495,7 @@
           "name": "content",
           "type": "ReactNode",
           "required": true,
-          "doc": "A node: a tooltip often needs a keyboard hint or emphasis."
+          "doc": "Text, a keyboard hint or emphasis; no interactive content."
         },
         {
           "name": "children",

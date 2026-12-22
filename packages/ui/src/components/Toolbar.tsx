@@ -40,7 +40,7 @@ interface ToolbarOwnProps {
  *   <Button>Export</Button>
  *   <SplitButton label="Save" menuLabel="More save options" items={…} />
  *   <Toolbar.Separator />
- *   <IconButton label="Settings" icon={<Cog />} />
+ *   <IconButton label="Settings"><Cog /></IconButton>
  * </Toolbar>
  * ```
  *

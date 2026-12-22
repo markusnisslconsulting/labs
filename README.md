@@ -5,11 +5,11 @@ Running companions to the articles on
 [labs.markusnissl.com](https://labs.markusnissl.com). The homepage pairs each demo with its article. The header opens
 [Storybook](https://labs.markusnissl.com/storybook/index.html?path=/docs/introduction--docs) directly.
 
-| Lab                                                                    | Article                                                                                                     |
-| ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| [The transcript versus the row](https://labs.markusnissl.com/chat-box) | [The Chat Box Is a Log](https://www.markusnissl.com/blog/the-chat-box-is-a-log)                             |
-| [A page-registered tool](https://labs.markusnissl.com/webmcp)          | [Declare Your Product's Verbs](https://www.markusnissl.com/blog/webmcp-the-page-as-a-tool-surface)          |
-| [Seven APIs, checked live](https://labs.markusnissl.com/on-device-ai)  | [On-Device AI in Chrome: What You Can Ship Today](https://www.markusnissl.com/blog/chrome-built-in-ai-apis) |
+| Lab                                                                                              | Article                                                                                                           |
+| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| [AG-UI and A2UI: Connecting an Agent to Your Application](https://labs.markusnissl.com/chat-box) | [AG-UI and A2UI: Connecting an Agent to Your Application](https://www.markusnissl.com/blog/the-chat-box-is-a-log) |
+| [WebMCP: When a Page Declares Its Actions](https://labs.markusnissl.com/webmcp)                  | [WebMCP: When a Page Declares Its Actions](https://www.markusnissl.com/blog/webmcp-the-page-as-a-tool-surface)    |
+| [On-device AI in Chrome](https://labs.markusnissl.com/on-device-ai)                              | [On-Device AI in Chrome](https://www.markusnissl.com/blog/chrome-built-in-ai-apis)                                |
 
 ## The design system (`@labs/ui`)
 
@@ -72,7 +72,7 @@ Base UI's `data-*` state attributes.
 
 Native controls are used where their interaction fits the API: Button uses a
 button, RadioGroup uses radio inputs and a fieldset, and Slider uses a range
-input. Combobox currently uses an input with a datalist. Browser tests cover
+input. Combobox builds on Base UI's combobox. Browser tests cover
 selected interactions; native picker behavior and assistive-technology support
 also need platform testing.
 
@@ -115,8 +115,6 @@ packages/
   brand/                local fonts, logos and consumer brand mappings
   ui/                   @labs/ui design system + Storybook
   ui-catalog/           shared inventory validation contract
-  undo-machine/         write lifecycle state machine
-  agent-stream/         typed event run
   reorder-desk/         desk state + tool descriptor
 tooling/
   build/                shared Vite plugins and package measurements

@@ -88,7 +88,7 @@ design system that depends on a product is no longer one.
   the above, and it took a third instance to see it. `ui:test` reads
   `AGENTS.md`, `CONTRIBUTING.md` and `docs/screen-reader-pass.md` — its citation checker
   is entirely about them — and declared none: `default` covers
-  `{projectRoot}/**` and `sharedGlobals` three files at the root, and a
+  `{projectRoot}/**` and `sharedGlobals` a few files at the root, and a
   document two directories away is in neither. Measured: with those
   undeclared, adding a citation of a file that does not exist and running
   `nx run ui:test` reported "188 passed" from the cache. CI ran cold and
@@ -143,14 +143,15 @@ design system that depends on a product is no longer one.
 
 - **`targetDefaults.*.dependsOn: ["^build"]`** — typecheck and Storybook
   need the built dependencies, not their sources.
-- **`cache: true` everywhere except `serve` and `storybook`.** A gate
-  without a cache gets switched off in CI as soon as it hurts.
-- **CI runs `nx affected`** against `defaultBase: main`, with
-  `fetch-depth: 0`, because a shallow clone has no base.
+- **Gates are cached locally**, except two that take about a second:
+  `tokens-check` depends on today's date, and it and `adoption` read the
+  site's sources. CI starts without a cache.
+- **CI runs affected checks on pull requests and the full graph on main**,
+  with `fetch-depth: 0`, because a shallow clone has no base. See ADR 0016.
 
 ## Versioning yes, publishing no
 
-All four packages are `private: true` and are at the same time listed in
+`ui` and `reorder-desk` are `private: true` and are at the same time listed in
 `nx.release.projects`. That looked like a contradiction and is a decision:
 `nx release` produces versions and changelogs here so that a consumer in the
 workspace knows what changed, and publishes nothing. A design system
@@ -189,8 +190,7 @@ would have published all of it without complaint.
 
 ## Consequences
 
-Three Playwright configurations (`packages/ui` for the library, `apps/site`
-for the site, `tooling/visual/regression/` for the local screenshots) is one more than would be
-pleasant. They stay separate because they start different servers and need
-different base URLs; one shared configuration with three projects would be
-the next step if a fourth appears.
+There are five Playwright configurations: `packages/ui` for the library,
+`apps/site` for the site, two in `tests/release/` for the assembled release and
+the deployed site, and `tooling/visual/regression/` for local screenshots. They
+stay separate because they start different servers and need different base URLs.

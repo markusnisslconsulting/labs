@@ -9,13 +9,11 @@ import { useId, useState, type ReactElement } from "react";
 
 import "./Tooltip.css";
 export interface TooltipProps {
-  /** Plain text; the tooltip is not a container for rich content. */
-  /** A node: a tooltip often needs a keyboard hint or emphasis. */
+  /** Text, a keyboard hint or emphasis; no interactive content. */
   content: ReactNode;
   /** The focusable trigger. It receives `aria-describedby` automatically. */
   children: ReactElement;
   placement?: "top" | "bottom";
-  /** Mount the popup open (for tests and docs). */
   /** Controlled: a tooltip driven by something other than the pointer. */
   open?: boolean;
   defaultOpen?: boolean;

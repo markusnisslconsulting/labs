@@ -205,8 +205,6 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ui
 
-  packages/agent-stream: {}
-
   packages/brand:
     devDependencies:
       vite:
@@ -242,8 +240,6 @@ importers:
       zod:
         specifier: ^4.6.7
         version: 4.6.7
-
-  packages/undo-machine: {}
 
   tests/release:
     devDependencies:

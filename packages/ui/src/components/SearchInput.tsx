@@ -31,7 +31,7 @@ export interface SearchInputProps extends Omit<
    *
    * Was `showLabel`, inverted, which made SearchInput the one field whose
    * label prop read the opposite way round from every other field's. The
-   * old name still works and warns.
+   * old name still works.
    */
   hideLabel?: boolean;
   /** @deprecated Use `hideLabel` — the inverse — for consistency with every other field. */

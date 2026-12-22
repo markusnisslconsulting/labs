@@ -35,7 +35,7 @@ cut at the first release.
   of `--uix-red-600`. The choice depends on the meaning of the control, so it
   requires a manual review.
 
-- **agent-stream** — callers now provide a `Scheduler`. The package no longer reads global timers, so it can run in a neutral JavaScript environment. Pass `{ set: (fn, delay) => setTimeout(fn, delay), clear: (handle) => clearTimeout(handle) }` from a browser adapter, or a queue in tests. The previous `timeoutScheduler` export has been removed; all workspace consumers already inject scheduling.
+- **agent-stream, undo-machine** — removed. Nothing in the workspace used them.
 
 - **Coaching** uses a violet palette, Bricolage Grotesque headings and Atkinson
   Hyperlegible body text. Import `@labs/ui/styles/brands/coaching.css` after

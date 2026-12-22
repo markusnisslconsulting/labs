@@ -27,5 +27,5 @@ Stable public schema and identity files remain available at their existing URLs.
 
 This is an artifact contract, not a claim of atomic deployment. The FTPS workflow
 must upload immutable directories before stable entry documents, retain previous
-directories, and restore previous entry documents on rollback. Until that workflow
-is implemented and rehearsed, remote retention and rollback remain outstanding.
+directories, and restore previous entry documents on rollback.
+[ADR 0020](0020-ftps-release-promotion.md) defines that workflow.

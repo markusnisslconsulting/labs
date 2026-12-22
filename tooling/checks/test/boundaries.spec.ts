@@ -22,8 +22,8 @@ describe("workspace import boundaries", () => {
       "@labs/tools/vite-public-modules",
       "Build tooling",
     ],
-    ["packages/undo-machine/src/probe.ts", "@labs/ui", "Neutral packages"],
-    ["packages/agent-stream/src/probe.ts", "react", "Neutral packages"],
+    ["packages/reorder-desk/src/probe.ts", "@labs/ui", "Neutral packages"],
+    ["packages/ui-catalog/src/probe.ts", "react", "Neutral packages"],
     ["packages/reorder-desk/src/probe.ts", "node:fs", "Node APIs"],
     ["apps/site/src/probe.ts", "node:fs", "Node APIs"],
     ["apps/site/src/probe.ts", "@labs/ui/i18n", "public package export"],
@@ -54,7 +54,7 @@ describe("workspace import boundaries", () => {
     ["apps/site/vite.config.ts", "@labs/tools/vite-layer-order"],
     ["packages/ui/.storybook/main.ts", "@labs/tools/vite-public-modules"],
     ["apps/site/src/probe.ts", "@labs/ui/components/Button"],
-    ["packages/undo-machine/test/probe.spec.ts", "vitest"],
+    ["packages/reorder-desk/test/probe.spec.ts", "vitest"],
     ["packages/ui/src/components/probe.ts", "react"],
   ])("accepts %s importing %s", async (file, specifier) => {
     expect(await messages(file, `import '${specifier}';`)).toEqual([]);
@@ -63,7 +63,7 @@ describe("workspace import boundaries", () => {
   it("rejects browser globals in neutral source", async () => {
     expect(
       await messages(
-        "packages/undo-machine/src/probe.ts",
+        "packages/reorder-desk/src/probe.ts",
         "window.location.reload();",
       ),
     ).toEqual(

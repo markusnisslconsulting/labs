@@ -94,17 +94,14 @@
   .demo-list .lab-card-title a:not(:hover, :focus-visible) {
     text-decoration: none;
   }
-  .lab-card-title,
-  .directory-card-title {
+  .lab-card-title {
     margin: 0;
     text-wrap: balance;
   }
-  .lab-card-title a,
-  .directory-card-title a {
+  .lab-card-title a {
     color: var(--uix-text-primary);
   }
   .lab-card-title a:is(:hover, :focus-visible),
-  .directory-card-title a:is(:hover, :focus-visible),
   .lab-card-actions a[target="_blank"]:is(:hover, :focus-visible),
   .lab-card-actions a[target="_blank"] span,
   .directory-nav a:not([aria-current]):is(:hover, :focus-visible) {

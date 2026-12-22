@@ -39,7 +39,7 @@ export type PageHeaderProps = PageHeaderOwnProps &
  *   breadcrumb={<Breadcrumb items={trail} />}
  *   title="Suppliers"
  *   description="Every supplier with an active contract."
- *   meta={<StatusPill status="ok">Synced</StatusPill>}
+ *   meta={<StatusPill tone="ok">Synced</StatusPill>}
  *   actions={<Button>Add supplier</Button>}
  * />
  * ```

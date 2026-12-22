@@ -17,7 +17,7 @@ token layers, brands, element defaults.
 The order is declared once:
 
 ```css
-@layer tokens, base, components, overrides;
+@layer tokens, base, components, print, overrides;
 ```
 
 Every component stylesheet lives in `@layer components`. A chunk arriving

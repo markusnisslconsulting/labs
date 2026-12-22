@@ -138,7 +138,7 @@ export const SCREEN_READER_MATRIX: Array<{
   },
   {
     component: "Combobox",
-    why: "datalist announcements differ most between readers",
+    why: "listbox announcements differ most between readers",
     cells: blank(),
   },
   {

@@ -47,15 +47,15 @@ export type PopoverProps = PopoverOwnProps &
  * **Use it for** detail or a small form without blocking the page. **Reach for something else when** the task must be completed first (Dialog).
  *
  * A non-modal floating container (details, forms, filters) on Base
- * UI's popover: focus is trapped while open, Escape closes, the
+ * UI's popover: focus moves into it, Escape closes it, the
  * trigger gets `aria-expanded`/`aria-haspopup`, and positioning flips
  * at viewport edges.
  *
  * Performance: the popup mounts lazily on first open.
  *
  * Accessibility: Base UI wires the trigger's `aria-haspopup` and
- * `aria-expanded`, moves focus into the popup, traps it while open,
- * closes on Escape and returns focus to the trigger. The popup is
+ * `aria-expanded`, moves focus into the popup, closes it
+ * on Escape and returns focus to the trigger. The popup is
  * labelled by its title when there is one. It is non-modal: the page
  * behind stays readable, which is the difference from Dialog.
  */
@@ -120,6 +120,7 @@ export function Popover({
               <BasePopover.Close
                 className="uix-button"
                 data-variant="outline"
+                data-tone="neutral"
                 data-size="sm"
               >
                 {strings.close}

@@ -33,9 +33,7 @@ test("the homepage pairs each article demo with its article and opens Storybook 
     );
   }
   await expect(page.getByRole("search")).toHaveCount(0);
-  await expect(
-    page.locator(".directory-nav, .directory-card-title, iframe"),
-  ).toHaveCount(0);
+  await expect(page.locator(".directory-nav, iframe")).toHaveCount(0);
   await page.getByRole("link", { name: "Storybook", exact: true }).click();
   await expect(
     page

@@ -113,7 +113,7 @@ export type TabPanelProps = ComponentPropsWithRef<typeof BaseTabs.Panel>;
  * <Tabs defaultValue="open">
  *   <Tabs.List aria-label="Orders">
  *     <Tabs.Tab value="open">
- *       Open <Badge tone="warning">12</Badge>
+ *       Open <Badge tone="danger">12</Badge>
  *     </Tabs.Tab>
  *     <Tabs.Tab value="done">Done</Tabs.Tab>
  *   </Tabs.List>

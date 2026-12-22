@@ -20,7 +20,7 @@
 
 ## Checklist
 
-- [ ] The gates run locally: `pnpm nx run-many -t typecheck lint test build`
+- [ ] The gates run locally: `pnpm gates`
 - [ ] Stories: reference stories do not mutate in `play()`
 - [ ] A new state is visible in the story Chromatic photographs, not only
       in an interaction story

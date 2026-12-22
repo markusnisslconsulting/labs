@@ -275,7 +275,7 @@ export const PartialSelectionLooksPartial: StoryObj = {
  *
  * The keyboard half that synthetic keys can assert honestly. Focus
  * movement under Tab is the test library's own implementation, so it is
- *真 here; sorting with Enter, toggling with Space and scrolling with the
+ * real here; sorting with Enter, toggling with Space and scrolling with the
  * arrows are the platform's, and a browser only runs those for a trusted
  * event — they are in `browser/keyboard.spec.ts` for that reason.
  *

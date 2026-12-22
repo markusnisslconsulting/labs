@@ -9,3 +9,18 @@
 - Keep the main site's business content and integrations in that application; share reusable UI and brand contracts without depending on its checkout.
 - Do not push, publish or deploy without authorization. Report what was verified and what remains unchecked.
 - AGENTS.md is the only assistant instruction file. Do not create CLAUDE.md or tool-specific copies.
+
+## Commands
+
+Use the Node version in `.nvmrc` and the pnpm version in `package.json`.
+
+| Task                               | Command                                        |
+| ---------------------------------- | ---------------------------------------------- |
+| Install                            | `pnpm install --frozen-lockfile`               |
+| Site with built Storybook on :4300 | `pnpm dev`                                     |
+| Live Storybook on :4400            | `pnpm storybook`                               |
+| Lint, typecheck and unit tests     | `pnpm nx affected -t lint typecheck test`      |
+| Component tests in both themes     | `pnpm nx run ui:test-storybook`                |
+| Everything CI runs                 | `pnpm gates` (`--affected` for a pull request) |
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before adding a component, a story or a release change.

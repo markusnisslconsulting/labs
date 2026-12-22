@@ -6,7 +6,7 @@ Applications declare their own runtime dependencies. Root dependencies are devel
 
 Workspace imports resolve through package exports. TypeScript and Vite no longer map arbitrary package subpaths into source directories. Nx enforces project layers, and the repository ESLint rule checks declarations, public exports, Node imports, cross-lab access and sibling-checkout imports. Only configuration files may import build plugins.
 
-The base TypeScript configuration contains ECMAScript libraries without ambient platform types. Browser and Node projects extend separate configurations. Neutral domain packages check their source against the base and their tests against the Node configuration. `agent-stream` receives a scheduler from its caller; `undo-machine` copies its known receipt structure without platform APIs.
+The base TypeScript configuration contains ECMAScript libraries without ambient platform types. Browser and Node projects extend separate configurations. Neutral domain packages check their source against the base and their tests against the Node configuration.
 
 Configuration and browser test files have explicit typecheck coverage. Browser test configurations include browser and Node libraries because their callbacks execute in both environments. This does not change the runtime project's environment.
 

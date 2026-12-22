@@ -90,8 +90,7 @@ export interface FieldRenderProps {
   /**
    * The control's id, for relating *other* elements to it.
    *
-   * Combobox needs it to point a `<datalist>` at its input; a component
-   * with its own `aria-controls` target needs it too. It is not a
+   * A component with its own `aria-controls` target needs it. It is not a
    * substitute for spreading `control` — that is where the id goes on the
    * control itself, along with everything else.
    */
@@ -280,7 +279,7 @@ export function Field({
  * before error, one place decides that an error means `aria-invalid`.
  *
  * ```tsx
- * const { describedBy, invalid, messages } = useFieldMessages(hint, error);
+ * const { describedBy, invalid, messages } = useFieldMessages({ hint, error });
  * return (
  *   <div>
  *     <BaseSwitch.Root aria-describedby={describedBy} aria-invalid={invalid} />
