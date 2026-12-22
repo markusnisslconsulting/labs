@@ -130,55 +130,6 @@ const preview: Preview = {
     controls: { exclude: /^on[A-Z]/ },
     actions: { argTypesRegex: "^on[A-Z].*" },
     /**
-     * Explicit navigation order. Without it Storybook falls back to the
-     * order files happen to be discovered in, so the sidebar reorders
-     * itself whenever a file is added or renamed — the reader's map of
-     * the system changes for reasons that have nothing to do with the
-     * system. Read top to bottom: what it is, what it is made of, what
-     * it offers, how the pieces go together.
-     */
-    options: {
-      storySort: {
-        order: [
-          "Introduction",
-          "Guides",
-          [
-            "Coffee studio",
-            "Composition",
-            "Accessibility",
-            "Keyboard",
-            "Theming",
-            "Deprecation",
-            "Contributing",
-          ],
-          "Components",
-          [
-            "Essentials",
-            "Actions",
-            "Forms",
-            "Layout",
-            "Navigation",
-            "Feedback",
-            "Overlays",
-            "Data display",
-          ],
-          "Patterns",
-          "Examples",
-          "Foundations",
-          [
-            "Tokens",
-            ["Overview", "Primitive", "Semantic", "Component", "Slots"],
-            "Brands",
-            "Logo",
-            "Typography",
-            "Colour",
-            "Writing",
-            "Focus",
-          ],
-        ],
-      },
-    },
-    /**
      * A violation fails the story rather than merely reporting it. The
      * test runner asserts the same rules headless in CI, so this is a
      * gate and not a panel someone has to remember to read.

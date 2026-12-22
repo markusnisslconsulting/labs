@@ -103,6 +103,48 @@ const config: StorybookConfig = {
     disableTelemetry: true,
     disableWhatsNewNotifications: true,
   },
+  // Without an order the sidebar follows the order in which files are found.
+  storySorts: [
+    {
+      order: [
+        "Introduction",
+        "Guides",
+        [
+          "Coffee studio",
+          "Composition",
+          "Accessibility",
+          "Keyboard",
+          "Theming",
+          "Deprecation",
+          "Contributing",
+        ],
+        "Components",
+        [
+          "Essentials",
+          "Actions",
+          "Forms",
+          "Layout",
+          "Navigation",
+          "Feedback",
+          "Overlays",
+          "Data display",
+        ],
+        "Patterns",
+        "Examples",
+        "Foundations",
+        [
+          "Tokens",
+          ["Overview", "Primitive", "Semantic", "Component", "Slots"],
+          "Brands",
+          "Logo",
+          "Typography",
+          "Colour",
+          "Writing",
+          "Focus",
+        ],
+      ],
+    },
+  ],
 };
 
 export default config;
