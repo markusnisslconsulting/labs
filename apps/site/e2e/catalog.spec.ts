@@ -74,14 +74,16 @@ test("a reload and a return from another site keep the scroll position", async (
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 700 });
+  // The web font can move the text by a pixel after the position is restored.
+  const offset = () => page.evaluate(() => Math.abs(window.scrollY - 400));
   await page.goto("/");
   await page.evaluate(() => window.scrollTo(0, 400));
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(400);
+  await expect.poll(offset).toBeLessThanOrEqual(2);
   await page.reload();
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(400);
+  await expect.poll(offset).toBeLessThanOrEqual(2);
   await page.goto("about:blank");
   await page.goBack();
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(400);
+  await expect.poll(offset).toBeLessThanOrEqual(2);
   // Another document's first entry must not inherit the position.
   await page.goto("/demos");
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
