@@ -2,7 +2,18 @@ import { Card } from "../components/Card";
 import { Container } from "../components/Container";
 import { Heading, nextHeadingLevel, useHeadingLevel } from "../heading";
 import "../styles/editorial.css";
-import { ArrowRight, ArrowUp, Menu, X } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUp,
+  ChevronRight,
+  DoorOpen,
+  FileCheck2,
+  Menu,
+  Truck,
+  Users,
+  Volume2,
+  X,
+} from "lucide-react";
 import { ConsultingLogo } from "../../.storybook/brand/ConsultingLogo";
 import { exampleHref } from "../../.storybook/examplePages";
 import { Accordion } from "../components/Accordion";
@@ -199,6 +210,7 @@ export function Introduction({ lang }: { lang: Language }) {
   );
 }
 
+const topicIcons = [Volume2, Users, DoorOpen, Truck, FileCheck2];
 export function Services({ lang }: { lang: Language }) {
   const de = lang === "de";
   const level = nextHeadingLevel(useHeadingLevel());
@@ -255,15 +267,19 @@ export function Services({ lang }: { lang: Language }) {
       className="mn-situations"
     >
       <Tabs.List aria-label={de ? "Anliegen" : "Topics"}>
-        {situations.map(([label], index) => (
-          <Tabs.Tab key={label} value={String(index)}>
-            {label}
-            <ArrowRight size={18} aria-hidden />
-          </Tabs.Tab>
-        ))}
+        {situations.map(([label], index) => {
+          const Icon = topicIcons[index]!;
+          return (
+            <Tabs.Tab key={label} value={String(index)}>
+              <Icon size={20} aria-hidden />
+              {label}
+              <ChevronRight size={18} aria-hidden />
+            </Tabs.Tab>
+          );
+        })}
       </Tabs.List>
       {situations.map(([label, question], index) => (
-        <Tabs.Panel key={label} value={String(index)}>
+        <Tabs.Panel key={label} value={String(index)} keepMounted>
           <Heading level={level}>{question}</Heading>
           <Button
             renderAs={
@@ -473,10 +489,11 @@ export function MainPage({ lang }: { lang: Language }) {
         >
           <Container>
             <Section
+              className="mn-questions"
               title={de ? "Häufige Fragen" : "Common questions"}
               id="questions"
             >
-              <Accordion>
+              <Accordion multiple>
                 <Accordion.Item value="setup">
                   <Accordion.Trigger>
                     {de
@@ -503,7 +520,7 @@ export function MainPage({ lang }: { lang: Language }) {
                     </p>
                   </Accordion.Panel>
                 </Accordion.Item>
-              </Accordion>{" "}
+              </Accordion>
             </Section>
           </Container>
         </div>

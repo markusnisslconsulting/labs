@@ -21,7 +21,18 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    background: var(--uix-bg-tint);
+    column-gap: var(--uix-gap-2xl);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+  /* Text first in reading order and on wide screens, artwork beside it. */
+  .uix-article-card[data-variant="featured"] > .uix-card-media {
+    order: 1;
+    border-radius: var(--uix-radius-container);
+  }
+  .uix-article-card[data-variant="featured"] > .uix-card-body {
+    padding-inline: var(--uix-gap-sm);
   }
   .uix-article-card[data-variant="featured"] > * {
     flex: 1 1 21rem;

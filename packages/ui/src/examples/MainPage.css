@@ -11,13 +11,18 @@
   .mn-situations .uix-tab {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: var(--uix-gap-md);
     padding-block: var(--uix-gap-md);
     text-align: start;
     color: var(--uix-text-primary);
     border: 0;
     border-radius: var(--uix-radius-control);
+  }
+  .mn-situations .uix-tab svg {
+    flex: none;
+  }
+  .mn-situations .uix-tab svg:last-child {
+    margin-inline-start: auto;
   }
   .mn-situations .uix-tab:not([data-active]):hover {
     background: var(--uix-bg-subtle);
@@ -30,7 +35,9 @@
     outline-color: currentColor;
     outline-offset: -4px;
   }
+  /* All panels share one cell, so changing topic does not move the page. */
   .mn-situations .uix-tabpanel {
+    grid-area: 1 / 2;
     background: var(--uix-bg-subtle);
     border-radius: var(--uix-radius-container);
     padding: var(--mn-card-inset);
@@ -40,19 +47,30 @@
     gap: var(--uix-gap-xl);
   }
   .mn-situations .uix-tabpanel[hidden] {
-    display: none;
+    visibility: hidden;
   }
   .mn-situations .uix-tabpanel :is(h2, h3, h4) {
     font-size: var(--mn-subheading);
     margin: 0;
   }
+  /* Beside its questions, the heading stays level with the first of them. */
+  .mn-questions {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    gap: var(--mn-space);
+  }
   @container (max-width: 46rem) {
+    .mn-questions {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--uix-gap-lg);
+    }
     .mn-situations {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--uix-gap-lg);
     }
-    .mn-situations .uix-tab svg {
-      transform: rotate(90deg);
+    .mn-situations .uix-tabpanel {
+      grid-area: 2 / 1;
     }
   }
 }
