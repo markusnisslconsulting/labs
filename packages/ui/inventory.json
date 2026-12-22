@@ -99,7 +99,18 @@
       "component": "ArticleCard",
       "props": [
         { "name": "title", "type": "ReactNode", "required": true },
-        { "name": "href", "type": "string", "required": true },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "doc": "The link's address."
+        },
+        {
+          "name": "renderLink",
+          "type": "Renderable",
+          "required": false,
+          "doc": "A router link to render instead of an anchor: `<Link to=\"/x\" />`."
+        },
         { "name": "meta", "type": "ReactNode", "required": true },
         {
           "name": "cover",
@@ -1566,6 +1577,22 @@
       "accessibility": "Base UI renders `role=\"progressbar\"` with `aria-valuenow/min/max`; in the indeterminate mode it drops the numbers (they would be noise) — the label is what gets announced"
     },
     {
+      "component": "QuestionList",
+      "props": [],
+      "parts": ["QuestionList.Item"],
+      "slots": [
+        {
+          "token": "--uix-question-list-accent",
+          "default": "var(--uix-accent)"
+        }
+      ],
+      "passthrough": true,
+      "status": "stable",
+      "useFor": "questions and answers on a published page",
+      "insteadWhen": "an application controls which section is open (`Accordion`)",
+      "accessibility": "the browser announces each question as a disclosure with its state. Enter and Space toggle it. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-question-list-accent` | `var(--uix-accent)` | Question on hover and focus, and the mark of an open one |"
+    },
+    {
       "component": "RadioGroup",
       "props": [
         { "name": "name", "type": "string", "required": true },
@@ -1683,6 +1710,12 @@
           "doc": "Controls that belong to this section, shown beside the heading."
         },
         {
+          "name": "layout",
+          "type": "\"stacked\" | \"beside\"",
+          "required": false,
+          "doc": "`beside` puts the heading in a narrow column next to the content, and above it where the two no longer fit."
+        },
+        {
           "name": "gap",
           "type": "StackGap",
           "required": false,
@@ -1782,7 +1815,18 @@
       "component": "ServiceCard",
       "props": [
         { "name": "title", "type": "ReactNode", "required": true },
-        { "name": "href", "type": "string", "required": true },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "doc": "The link's address."
+        },
+        {
+          "name": "renderLink",
+          "type": "Renderable",
+          "required": false,
+          "doc": "A router link to render instead of an anchor: `<Link to=\"/x\" />`."
+        },
         { "name": "index", "type": "ReactNode", "required": false },
         { "name": "action", "type": "ReactNode", "required": true },
         { "name": "children", "type": "ReactNode", "required": true }
@@ -1795,6 +1839,61 @@
       "useFor": "a numbered service summary in Columns",
       "insteadWhen": "a Card has several destinations",
       "accessibility": "Give each link a distinct destination name. The decorative index is hidden. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-service-card-accent` | `var(--uix-accent)` | Action link on hover and focus, and its arrow |"
+    },
+    {
+      "component": "SignupForm",
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true,
+          "doc": "Names the email field for assistive technology."
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": true,
+          "doc": "The submit button's text."
+        },
+        { "name": "value", "type": "string", "required": false },
+        { "name": "defaultValue", "type": "string", "required": false },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "required": false
+        },
+        { "name": "placeholder", "type": "string", "required": false },
+        {
+          "name": "busy",
+          "type": "boolean",
+          "required": false,
+          "doc": "Blocks a second submission while the first one is being sent."
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false,
+          "doc": "Marks the address as the problem that `status` describes."
+        },
+        {
+          "name": "status",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "The outcome, announced when it changes."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "Further choices and the consent text, below the status."
+        }
+      ],
+      "parts": [],
+      "slots": [],
+      "status": "stable",
+      "useFor": "asking for one email address",
+      "insteadWhen": "there are several fields to validate (`Form`)",
+      "accessibility": "`status` is a polite live region and describes the field while it is invalid. The field stays focusable while busy"
     },
     {
       "component": "SiteBand",
@@ -2183,6 +2282,25 @@
       "useFor": "a task split into a fixed sequence where the reader needs to know how far along they are and what is left",
       "insteadWhen": "the sections can be done in any order — that is `Tabs`, and numbering them implies a dependency that does not exist",
       "accessibility": "an ordered list inside a `nav` named by `label`, and the current step carries `aria-current=\"step\"`. That combination is what lets a screen reader answer \"where am I\" — the visual position in a row of circles answers it for nobody else. The state of each step is in text as well as in colour, in a visually hidden span: \"completed\", \"current\", \"failed\". A stepper that says where you are only by fill"
+    },
+    {
+      "component": "Steps",
+      "props": [
+        {
+          "name": "layout",
+          "type": "\"list\" | \"columns\"",
+          "required": false,
+          "doc": "A connected list, or columns that reflow to one on a narrow screen."
+        }
+      ],
+      "parts": ["Steps.Item"],
+      "slots": [
+        { "token": "--uix-steps-line", "default": "var(--uix-border-strong)" }
+      ],
+      "status": "stable",
+      "useFor": "explaining how something works in a fixed order",
+      "insteadWhen": "the reader is moving through the steps and needs to see progress (`Stepper`)",
+      "accessibility": "an ordered list, so the position is announced by the list and the visible number is hidden. Each title is a heading one level below its section. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-steps-line` | `var(--uix-border-strong)` | Number outline and the line between steps |"
     },
     {
       "component": "Switch",

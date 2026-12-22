@@ -53,18 +53,7 @@
     font-size: var(--mn-subheading);
     margin: 0;
   }
-  /* Beside its questions, the heading stays level with the first of them. */
-  .mn-questions {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    align-items: start;
-    gap: var(--mn-space);
-  }
   @container (max-width: 46rem) {
-    .mn-questions {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--uix-gap-lg);
-    }
     .mn-situations {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--uix-gap-lg);

@@ -1,3 +1,4 @@
+import type { ComponentPropsWithRef } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent } from "storybook/test";
 import { NARROW } from "../../.storybook/modes";
@@ -59,6 +60,36 @@ export const German: StoryObj = {
   render: () => <ServiceCards lang="de" />,
 };
 
+/** Stands in for a router's link, which takes `to` instead of `href`. */
+function RouterLink({
+  to,
+  children,
+  ...rest
+}: ComponentPropsWithRef<"a"> & { to: string }) {
+  return (
+    <a href={to} {...rest}>
+      {children}
+    </a>
+  );
+}
+export const RouterLinkSlot: StoryObj = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <ServiceCard
+      title="Order approval"
+      action="Explore order approval"
+      renderLink={<RouterLink to="#summary" className="own" />}
+    >
+      What to know before moving day.
+    </ServiceCard>
+  ),
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole("link", { name: "Explore order approval" });
+    await expect(link).toHaveAttribute("href", "#summary");
+    await expect(link).toHaveClass("own");
+  },
+};
 export const Keyboard: StoryObj = {
   tags: ["!dev"],
   parameters: { chromatic: { disableSnapshot: true } },

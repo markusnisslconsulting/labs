@@ -4,12 +4,16 @@ import type { ComponentPropsWithRef, ReactNode } from "react";
 import { cx } from "../cx";
 import { Card } from "./Card";
 import { Heading, nextHeadingLevel, useHeadingLevel } from "../heading";
+import { renderAsElement, type Renderable } from "../renderAs";
 import { Stack } from "./Stack";
 import "./ArticleCard.css";
 
 interface ArticleCardOwnProps {
   title: ReactNode;
-  href: string;
+  /** The link's address. Leave it out when `renderLink` carries its own. */
+  href?: string;
+  /** A router link to render instead of an anchor: `<Link to="/x" />`. */
+  renderLink?: Renderable;
   meta: ReactNode;
   /** Optional cover artwork. */
   cover?: ReactNode;
@@ -33,6 +37,7 @@ export type ArticleCardProps = ArticleCardOwnProps &
 export function ArticleCard({
   title,
   href,
+  renderLink,
   meta,
   cover,
   variant = "standard",
@@ -53,7 +58,9 @@ export function ArticleCard({
         <Stack gap="sm">
           <div>{meta}</div>
           <Heading level={nextHeadingLevel(useHeadingLevel())}>
-            <a href={href}>{title}</a>
+            {renderAsElement(renderLink, "", {}, title) ?? (
+              <a href={href}>{title}</a>
+            )}
           </Heading>
           <div>{children}</div>
         </Stack>

@@ -273,6 +273,8 @@ export const componentTokens: TokenDescriptor[] = [
   t("--uix-accordion-accent", "var(--uix-accent)", "component", "color", "Trigger label on hover and focus, and the open marker"),
   t("--uix-article-card-accent", "var(--uix-accent)", "component", "color", "Title link on hover and focus, and its arrow"),
   t("--uix-service-card-accent", "var(--uix-accent)", "component", "color", "Action link on hover and focus, and its arrow"),
+  t("--uix-question-list-accent", "var(--uix-accent)", "component", "color", "Question on hover and focus, and the mark of an open one"),
+  t("--uix-steps-line", "var(--uix-border-strong)", "component", "color", "Number outline and the line between steps"),
   t("--uix-practice-case-mark", "var(--uix-accent)", "component", "color", "Short rule before the eyebrow"),
   t("--uix-button-ghost-fg", "var(--uix-text-primary)", "component", "color", "Ghost button label"),
   t("--uix-button-ghost-hover-bg", "var(--uix-bg-subtle)", "component", "color", "Ghost button hover surface"),

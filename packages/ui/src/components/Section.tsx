@@ -19,6 +19,11 @@ interface SectionOwnProps {
   description?: ReactNode;
   /** Controls that belong to this section, shown beside the heading. */
   actions?: ReactNode;
+  /**
+   * `beside` puts the heading in a narrow column next to the content, and
+   * above it where the two no longer fit.
+   */
+  layout?: "stacked" | "beside";
   /** Between the header and the content. Defaults to `lg`. */
   gap?: StackGap;
   children: ReactNode;
@@ -63,6 +68,7 @@ export function Section({
   title,
   description,
   actions,
+  layout = "stacked",
   gap = "lg",
   children,
   className,
@@ -84,6 +90,7 @@ export function Section({
   return (
     <section
       className={cx("uix-section", className)}
+      data-layout={layout}
       data-gap={gap}
       id={id}
       aria-labelledby={title && headingId ? headingId : undefined}
@@ -107,7 +114,13 @@ export function Section({
         </div>
       ) : null}
       {/* Everything inside is one level deeper, including another Section. */}
-      <HeadingLevelProvider level={own}>{children}</HeadingLevelProvider>
+      <HeadingLevelProvider level={own}>
+        {layout === "beside" ? (
+          <div className="uix-section-content">{children}</div>
+        ) : (
+          children
+        )}
+      </HeadingLevelProvider>
     </section>
   );
 }

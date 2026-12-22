@@ -46,6 +46,7 @@
     --uix-button-link-hover-fg: initial;
     --uix-accordion-accent: initial;
     --uix-article-card-accent: initial;
+    --uix-question-list-accent: initial;
     --uix-service-card-accent: initial;
     --uix-practice-case-mark: initial;
   }
@@ -56,6 +57,7 @@
     --uix-button-link-hover-fg: var(--mn-editorial-link);
     --uix-accordion-accent: var(--mn-editorial-link);
     --uix-article-card-accent: var(--mn-editorial-link);
+    --uix-question-list-accent: var(--mn-editorial-link);
     --uix-service-card-accent: var(--mn-editorial-link);
     --uix-practice-case-mark: var(--mn-editorial-mark);
     --uix-font-body: "Atkinson Hyperlegible", "Segoe UI", Helvetica, Arial, sans-serif;

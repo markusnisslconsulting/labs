@@ -346,6 +346,21 @@ export const SCREEN_READER_MATRIX: Array<{
     cells: blank(),
   },
   {
+    component: "QuestionList",
+    why: "The browser announces each question as a disclosure with its state. Check that the answer follows it in reading order.",
+    cells: blank(),
+  },
+  {
+    component: "SignupForm",
+    why: "The status is announced once after a submission and describes the field while the address is invalid.",
+    cells: blank(),
+  },
+  {
+    component: "Steps",
+    why: "The list announces the position. The visible number is hidden, so it is not read twice.",
+    cells: blank(),
+  },
+  {
     component: "PracticeCase",
     why: "The terms and descriptions are read in sequence. Supply a distinct heading.",
     cells: blank(),

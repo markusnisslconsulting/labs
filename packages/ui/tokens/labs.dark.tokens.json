@@ -1699,6 +1699,32 @@
         }
       }
     },
+    "question": {
+      "list-accent": {
+        "$type": "color",
+        "$value": "{semantic.accent.default}",
+        "$description": "Question on hover and focus, and the mark of an open one",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-question-list-accent",
+            "tier": "component"
+          }
+        }
+      }
+    },
+    "steps": {
+      "line": {
+        "$type": "color",
+        "$value": "{semantic.border.strong}",
+        "$description": "Number outline and the line between steps",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-steps-line",
+            "tier": "component"
+          }
+        }
+      }
+    },
     "practice": {
       "case-mark": {
         "$type": "color",

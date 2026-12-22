@@ -36,6 +36,14 @@ export const Matrix: StoryObj = {
       >
         <p>Content.</p>
       </Section>
+      <Section
+        layout="beside"
+        gap="2xl"
+        title="Heading beside the content"
+        description="It moves above the content on a narrow screen."
+      >
+        <p>Content.</p>
+      </Section>
       <Section title="Nested">
         <p>The section below is one level deeper.</p>
         <Section title="A nested region">

@@ -1,0 +1,29 @@
+@layer components {
+  .uix-signup-form {
+    display: grid;
+    gap: var(--uix-gap-sm);
+    min-inline-size: 0;
+  }
+  .uix-signup-form-row {
+    display: flex;
+    flex-wrap: wrap;
+    /* The hidden label still takes a grid gap above the field. */
+    align-items: flex-end;
+    gap: var(--uix-gap-sm);
+  }
+  .uix-signup-form-row > .uix-field {
+    flex: 1 1 14rem;
+    max-inline-size: none;
+  }
+  .uix-signup-form .uix-field-row:has([aria-invalid="true"]) {
+    border-color: var(--uix-status-danger);
+  }
+  .uix-signup-form-status {
+    margin: 0;
+    font-weight: var(--uix-weight-ui);
+  }
+  /* Hidden from layout only: the live region has to exist before its text. */
+  .uix-signup-form-status:empty {
+    position: absolute;
+  }
+}

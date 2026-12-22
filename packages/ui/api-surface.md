@@ -125,7 +125,8 @@ export {};
 ```ts
 interface ArticleCardOwnProps {
   title: ReactNode;
-  href: string;
+  href?: string;
+  renderLink?: Renderable;
   meta: ReactNode;
   cover?: ReactNode;
   variant?: "standard" | "featured" | "list";
@@ -136,6 +137,7 @@ export type ArticleCardProps = ArticleCardOwnProps &
 export declare function ArticleCard({
   title,
   href,
+  renderLink,
   meta,
   cover,
   variant,
@@ -1340,6 +1342,32 @@ export declare function ProgressBar({
 export {};
 ```
 
+## QuestionList
+
+```ts
+export type QuestionListProps = ComponentPropsWithRef<"div">;
+interface QuestionListItemOwnProps {
+  question: ReactNode;
+  children: ReactNode;
+}
+export type QuestionListItemProps = QuestionListItemOwnProps &
+  Omit<ComponentPropsWithRef<"details">, keyof QuestionListItemOwnProps>;
+export declare function QuestionList({
+  className,
+  ...rest
+}: QuestionListProps): import("react").JSX.Element;
+export declare namespace QuestionList {
+  var Item: typeof QuestionListItem;
+}
+declare function QuestionListItem({
+  question,
+  children,
+  className,
+  ...rest
+}: QuestionListItemProps): import("react").JSX.Element;
+export {};
+```
+
 ## RadioGroup
 
 ```ts
@@ -1434,6 +1462,7 @@ interface SectionOwnProps {
   title?: ReactNode;
   description?: ReactNode;
   actions?: ReactNode;
+  layout?: "stacked" | "beside";
   gap?: StackGap;
   children: ReactNode;
 }
@@ -1443,6 +1472,7 @@ export declare function Section({
   title,
   description,
   actions,
+  layout,
   gap,
   children,
   className,
@@ -1540,7 +1570,8 @@ export declare namespace Select {
 ```ts
 interface ServiceCardOwnProps {
   title: ReactNode;
-  href: string;
+  href?: string;
+  renderLink?: Renderable;
   index?: ReactNode;
   action: ReactNode;
   children: ReactNode;
@@ -1550,12 +1581,47 @@ export type ServiceCardProps = ServiceCardOwnProps &
 export declare function ServiceCard({
   title,
   href,
+  renderLink,
   index,
   action,
   children,
   className,
   ...rest
 }: ServiceCardProps): import("react").JSX.Element;
+export {};
+```
+
+## SignupForm
+
+```ts
+interface SignupFormOwnProps {
+  label: ReactNode;
+  action: ReactNode;
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
+  placeholder?: string;
+  busy?: boolean;
+  invalid?: boolean;
+  status?: ReactNode;
+  children?: ReactNode;
+}
+export type SignupFormProps = SignupFormOwnProps &
+  Omit<ComponentPropsWithRef<"form">, keyof SignupFormOwnProps>;
+export declare function SignupForm({
+  label,
+  action,
+  value,
+  defaultValue,
+  onValueChange,
+  placeholder,
+  busy,
+  invalid,
+  status,
+  children,
+  className,
+  ...rest
+}: SignupFormProps): import("react").JSX.Element;
 export {};
 ```
 
@@ -1874,6 +1940,37 @@ export declare namespace Stepper {
 export type StepperStepProps = Omit<StepperStep, "label"> & {
   children: ReactNode;
 };
+export {};
+```
+
+## Steps
+
+```ts
+interface StepsOwnProps {
+  layout?: "list" | "columns";
+}
+export type StepsProps = StepsOwnProps &
+  Omit<ComponentPropsWithRef<"ol">, keyof StepsOwnProps>;
+interface StepsItemOwnProps {
+  title: ReactNode;
+  children: ReactNode;
+}
+export type StepsItemProps = StepsItemOwnProps &
+  Omit<ComponentPropsWithRef<"li">, keyof StepsItemOwnProps>;
+export declare function Steps({
+  layout,
+  className,
+  ...rest
+}: StepsProps): import("react").JSX.Element;
+export declare namespace Steps {
+  var Item: typeof StepsItem;
+}
+declare function StepsItem({
+  title,
+  children,
+  className,
+  ...rest
+}: StepsItemProps): import("react").JSX.Element;
 export {};
 ```
 

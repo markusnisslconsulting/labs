@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 import { ConsultingLogo } from "../../.storybook/brand/ConsultingLogo";
 import { exampleHref } from "../../.storybook/examplePages";
-import { Accordion } from "../components/Accordion";
 import "../components/ArticleCard.css";
 import { Badge } from "../components/Badge";
 import { Button } from "../components/Button";
@@ -25,6 +24,7 @@ import { Tabs } from "../components/Tabs";
 import "./MainPage.css";
 import { PageHeader } from "../components/PageHeader";
 import "../components/PracticeCase.css";
+import { QuestionList } from "../components/QuestionList";
 import { Section } from "../components/Section";
 import "../components/SiteBand.css";
 import "../components/SiteFooter.css";
@@ -489,38 +489,31 @@ export function MainPage({ lang }: { lang: Language }) {
         >
           <Container>
             <Section
-              className="mn-questions"
+              layout="beside"
+              gap="2xl"
               title={de ? "Häufige Fragen" : "Common questions"}
               id="questions"
             >
-              <Accordion multiple>
-                <Accordion.Item value="setup">
-                  <Accordion.Trigger>
-                    {de
+              <QuestionList>
+                <QuestionList.Item
+                  question={
+                    de
                       ? "Was sollen wir zum Erstgespräch mitbringen?"
-                      : "What should we bring to the intro call?"}
-                  </Accordion.Trigger>
-                  <Accordion.Panel>
-                    <p>
-                      {de
-                        ? "Ein Grundriss genügt. Markieren Sie, wo es eng wird und welche Räume meist leer stehen."
-                        : "Bring a floor plan. Mark where it gets crowded and which rooms are usually empty."}
-                    </p>
-                  </Accordion.Panel>
-                </Accordion.Item>
-                <Accordion.Item value="people">
-                  <Accordion.Trigger>
-                    {de ? "Wer nimmt teil?" : "Who should join?"}
-                  </Accordion.Trigger>
-                  <Accordion.Panel>
-                    <p>
-                      {de
-                        ? "Laden Sie eine Person ein, die täglich im Büro arbeitet, und eine, die Räume und Möbel verwaltet."
-                        : "Invite someone who works in the office every day and someone who looks after rooms and furniture."}
-                    </p>
-                  </Accordion.Panel>
-                </Accordion.Item>
-              </Accordion>
+                      : "What should we bring to the intro call?"
+                  }
+                >
+                  {de
+                    ? "Ein Grundriss genügt. Markieren Sie, wo es eng wird und welche Räume meist leer stehen."
+                    : "Bring a floor plan. Mark where it gets crowded and which rooms are usually empty."}
+                </QuestionList.Item>
+                <QuestionList.Item
+                  question={de ? "Wer nimmt teil?" : "Who should join?"}
+                >
+                  {de
+                    ? "Laden Sie eine Person ein, die täglich im Büro arbeitet, und eine, die Räume und Möbel verwaltet."
+                    : "Invite someone who works in the office every day and someone who looks after rooms and furniture."}
+                </QuestionList.Item>
+              </QuestionList>
             </Section>
           </Container>
         </div>

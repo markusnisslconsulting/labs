@@ -142,6 +142,20 @@ test(`Accordion: ArrowDown ${row("Accordion", "ArrowDown").expectation}`, async 
   ).toBeFocused();
 });
 
+/* ---------------------------------------------------------- QuestionList */
+
+for (const key of ["Enter", "Space"] as const) {
+  const entry = row("QuestionList", key);
+  test(`QuestionList: ${key} ${entry.expectation}`, async ({ page }) => {
+    await openStory(page, entry.story);
+    await tabTo(page, page.locator(".uix-question-list summary").first());
+    await page.keyboard.press(key);
+    await expect(
+      page.locator(".uix-question-list details").first(),
+    ).toHaveAttribute("open", "");
+  });
+}
+
 /* ------------------------------------------------------------ RadioGroup */
 
 test(`RadioGroup: ArrowDown ${row("RadioGroup", "ArrowDown").expectation}`, async ({

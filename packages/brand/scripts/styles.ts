@@ -47,6 +47,7 @@ export function styles() {
     "button-link-hover-fg": "var(--mn-editorial-link)",
     "accordion-accent": "var(--mn-editorial-link)",
     "article-card-accent": "var(--mn-editorial-link)",
+    "question-list-accent": "var(--mn-editorial-link)",
     "service-card-accent": "var(--mn-editorial-link)",
     "practice-case-mark": "var(--mn-editorial-mark)",
   };

@@ -117,6 +117,21 @@ export const KEYBOARD_MAP: KeyboardRow[] = [
     expectation: "moves focus to the next section's trigger",
   },
 
+  {
+    component: "QuestionList",
+    story: "components-questionlist--german",
+    owner: "platform",
+    key: "Enter",
+    expectation: "opens the focused question",
+  },
+  {
+    component: "QuestionList",
+    story: "components-questionlist--german",
+    owner: "platform",
+    key: "Space",
+    expectation: "opens the focused question",
+  },
+
   /* RadioGroup — "the platform gives arrow-key navigation and the
      single-tab-stop behaviour for free". */
   {

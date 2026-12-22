@@ -329,6 +329,15 @@ cut at the first release.
 
 ### added
 
+- **QuestionList** — questions and answers on native `details`. The answers are
+  in the server-rendered HTML and open without JavaScript.
+- **Steps** — a numbered explanation as a connected list or as columns.
+- **SignupForm** — one email field and its button, with a status line. The
+  caller owns validation, the request and the consent text.
+- **Section** — `layout="beside"` places the heading next to the content.
+- **ArticleCard and ServiceCard** — `renderLink` takes a router link in place of
+  `href`, which is now optional.
+
 - **Button, Accordion, ArticleCard, ServiceCard, PracticeCase** — component
   slots for hover, focus and decorative accents. The consulting brand fills
   them; a custom `--uix-button-accent-bg` keeps its own hue on hover.

@@ -1,0 +1,58 @@
+@layer components {
+  .uix-steps {
+    display: grid;
+    gap: var(--uix-gap-xl);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: uix-steps;
+    overflow-wrap: anywhere;
+  }
+  .uix-steps > li {
+    counter-increment: uix-steps;
+    position: relative;
+    display: flex;
+    gap: var(--uix-gap-md);
+    min-inline-size: 0;
+  }
+  .uix-steps > li > div {
+    min-inline-size: 0;
+  }
+  .uix-steps-number {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--uix-control-md);
+    block-size: var(--uix-control-md);
+    border: 1px solid var(--uix-steps-line, var(--uix-border-strong));
+    border-radius: var(--uix-radius-pill);
+    font-weight: var(--uix-weight-ui);
+    font-variant-numeric: tabular-nums;
+  }
+  .uix-steps-number::before {
+    content: counter(uix-steps);
+  }
+  .uix-steps[data-layout="list"] > li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    inset-block: var(--uix-control-md) calc(-1 * var(--uix-gap-xl));
+    inset-inline-start: calc(var(--uix-control-md) / 2);
+    border-inline-start: 1px solid
+      var(--uix-steps-line, var(--uix-border-strong));
+  }
+  .uix-steps[data-layout="columns"] {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+  .uix-steps[data-layout="columns"] > li {
+    flex-direction: column;
+  }
+  .uix-steps :is(h2, h3, h4, h5, h6) {
+    margin: 0;
+    color: var(--uix-text-primary);
+    font-size: var(--uix-text-heading);
+  }
+  .uix-steps-body {
+    margin-block-start: var(--uix-gap-sm);
+    color: var(--uix-text-secondary);
+  }
+}

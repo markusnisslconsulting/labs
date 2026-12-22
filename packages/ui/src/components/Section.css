@@ -40,6 +40,20 @@
     justify-content: space-between;
   }
 
+  .uix-section[data-layout="beside"] {
+    flex-flow: row wrap;
+    align-items: flex-start;
+  }
+  .uix-section[data-layout="beside"] > .uix-section-header {
+    flex: 1 1 max(14rem, 34%);
+    min-inline-size: 0;
+  }
+  /* Takes the free width of a shared row. Once wrapped, each has its own. */
+  .uix-section-content {
+    flex: 999 1 24rem;
+    min-inline-size: 0;
+  }
+
   .uix-section-headings {
     display: flex;
     flex-direction: column;
