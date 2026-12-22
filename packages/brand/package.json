@@ -22,6 +22,6 @@
     "./licenses/*": "./src/licenses/*"
   },
   "devDependencies": {
-    "vite": "^8.4.4"
+    "vite": "^8.4.5"
   }
 }
