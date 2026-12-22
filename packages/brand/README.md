@@ -47,6 +47,7 @@ A Tailwind 4 site that serves the faces from its own URLs imports:
 @import "@labs/ui/styles/tokens/typed.css";
 @import "@labs/ui/styles/tokens/primitive.css";
 @import "@labs/ui/styles/tokens/semantic.css";
+@import "@labs/ui/styles/visually-hidden.css";
 @import "@labs/brand/ui.css";
 @import "@labs/brand/site.css";
 ```
@@ -55,7 +56,9 @@ A Tailwind 4 site that serves the faces from its own URLs imports:
 maps the brand to the UI library. `tailwind.css` and `labs.css` are the same two
 files with the bundled fonts. `@labs/ui/styles.css` adds element defaults, such
 as paragraph spacing, that would change a site with its own. The site's unlayered
-rules win over component styles, so scope them away from a component's content.
+rules win over component styles, so scope them away from a component's content,
+including a global `:focus-visible` rule: a field draws its ring on the wrapper of
+`.uix-field-input`.
 
 Bundle the packages for server rendering, because components import their CSS:
 `ssr: { noExternal: [/^@labs\//] }` in the Vite configuration.

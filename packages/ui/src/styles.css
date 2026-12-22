@@ -25,4 +25,5 @@
 @import "./styles/tokens/semantic.css";
 @import "./styles/reset.css";
 @import "./styles/base.css";
+@import "./styles/visually-hidden.css";
 @import "./styles/print.css";

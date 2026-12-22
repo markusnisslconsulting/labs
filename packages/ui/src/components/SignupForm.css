@@ -12,8 +12,12 @@
     gap: var(--uix-gap-sm);
   }
   .uix-signup-form-row > .uix-field {
-    flex: 1 1 14rem;
+    flex: 999 1 14rem;
     max-inline-size: none;
+  }
+  /* Fills the line only once it has wrapped below the field. */
+  .uix-signup-form-row > .uix-button {
+    flex: 1 0 auto;
   }
   .uix-signup-form .uix-field-row:has([aria-invalid="true"]) {
     border-color: var(--uix-status-danger);

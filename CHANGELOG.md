@@ -335,6 +335,9 @@ cut at the first release.
 - **SignupForm** — one email field and its button, with a status line. The
   caller owns validation, the request and the consent text.
 - **Section** — `layout="beside"` places the heading next to the content.
+- **Styles** — `@labs/ui/styles/visually-hidden.css` is a separate file for sites
+  that use components without `styles.css`. Fields set their own text colour, so
+  they stay readable on a dark section.
 - **ArticleCard and ServiceCard** — `renderLink` takes a router link in place of
   `href`, which is now optional.
 
