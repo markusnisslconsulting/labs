@@ -72,7 +72,7 @@ export interface FieldRenderProps {
    * somebody else, cannot get it wrong by omission.
    */
   control: {
-    id?: string;
+    id: string;
     name?: string;
     "aria-labelledby"?: string;
     "aria-describedby"?: string;
@@ -97,8 +97,7 @@ export interface FieldRenderProps {
    */
   id: string;
   /**
-   * The label element's id, for a control whose library owns its own `id`
-   * — Base UI's NumberField points `aria-controls` at it. Under
+   * The label element's id. Under
    * `nameBy="aria"` this is already in `control` as `aria-labelledby`;
    * it is exposed here for a control that needs it somewhere else too.
    */
@@ -145,15 +144,11 @@ interface FieldOwnProps {
   /**
    * How the control gets its accessible name.
    *
-   * `"for"` (default) — the label's `htmlFor` points at the id Field
-   * minted, which the control renders.
+   * `"for"` (default) — the label's `htmlFor` points at the control's id.
    *
-   * `"aria"` — the control keeps whatever id its own library gave it and
-   * names itself with `aria-labelledby={labelId}`. Base UI's NumberField
-   * points the steppers' `aria-controls` at its input's generated id, so
-   * overriding that id left two dangling references and axe failed both
-   * steppers. A component whose library owns its id has to be allowed to
-   * keep it.
+   * `"aria"` — the control names itself with `aria-labelledby={labelId}`,
+   * for a label that covers more than one element. It still renders the id,
+   * because a form's summary links to it.
    */
   nameBy?: "for" | "aria";
   /**
@@ -208,9 +203,8 @@ export function Field({
   const register = form?.register;
   const registeredLabel = typeof label === "string" ? label : name;
   useEffect(() => {
-    if (name && register) {
-      register(name, { id, linkText: registeredLabel ?? name });
-    }
+    if (!name || !register) return;
+    return register(name, { id, linkText: registeredLabel ?? name });
   }, [name, register, id, registeredLabel]);
 
   /* Hint first: the instruction before the complaint.
@@ -232,8 +226,6 @@ export function Field({
         <label
           id={labelId}
           className={hideLabel ? "uix-visually-hidden" : "uix-field-label"}
-          /* Omitted under nameBy="aria": a htmlFor pointing at an id
-             nothing renders is a broken association, not a harmless one. */
           htmlFor={nameBy === "for" ? id : undefined}
         >
           {label}
@@ -250,7 +242,8 @@ export function Field({
       </div>
       {children({
         control: {
-          ...(nameBy === "for" ? { id } : { "aria-labelledby": labelId }),
+          id,
+          ...(nameBy === "aria" ? { "aria-labelledby": labelId } : {}),
           ...(describedBy ? { "aria-describedby": describedBy } : {}),
           ...(resolvedError ? { "aria-invalid": true as const } : {}),
           ...(name ? { name } : {}),
@@ -356,9 +349,8 @@ export function useFieldMessages({
   const register = form?.register;
   const target = focusId ?? id;
   useEffect(() => {
-    if (name && register) {
-      register(name, { id: target, linkText: linkText ?? name });
-    }
+    if (!name || !register) return;
+    return register(name, { id: target, linkText: linkText ?? name });
   }, [name, register, target, linkText]);
 
   return {

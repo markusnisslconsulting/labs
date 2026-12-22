@@ -2,6 +2,7 @@
 
 import {
   useCallback,
+  useEffect,
   useRef,
   type ComponentPropsWithRef,
   type KeyboardEvent,
@@ -9,6 +10,7 @@ import {
 } from "react";
 
 import { cx } from "../cx";
+import { relay, useMergedRef } from "../mergeProps";
 import "./Toolbar.css";
 
 interface ToolbarOwnProps {
@@ -71,9 +73,13 @@ export function Toolbar({
   children,
   orientation = "horizontal",
   className,
+  onKeyDown: callerKeyDown,
+  onFocus,
+  ref,
   ...rest
 }: ToolbarProps) {
   const root = useRef<HTMLDivElement>(null);
+  const rootRef = useMergedRef(root, ref);
 
   /**
    * The controls, read from the DOM at the moment of the key press.
@@ -88,7 +94,12 @@ export function Toolbar({
     () =>
       Array.from(
         root.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [],
-      ).filter((node) => node.getAttribute("aria-hidden") !== "true"),
+      ).filter(
+        /* A control disabled while it held the stop still has its tabindex. */
+        (node) =>
+          !node.matches(":disabled") &&
+          node.getAttribute("aria-hidden") !== "true",
+      ),
     [],
   );
 
@@ -98,9 +109,9 @@ export function Toolbar({
    * Every control is `tabindex="-1"` except the one that would receive
    * focus, and that assignment is done here rather than in each child
    * because the children are the caller's and this component cannot ask
-   * them to cooperate. Run on focus rather than on mount: a control added
-   * later has to join the ring, and there is no render of ours to hang it
-   * on.
+   * them to cooperate. Run on focus as well as after a render: a control
+   * added later has to join the ring, and it may arrive without a render of
+   * ours.
    */
   const rove = useCallback(
     (active: HTMLElement | null) => {
@@ -112,6 +123,13 @@ export function Toolbar({
     },
     [controls],
   );
+
+  /* The one stop can be disabled or removed, and then no control is left for
+     Tab to reach. */
+  useEffect(() => {
+    const stops = controls().filter((node) => node.tabIndex === 0);
+    if (stops.length !== 1) rove(stops[0] ?? null);
+  });
 
   const onKeyDown = useCallback(
     (event: KeyboardEvent<HTMLDivElement>) => {
@@ -132,9 +150,20 @@ export function Toolbar({
             ? "ArrowRight"
             : "ArrowLeft";
 
-      /* Only these five, and nothing else is intercepted. A toolbar that
-         swallowed other keys would break the controls inside it — a text
-         input in a toolbar still needs its own arrows. */
+      /* A text field keeps Home and End, and its arrows until the caret is at
+         the edge they point to. */
+      const field = event.target;
+      if (
+        (field instanceof HTMLInputElement && field.selectionStart !== null) ||
+        field instanceof HTMLTextAreaElement
+      ) {
+        const atStart = field.selectionStart === 0 && field.selectionEnd === 0;
+        const atEnd = field.selectionStart === field.value.length;
+        if (event.key === forward ? !atEnd : event.key !== back || !atStart)
+          return;
+      }
+
+      /* Only these four, and nothing else is intercepted. */
       let next: HTMLElement | undefined;
       const here = all.indexOf(document.activeElement as HTMLElement);
       if (event.key === forward) {
@@ -160,18 +189,20 @@ export function Toolbar({
 
   return (
     <div
-      ref={root}
+      ref={rootRef}
       className={cx("uix-toolbar", className)}
       data-orientation={orientation}
       role="toolbar"
       aria-label={label}
       aria-orientation={orientation === "vertical" ? "vertical" : undefined}
-      onKeyDown={onKeyDown}
+      onKeyDown={(event) => relay(event, callerKeyDown, onKeyDown)}
       /* Capturing, so the ring is set before the browser decides where a
          click or a Tab lands. `onFocus` on the container fires for focus
          moving into any descendant, which is exactly the moment the group
          needs one stop and the rest none. */
-      onFocus={(event) => rove(event.target as HTMLElement)}
+      onFocus={(event) =>
+        relay(event, onFocus, (event) => rove(event.target as HTMLElement))
+      }
       {...rest}
     >
       {children}

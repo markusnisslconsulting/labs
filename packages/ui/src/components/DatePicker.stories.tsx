@@ -1,5 +1,5 @@
 import { booleanState } from "../../.storybook/booleanState";
-import { useState } from "react";
+import { useState, type ComponentProps } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
@@ -508,5 +508,64 @@ export const DaysRenderedByTheCaller: Story = {
     await expect(cell, "the custom body did not render").toHaveTextContent(
       "€9",
     );
+  },
+};
+
+/** Emptying the field clears the value, a range can be typed, and the month follows the value. */
+export const CanBeTypedAndCleared: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { label: "" },
+  render: function Render() {
+    const [day, setDay] =
+      useState<ComponentProps<typeof DatePicker>["value"]>("2026-08-31");
+    const [span, setSpan] =
+      useState<ComponentProps<typeof DatePicker>["value"]>(null);
+    return (
+      <>
+        <DatePicker label="Day" value={day} onValueChange={setDay} />
+        <DatePicker range label="Span" value={span} onValueChange={setSpan} />
+        <button type="button" onClick={() => setDay("2027-02-01")}>
+          Next year
+        </button>
+        <p data-testid="value">{JSON.stringify([day, span])}</p>
+      </>
+    );
+  },
+  play: async ({ canvas }) => {
+    const value = canvas.getByTestId("value");
+    await userEvent.clear(canvas.getByRole("textbox", { name: "Day" }));
+    await expect(value).toHaveTextContent("[null,null]");
+
+    const span = canvas.getByRole("textbox", { name: "Span" });
+    await userEvent.type(span, "2026-08-01 - 2026-08-09");
+    await userEvent.tab();
+    await expect(value).toHaveTextContent('[null,["2026-08-01","2026-08-09"]]');
+    await expect(span).toHaveValue("2026-08-01 – 2026-08-09");
+
+    // The calendar follows a value set from outside.
+    await userEvent.click(canvas.getByRole("button", { name: "Next year" }));
+    await userEvent.click(
+      canvas.getAllByRole("button", { name: "Open calendar" })[0]!,
+    );
+    await expect(canvas.getByRole("grid", { name: /2027/ })).toBeVisible();
+  },
+};
+
+/** Paging keeps focus on the button, and closing returns it to the toggle. */
+export const FocusStaysWithTheControl: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { label: "" },
+  render: () => <DatePicker label="Delivery date" defaultValue="2026-08-31" />,
+  play: async ({ canvas }) => {
+    const toggle = canvas.getByRole("button", { name: "Open calendar" });
+    await userEvent.click(toggle);
+    const next = canvas.getByRole("button", { name: "Next month" });
+    await userEvent.click(next);
+    await expect(next, "paging twice needs the button twice").toHaveFocus();
+    await userEvent.keyboard("{Escape}");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(toggle).toHaveFocus();
   },
 };

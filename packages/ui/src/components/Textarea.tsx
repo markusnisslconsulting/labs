@@ -11,6 +11,7 @@ import {
 
 import { cx } from "../cx";
 import { useStrings } from "../i18n";
+import { useMergedRef } from "../mergeProps";
 import { Field } from "./Field";
 import "./_field.css";
 import "./Textarea.css";
@@ -102,10 +103,12 @@ export function Textarea({
   value,
   defaultValue,
   onChange,
+  ref,
   ...rest
 }: TextareaProps) {
   const strings = useStrings();
   const area = useRef<HTMLTextAreaElement>(null);
+  const areaRef = useMergedRef(area, ref);
 
   /**
    * The length, read from the element rather than held in state.
@@ -185,7 +188,7 @@ export function Textarea({
           >
             <textarea
               {...control}
-              ref={area}
+              ref={areaRef}
               className={cx("uix-field-input", "uix-textarea")}
               name={name}
               data-grow={autoGrow || undefined}

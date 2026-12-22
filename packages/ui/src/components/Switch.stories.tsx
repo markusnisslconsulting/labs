@@ -3,6 +3,7 @@ import { expect, fn, userEvent, waitFor } from "storybook/test";
 import { RTL } from "../../.storybook/modes";
 import { grouped } from "../../.storybook/argTypes";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 import { Switch } from "./Switch";
 
 /**
@@ -147,5 +148,31 @@ export const RequiredWithHint: Story = {
     label: "Send me the notes afterwards",
     required: true,
     hint: "One email per session, no digest.",
+  },
+};
+
+/** Showing the first error must not replace the control. */
+export const AnErrorKeepsFocusAndState: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { label: "" },
+  render: function Render() {
+    const [error, setError] = useState<string>();
+    return (
+      <Switch
+        label="Notify me"
+        error={error}
+        onCheckedChange={() => setError("Notifications are unavailable.")}
+      />
+    );
+  },
+  play: async ({ canvas }) => {
+    const control = canvas.getByRole("switch");
+    control.focus();
+    await userEvent.keyboard(" ");
+    await expect(await canvas.findByText(/unavailable/)).toBeVisible();
+    await expect(control).toBeInTheDocument();
+    await expect(control).toHaveFocus();
+    await expect(control).toHaveAttribute("aria-checked", "true");
   },
 };

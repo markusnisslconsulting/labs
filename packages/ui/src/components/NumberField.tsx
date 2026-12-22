@@ -99,6 +99,8 @@ export function NumberField({
     >
       {({ control, invalid }) => (
         <BaseNumberField.Root
+          /* On the root, because the steppers' aria-controls follows it. */
+          id={control.id}
           value={value}
           defaultValue={defaultValue}
           min={min}
@@ -121,11 +123,7 @@ export function NumberField({
                 an aria-label. It used to carry aria-label={label}: a second
                 copy of the same words, and — since label is a node — one
                 React stringified to "[object Object]" for any label with
-                markup in it.
-                aria-labelledby rather than an id from Field, because Base
-                UI points the steppers' aria-controls at this input's own
-                generated id. Overriding it left both steppers referring to
-                nothing, which axe reports and a screen reader acts on. */}
+                markup in it. */}
             <BaseNumberField.Input className="uix-field-input" {...control} />
             <BaseNumberField.Increment
               className="uix-numberfield-step"

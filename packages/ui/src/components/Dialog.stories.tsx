@@ -2,8 +2,9 @@ import { booleanState } from "../../.storybook/booleanState";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { NARROW } from "../../.storybook/modes";
 import { useState } from "react";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { AlertDialog, Dialog } from "./Dialog";
+import { Menu } from "./Menu";
 import { Button } from "./Button";
 
 const meta = {
@@ -196,4 +197,76 @@ export const ModalBehaviour: Story = {
     await expect(dialog).toBeVisible();
   },
   render: () => <DialogDemo />,
+};
+
+/** A click outside is not an answer to a confirmation; Escape is. */
+export const ADecisionStaysOpen: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => <ConfirmDemo />,
+  play: async ({ canvas }) => {
+    const page = canvas.getByRole("button", { name: /Delete lab/ });
+    await userEvent.click(page);
+    const dialog = await within(document.body).findByRole("alertdialog");
+    await expect(dialog).toHaveAttribute("aria-modal", "true");
+    await expect(page.closest("[inert]")).not.toBeNull();
+    await userEvent.click(document.querySelector(".uix-dialog-backdrop")!);
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    await expect(dialog).toBeVisible();
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(dialog).not.toBeInTheDocument());
+  },
+};
+
+/** The component needs the popup element too, so both refs have to be set. */
+export const ACallersRefKeepsItModal: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => {
+    const seen = { current: null as HTMLDivElement | null };
+    return (
+      <>
+        <Button>Behind the modal</Button>
+        <Dialog
+          defaultOpen
+          title="Edit reorder point"
+          ref={(node) => {
+            seen.current = node;
+            if (node) node.dataset["seen"] = "true";
+          }}
+        />
+      </>
+    );
+  },
+  play: async ({ canvas }) => {
+    const dialog = await within(document.body).findByRole("dialog");
+    await expect(dialog).toHaveAttribute("data-seen", "true");
+    await expect(
+      canvas.getByText("Behind the modal").closest("[inert]"),
+    ).not.toBeNull();
+  },
+};
+
+/** A menu inside a dialog is on top of it. */
+export const AMenuOpensAboveTheDialog: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <Dialog defaultOpen title="Edit reorder point">
+      <Menu label="More" items={[{ id: "copy", label: "Duplicate" }]} />
+    </Dialog>
+  ),
+  play: async () => {
+    const body = within(document.body);
+    await userEvent.click(await body.findByRole("button", { name: "More" }));
+    const item = await body.findByRole("menuitem", { name: "Duplicate" });
+    await waitFor(() => {
+      const box = item.getBoundingClientRect();
+      const top = document.elementFromPoint(
+        box.x + box.width / 2,
+        box.y + box.height / 2,
+      );
+      return expect(item.contains(top)).toBe(true);
+    });
+  },
 };

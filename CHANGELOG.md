@@ -43,6 +43,27 @@ cut at the first release.
 
 ### fixed
 
+- **Dialog, Drawer, Menu, Popover** — popups opened inside a dialog appear above
+  it. AlertDialog ignores clicks outside and makes the page inert, as Dialog
+  does. With `modal={false}` or `modal="trap-focus"` the page stays operable
+  and has no backdrop.
+- **Combobox, CommandPalette** — Enter picks the highlighted entry when sections
+  are interleaved, and Enter that confirms an input method composition picks
+  nothing. Combobox shows the label of its value and closes when focus leaves.
+  CommandPalette starts with an empty query on every opening.
+- **Form** — `busy` refuses a second submit, the first failed submit focuses the
+  error summary, and removed fields leave it. NumberField's summary link reaches
+  its input.
+- **Checkbox, Switch** — showing or clearing an error keeps focus and the
+  uncontrolled state.
+- **DatePicker** — clearing the field clears the value, ranges can be typed, and
+  the calendar closes when focus leaves.
+- **InlineEdit** — leaving the field saves without pulling focus back.
+- **Toolbar, Tree** — one tab stop follows focus and survives a disabled or
+  removed control. Text fields in a Toolbar keep Home, End and the arrow keys.
+- **Refs** — a `ref` passed to Dialog, Drawer, Textarea, Combobox,
+  CommandPalette, Toolbar or Tree no longer disables their own behaviour.
+
 - **RadioGroup.Option** inherits the group name, selection and change handler.
 
 - **Button** — neutral solid actions now use the tinted surface and primary

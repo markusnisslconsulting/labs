@@ -4,6 +4,7 @@
 
 @layer components {
   .uix-menu-positioner {
-    z-index: var(--uix-z-dropdown);
+    /* A menu can open from inside a dialog, so it sits above that layer. */
+    z-index: max(var(--uix-z-dropdown), calc(var(--uix-z-modal) + 1));
   }
 }

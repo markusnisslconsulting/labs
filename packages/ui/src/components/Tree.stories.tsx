@@ -228,3 +228,25 @@ export const LabelsRenderedByTheCaller: Story = {
     ).toBeInTheDocument();
   },
 };
+
+/** The focused row is the tab stop, so going back does not land on another row. */
+export const ShiftTabLeavesFromAnyRow: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { label: "", nodes: [] },
+  render: () => (
+    <>
+      <button type="button">Before the tree</button>
+      <Tree label="Folders" nodes={FOLDERS} />
+    </>
+  ),
+  play: async ({ canvas }) => {
+    await userEvent.tab();
+    await userEvent.tab();
+    await userEvent.keyboard("{ArrowDown}");
+    await userEvent.tab({ shift: true });
+    await expect(
+      canvas.getByRole("button", { name: "Before the tree" }),
+    ).toHaveFocus();
+  },
+};

@@ -14,7 +14,9 @@ import {
 } from "react";
 
 import { cx } from "../cx";
+import { groupBySection } from "../groupBySection";
 import { useStrings } from "../i18n";
+import { relay, useMergedRef } from "../mergeProps";
 import { Field } from "./Field";
 import "./_field.css";
 import "./Combobox.css";
@@ -123,6 +125,8 @@ interface ComboboxOwnProps {
  * stopped from travelling further, so a combobox inside a dialog does not
  * close the dialog because somebody dismissed a list of options.
  *
+ * Leaving the field closes the list and drops text that chose nothing.
+ *
  * Announced: how many options match, when that count changes. Not announced:
  * each keystroke, because a live region that fires per character talks over
  * the letters being typed.
@@ -145,6 +149,12 @@ function normalise(options: Array<ComboboxOption | string>): ComboboxOption[] {
   return options.map((entry) =>
     typeof entry === "string" ? { value: entry } : entry,
   );
+}
+
+/** What a text field can show for a value: its label, when that is text. */
+function textOf(options: ComboboxOption[], value: string): string {
+  const label = options.find((entry) => entry.value === value)?.label;
+  return typeof label === "string" ? label : value;
 }
 
 /** Case-insensitive substring over the label text, the value and the section. */
@@ -177,12 +187,15 @@ export function Combobox({
   disabled,
   empty,
   className,
+  onBlur,
+  ref,
   ...rest
 }: ComboboxProps) {
   const strings = useStrings();
   const listId = useId();
   const optionId = useId();
   const root = useRef<HTMLDivElement>(null);
+  const rootRef = useMergedRef(root, ref);
 
   const [internal, setInternal] = useState<string | string[] | null>(
     defaultValue,
@@ -205,8 +218,11 @@ export function Combobox({
      asked a server for results and then filtered them would hide rows the
      server deliberately returned, and the reader could not tell which of
      the two had happened. */
-  const matches = useMemo(
-    () => (onQueryChange ? all : all.filter((entry) => filter(entry, query))),
+  const { sections, ordered: matches } = useMemo(
+    () =>
+      groupBySection(
+        onQueryChange ? all : all.filter((entry) => filter(entry, query)),
+      ),
     [all, onQueryChange, filter, query],
   );
 
@@ -252,12 +268,34 @@ export function Combobox({
     [multiple, current, commit, onQueryChange],
   );
 
+  /** Start on the chosen option, so Enter does not swap it for the first. */
+  const openList = useCallback(() => {
+    if (open) return;
+    setActive(
+      Math.max(
+        0,
+        matches.findIndex((entry) => chosen.has(entry.value)),
+      ),
+    );
+    setOpen(true);
+  }, [open, matches, chosen]);
+
+  /** Text that chose nothing goes, so the field shows the actual value. */
+  const leave = useCallback(() => {
+    setOpen(false);
+    if (!query) return;
+    setQuery("");
+    onQueryChange?.("");
+  }, [query, onQueryChange]);
+
   const onKeyDown = useCallback(
     (event: KeyboardEvent<HTMLInputElement>) => {
+      // Enter also confirms a word in an input method editor.
+      if (event.nativeEvent.isComposing) return;
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
         if (!open) {
-          setOpen(true);
+          openList();
           return;
         }
         const step = event.key === "ArrowDown" ? 1 : -1;
@@ -285,32 +323,19 @@ export function Combobox({
         setOpen(false);
       }
     },
-    [open, matches, index, choose],
+    [open, matches, index, choose, openList],
   );
 
-  /* Close on a click outside. Not on blur: clicking an option blurs the
-     input on the way, and closing there would cancel the click. */
+  /* Close on a click outside, which reaches here even when the list is open
+     without focus. */
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (!root.current?.contains(event.target as Node)) setOpen(false);
+      if (!root.current?.contains(event.target as Node)) leave();
     };
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
-  }, [open]);
-
-  /** Section headings, in the order their first option appears. */
-  const sections = useMemo(() => {
-    const grouped = new Map<string | undefined, ComboboxOption[]>();
-    for (const entry of matches) {
-      const group = grouped.get(entry.section);
-      if (group) group.push(entry);
-      else grouped.set(entry.section, [entry]);
-    }
-    return [...grouped.entries()];
-  }, [matches]);
-
-  let position = -1;
+  }, [open, leave]);
 
   /* eslint-disable jsx-a11y/interactive-supports-focus --
      An option in this pattern is deliberately not focusable. Focus stays in
@@ -343,8 +368,19 @@ export function Combobox({
       {({ control, invalid }) => (
         <div
           className="uix-combobox"
-          ref={root}
+          ref={rootRef}
           data-invalid={invalid}
+          onBlur={(event) =>
+            relay(event, onBlur, (event) => {
+              /* The input stays the active element when the window loses focus. */
+              if (
+                event.currentTarget.contains(event.relatedTarget) ||
+                document.activeElement === event.target
+              )
+                return;
+              leave();
+            })
+          }
           {...rest}
         >
           <div className="uix-combobox-row">
@@ -361,9 +397,7 @@ export function Combobox({
                       <button
                         type="button"
                         className="uix-combobox-untoken"
-                        aria-label={strings.removeValue(
-                          typeof entry?.label === "string" ? entry.label : held,
-                        )}
+                        aria-label={strings.removeValue(textOf(all, held))}
                         disabled={disabled}
                         onClick={() =>
                           commit([...chosen].filter((one) => one !== held))
@@ -396,7 +430,7 @@ export function Combobox({
                    rather than a search box that forgot. */
                 query ||
                 (!multiple && !open && typeof current === "string"
-                  ? current
+                  ? textOf(all, current)
                   : "")
               }
               onChange={(event) => {
@@ -406,7 +440,7 @@ export function Combobox({
                 onQueryChange?.(event.target.value);
               }}
               onKeyDown={onKeyDown}
-              onFocus={() => setOpen(true)}
+              onFocus={openList}
             />
 
             <span className="uix-combobox-affordance" aria-hidden>
@@ -425,8 +459,10 @@ export function Combobox({
             aria-label={typeof label === "string" ? label : undefined}
             aria-multiselectable={multiple || undefined}
             data-open={open || undefined}
+            /* Dragging the scrollbar must not take focus from the input. */
+            onMouseDown={(event) => event.preventDefault()}
           >
-            {sections.map(([section, group]) => (
+            {sections.map(({ section, start, group }) => (
               <div
                 key={section ?? "__none"}
                 role="group"
@@ -438,9 +474,8 @@ export function Combobox({
                     {section}
                   </div>
                 ) : null}
-                {group.map((entry) => {
-                  position += 1;
-                  const here = position;
+                {group.map((entry, offset) => {
+                  const here = start + offset;
                   const selected = chosen.has(entry.value);
                   return (
                     <div

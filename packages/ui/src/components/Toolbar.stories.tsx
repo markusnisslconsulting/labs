@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { expect, userEvent } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Cog, Download, Filter } from "lucide-react";
@@ -196,4 +197,55 @@ export const Vertical: Story = {
       </IconButton>
     </Toolbar>
   ),
+};
+
+/** Home and the arrows move the caret; an arrow at the edge moves on. */
+export const ATextFieldKeepsItsKeys: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { label: "", children: null },
+  render: () => (
+    <Toolbar label="Table actions">
+      <Button>Export</Button>
+      <input aria-label="Filter" defaultValue="abc" />
+      <Button>Archive</Button>
+    </Toolbar>
+  ),
+  play: async ({ canvas }) => {
+    const field = canvas.getByRole<HTMLInputElement>("textbox");
+    await userEvent.click(field);
+    field.setSelectionRange(1, 1);
+    await userEvent.keyboard("{Home}");
+    await expect(field).toHaveFocus();
+    field.setSelectionRange(1, 1);
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(field).toHaveFocus();
+    field.setSelectionRange(3, 3);
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(canvas.getByRole("button", { name: "Archive" })).toHaveFocus();
+  },
+};
+
+/** When the current control is disabled, another one becomes the tab stop. */
+export const ADisabledStopIsReplaced: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { label: "", children: null },
+  render: function Render() {
+    const [sent, setSent] = useState(false);
+    return (
+      <Toolbar label="Table actions">
+        <button type="button" disabled={sent} onClick={() => setSent(true)}>
+          Send
+        </button>
+        <Button>Archive</Button>
+      </Toolbar>
+    );
+  },
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Send" }));
+    await expect(
+      canvas.getByRole("button", { name: "Archive" }),
+    ).toHaveAttribute("tabindex", "0");
+  },
 };

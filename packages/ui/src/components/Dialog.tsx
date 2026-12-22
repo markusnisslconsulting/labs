@@ -11,6 +11,7 @@ import {
 } from "react";
 
 import { cxState } from "../cx";
+import { useMergedRef } from "../mergeProps";
 import { useInertBackground } from "../useInertBackground";
 
 import "./Dialog.css";
@@ -72,41 +73,58 @@ export type DialogProps = DialogOwnProps &
  *
  * Performance: the popup mounts only when open.
  */
-export function Dialog({
+export function Dialog(props: DialogProps) {
+  return <DialogSurface {...props} />;
+}
+
+function DialogSurface({
   open,
   defaultOpen,
   modal = true,
+  decision = false,
   onOpenChange,
   title,
   description,
   children,
   footer,
   className,
+  ref,
   ...rest
-}: DialogProps) {
+}: DialogProps & {
+  /** The answer has to be explicit, so a click outside does not dismiss it. */
+  decision?: boolean;
+}) {
   const appearance = usePortalAppearance();
   const titleId = useId();
   const descriptionId = useId();
   const [popup, setPopup] = useState<HTMLElement | null>(null);
+  const popupRef = useMergedRef<HTMLDivElement>(setPopup, ref);
 
   // Base UI's `modal` did nothing in this rc, so the two halves of "modal"
   // are wired here: aria-modal on the popup, and inert on everything else.
-  useInertBackground(modal !== false && Boolean(popup), popup);
+  useInertBackground(modal === true && Boolean(popup), popup);
 
   return (
     <BaseDialog.Root
       open={open}
       defaultOpen={defaultOpen}
       modal={modal}
+      disablePointerDismissal={decision}
       onOpenChange={(next) => onOpenChange?.(Boolean(next))}
     >
       {appearance.anchor}
       <BaseDialog.Portal {...appearance.props}>
-        <BaseDialog.Backdrop className="uix-dialog-backdrop" />
+        {/* No scrim over a page that stays operable, as in Drawer. */}
+        {modal === true ? (
+          <BaseDialog.Backdrop className="uix-dialog-backdrop" />
+        ) : null}
         <BaseDialog.Popup
-          ref={setPopup}
+          ref={popupRef}
           className={cxState("uix-dialog", className)}
-          aria-modal={modal === false ? undefined : true}
+          {...(decision ? { role: "alertdialog" } : {})}
+          aria-modal={modal === true ? true : undefined}
+          aria-labelledby={titleId}
+          aria-describedby={description ? descriptionId : undefined}
           {...rest}
         >
           <BaseDialog.Title className="uix-dialog-title" id={titleId}>
@@ -152,55 +170,9 @@ export type AlertDialogProps = AlertDialogOwnProps &
 
 /**
  * The confirm pattern: like Dialog, but `role="alertdialog"`, no
- * outside-close, and Escape still works — the decision is explicit.
+ * outside-close, and Escape still works — the decision is explicit. The page
+ * behind is inert, as with Dialog.
  */
-export function AlertDialog({
-  open,
-  defaultOpen,
-  onOpenChange,
-  title,
-  description,
-  children,
-  footer,
-  className,
-  ...rest
-}: AlertDialogProps) {
-  const appearance = usePortalAppearance();
-  const titleId = useId();
-  const descriptionId = useId();
-
-  return (
-    <BaseDialog.Root
-      open={open}
-      defaultOpen={defaultOpen}
-      onOpenChange={(next) => onOpenChange?.(Boolean(next))}
-      modal
-    >
-      {appearance.anchor}
-      <BaseDialog.Portal {...appearance.props}>
-        <BaseDialog.Backdrop className="uix-dialog-backdrop" />
-        <BaseDialog.Popup
-          className={cxState("uix-dialog", className)}
-          role="alertdialog"
-          aria-labelledby={titleId}
-          aria-describedby={description ? descriptionId : undefined}
-          {...rest}
-        >
-          <BaseDialog.Title className="uix-dialog-title" id={titleId}>
-            {title}
-          </BaseDialog.Title>
-          {description ? (
-            <BaseDialog.Description
-              className="uix-dialog-description"
-              id={descriptionId}
-            >
-              {description}
-            </BaseDialog.Description>
-          ) : null}
-          {children ? <div className="uix-dialog-body">{children}</div> : null}
-          {footer ? <div className="uix-dialog-footer">{footer}</div> : null}
-        </BaseDialog.Popup>
-      </BaseDialog.Portal>
-    </BaseDialog.Root>
-  );
+export function AlertDialog(props: AlertDialogProps) {
+  return <DialogSurface {...props} modal decision />;
 }

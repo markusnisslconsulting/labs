@@ -13,10 +13,13 @@ import {
   type ComponentPropsWithRef,
   type KeyboardEvent,
   type ReactNode,
+  type RefObject,
 } from "react";
 
 import { cx } from "../cx";
+import { groupBySection } from "../groupBySection";
 import { useStrings } from "../i18n";
+import { useMergedRef } from "../mergeProps";
 import { useInertBackground } from "../useInertBackground";
 import "./CommandPalette.css";
 
@@ -123,31 +126,101 @@ function defaultFilter(command: Command, query: string): boolean {
 
 export function CommandPalette({
   commands,
-  open,
-  defaultOpen,
+  open: openProp,
+  defaultOpen = false,
   onOpenChange,
   onSelect,
   label,
   placeholder,
   empty,
   filter = defaultFilter,
-  item: renderItem,
+  item,
   hints,
   className,
+  ref,
   ...rest
 }: CommandPaletteProps) {
   const appearance = usePortalAppearance();
+  const input = useRef<HTMLInputElement>(null);
+  const [popup, setPopup] = useState<HTMLElement | null>(null);
+  const popupRef = useMergedRef<HTMLDivElement>(setPopup, ref);
+  const [internalOpen, setInternalOpen] = useState(defaultOpen);
+  const open = openProp ?? internalOpen;
+
+  const setOpen = useCallback(
+    (next: boolean) => {
+      if (openProp === undefined) setInternalOpen(next);
+      onOpenChange?.(next);
+    },
+    [openProp, onOpenChange],
+  );
+
+  useInertBackground(Boolean(popup), popup);
+
+  return (
+    <BaseDialog.Root open={open} onOpenChange={(next) => setOpen(next)}>
+      {appearance.anchor}
+      <BaseDialog.Portal {...appearance.props}>
+        <BaseDialog.Backdrop className="uix-palette-backdrop" />
+        <BaseDialog.Popup
+          initialFocus={input}
+          ref={popupRef}
+          className={cx("uix-palette", className)}
+          aria-modal
+          aria-label={label}
+          {...rest}
+        >
+          <PaletteSearch
+            input={input}
+            commands={commands}
+            label={label}
+            placeholder={placeholder}
+            empty={empty}
+            filter={filter}
+            item={item}
+            hints={hints}
+            onSelect={(command) => {
+              onSelect?.(command);
+              setOpen(false);
+            }}
+          />
+        </BaseDialog.Popup>
+      </BaseDialog.Portal>
+    </BaseDialog.Root>
+  );
+}
+
+/**
+ * Mounted only while the palette is open, so every opening starts with an
+ * empty query, whoever opened it.
+ */
+function PaletteSearch({
+  input,
+  commands,
+  label,
+  placeholder,
+  empty,
+  filter,
+  item: renderItem,
+  hints,
+  onSelect,
+}: Pick<
+  CommandPaletteOwnProps,
+  "commands" | "label" | "placeholder" | "empty" | "item" | "hints"
+> & {
+  input: RefObject<HTMLInputElement | null>;
+  filter: (command: Command, query: string) => boolean;
+  onSelect: (command: Command) => void;
+}) {
   const strings = useStrings();
   const listId = useId();
   const optionId = useId();
-  const input = useRef<HTMLInputElement>(null);
-  const [popup, setPopup] = useState<HTMLElement | null>(null);
 
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
 
-  const matches = useMemo(
-    () => commands.filter((command) => filter(command, query)),
+  const { sections, ordered: matches } = useMemo(
+    () => groupBySection(commands.filter((command) => filter(command, query))),
     [commands, query, filter],
   );
 
@@ -173,19 +246,17 @@ export function CommandPalette({
    */
   const said = strings.commandResults(matches.length);
 
-  useInertBackground(Boolean(popup), popup);
-
   const choose = useCallback(
     (command: Command) => {
-      if (command.disabled) return;
-      onSelect?.(command);
-      onOpenChange?.(false);
+      if (!command.disabled) onSelect(command);
     },
-    [onSelect, onOpenChange],
+    [onSelect],
   );
 
   const onKeyDown = useCallback(
     (event: KeyboardEvent<HTMLInputElement>) => {
+      // Enter also confirms a word in an input method editor.
+      if (event.nativeEvent.isComposing) return;
       if (event.key === "ArrowDown") {
         event.preventDefault();
         setActive((current) => (current + 1) % Math.max(1, matches.length));
@@ -211,20 +282,6 @@ export function CommandPalette({
     [matches, index, choose],
   );
 
-  /** Section headings, in the order their first command appears. */
-  const sections = useMemo(() => {
-    const seen = new Map<string | undefined, Command[]>();
-    for (const command of matches) {
-      const key = command.section;
-      const group = seen.get(key);
-      if (group) group.push(command);
-      else seen.set(key, [command]);
-    }
-    return [...seen.entries()];
-  }, [matches]);
-
-  let position = -1;
-
   /* eslint-disable jsx-a11y/interactive-supports-focus --
      The rule wants an element with `role="option"` to be focusable, and
      here it must not be. This is the combobox-over-listbox pattern: focus
@@ -236,153 +293,125 @@ export function CommandPalette({
      than per line because ESLint does not read a directive written among
      JSX attributes. */
   return (
-    <BaseDialog.Root
-      open={open}
-      defaultOpen={defaultOpen}
-      onOpenChange={(next) => {
-        onOpenChange?.(Boolean(next));
-        if (next) {
-          /* A palette that remembers the last query is a palette that
-             shows yesterday's results to somebody who just opened it. */
-          setQuery("");
-          setActive(0);
-        }
-      }}
-    >
-      {appearance.anchor}
-      <BaseDialog.Portal {...appearance.props}>
-        <BaseDialog.Backdrop className="uix-palette-backdrop" />
-        <BaseDialog.Popup
-          initialFocus={input}
-          ref={setPopup}
-          className={cx("uix-palette", className)}
-          aria-modal
-          aria-label={label}
-          {...rest}
-        >
-          <div className="uix-palette-search">
-            <Search size={16} aria-hidden className="uix-palette-icon" />
-            <input
-              ref={input}
-              type="text"
-              className="uix-palette-input"
-              /* A combobox over a listbox, and focus never leaves here.
+    <>
+      <div className="uix-palette-search">
+        <Search size={16} aria-hidden className="uix-palette-icon" />
+        <input
+          ref={input}
+          type="text"
+          className="uix-palette-input"
+          /* A combobox over a listbox, and focus never leaves here.
                  Moving DOM focus onto each row as the arrows walk it would
                  take focus out of the input, and the next letter typed
                  would go nowhere. */
-              role="combobox"
-              aria-expanded
-              aria-controls={listId}
-              aria-autocomplete="list"
-              aria-activedescendant={
-                matches[index] ? `${optionId}-${index}` : undefined
-              }
-              aria-label={label}
-              placeholder={placeholder}
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              onKeyDown={onKeyDown}
-            />
-          </div>
+          role="combobox"
+          aria-expanded
+          aria-controls={listId}
+          aria-autocomplete="list"
+          aria-activedescendant={
+            matches[index] ? `${optionId}-${index}` : undefined
+          }
+          aria-label={label}
+          placeholder={placeholder}
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          onKeyDown={onKeyDown}
+        />
+      </div>
 
-          {/* The listbox is always rendered, empty or not. Replacing it with
+      {/* The listbox is always rendered, empty or not. Replacing it with
               a message left `aria-controls` pointing at nothing while the
               combobox still claimed `aria-expanded="true"` — axe rejected
               it as an invalid attribute value, correctly: a combobox that
               controls a missing element is describing a popup that is not
               there. An empty listbox is valid and is what this actually
               is. */}
-          <div className="uix-palette-list" id={listId} role="listbox">
-            {matches.length
-              ? sections.map(([section, group]) => (
-                  <div
-                    key={section ?? "__none"}
-                    role="group"
-                    aria-label={section}
-                    className="uix-palette-section"
-                  >
-                    {section ? (
-                      <div className="uix-palette-heading" aria-hidden>
-                        {section}
-                      </div>
-                    ) : null}
-                    {group.map((command) => {
-                      position += 1;
-                      const here = position;
-                      return (
-                        <div
-                          key={command.id}
-                          id={`${optionId}-${here}`}
-                          role="option"
-                          className="uix-palette-option"
-                          aria-selected={here === index}
-                          aria-disabled={command.disabled || undefined}
-                          data-active={here === index || undefined}
-                          data-disabled={command.disabled || undefined}
-                          /* Pointer only: the keyboard drives this through the
+      <div className="uix-palette-list" id={listId} role="listbox">
+        {matches.length
+          ? sections.map(({ section, start, group }) => (
+              <div
+                key={section ?? "__none"}
+                role="group"
+                aria-label={section}
+                className="uix-palette-section"
+              >
+                {section ? (
+                  <div className="uix-palette-heading" aria-hidden>
+                    {section}
+                  </div>
+                ) : null}
+                {group.map((command, offset) => {
+                  const here = start + offset;
+                  return (
+                    <div
+                      key={command.id}
+                      id={`${optionId}-${here}`}
+                      role="option"
+                      className="uix-palette-option"
+                      aria-selected={here === index}
+                      aria-disabled={command.disabled || undefined}
+                      data-active={here === index || undefined}
+                      data-disabled={command.disabled || undefined}
+                      /* Pointer only: the keyboard drives this through the
                            input's own handler, so a row needs no listener
                            and no tab stop of its own. */
-                          onMouseDown={(event) => {
-                            /* Before the click, so focus never leaves the
+                      onMouseDown={(event) => {
+                        /* Before the click, so focus never leaves the
                              input on the way. */
-                            event.preventDefault();
-                            choose(command);
-                          }}
-                          onMouseEnter={() => setActive(here)}
-                        >
-                          {renderItem ? (
-                            renderItem(command)
-                          ) : (
-                            <>
-                              <span className="uix-palette-label">
-                                {command.label}
-                              </span>
-                              {command.shortcut ? (
-                                <kbd className="uix-palette-shortcut">
-                                  {command.shortcut}
-                                </kbd>
-                              ) : null}
-                            </>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                ))
-              : null}
-          </div>
-          {matches.length ? null : (
-            <div className="uix-palette-empty">{empty}</div>
-          )}
+                        event.preventDefault();
+                        choose(command);
+                      }}
+                      onMouseEnter={() => setActive(here)}
+                    >
+                      {renderItem ? (
+                        renderItem(command)
+                      ) : (
+                        <>
+                          <span className="uix-palette-label">
+                            {command.label}
+                          </span>
+                          {command.shortcut ? (
+                            <kbd className="uix-palette-shortcut">
+                              {command.shortcut}
+                            </kbd>
+                          ) : null}
+                        </>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            ))
+          : null}
+      </div>
+      {matches.length ? null : <div className="uix-palette-empty">{empty}</div>}
 
-          {hints === null ? null : (
-            <div className="uix-palette-hints" aria-hidden="true">
-              {hints ?? (
-                <>
-                  <span className="uix-palette-hint">
-                    <kbd>&#8593;</kbd>
-                    <kbd>&#8595;</kbd>
-                    {strings.paletteNavigate}
-                  </span>
-                  <span className="uix-palette-hint">
-                    <kbd>&#8629;</kbd>
-                    {strings.paletteSelect}
-                  </span>
-                  <span className="uix-palette-hint">
-                    <kbd>{strings.paletteEscKey}</kbd>
-                    {strings.paletteClose}
-                  </span>
-                </>
-              )}
-            </div>
+      {hints === null ? null : (
+        <div className="uix-palette-hints" aria-hidden="true">
+          {hints ?? (
+            <>
+              <span className="uix-palette-hint">
+                <kbd>&#8593;</kbd>
+                <kbd>&#8595;</kbd>
+                {strings.paletteNavigate}
+              </span>
+              <span className="uix-palette-hint">
+                <kbd>&#8629;</kbd>
+                {strings.paletteSelect}
+              </span>
+              <span className="uix-palette-hint">
+                <kbd>{strings.paletteEscKey}</kbd>
+                {strings.paletteClose}
+              </span>
+            </>
           )}
+        </div>
+      )}
 
-          <div role="status" className="uix-visually-hidden">
-            {said}
-          </div>
-        </BaseDialog.Popup>
-      </BaseDialog.Portal>
-    </BaseDialog.Root>
+      <div role="status" className="uix-visually-hidden">
+        {said}
+      </div>
+    </>
   );
 }
 /* eslint-enable jsx-a11y/interactive-supports-focus */

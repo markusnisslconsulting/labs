@@ -12,6 +12,11 @@
     max-width: 24rem;
   }
 
+  /* A control with no messages lays out as if it had no wrapper. */
+  .uix-field[data-bare] {
+    display: contents;
+  }
+
   /* Label and its aside on one row. A grid rather than flex with
      space-between: with a hidden label the aside would otherwise jump to
      the start, because a visually-hidden element still holds a slot. */

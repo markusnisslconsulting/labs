@@ -3,6 +3,7 @@ import { expect, fn, userEvent } from "storybook/test";
 import { RTL } from "../../.storybook/modes";
 import { grouped } from "../../.storybook/argTypes";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 import { Checkbox } from "./Checkbox";
 
 const meta = {
@@ -127,5 +128,31 @@ export const RequiredWithError: Story = {
     label: "I accept the workshop terms",
     required: true,
     error: "Accept the terms to continue.",
+  },
+};
+
+/** Showing the first error must not replace the control. */
+export const AnErrorKeepsFocusAndState: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { label: "" },
+  render: function Render() {
+    const [error, setError] = useState<string>();
+    return (
+      <Checkbox
+        label="Notify me"
+        error={error}
+        onCheckedChange={() => setError("Notifications are unavailable.")}
+      />
+    );
+  },
+  play: async ({ canvas }) => {
+    const control = canvas.getByRole("checkbox");
+    control.focus();
+    await userEvent.keyboard(" ");
+    await expect(await canvas.findByText(/unavailable/)).toBeVisible();
+    await expect(control).toBeInTheDocument();
+    await expect(control).toHaveFocus();
+    await expect(control).toHaveAttribute("aria-checked", "true");
   },
 };

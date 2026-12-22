@@ -35,7 +35,8 @@ export interface Registration {
 export interface FormContextValue {
   errors: Record<string, ReactNode>;
   busy: boolean;
-  register: (name: string, entry: Registration) => void;
+  /** Returns the function that withdraws the field when it unmounts. */
+  register: (name: string, entry: Registration) => () => void;
   /**
    * The registered fields, in mount order, so the summary reads in the
    * order the form is laid out rather than in whatever order the errors

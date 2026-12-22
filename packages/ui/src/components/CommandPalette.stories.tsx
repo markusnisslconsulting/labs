@@ -379,3 +379,78 @@ export const HintsRemoved: Story = {
     await expect(body.queryByText("to navigate")).toBeNull();
   },
 };
+
+/** Enter runs the highlighted row across sections, and a controlled reopen has no old query. */
+export const EveryOpeningStartsFresh: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { commands: [], label: "" },
+  render: function Render() {
+    const [ran, setRan] = useState("nothing");
+    const [open, setOpen] = useState(false);
+    const commands = [
+      { id: "a", label: "Archive", section: "Orders" },
+      { id: "b", label: "Billing", section: "Go to" },
+      { id: "c", label: "Copy", section: "Orders" },
+    ];
+    return (
+      <>
+        <button type="button" onClick={() => setOpen(true)}>
+          Open
+        </button>
+        <p data-testid="ran">{ran}</p>
+        <CommandPalette
+          label="Commands"
+          commands={commands}
+          open={open}
+          onOpenChange={setOpen}
+          onSelect={(command) => setRan(command.label)}
+        />
+      </>
+    );
+  },
+  play: async ({ canvas }) => {
+    const body = within(document.body);
+    const open = canvas.getByRole("button", { name: "Open" });
+    await userEvent.click(open);
+    const field = await body.findByRole("combobox");
+    await waitFor(() => expect(field).toHaveFocus());
+    await userEvent.keyboard("{ArrowDown}{Enter}");
+    await expect(canvas.getByTestId("ran")).toHaveTextContent("Copy");
+    await waitFor(() =>
+      expect(body.queryByRole("combobox")).not.toBeInTheDocument(),
+    );
+
+    await userEvent.click(open);
+    await userEvent.type(await body.findByRole("combobox"), "bill");
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() =>
+      expect(body.queryByRole("combobox")).not.toBeInTheDocument(),
+    );
+    await userEvent.click(open);
+    await expect(await body.findByRole("combobox")).toHaveValue("");
+  },
+};
+
+/** Without a caller holding the open state, choosing still closes it. */
+export const ClosesItselfAfterAChoice: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { commands: [], label: "" },
+  render: () => (
+    <CommandPalette
+      defaultOpen
+      label="Commands"
+      commands={[{ id: "a", label: "Archive" }]}
+    />
+  ),
+  play: async () => {
+    const body = within(document.body);
+    const field = await body.findByRole("combobox");
+    await waitFor(() => expect(field).toHaveFocus());
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() =>
+      expect(body.queryByRole("combobox")).not.toBeInTheDocument(),
+    );
+  },
+};

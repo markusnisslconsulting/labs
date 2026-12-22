@@ -519,6 +519,8 @@ export declare function Combobox({
   disabled,
   empty,
   className,
+  onBlur,
+  ref,
   ...rest
 }: ComboboxProps): import("react").JSX.Element;
 export {};
@@ -552,7 +554,7 @@ export type CommandPaletteProps = CommandPaletteOwnProps &
   Omit<ComponentPropsWithRef<"div">, keyof CommandPaletteOwnProps | "children">;
 export declare function CommandPalette({
   commands,
-  open,
+  open: openProp,
   defaultOpen,
   onOpenChange,
   onSelect,
@@ -560,9 +562,10 @@ export declare function CommandPalette({
   placeholder,
   empty,
   filter,
-  item: renderItem,
+  item,
   hints,
   className,
+  ref,
   ...rest
 }: CommandPaletteProps): import("react").JSX.Element;
 export {};
@@ -706,6 +709,8 @@ export declare function DatePicker({
   onOpenChange,
   item: renderDay,
   className,
+  onBlur,
+  ref,
   ...rest
 }: DatePickerProps): import("react").JSX.Element;
 export {};
@@ -726,18 +731,7 @@ interface DialogOwnProps {
 }
 export type DialogProps = DialogOwnProps &
   Omit<ComponentPropsWithRef<typeof BaseDialog.Popup>, keyof DialogOwnProps>;
-export declare function Dialog({
-  open,
-  defaultOpen,
-  modal,
-  onOpenChange,
-  title,
-  description,
-  children,
-  footer,
-  className,
-  ...rest
-}: DialogProps): import("react").JSX.Element;
+export declare function Dialog(props: DialogProps): import("react").JSX.Element;
 interface AlertDialogOwnProps {
   open?: boolean;
   defaultOpen?: boolean;
@@ -752,17 +746,9 @@ export type AlertDialogProps = AlertDialogOwnProps &
     ComponentPropsWithRef<typeof BaseDialog.Popup>,
     keyof AlertDialogOwnProps
   >;
-export declare function AlertDialog({
-  open,
-  defaultOpen,
-  onOpenChange,
-  title,
-  description,
-  children,
-  footer,
-  className,
-  ...rest
-}: AlertDialogProps): import("react").JSX.Element;
+export declare function AlertDialog(
+  props: AlertDialogProps,
+): import("react").JSX.Element;
 export {};
 ```
 
@@ -813,6 +799,8 @@ export declare function Drawer({
   footer,
   size,
   className,
+  style,
+  ref,
   ...rest
 }: DrawerProps): import("react").JSX.Element;
 export {};
@@ -849,7 +837,7 @@ export {};
 ```ts
 export interface FieldRenderProps {
   control: {
-    id?: string;
+    id: string;
     name?: string;
     "aria-labelledby"?: string;
     "aria-describedby"?: string;
@@ -973,6 +961,7 @@ export declare function Form({
   busy,
   summaryOn,
   onSubmit,
+  onInput,
   className,
   children,
   ...rest
@@ -2087,6 +2076,7 @@ export declare function Textarea({
   value,
   defaultValue,
   onChange,
+  ref,
   ...rest
 }: TextareaProps): import("react").JSX.Element;
 ```
@@ -2134,6 +2124,9 @@ export declare function Toolbar({
   children,
   orientation,
   className,
+  onKeyDown: callerKeyDown,
+  onFocus,
+  ref,
   ...rest
 }: ToolbarProps): import("react").JSX.Element;
 export declare namespace Toolbar {
@@ -2205,6 +2198,10 @@ export declare function Tree({
   onSelectedChange,
   item: renderNode,
   className,
+  onKeyDown: callerKeyDown,
+  onFocus,
+  onBlur,
+  ref,
   ...rest
 }: TreeProps): import("react").JSX.Element;
 export {};

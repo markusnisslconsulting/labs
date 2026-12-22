@@ -104,6 +104,8 @@ export function InlineEdit({
   const errorId = useId();
   const input = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  /** Set by the keys that leave the editor. A blur already chose a target. */
+  const returnFocus = useRef(false);
 
   const [editing, setEditing] = useState(false);
   const [internal, setInternal] = useState(defaultValue);
@@ -117,9 +119,9 @@ export function InlineEdit({
      at the top of the document. */
   useEffect(() => {
     if (editing) input.current?.select();
-    else if (announcement) trigger.current?.focus();
-    // `announcement` guards the first render: nothing has happened yet.
-  }, [editing, announcement]);
+    else if (returnFocus.current) trigger.current?.focus();
+    returnFocus.current = false;
+  }, [editing]);
 
   const open = useCallback(() => {
     setDraft(current);
@@ -140,6 +142,7 @@ export function InlineEdit({
       /* Stay in edit. Sending someone back to a reading state showing the
          old value, with the complaint somewhere else, is how they lose
          what they typed. */
+      returnFocus.current = false;
       setError(failed);
       return;
     }
@@ -154,14 +157,18 @@ export function InlineEdit({
 
   const onKeyDown = useCallback(
     (event: KeyboardEvent<HTMLInputElement>) => {
+      // Enter also confirms a word in an input method editor.
+      if (event.nativeEvent.isComposing) return;
       if (event.key === "Enter") {
         event.preventDefault();
+        returnFocus.current = true;
         commit();
       } else if (event.key === "Escape") {
         /* Stopped as well as prevented: an inline edit inside a dialog
            must not close the dialog because somebody abandoned a field. */
         event.preventDefault();
         event.stopPropagation();
+        returnFocus.current = true;
         cancel();
       }
     },

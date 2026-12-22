@@ -12,6 +12,7 @@ import {
 } from "react";
 
 import { cx } from "../cx";
+import { relay, useMergedRef } from "../mergeProps";
 import "./Tree.css";
 
 export interface TreeNode {
@@ -137,9 +138,16 @@ export function Tree({
   onSelectedChange,
   item: renderNode,
   className,
+  onKeyDown: callerKeyDown,
+  onFocus,
+  onBlur,
+  ref,
   ...rest
 }: TreeProps) {
   const root = useRef<HTMLDivElement>(null);
+  const rootRef = useMergedRef(root, ref);
+  /** The row holding focus, or null while focus is elsewhere. */
+  const [focused, setFocused] = useState<string | null>(null);
 
   const [internalOpen, setInternalOpen] = useState<string[]>(defaultExpanded);
   const openIds = expanded ?? internalOpen;
@@ -155,14 +163,13 @@ export function Tree({
   /**
    * Which row is the tab stop.
    *
-   * The selected one if it is visible, otherwise the first. A tree whose tab
-   * stop is always the first row makes a reader walk back down to where they
-   * were every time they leave and return.
+   * The focused one, so Shift+Tab leaves the tree instead of landing on
+   * another row. From outside, the selected one if it is visible, otherwise
+   * the first: a tree whose tab stop is always the first row makes a reader
+   * walk back down to where they were every time they return.
    */
-  const stopIndex = Math.max(
-    0,
-    rows.findIndex((row) => row.node.id === activeId),
-  );
+  const at = (id: string | null) => rows.findIndex((row) => row.node.id === id);
+  const stopIndex = Math.max(0, at(focused) >= 0 ? at(focused) : at(activeId));
 
   const setOpen = useCallback(
     (next: string[]) => {
@@ -266,11 +273,22 @@ export function Tree({
      keyboard map in `browser/keyboard.spec.ts`. */
   return (
     <div
-      ref={root}
+      ref={rootRef}
       className={cx("uix-tree", className)}
       role="tree"
       aria-label={label}
-      onKeyDown={onKeyDown}
+      onKeyDown={(event) => relay(event, callerKeyDown, onKeyDown)}
+      onFocus={(event) =>
+        relay(event, onFocus, (event) =>
+          setFocused(event.target.dataset["nodeId"] ?? null),
+        )
+      }
+      onBlur={(event) =>
+        relay(event, onBlur, (event) => {
+          if (!event.currentTarget.contains(event.relatedTarget))
+            setFocused(null);
+        })
+      }
       {...rest}
     >
       {rows.map((row, index) => (
@@ -292,8 +310,7 @@ export function Tree({
           aria-selected={row.node.id === activeId || undefined}
           aria-disabled={row.node.disabled || undefined}
           /* One tab stop for the tree, on the selected row when there is
-             one. Otherwise a reader walks back down to where they were
-             every time they leave and return. */
+             one. See stopIndex. */
           tabIndex={index === stopIndex ? 0 : -1}
           style={{ "--uix-tree-depth": row.depth } as React.CSSProperties}
           onClick={() => {

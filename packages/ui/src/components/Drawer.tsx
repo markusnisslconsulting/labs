@@ -7,10 +7,12 @@ import {
   useId,
   useState,
   type ComponentPropsWithRef,
+  type CSSProperties,
   type ReactNode,
 } from "react";
 
 import { cxState } from "../cx";
+import { useMergedRef } from "../mergeProps";
 import { useInertBackground } from "../useInertBackground";
 
 import "./Drawer.css";
@@ -103,12 +105,21 @@ export function Drawer({
   footer,
   size,
   className,
+  style,
+  ref,
   ...rest
 }: DrawerProps) {
   const appearance = usePortalAppearance();
   const titleId = useId();
   const descriptionId = useId();
   const [popup, setPopup] = useState<HTMLElement | null>(null);
+
+  const popupRef = useMergedRef<HTMLDivElement>(setPopup, ref);
+
+  const sized: CSSProperties & { "--uix-drawer-size"?: string } = {
+    ...(size ? { "--uix-drawer-size": size } : {}),
+    ...style,
+  };
 
   /* Base UI's `modal` did nothing in this rc, so both halves of "modal"
      are wired here: aria-modal on the popup, inert on everything else. */
@@ -130,17 +141,11 @@ export function Drawer({
           <BaseDialog.Backdrop className="uix-drawer-backdrop" />
         ) : null}
         <BaseDialog.Popup
-          ref={setPopup}
+          ref={popupRef}
           className={cxState("uix-drawer", className)}
           data-side={side}
           aria-modal={modal === true ? true : undefined}
-          style={
-            size
-              ? ({
-                  "--uix-drawer-size": size,
-                } as React.CSSProperties)
-              : undefined
-          }
+          style={sized}
           {...rest}
         >
           <BaseDialog.Title className="uix-drawer-title" id={titleId}>

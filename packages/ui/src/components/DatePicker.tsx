@@ -17,6 +17,7 @@ import {
 
 import { cx } from "../cx";
 import { useStrings } from "../i18n";
+import { relay, useMergedRef } from "../mergeProps";
 import { Field } from "./Field";
 import "./_field.css";
 import "./DatePicker.css";
@@ -125,6 +126,9 @@ interface DatePickerOwnProps {
  * practical route — a month grid is thirty-five stops to reach one day. The
  * input is the control; the calendar is the enhancement, the same way
  * `FileUpload`'s drop zone sits over a real file input.
+ *
+ * A range is typed as the field shows it: two dates with a dash between them.
+ * Emptying the field clears the value.
  *
  * The grid is `role="grid"` with `gridcell` days and one tab stop: arrows
  * move by a day, PageUp and PageDown by a month, Home and End to the ends of
@@ -249,6 +253,8 @@ export function DatePicker({
   onOpenChange,
   item: renderDay,
   className,
+  onBlur,
+  ref,
   ...rest
 }: DatePickerProps) {
   const strings = useStrings();
@@ -275,13 +281,22 @@ export function DatePicker({
     },
     [open, openProp, onOpenChange],
   );
-  const [text, setText] = useState("");
+  /** What is being typed, or null to show the value. */
+  const [text, setText] = useState<string | null>(null);
   /** The day the grid's single tab stop is on. Not the same as the choice. */
   const [cursor, setCursor] = useState<IsoDate>(
     () =>
       ends[0] ?? iso(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1),
   );
+  /* The calendar follows a value that changes from outside. */
+  const [shown, setShown] = useState(ends[0]);
+  if (shown !== ends[0]) {
+    setShown(ends[0]);
+    if (ends[0]) setCursor(ends[0]);
+  }
   const root = useRef<HTMLDivElement>(null);
+  const rootRef = useMergedRef(root, ref);
+  const toggle = useRef<HTMLButtonElement>(null);
   const grid = useRef<HTMLDivElement>(null);
   const calendar = useRef<HTMLDivElement>(null);
   const direction = useDirection();
@@ -334,13 +349,37 @@ export function DatePicker({
     [min, max, disabledDate],
   );
 
+  /** Closing hides the focused day, so focus needs somewhere to go. */
+  const dismiss = useCallback(() => {
+    setOpen(false);
+    toggle.current?.focus();
+  }, [setOpen]);
+
+  /** One date, or a range as the field writes it: two dates and a dash. */
+  const type = (typed: string) => {
+    setText(typed);
+    const entered = typed.trim();
+    if (!entered) {
+      commit(null);
+      return;
+    }
+    const [from, to, extra] = entered.split(/\s*–\s*|\s+-\s+/);
+    const usable = (date: string | undefined): date is IsoDate =>
+      date !== undefined && parse(date) !== null && !refused(date);
+    if (extra !== undefined || !usable(from)) return;
+    if (range && usable(to) && to >= from) commit([from, to]);
+    else if (to !== undefined) return;
+    else commit(range ? [from, null] : from);
+    setCursor(from);
+  };
+
   const choose = useCallback(
     (date: IsoDate) => {
       if (refused(date)) return;
       if (!range) {
         commit(date);
-        setOpen(false);
-        setText("");
+        setText(null);
+        dismiss();
         return;
       }
       const [from, to] = ends;
@@ -352,13 +391,13 @@ export function DatePicker({
         return;
       }
       commit([from, date]);
-      setOpen(false);
+      dismiss();
     },
-    [refused, range, ends, commit, setOpen],
+    [refused, range, ends, commit, dismiss],
   );
 
-  /* Close on a click outside. Not on blur: clicking a day blurs the input on
-     the way, and closing there would cancel the click. */
+  /* Close on a click outside, which reaches here even when the calendar is
+     open without focus. */
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
@@ -471,21 +510,22 @@ export function DatePicker({
       } else if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         choose(cursor);
-      } else if (event.key === "Escape") {
-        /* Stopped as well as prevented: a date picker inside a dialog must
-           not close the dialog because somebody dismissed a calendar. */
-        event.preventDefault();
-        event.stopPropagation();
-        setOpen(false);
       }
     },
-    [weekStart, choose, cursor, setOpen],
+    [weekStart, choose, cursor],
   );
 
   /* Keep the keyboard on the cursor as it moves, including across a month
-     boundary where the cell is a different element. */
+     boundary where the cell is a different element. Typing a date and paging
+     move the cursor too, and those keep their own focus. */
   useEffect(() => {
-    if (!open || calendar.current?.querySelector("select:focus")) return;
+    if (
+      !open ||
+      root.current?.querySelector(
+        "input:focus, .uix-datepicker-header :is(select, button):focus",
+      )
+    )
+      return;
     grid.current
       ?.querySelector<HTMLElement>(`[data-date="${cursor}"]`)
       ?.focus();
@@ -499,7 +539,7 @@ export function DatePicker({
     ? [ends[0], ends[1]].filter(Boolean).join(" – ")
     : (ends[0] ?? "");
 
-  /* eslint-disable jsx-a11y/interactive-supports-focus, jsx-a11y/click-events-have-key-events --
+  /* eslint-disable jsx-a11y/interactive-supports-focus, jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions --
      The same pair as `Tree.tsx`, for the same two reasons, and this is the
      fourth component to need the first of them — `Tree`, `CommandPalette`,
      `Combobox` and now this. They stay per file rather than moving to the
@@ -519,7 +559,10 @@ export function DatePicker({
      cell's click handler. The listener is on the grid, because every key it
      handles is date arithmetic over the cursor and the locale's week start —
      forty-two cells cannot each hold that. The keys are covered in
-     `browser/keyboard.spec.ts`. */
+     `browser/keyboard.spec.ts`.
+
+     `no-static-element-interactions` objects to the calendar's Escape
+     handler, which has to cover the paging buttons as well as the grid. */
   return (
     <Field
       label={label}
@@ -536,8 +579,21 @@ export function DatePicker({
       {({ control, invalid }) => (
         <div
           className="uix-datepicker"
-          ref={root}
+          ref={rootRef}
           data-invalid={invalid}
+          onBlur={(event) =>
+            relay(event, onBlur, (event) => {
+              /* The control stays the active element when the window loses
+               focus. A press on empty space in the calendar has no target. */
+              if (
+                open &&
+                event.relatedTarget &&
+                !event.currentTarget.contains(event.relatedTarget) &&
+                document.activeElement !== event.target
+              )
+                setOpen(false);
+            })
+          }
           {...rest}
         >
           <div className="uix-datepicker-row">
@@ -549,19 +605,12 @@ export function DatePicker({
               autoComplete="off"
               placeholder={placeholder ?? "YYYY-MM-DD"}
               disabled={disabled}
-              value={text || display}
-              onChange={(event) => {
-                setText(event.target.value);
-                const parsed = parse(event.target.value);
-                if (parsed && !refused(event.target.value.trim())) {
-                  const date = event.target.value.trim();
-                  setCursor(date);
-                  if (!range) commit(date);
-                }
-              }}
-              onBlur={() => setText("")}
+              value={text ?? display}
+              onChange={(event) => type(event.target.value)}
+              onBlur={() => setText(null)}
             />
             <button
+              ref={toggle}
               type="button"
               className="uix-datepicker-toggle"
               aria-label={strings.openCalendar}
@@ -583,6 +632,15 @@ export function DatePicker({
             style={{ insetInlineStart: calendarOffset }}
             id={gridId}
             data-open={open || undefined}
+            onKeyDown={(event) => {
+              if (event.key !== "Escape") return;
+              /* Stopped as well as prevented: a date picker inside a dialog
+                 must not close the dialog because somebody dismissed a
+                 calendar. */
+              event.preventDefault();
+              event.stopPropagation();
+              dismiss();
+            }}
           >
             <div className="uix-datepicker-header">
               <button
@@ -712,4 +770,4 @@ export function DatePicker({
     </Field>
   );
 }
-/* eslint-enable jsx-a11y/interactive-supports-focus, jsx-a11y/click-events-have-key-events */
+/* eslint-enable jsx-a11y/interactive-supports-focus, jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */

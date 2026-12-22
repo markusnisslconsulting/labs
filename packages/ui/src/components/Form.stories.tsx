@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from "react";
-import { expect, userEvent } from "storybook/test";
+import { expect, userEvent, waitFor } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Button } from "./Button";
 import { Checkbox } from "./Checkbox";
 import { RadioGroup } from "./RadioGroup";
 import { Form } from "./Form";
+import { NumberField } from "./NumberField";
 import { Select } from "./Select";
 import { TextField } from "./TextField";
 
@@ -213,7 +214,7 @@ export const SummaryLinksMoveFocus: Story = {
     </Form>
   ),
   play: async ({ canvas }) => {
-    const summary = canvas.getByRole("alert");
+    const summary = await canvas.findByRole("alert");
     await userEvent.click(canvas.getByRole("link", { name: "Email" }));
     await expect(
       canvas.getByRole("textbox", { name: "Email" }),
@@ -343,7 +344,7 @@ export const AChoiceControlIsAFieldToo: Story = {
       /accept the terms to continue/,
     );
 
-    const summary = canvas.getByRole("alert");
+    const summary = await canvas.findByRole("alert");
     await expect(
       summary,
       "the link says the label, not the field name",
@@ -450,7 +451,7 @@ export const TabOrderFollowsTheForm: Story = {
   ),
   play: async ({ canvas }) => {
     const order = [
-      canvas.getByRole("link", { name: "Email" }),
+      await canvas.findByRole("link", { name: "Email" }),
       canvas.getByRole("textbox", { name: "Email" }),
       canvas.getByRole("combobox", { name: "Supplier region" }),
       canvas.getByRole("button", { name: "Save" }),
@@ -467,5 +468,89 @@ export const TabOrderFollowsTheForm: Story = {
       canvas.getByRole("alert"),
       "tabIndex -1 makes it focusable by script, not by Tab",
     ).not.toHaveFocus();
+  },
+};
+
+/** The summary takes focus on the submit that produced it, and links to every control. */
+export const TheFirstFailedSubmitReachesTheSummary: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { children: null },
+  render: function Render() {
+    const [errors, setErrors] = useState<Record<string, string>>({});
+    return (
+      <Form
+        errors={errors}
+        onSubmit={() => setErrors({ quantity: "Order at least one unit." })}
+      >
+        <Form.Summary />
+        <NumberField name="quantity" label="Quantity" />
+        <TextField name="note" label="Note" />
+        <Button type="submit">Save</Button>
+        <Button onClick={() => setErrors({ note: "Too short." })}>
+          Validate
+        </Button>
+      </Form>
+    );
+  },
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(canvas.getByRole("alert")).toHaveFocus());
+
+    await userEvent.click(canvas.getByRole("link", { name: "Quantity" }));
+    const quantity = canvas.getByRole("textbox", { name: "Quantity" });
+    await expect(quantity).toHaveFocus();
+
+    // Errors nobody submitted for must not pull focus away.
+    const validate = canvas.getByRole("button", { name: "Validate" });
+    await userEvent.click(validate);
+    await expect(canvas.getByRole("link", { name: "Note" })).toBeVisible();
+    await expect(validate).toHaveFocus();
+  },
+};
+
+/** A slow request is not sent twice, whichever button submits. */
+export const BusyRefusesASecondSubmit: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { children: null },
+  render: function Render() {
+    const [count, setCount] = useState(0);
+    return (
+      <Form busy={count > 0} onSubmit={() => setCount((value) => value + 1)}>
+        <TextField name="email" label="Email" />
+        <button type="submit">Save</button>
+        <p data-testid="count">submitted {count}</p>
+      </Form>
+    );
+  },
+  play: async ({ canvas }) => {
+    const save = canvas.getByRole("button", { name: "Save" });
+    await userEvent.click(save);
+    await userEvent.click(save);
+    await expect(canvas.getByTestId("count")).toHaveTextContent("submitted 1");
+  },
+};
+
+/** The message stays, without a link to a control that is gone. */
+export const AFieldThatLeftIsNotLinked: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { children: null },
+  render: function Render() {
+    const [shown, setShown] = useState(true);
+    return (
+      <Form summaryOn="always" errors={{ vat: "That VAT number is unknown." }}>
+        <Form.Summary />
+        {shown ? <TextField name="vat" label="VAT number" /> : null}
+        <Button onClick={() => setShown(false)}>Private person</Button>
+      </Form>
+    );
+  },
+  play: async ({ canvas }) => {
+    await canvas.findByRole("link", { name: "VAT number" });
+    await userEvent.click(canvas.getByRole("button"));
+    await expect(canvas.getByRole("alert")).toHaveTextContent(/unknown/);
+    await expect(canvas.queryByRole("link")).not.toBeInTheDocument();
   },
 };

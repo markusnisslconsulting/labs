@@ -218,3 +218,25 @@ export const TabLeavesAndEnterDoesNot: Story = {
     ).toHaveFocus();
   },
 };
+
+/** The caller's ref and the component's own are both set. */
+export const ACallersRefKeepsItGrowing: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { label: "" },
+  render: () => (
+    <Textarea
+      label="Note"
+      autoGrow
+      rows={1}
+      ref={(node) => void node?.setAttribute("data-seen", "true")}
+    />
+  ),
+  play: async ({ canvas }) => {
+    const area = canvas.getByRole("textbox");
+    await expect(area).toHaveAttribute("data-seen", "true");
+    const before = area.offsetHeight;
+    await userEvent.type(area, "one{Enter}two{Enter}three");
+    await expect(area.offsetHeight).toBeGreaterThan(before);
+  },
+};

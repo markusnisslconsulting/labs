@@ -123,12 +123,10 @@ export function Checkbox({
     </BaseCheckbox.Root>
   );
 
-  // No wrapper unless there is something to wrap: a bare checkbox in a
-  // table cell should stay one element.
-  if (!hint && !shown) return control;
-
   return (
-    <div className="uix-field">
+    /* Always present: adding it with the first error would remount the control,
+       which drops focus and resets an uncontrolled value. */
+    <div className="uix-field" data-bare={(!hint && !shown) || undefined}>
       {control}
       {messages}
     </div>

@@ -847,7 +847,7 @@
       "status": "beta",
       "useFor": "picking a day, or two ends of a span",
       "insteadWhen": "the reader knows the date and there is nothing to browse: a `TextField` with a pattern is faster to type into and far cheaper, and a calendar adds nothing to \"enter your date of birth\"",
-      "accessibility": "**a text input with a calendar beside it**, not a calendar alone. Typing is faster than clicking for anybody who already knows the date, and for many people using assistive technology it is the only practical route — a month grid is thirty-five stops to reach one day. The input is the control; the calendar is the enhancement, the same way `FileUpload`'s drop zone sits over a real file input. The g"
+      "accessibility": "**a text input with a calendar beside it**, not a calendar alone. Typing is faster than clicking for anybody who already knows the date, and for many people using assistive technology it is the only practical route — a month grid is thirty-five stops to reach one day. The input is the control; the calendar is the enhancement, the same way `FileUpload`'s drop zone sits over a real file input. A ran"
     },
     {
       "component": "Dialog",

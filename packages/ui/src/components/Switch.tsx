@@ -155,10 +155,10 @@ export function Switch({
     </label>
   );
 
-  if (!hint && !shown) return row;
-
   return (
-    <div className="uix-field">
+    /* Always present: adding it with the first error would remount the control,
+       which drops focus and resets an uncontrolled value. */
+    <div className="uix-field" data-bare={(!hint && !shown) || undefined}>
       {row}
       {messages}
     </div>

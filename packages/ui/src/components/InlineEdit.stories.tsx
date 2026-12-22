@@ -311,3 +311,27 @@ export const Uncontrolled: Story = {
     ).toHaveTextContent("Supplier report");
   },
 };
+
+/** Leaving with a click commits, and focus stays where the click went. */
+export const ClickingAwayKeepsTheNewFocus: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { label: "" },
+  render: () => (
+    <>
+      <InlineEdit label="Supplier name" defaultValue="Nordwind" />
+      <input aria-label="Next field" />
+    </>
+  ),
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole("button"));
+    await userEvent.type(
+      canvas.getByRole("textbox", { name: "Supplier name" }),
+      "X",
+    );
+    const next = canvas.getByRole("textbox", { name: "Next field" });
+    await userEvent.click(next);
+    await canvas.findByRole("button");
+    await expect(next).toHaveFocus();
+  },
+};

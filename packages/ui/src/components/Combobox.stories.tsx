@@ -332,3 +332,55 @@ export const LongList: Story = {
     ).toBeInTheDocument();
   },
 };
+
+/** With interleaved sections, Enter takes the highlighted row, and the closed field shows its label. */
+export const ShowsLabelsAndFollowsTheirOrder: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { label: "" },
+  render: function Render() {
+    const [value, setValue] = useState<string | string[] | null>("de");
+    return (
+      <>
+        <Combobox
+          label="Country"
+          value={value}
+          onValueChange={setValue}
+          options={[
+            { value: "de", label: "Germany", section: "Europe" },
+            { value: "jp", label: "Japan", section: "Asia" },
+            { value: "fr", label: "France", section: "Europe" },
+          ]}
+        />
+        <p data-testid="value">{value}</p>
+        <button type="button">After</button>
+      </>
+    );
+  },
+  play: async ({ canvas }) => {
+    const field = canvas.getByRole("combobox");
+    await expect(field).toHaveValue("Germany");
+    const highlighted = () =>
+      document.getElementById(field.getAttribute("aria-activedescendant")!);
+
+    // The second row on screen is France, the second option passed is Japan.
+    await userEvent.click(field);
+    await expect(highlighted()).toHaveTextContent("Germany");
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(highlighted()).toHaveTextContent("France");
+    await userEvent.keyboard("{Enter}");
+    await expect(canvas.getByTestId("value")).toHaveTextContent("fr");
+    await expect(field).toHaveValue("France");
+
+    // Reopened, Enter keeps the choice rather than taking the first option.
+    await userEvent.keyboard("{ArrowDown}{Enter}");
+    await expect(canvas.getByTestId("value")).toHaveTextContent("fr");
+
+    // Leaving closes the list and drops text that chose nothing.
+    await userEvent.type(field, "ja");
+    await userEvent.tab();
+    await expect(canvas.getByRole("button", { name: "After" })).toHaveFocus();
+    await expect(field).toHaveAttribute("aria-expanded", "false");
+    await expect(field).toHaveValue("France");
+  },
+};

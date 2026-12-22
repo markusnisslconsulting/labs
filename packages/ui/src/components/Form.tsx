@@ -6,6 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ComponentPropsWithRef,
   type FormEvent,
@@ -41,6 +42,8 @@ const SummarySlot = createContext<{ show: boolean; settled: boolean } | null>(
   null,
 );
 
+const NO_ERRORS: Record<string, ReactNode> = {};
+
 interface FormOwnProps {
   /**
    * Errors by field name — the shape a server returns them in.
@@ -50,7 +53,7 @@ interface FormOwnProps {
    * is how a design system ends up owning business logic.
    */
   errors?: Record<string, ReactNode>;
-  /** Submitting. Disables the actions without moving focus. */
+  /** Submitting. Refuses a second submit without moving focus. */
   busy?: boolean;
   /**
    * When the summary appears and takes focus.
@@ -114,10 +117,11 @@ export type FormProps = FormOwnProps &
   Omit<ComponentPropsWithRef<"form">, keyof FormOwnProps>;
 
 export function Form({
-  errors = {},
+  errors = NO_ERRORS,
   busy = false,
   summaryOn = "submit",
   onSubmit,
+  onInput,
   className,
   children,
   ...rest
@@ -125,7 +129,10 @@ export function Form({
   const [fields, setFields] = useState<Array<{ name: string } & Registration>>(
     [],
   );
-  const [submitted, setSubmitted] = useState(false);
+  const [attempts, setAttempts] = useState(0);
+  const submitted = attempts > 0;
+  /** The form whose submit has not been answered yet. */
+  const awaiting = useRef<HTMLFormElement | null>(null);
 
   /**
    * Whether the children have mounted and registered themselves.
@@ -170,6 +177,10 @@ export function Form({
       const without = current.filter((field) => field.name !== name);
       return [...without, { name, ...entry }];
     });
+    return () =>
+      setFields((current) =>
+        current.filter((field) => field.name !== name || field.id !== entry.id),
+      );
   }, []);
 
   const value = useMemo<FormContextValue>(
@@ -186,6 +197,14 @@ export function Form({
     [failed, summaryOn, submitted, settled],
   );
 
+  /* The errors answering a submit arrive later: in the next render when the
+     caller validates synchronously, after a request otherwise. */
+  useEffect(() => {
+    if (!failed || busy || !awaiting.current) return;
+    awaiting.current.querySelector<HTMLElement>(".uix-form-summary")?.focus();
+    awaiting.current = null;
+  }, [attempts, errors, failed, busy]);
+
   return (
     <FormContext.Provider value={value}>
       <form
@@ -195,7 +214,16 @@ export function Form({
            native validation UI has to be off. */
         noValidate
         aria-busy={busy || undefined}
+        onInput={(event) => {
+          // Typing again answers the submit, so later errors leave focus alone.
+          awaiting.current = null;
+          onInput?.(event);
+        }}
         onSubmit={(event) => {
+          if (busy) {
+            event.preventDefault();
+            return;
+          }
           const element = event.currentTarget;
           /* A form with no `action` has nowhere to submit to, so the
              browser posts to the current URL and reloads the page —
@@ -211,18 +239,9 @@ export function Form({
              Marking them `type="submit"` reloaded the test page and killed
              the browser. */
           if (!element.hasAttribute("action")) event.preventDefault();
-          setSubmitted(true);
+          awaiting.current = element;
+          setAttempts((count) => count + 1);
           onSubmit?.(event);
-          /* On the next frame, because the summary renders as a result of
-             this submit and is not in the DOM yet. A caller that sets
-             errors synchronously gets them announced here; one that
-             validates asynchronously re-renders later and `role="alert"`
-             announces it then. */
-          if (Object.keys(errors).length) {
-            requestAnimationFrame(() => {
-              element.querySelector<HTMLElement>(".uix-form-summary")?.focus();
-            });
-          }
         }}
         {...rest}
       >
