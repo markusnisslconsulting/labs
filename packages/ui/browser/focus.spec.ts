@@ -36,26 +36,29 @@ for (const { id, popup } of OVERLAYS) {
     await expect(page.locator(popup)).toBeVisible();
 
     // Focus moved into the overlay, which is the first half.
-    const inside = await page.evaluate(
-      (selector) =>
-        document.querySelector(selector)?.contains(document.activeElement) ??
-        false,
-      popup,
-    );
-    expect(inside, `focus did not move into ${popup} on open`).toBe(true);
+    await expect
+      .poll(
+        () =>
+          page.evaluate(
+            (selector) =>
+              document
+                .querySelector(selector)
+                ?.contains(document.activeElement) ?? false,
+            popup,
+          ),
+        `focus did not move into ${popup} on open`,
+      )
+      .toBe(true);
 
     await page.keyboard.press("Escape");
     await expect(page.locator(popup)).toBeHidden();
 
-    // And the return trip.
-    const returned = await trigger.evaluate(
-      (el) => el === document.activeElement,
-    );
-    expect(
-      returned,
+    // And the return trip, which Base UI makes after the popup is gone.
+    await expect(
+      trigger,
       `focus did not return to the trigger after ${popup} closed; a keyboard ` +
         `user is now at the top of the document`,
-    ).toBe(true);
+    ).toBeFocused();
   });
 }
 
