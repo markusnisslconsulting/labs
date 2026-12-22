@@ -16,6 +16,7 @@
     "./fonts.css": "./src/fonts.css",
     "./labs.css": "./src/labs.css",
     "./site.css": "./src/site.css",
+    "./ui.css": "./src/ui.css",
     "./tailwind.css": "./src/tailwind.css",
     "./logos/*": "./src/logos/*",
     "./licenses/*": "./src/licenses/*"

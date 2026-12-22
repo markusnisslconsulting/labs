@@ -34,23 +34,31 @@ is claimed.
 
 ## Main-site adoption
 
-Build with `pnpm nx run brand:build`, then pack the `packages/brand/dist`
-directory. Install that versioned local tarball in the consuming repository.
-No build or runtime imports may point to a sibling checkout.
+Build with `pnpm nx run-many -t build --projects=ui,brand`, then run `pnpm pack` in
+`dist/packages/ui` and `packages/brand/dist`. The consuming repository commits
+both tarballs and installs them with `file:`. No build or runtime import may
+point to a sibling checkout.
 
-For Tailwind 4, replace the duplicated identity declarations in the main site's
-`@theme` block with:
+A Tailwind 4 site that serves the faces from its own URLs imports:
 
 ```css
+@layer theme, tokens, base, components, print, overrides, utilities;
 @import "tailwindcss";
-@import "@labs/brand/tailwind.css";
+@import "@labs/ui/styles/tokens/typed.css";
+@import "@labs/ui/styles/tokens/primitive.css";
+@import "@labs/ui/styles/tokens/semantic.css";
+@import "@labs/brand/ui.css";
+@import "@labs/brand/site.css";
 ```
 
-For sites that already serve these faces from local font URLs, import the generated
-`site.css` instead. It includes the same theme and responsive editorial values.
-The consulting site keeps a checked-in copy of that file so independent builds
-work without a Labs checkout. Its `pnpm brand <built-site.css>` checks byte parity.
-Append `--write` to update the copy.
+`site.css` holds the Tailwind theme and the responsive editorial values, `ui.css`
+maps the brand to the UI library. `tailwind.css` and `labs.css` are the same two
+files with the bundled fonts. `@labs/ui/styles.css` adds element defaults, such
+as paragraph spacing, that would change a site with its own. The site's unlayered
+rules win over component styles, so scope them away from a component's content.
+
+Bundle the packages for server rendering, because components import their CSS:
+`ssr: { noExternal: [/^@labs\//] }` in the Vite configuration.
 
 The consulting site and public Labs pages share `consulting.editorial` and
 `consulting.narrow`. Edit these in `src/index.ts`, regenerate both adapters, and

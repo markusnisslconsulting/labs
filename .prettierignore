@@ -12,5 +12,6 @@ apps/site/src/labs/chat-box/spec/*.json
 packages/brand/src/labs.css
 packages/brand/src/site.css
 packages/brand/src/tailwind.css
+packages/brand/src/ui.css
 # Preserve upstream font license text.
 packages/brand/src/licenses/*.txt
