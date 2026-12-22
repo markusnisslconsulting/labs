@@ -5,10 +5,11 @@ packages:
   - tooling/fixtures/*
   - tests/*
 
-# Nx pins undici. TypeScript ESLint and Storybook still request older glob matchers.
+# Nx, Babel and Storybook request versions with known vulnerabilities.
 overrides:
   "nx@24.1.1>undici": 7.30.5
-  "minimatch@10": 11.0.12
+  "minimatch@11": 11.0.19
+  "semver@6": 6.3.2
   "glob@13": 14.0.9
 
 # The accessibility rules work with ESLint 10 but do not declare it yet.
