@@ -106,10 +106,10 @@ const preview: Preview = {
         language: "tsx",
         transform: (code: string, context: { id: string }) =>
           sources[context.id] ??
-          code.replace(
-            /on(\w+)Change=\{function \w+\(\)\{\}\}/g,
-            "on$1Change={set$1}",
-          ),
+          code
+            .replace(/^import .* from ['"]storybook\/test['"];\n/m, "")
+            .replace(/on(\w+)Change=\{fn\(\)\}/g, "on$1Change={set$1}")
+            .replace(/=\{fn\(\)\}/g, "={() => {}}"),
       },
       stories: {
         filter: (story: { tags: string[] }) =>
@@ -127,7 +127,11 @@ const preview: Preview = {
         </>
       ),
     },
-    controls: { exclude: /^on[A-Z]/ },
+    controls: {
+      // Events, and properties handed through to Base UI: documented, not played with.
+      exclude:
+        /^(?:on[A-Z].*|className|render|style|nativeButton|handle|payload|openOnHover|delay|closeDelay|readOnly|parent|inputRef|uncheckedValue|form|hiddenUntilFound|keepMounted|loopFocus|initialFocus|finalFocus|format|getAriaValueText)$/,
+    },
     actions: { argTypesRegex: "^on[A-Z].*" },
     /**
      * A violation fails the story rather than merely reporting it. The

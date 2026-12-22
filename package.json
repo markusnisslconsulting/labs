@@ -56,7 +56,6 @@
     "prettier": "^3.10.3",
     "publint": "^0.3.25",
     "react": "^19.3.1",
-    "react-docgen": "^8.0.5",
     "react-dom": "^19.3.1",
     "remark-gfm": "^4.0.1",
     "storybook": "^11.0.7",

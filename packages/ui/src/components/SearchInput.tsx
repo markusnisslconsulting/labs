@@ -34,7 +34,11 @@ export interface SearchInputProps extends Omit<
    * old name still works.
    */
   hideLabel?: boolean;
-  /** @deprecated Use `hideLabel` — the inverse — for consistency with every other field. */
+  /**
+   * Deprecated: the inverse of `hideLabel`, which replaces it.
+   *
+   * @deprecated Use `hideLabel`.
+   */
   showLabel?: boolean;
   hint?: ReactNode;
   /** Validation message. Its presence makes the field invalid. */

@@ -40,7 +40,7 @@ async function fixture() {
   await mkdir(join(storybook, "sb-manager"));
   await writeFile(
     join(storybook, "sb-manager/globals-runtime.js"),
-    'var STORY_INDEX_PATH = "./index.json"; new URL("iframe.html", base);',
+    'var STORY_INDEX_PATH = "./index.json"; new URL("iframe.html", base); var SERVICES = "./services/";',
   );
   await writeFile(join(storybook, "index.json"), "{}");
   await writeFile(
@@ -214,6 +214,7 @@ describe("assembled release", () => {
     expect(runtime).toContain(
       `new URL("${prefix}/storybook/iframe.html", base)`,
     );
+    expect(runtime).toContain(`"${prefix}/storybook/services/"`);
     expect(first.files["assets/main-12345678.js"]).toBeUndefined();
     expect(
       first.files["storybook/sb-manager/globals-runtime.js"],
@@ -221,7 +222,7 @@ describe("assembled release", () => {
     expect((await assemble(options)).releaseId).toBe(first.releaseId);
     await writeFile(
       join(options.storybook, "sb-manager/globals-runtime.js"),
-      'var STORY_INDEX_PATH = "./index.json"; new URL("iframe.html", base); /* next build */',
+      'var STORY_INDEX_PATH = "./index.json"; new URL("iframe.html", base); var SERVICES = "./services/"; /* next build */',
     );
     const second = await assemble(options);
     expect(second.releaseId).not.toBe(first.releaseId);
@@ -237,6 +238,13 @@ describe("assembled release", () => {
     );
     await expect(assemble(options)).rejects.toThrow(
       "Unsupported Storybook address of index.json",
+    );
+    await writeFile(
+      join(options.storybook, "sb-manager/globals-runtime.js"),
+      'var STORY_INDEX_PATH = "./index.json"; new URL("iframe.html", base);',
+    );
+    await expect(assemble(options)).rejects.toThrow(
+      "Unsupported Storybook address of services",
     );
     expect(await verifyRelease(options.output)).toEqual(original);
   });

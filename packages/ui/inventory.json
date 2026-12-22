@@ -1663,7 +1663,7 @@
           "name": "showLabel",
           "type": "boolean",
           "required": false,
-          "doc": "@deprecated Use `hideLabel` — the inverse — for consistency with every other field."
+          "doc": "Deprecated: the inverse of `hideLabel`, which replaces it."
         },
         { "name": "hint", "type": "ReactNode", "required": false },
         {
@@ -2539,6 +2539,12 @@
           "type": "string",
           "required": false,
           "doc": "The form field name, so a `Form` can route an error here."
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "required": false,
+          "doc": "Height in lines of text."
         },
         {
           "name": "autoGrow",

@@ -35,6 +35,8 @@ export interface TextareaProps extends Omit<
    * first, and the form story caught it.
    */
   name?: string;
+  /** Height in lines of text. */
+  rows?: number;
   /**
    * Grow with the text instead of scrolling inside a fixed box.
    *

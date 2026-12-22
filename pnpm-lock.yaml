@@ -116,9 +116,6 @@ importers:
       react:
         specifier: ^19.3.1
         version: 19.3.1
-      react-docgen:
-        specifier: ^8.0.5
-        version: 8.0.5(supports-color@11.0.0)
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
@@ -6288,26 +6285,31 @@ snapshots:
       '@types/babel__generator': 7.27.0
       '@types/babel__template': 7.4.4
       '@types/babel__traverse': 7.28.0
+    optional: true
 
   '@types/babel__generator@7.27.0':
     dependencies:
       '@babel/types': 7.29.20
+    optional: true
 
   '@types/babel__template@7.4.4':
     dependencies:
       '@babel/parser': 7.29.21
       '@babel/types': 7.29.20
+    optional: true
 
   '@types/babel__traverse@7.28.0':
     dependencies:
       '@babel/types': 7.29.20
+    optional: true
 
   '@types/chai@5.2.3':
     dependencies:
       '@types/deep-eql': 4.0.2
       assertion-error: 2.0.1
 
-  '@types/convert-source-map@2.0.3': {}
+  '@types/convert-source-map@2.0.3':
+    optional: true
 
   '@types/debug@4.1.13':
     dependencies:
@@ -6315,7 +6317,8 @@ snapshots:
 
   '@types/deep-eql@4.0.2': {}
 
-  '@types/doctrine@0.0.9': {}
+  '@types/doctrine@0.0.9':
+    optional: true
 
   '@types/esquery@1.5.4':
     dependencies:
@@ -6349,7 +6352,8 @@ snapshots:
     dependencies:
       csstype: 3.2.4
 
-  '@types/resolve@1.20.6': {}
+  '@types/resolve@1.20.6':
+    optional: true
 
   '@types/unist@3.0.3': {}
 
@@ -7070,6 +7074,7 @@ snapshots:
   doctrine@3.0.0:
     dependencies:
       esutils: 2.0.3
+    optional: true
 
   dotenv-expand@12.0.3:
     dependencies:
@@ -8700,6 +8705,7 @@ snapshots:
       strip-indent: 4.1.1
     transitivePeerDependencies:
       - supports-color
+    optional: true
 
   react-dom@19.3.1(react@19.3.1):
     dependencies:
@@ -9086,7 +9092,8 @@ snapshots:
 
   strip-bom@3.0.0: {}
 
-  strip-indent@4.1.1: {}
+  strip-indent@4.1.1:
+    optional: true
 
   structured-source@4.0.0:
     dependencies:

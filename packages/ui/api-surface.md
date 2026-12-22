@@ -2158,6 +2158,7 @@ export interface TextareaProps extends Omit<
   required?: boolean;
   hideLabel?: boolean;
   name?: string;
+  rows?: number;
   autoGrow?: boolean;
   maxRows?: number;
   showCount?: boolean;

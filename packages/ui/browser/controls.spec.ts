@@ -6,12 +6,22 @@ test("every visible boolean control has an explicit initial value", async ({
 }) => {
   await openStory(page, "components-button--solid-accent");
   const result = await page.evaluate(async () => {
+    type ArgTypes = Record<
+      string,
+      {
+        type?: { name?: string };
+        control?: false | { type?: string };
+        table?: { disable?: boolean };
+      }
+    >;
     type Story = {
+      componentId: string;
       initialArgs: Record<string, unknown>;
-      argTypes: Record<
-        string,
-        { control?: false | { type?: string }; table?: { disable?: boolean } }
-      >;
+      argTypes: ArgTypes;
+      parameters: {
+        __isArgsStory?: boolean;
+        controls: { exclude: RegExp };
+      };
     };
     const preview = (
       window as unknown as {
@@ -41,11 +51,21 @@ test("every visible boolean control has an explicit initial value", async ({
         continue;
       const story = await preview.storyStore.loadStory({ storyId: entry.id });
       stories++;
-      for (const [name, arg] of Object.entries(story.argTypes)) {
+      // Storybook has no controls for a story whose render takes no args.
+      if (!story.parameters.__isArgsStory) continue;
+      const docgen = (await (
+        await fetch(`./services/core/docgen/${story.componentId}.json`)
+      ).json()) as { components: Record<string, { argTypes?: ArgTypes }> };
+      const inferred = docgen.components[story.componentId]?.argTypes ?? {};
+      for (const name of Object.keys({ ...inferred, ...story.argTypes })) {
+        const arg = { ...inferred[name], ...story.argTypes[name] };
+        const boolean = arg.control
+          ? arg.control.type === "boolean"
+          : arg.control !== false && arg.type?.name === "boolean";
         if (
-          !arg.control ||
-          arg.control.type !== "boolean" ||
-          arg.table?.disable
+          !boolean ||
+          arg.table?.disable ||
+          story.parameters.controls.exclude.test(name)
         )
           continue;
         controls++;

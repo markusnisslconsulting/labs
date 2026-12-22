@@ -31,7 +31,9 @@ const generatedFiles = [
   /^storybook\/sb-common-assets\/favicon(?:-wrapper)?\.svg$/,
   /^storybook\/sb-manager\/(?:globals|globals-runtime|manager-stores|runtime)\.js$/,
   /^storybook\/sb-manager\/sb-manager-chunks\/(?:globals-)?runtime-[\w-]{8}\.js$/,
+  /^storybook\/services\/core\/(?:docgen|story-docs)\/[a-z0-9-]+\.json$/,
   /^storybook\/sb-addons\/(?:a11y|docs|packages-ui-storybook|storybook-core-server-presets|tag-badges|themes|vitest)-\d+\/(?:common-)?manager-bundle\.js$/,
+  /^storybook\/sb-addons\/storybook-react-docs-\d+\/register-print-hole-bundle\.js$/,
 ];
 
 export function prerenderRoute(path: string): string | undefined {

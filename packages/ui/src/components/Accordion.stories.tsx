@@ -16,6 +16,7 @@ const meta = {
   tags: ["autodocs", "stable"],
   args: {
     multiple: false,
+    disabled: false,
   },
 } satisfies Meta<typeof Accordion>;
 

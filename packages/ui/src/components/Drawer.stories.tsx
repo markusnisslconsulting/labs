@@ -151,6 +151,10 @@ export const NonModalStaysOpen: Story = {
     const panel = await within(document.body).findByRole("dialog", {
       name: "Filters",
     });
+    // The drawer moves focus into itself just after it opens.
+    await waitFor(() =>
+      expect(panel.contains(document.activeElement)).toBe(true),
+    );
     const outside = canvas.getByRole("button", { name: /Still usable/ });
     await userEvent.click(outside);
     await expect(outside).toHaveFocus();

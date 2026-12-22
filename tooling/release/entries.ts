@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 /** Qualify build-owned URLs without changing document or fragment navigation. */
@@ -44,4 +44,29 @@ export async function qualifyRuntime(storybook: string, prefix: string) {
     );
   }
   await writeFile(file, runtime);
+  await qualifyServices(storybook, `${prefix}/services/`);
+}
+
+/** The manager and its add-ons each bundle the address of the docgen data. */
+async function qualifyServices(storybook: string, address: string) {
+  let found = false;
+  for (const folder of ["sb-manager", "sb-addons"]) {
+    const names = await readdir(join(storybook, folder), {
+      recursive: true,
+    }).catch((error: NodeJS.ErrnoException) => {
+      if (error.code === "ENOENT") return [];
+      throw error;
+    });
+    for (const name of names.filter((name) => name.endsWith(".js"))) {
+      const file = join(storybook, folder, name);
+      const code = await readFile(file, "utf8");
+      if (!code.includes('"./services/"')) continue;
+      found = true;
+      await writeFile(
+        file,
+        code.replaceAll('"./services/"', JSON.stringify(address)),
+      );
+    }
+  }
+  if (!found) throw new Error("Unsupported Storybook address of services");
 }

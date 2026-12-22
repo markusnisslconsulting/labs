@@ -207,9 +207,10 @@ describe("component API contract", () => {
     // not fine as the only door.
     for (const [file, text] of source) {
       const name = file.replace(/\.tsx$/, "");
-      const arrayProp = /^\s+(items|options|tabs|pages|columns|rows)\??:/m.test(
-        text,
-      );
+      const arrayProp =
+        /^\s+(items|options|tabs|pages|columns|rows)\??:(?!\s*number\b)/m.test(
+          text,
+        );
       if (!arrayProp) continue;
       const hasParts = new RegExp(`${name}\\.\\w+\\s*=`).test(text);
       const takesChildren = /children\??:\s*(React\.)?ReactNode/.test(text);

@@ -10,7 +10,12 @@ const meta = {
 
   argTypes: { open: { control: "boolean" }, defaultOpen: { control: false } },
 
-  args: { open: false, defaultOpen: false, onOpenChange: fn() },
+  args: {
+    open: false,
+    defaultOpen: false,
+    disabled: false,
+    onOpenChange: fn(),
+  },
 
   id: "components-menu",
   title: "Components/Actions/Menu",

@@ -52,7 +52,9 @@ describe("public output paths", () => {
     "storybook/assets/Button.stories-AbCd1234.js",
     "storybook/assets/guide-CdEf1234.css",
     "storybook/sb-manager/runtime.js",
+    "storybook/services/core/docgen/components-button.json",
     "storybook/sb-addons/a11y-4/manager-bundle.js",
+    "storybook/sb-addons/storybook-react-docs-1/register-print-hole-bundle.js",
     "storybook/nunito-sans-regular.woff2",
     `releases/${"a".repeat(40)}-${"b".repeat(16)}/storybook/sb-manager/runtime.js`,
   ])("permits %s", (path) => expect(isPublicArtifact(path)).toBe(true));

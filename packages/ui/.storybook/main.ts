@@ -96,8 +96,6 @@ const config: StorybookConfig = {
     options: {},
   },
   features: {
-    // With docgen on the server, code snippets do not follow the controls.
-    docgenServer: false,
     componentsManifest: false,
     sidebarOnboardingChecklist: false,
     menuOnboardingChecklist: false,
