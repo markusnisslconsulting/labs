@@ -13,11 +13,11 @@ The manifest remains outside the public root and records the release identifier,
 source commit, dirty state and exact public file hashes.
 
 The site uses relative Vite asset imports; assembly qualifies entry-document
-asset references. Storybook's stable manager document uses explicit asset paths
-and a release-specific preview URL. Its generated manager runtime also needs a
-release-specific story-index URL: that URL is not exposed as a configuration
-option by the installed version. Assembly replaces one verified generated
-assignment and fails if its shape changes. Browser checks cover manager navigation,
+asset references. Storybook's stable manager document uses explicit asset paths.
+Its generated manager runtime needs release-specific URLs for the story index
+and the preview, and the installed version has no configuration option for them.
+Assembly replaces these two generated addresses and fails if their shape
+changes. Browser checks cover manager navigation,
 keyboard skip links, preview rendering and the requested asset paths. Do not use
 a document-wide base tag, which changes fragment-link behavior.
 

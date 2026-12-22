@@ -15,7 +15,7 @@ import { artifactContentIssues, isPublicArtifact } from "./artifact-policy.ts";
 import {
   iframeEntry,
   managerEntry,
-  qualifyStoryIndex,
+  qualifyRuntime,
   siteEntry,
 } from "./entries.ts";
 
@@ -168,10 +168,7 @@ export async function assemble(options: {
     const releaseRoot = join(publicRoot, releasePath);
     await rename(immutable, releaseRoot);
     const prefix = `/${releasePath}`;
-    await qualifyStoryIndex(
-      join(releaseRoot, "storybook"),
-      `${prefix}/storybook`,
-    );
+    await qualifyRuntime(join(releaseRoot, "storybook"), `${prefix}/storybook`);
     await mkdir(join(publicRoot, "storybook"));
     await writeFile(
       join(publicRoot, "storybook/index.html"),

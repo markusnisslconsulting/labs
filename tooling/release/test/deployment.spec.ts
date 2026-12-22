@@ -97,7 +97,7 @@ async function fixture() {
   await writeFile(join(storybook, "iframe.html"), "<h1>Example</h1>");
   await writeFile(
     join(storybook, "sb-manager/globals-runtime.js"),
-    'var STORY_INDEX_PATH = "./index.json";',
+    'var STORY_INDEX_PATH = "./index.json"; new URL("iframe.html", base);',
   );
   const sourceSha = "a".repeat(40);
   const manifest = await assemble({

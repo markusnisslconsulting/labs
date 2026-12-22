@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { SplitButton } from "./SplitButton";
@@ -150,6 +150,7 @@ export const BothHalvesAreRealButtons: Story = {
     });
     await userEvent.click(item);
     await expect(canvas.getByTestId("done")).toHaveTextContent("primary,draft");
+    await waitFor(() => expect(item).not.toBeInTheDocument());
   },
 };
 

@@ -116,7 +116,7 @@ test("manager navigation keeps stable URLs while all runtime files belong to its
   const preview = page.frameLocator("#storybook-preview-iframe");
   await expect(preview.locator(".uix-button").first()).toBeVisible();
   await storyFinished(page, "components-button--solid-accent");
-  await page.getByRole("link", { name: "Outline", exact: true }).click();
+  await page.getByRole("row", { name: "Outline", exact: true }).click();
   await expect(page).toHaveURL(
     /\/storybook\/\?path=\/story\/components-button--outline$/,
   );
@@ -130,7 +130,7 @@ test("manager navigation keeps stable URLs while all runtime files belong to its
   await skip.focus();
   await page.keyboard.press("Enter");
   expect(new URL(page.url()).pathname).toBe("/storybook/");
-  await page.getByRole("link", { name: "Docs", exact: true }).click();
+  await page.getByRole("row", { name: "Docs", exact: true }).click();
   await expect(
     preview.getByRole("heading", { name: "Button", exact: true }).first(),
   ).toBeVisible();

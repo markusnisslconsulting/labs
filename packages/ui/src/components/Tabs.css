@@ -49,6 +49,11 @@
     padding-top: var(--uix-gap-lg);
   }
 
+  /* The previous panel leaves the page a frame after the new one arrives. */
+  .uix-tabpanel[inert] {
+    display: none;
+  }
+
   /* Colour, not opacity. A tab is a word and an underline; dimming the
      word is the whole control. */
   .uix-tab:disabled,

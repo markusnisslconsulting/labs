@@ -30,6 +30,7 @@ const generatedFiles = [
   /^storybook\/(?:sb-common-assets\/)?nunito-sans-(?:regular|italic|bold|bold-italic)\.woff2$/,
   /^storybook\/sb-common-assets\/favicon(?:-wrapper)?\.svg$/,
   /^storybook\/sb-manager\/(?:globals|globals-runtime|manager-stores|runtime)\.js$/,
+  /^storybook\/sb-manager\/sb-manager-chunks\/(?:globals-)?runtime-[\w-]{8}\.js$/,
   /^storybook\/sb-addons\/(?:a11y|docs|packages-ui-storybook|storybook-core-server-presets|tag-badges|themes|vitest)-\d+\/(?:common-)?manager-bundle\.js$/,
 ];
 

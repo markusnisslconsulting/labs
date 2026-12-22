@@ -28,17 +28,20 @@ export function iframeEntry(prefix: string): string {
   return `<!doctype html><html><head><meta charset="utf-8"><script>location.replace(${JSON.stringify(`${prefix}/iframe.html`)}+location.search+location.hash)</script></head><body></body></html>\n`;
 }
 
-export async function qualifyStoryIndex(storybook: string, prefix: string) {
+export async function qualifyRuntime(storybook: string, prefix: string) {
   const file = join(storybook, "sb-manager/globals-runtime.js");
-  const runtime = await readFile(file, "utf8");
-  const assignment = 'STORY_INDEX_PATH = "./index.json"';
-  if (runtime.split(assignment).length !== 2)
-    throw new Error("Unsupported Storybook story-index assignment");
-  await writeFile(
-    file,
-    runtime.replace(
-      assignment,
-      `STORY_INDEX_PATH = ${JSON.stringify(`${prefix}/index.json`)}`,
-    ),
-  );
+  let runtime = await readFile(file, "utf8");
+  for (const [path, before, after] of [
+    ["index.json", 'STORY_INDEX_PATH = "./', '"'],
+    ["iframe.html", 'new URL("', '", '],
+  ] as const) {
+    const source = before + path + after;
+    if (runtime.split(source).length !== 2)
+      throw new Error(`Unsupported Storybook address of ${path}`);
+    runtime = runtime.replace(
+      source,
+      before.replace("./", "") + `${prefix}/${path}` + after,
+    );
+  }
+  await writeFile(file, runtime);
 }

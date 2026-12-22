@@ -85,7 +85,7 @@ test("retained assets keep open site and manager tabs usable after entry replace
     await expect(site.getByRole("heading", { level: 1 })).toHaveText(
       "WebMCP: When a Page Declares Its Actions",
     );
-    await manager.getByRole("link", { name: "Docs", exact: true }).click();
+    await manager.getByRole("row", { name: "Docs", exact: true }).click();
     await expect(
       manager
         .frameLocator("#storybook-preview-iframe")

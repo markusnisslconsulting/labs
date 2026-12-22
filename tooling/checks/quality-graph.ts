@@ -204,14 +204,14 @@ export async function checkQualityGraph() {
     }
   }
   for (const runner of runners.values()) {
-    const raw: unknown = JSON.parse(
-      execFileSync("pnpm", runner.args, {
-        cwd: runner.cwd,
-        encoding: "utf8",
-        maxBuffer: 32 * 1024 * 1024,
-        env: { ...process.env, FORCE_COLOR: "0" },
-      }),
-    );
+    const output = execFileSync("pnpm", runner.args, {
+      cwd: runner.cwd,
+      encoding: "utf8",
+      maxBuffer: 32 * 1024 * 1024,
+      env: { ...process.env, FORCE_COLOR: "0" },
+    });
+    // Storybook prints its notices before the list.
+    const raw: unknown = JSON.parse(output.slice(output.search(/^[[{]/m)));
     if (runner.kind === "unit")
       unitFiles
         .parse(raw)

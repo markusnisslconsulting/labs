@@ -47,6 +47,8 @@ cut at the first release.
   Popover, ProgressBar, SplitButton, Switch, Tabs, Tooltip** — built on the
   stable `@base-ui/react` instead of its deprecated pre-release. Escape closes
   only the topmost of several open tooltips.
+- **Accordion** — the arrow keys wrap around, and Home and End reach the first
+  and last section.
 - **Toaster** — each toast carries its own live region, and the stack stays
   reachable from an open dialog.
 - **Dialog, Drawer, Menu, Popover** — popups opened inside a dialog appear above
