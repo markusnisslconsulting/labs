@@ -93,6 +93,22 @@ function InContext() {
   );
 }
 
+/** Storybook lists every import of the story file, used by the story or not. */
+function usedImports(code: string) {
+  const imports = /^import \{([^}]*)\} from (.*)\n/gm;
+  const body = code.replace(imports, "");
+  return code.replace(imports, (_, names: string, from: string) => {
+    const used = names
+      .split(",")
+      .map((name) => name.trim())
+      .filter(
+        (name) =>
+          name && new RegExp(`\\b${name.split(" as ").at(-1)}\\b`).test(body),
+      );
+    return used.length ? `import { ${used.join(", ")} } from ${from}\n` : "";
+  });
+}
+
 const preview: Preview = {
   parameters: {
     layout: "padded",
@@ -106,10 +122,11 @@ const preview: Preview = {
         language: "tsx",
         transform: (code: string, context: { id: string }) =>
           sources[context.id] ??
-          code
-            .replace(/^import .* from ['"]storybook\/test['"];\n/m, "")
-            .replace(/on(\w+)Change=\{fn\(\)\}/g, "on$1Change={set$1}")
-            .replace(/=\{fn\(\)\}/g, "={() => {}}"),
+          usedImports(
+            code
+              .replace(/on(\w+)Change=\{fn\(\)\}/g, "on$1Change={set$1}")
+              .replace(/=\{fn\(\)\}/g, "={() => {}}"),
+          ),
       },
       stories: {
         filter: (story: { tags: string[] }) =>

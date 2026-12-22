@@ -60,12 +60,15 @@ async function qualifyServices(storybook: string, address: string) {
     for (const name of names.filter((name) => name.endsWith(".js"))) {
       const file = join(storybook, folder, name);
       const code = await readFile(file, "utf8");
-      if (!code.includes('"./services/"')) continue;
-      found = true;
-      await writeFile(
-        file,
-        code.replaceAll('"./services/"', JSON.stringify(address)),
+      const qualified = code.replaceAll(
+        '"./services/"',
+        JSON.stringify(address),
       );
+      if (/["'`]\.\/services\/["'`$]/.test(qualified))
+        throw new Error(`Unsupported Storybook address of services in ${name}`);
+      if (qualified === code) continue;
+      found = true;
+      await writeFile(file, qualified);
     }
   }
   if (!found) throw new Error("Unsupported Storybook address of services");

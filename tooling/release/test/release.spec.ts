@@ -246,6 +246,13 @@ describe("assembled release", () => {
     await expect(assemble(options)).rejects.toThrow(
       "Unsupported Storybook address of services",
     );
+    await writeFile(
+      join(options.storybook, "sb-manager/globals-runtime.js"),
+      'var STORY_INDEX_PATH = "./index.json"; new URL("iframe.html", base); var A = "./services/", B = `./services/`;',
+    );
+    await expect(assemble(options)).rejects.toThrow(
+      "Unsupported Storybook address of services in globals-runtime.js",
+    );
     expect(await verifyRelease(options.output)).toEqual(original);
   });
 
