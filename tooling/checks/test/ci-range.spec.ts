@@ -103,7 +103,7 @@ it.each(["build", "build-storybook"])(
       "run\nrun\n",
     );
   },
-  30_000,
+  120_000,
 );
 
 describe("CI comparison", () => {

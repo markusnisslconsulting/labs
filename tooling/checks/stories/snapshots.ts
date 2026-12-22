@@ -30,7 +30,7 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
-const ROOTS = ["packages/ui/src/components", "packages/ui/src/foundations"];
+const ROOT = "packages/ui/src";
 const PREVIEW = "packages/ui/.storybook/preview.tsx";
 const BUDGET = "packages/ui/snapshot-budget.json";
 
@@ -75,11 +75,10 @@ interface Story {
 }
 
 function storyFiles(): string[] {
-  return ROOTS.filter(existsSync).flatMap((dir) =>
-    readdirSync(dir)
-      .filter((f) => f.endsWith(".stories.tsx"))
-      .map((f) => join(dir, f)),
-  );
+  return readdirSync(ROOT, { recursive: true, encoding: "utf8" })
+    .filter((file) => file.endsWith(".stories.tsx"))
+    .sort()
+    .map((file) => join(ROOT, file));
 }
 
 /** The body of one exported story, up to the next top-level export. */
@@ -147,15 +146,12 @@ for (const story of stories) {
     story,
   ]);
 }
-/**
- * Pages that prove a contract rather than show a picture.
- *
- * Foundations/Contract asserts that a ref reaches a DOM element. Its
- * output is a list of tag names; photographing it would cost a snapshot
- * per theme to watch text that is only ever read by an assertion.
- */
+/** Story files that need no picture of their own. */
 const NOT_VISUAL: Record<string, string> = {
   Contract: "asserts the ref contract; its output is text for a test",
+  Destinations: "link targets for the examples of other stories",
+  Appearance: "embedded in the guides; built from photographed components",
+  Examples: "embedded in the guides; built from photographed components",
 };
 
 const uncovered = [...byComponent.entries()]

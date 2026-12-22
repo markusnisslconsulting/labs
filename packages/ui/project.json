@@ -146,7 +146,7 @@
     },
     "tokens-check": {
       "executor": "nx:run-commands",
-      "cache": true,
+      "cache": false,
       "options": {
         "command": "tsx tooling/checks/tokens/usage.ts check",
         "cwd": "{workspaceRoot}"
@@ -241,7 +241,7 @@
     },
     "adoption": {
       "executor": "nx:run-commands",
-      "cache": true,
+      "cache": false,
       "options": {
         "command": "tsx tooling/checks/adoption.ts check"
       },

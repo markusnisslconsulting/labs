@@ -134,15 +134,13 @@ export const Matrix: StoryObj = {
       <Switch label="On" defaultChecked />
       <Switch label="Disabled off" disabled />
       <Switch label="Disabled on" disabled defaultChecked />
+      <Switch label="Required" required />
     </div>
   ),
 };
 
 /** With a hint under it, and required. */
 export const RequiredWithHint: Story = {
-  /* The matrix above already photographs `required`; this story is the
-     documented example, not a second baseline. The snapshot budget gate
-     is what asked the question. */
   parameters: { chromatic: { disableSnapshot: true } },
   args: {
     label: "Send me the notes afterwards",

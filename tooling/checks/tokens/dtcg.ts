@@ -61,7 +61,10 @@ function dtcgType(token: TokenDescriptor): string {
     case "z-index":
       return "number";
     case "typography":
-      if (/font-size/.test(token.name) || /rem|px|em/.test(token.value))
+      if (
+        /font-size/.test(token.name) ||
+        /^-?[\d.]+(rem|px|em)$/.test(token.value)
+      )
         return "dimension";
       if (/weight/.test(token.name)) return "fontWeight";
       if (/line-height/.test(token.name)) return "number";

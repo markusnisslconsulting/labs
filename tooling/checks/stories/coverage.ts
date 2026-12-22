@@ -233,9 +233,8 @@ function stateBooleans(source: string, css = ""): string[] {
   return [...new Set([...declared, ...styled])];
 }
 
-/** Does the component render something a keyboard can reach? */
 /**
- * Strip comments before deciding anything about a component.
+ * Strip comments before deciding anything about a component or its stories.
  *
  * Without this, prose changed a measurement. The `renderAs` documentation
  * shows `renderAs={<a href="/pricing" />}` in a docstring, and this
@@ -247,6 +246,7 @@ function code(source: string): string {
   return source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 }
 
+/** Does the component render something a keyboard can reach? */
 function isOperable(source: string): boolean {
   const body = code(source);
   return (
@@ -295,7 +295,7 @@ const results = load().map((component) => {
   const unions = unionProps(component.source);
   const booleans = stateBooleans(component.source, component.css ?? "");
   const exception = EXCEPTIONS[component.name];
-  const text = component.stories;
+  const text = code(component.stories);
 
   const componentDefaults = defaults(component.source);
   const hasPlainStory =

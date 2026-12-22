@@ -87,6 +87,8 @@ cut at the first release.
 - **AvatarGroup, ArticleCard, Breadcrumb, PracticeCase, Section, ServiceCard,
   Spinner** — carry `"use client"`, so they work in React Server Components
   applications.
+- **Design token export** — the sans font stack has the type `fontFamily`, not
+  `dimension`.
 - **Print** — tooltip triggers are printed; the tooltip text is not.
 
 - **RadioGroup.Option** inherits the group name, selection and change handler.

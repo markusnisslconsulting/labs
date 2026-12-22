@@ -13,17 +13,18 @@ export const targets = [
   "test-storybook",
   "browser-test",
   "package-check",
-  "tokens-check",
   "tokens-dtcg",
   "contrast-check",
   "story-coverage",
   "snapshot-budget",
-  "adoption",
   "a11y",
   "inventory",
   "api-surface",
   "quality-graph",
 ];
+
+/** These read the site's sources, which do not make `ui` affected. */
+export const siteReaders = ["tokens-check", "adoption"];
 
 export function nxGateArgs(comparison: Comparison, all: boolean): string[] {
   return comparison.mode === "affected" && comparison.base && !all
@@ -52,6 +53,13 @@ if (
   run(["format:check"]);
   run(["audit:dependencies"]);
   run(["exec", "nx", ...nxGateArgs(comparison, !args.includes("--affected"))]);
+  run([
+    "exec",
+    "nx",
+    "run-many",
+    `--targets=${siteReaders.join(",")}`,
+    "--projects=ui",
+  ]);
   // Budget probes must have all their inputs, including on an unrelated PR.
   run([
     "exec",

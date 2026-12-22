@@ -23,7 +23,7 @@ The process uses stdio and does not open a network port. Missing workspace files
 
 - `list_components`: component names, status and intended uses.
 - `describe_component`: props, compound parts, override token/default pairs, accessibility notes and keyboard behavior.
-- `find_component`: search intended uses and alternatives.
+- `find_component`: search names, intended uses and props. Each result also names the alternatives.
 - `list_tokens`: filter token names or tiers.
 - `labs-ui://api-surface`: exported signatures.
 

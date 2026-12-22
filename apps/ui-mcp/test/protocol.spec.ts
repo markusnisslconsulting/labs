@@ -251,6 +251,17 @@ describe("the MCP server over stdio", () => {
     expect(wrong).toEqual([]);
   });
 
+  it("does not match props that have no documentation", async () => {
+    expect(
+      said(
+        await client.callTool({
+          name: "find_component",
+          arguments: { need: "undefined" },
+        }),
+      ),
+    ).toContain("Nothing matched");
+  });
+
   it("filters tokens by tier, because the tier is the rule", async () => {
     const semantic = said(
       await client.callTool({

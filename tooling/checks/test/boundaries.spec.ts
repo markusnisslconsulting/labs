@@ -1,5 +1,5 @@
 import { ESLint } from "eslint";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import ts from "typescript";
 import { resolve } from "node:path";
 
@@ -10,6 +10,9 @@ const messages = async (filePath: string, source: string) =>
   );
 
 describe("workspace import boundaries", () => {
+  // The first lint run builds the project graph, which takes seconds.
+  beforeAll(() => messages("packages/ui/src/probe.ts", ""), 60_000);
+
   it.each([
     ["packages/ui/src/probe.ts", "virtual:labs-workbench", "Declare"],
     ["apps/site/src/probe.ts", "virtual:unregistered", "Declare"],

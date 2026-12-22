@@ -38,7 +38,7 @@
         }
       },
       "sans": {
-        "$type": "dimension",
+        "$type": "fontFamily",
         "$value": "\"Atkinson Hyperlegible\", -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif",
         "$description": "Font sans",
         "$extensions": {

@@ -170,9 +170,9 @@ server.registerTool(
   {
     title: "Find the component for a job",
     description:
-      "Search what each component is for, when to reach for something else, " +
-      "and its prop names. This is the question a props table cannot " +
-      "answer: which one do I use, and which one should I not.",
+      "Search what each component is for and its props. Every result also " +
+      "says when to use something else. This is the question a props table " +
+      "cannot answer: which one do I use, and which one should I not.",
     inputSchema: {
       need: z
         .string()
@@ -187,7 +187,7 @@ server.registerTool(
         const name = words(entry.component);
         const useFor = words(entry.useFor);
         const props = words(
-          entry.props.map((prop) => `${prop.name} ${prop.doc}`).join(" "),
+          entry.props.map((prop) => `${prop.name} ${prop.doc ?? ""}`).join(" "),
         );
         return {
           entry,

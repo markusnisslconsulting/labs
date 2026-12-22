@@ -39,6 +39,15 @@ import { join, relative } from "node:path";
 
 import { allTokens } from "@labs/ui/tokens.registry";
 
+import {
+  declarations,
+  references,
+  stripComments,
+  undeclared,
+  type Reference,
+  type Source,
+} from "./references";
+
 const ROOT = process.cwd();
 const BASELINE = "packages/ui/token-usage.baseline.json";
 
@@ -49,11 +58,15 @@ const TOKEN_FILES = [
 const BRAND_DIR = "packages/ui/src/styles/brands";
 const COMPONENT_DIR = "packages/ui/src/components";
 
-const VAR_REF = /var\(\s*(--uix-[\w-]+)/g;
-const DECL = /(--uix-[\w-]+)\s*:\s*([^;]+);/g;
+/** Brand mappings outside the UI package. */
+const BRAND_PACKAGE = "packages/brand/src";
 
-const stripComments = (source: string) =>
-  source.replace(/\/\*[\s\S]*?\*\//g, "");
+const load = (file: string): Source => ({
+  file: relative(ROOT, file),
+  text: stripComments(readFileSync(file, "utf8")),
+});
+const names = (text: string) =>
+  references({ file: "", text }).map(({ name }) => name);
 
 function walk(dir: string, test: (file: string) => boolean): string[] {
   const out: string[] = [];
@@ -82,30 +95,27 @@ const aliases = new Map<string, Set<string>>();
  *  targets alive even when the base value is never referenced. */
 const overrideRefs = new Set<string>();
 
-for (const file of TOKEN_FILES) {
-  const source = stripComments(readFileSync(file, "utf8"));
-  for (const hit of source.matchAll(DECL)) {
-    const [, name, raw] = hit;
-    const value = raw!.replace(/\s+/g, " ").trim();
+const tokenSources = TOKEN_FILES.map(load);
+for (const { file, text } of tokenSources) {
+  for (const [name, value] of declarations(text)) {
     // A theme block re-declares names that already exist; the base :root
     // value is the one the registry documents, so keep the first.
-    if (!declared.has(name!)) declared.set(name!, { value, file });
-    const edges = aliases.get(name!) ?? new Set<string>();
-    for (const ref of value.matchAll(VAR_REF)) edges.add(ref[1]!);
-    aliases.set(name!, edges);
+    if (!declared.has(name)) declared.set(name, { value, file });
+    const edges = aliases.get(name) ?? new Set<string>();
+    for (const ref of names(value)) edges.add(ref);
+    aliases.set(name, edges);
   }
-  for (const block of source.matchAll(/\[data-[^\]]+\][^{]*\{([^}]*)\}/g)) {
-    for (const ref of (block[1] ?? "").matchAll(VAR_REF))
-      overrideRefs.add(ref[1]!);
+  for (const block of text.matchAll(/\[data-[^\]]+\][^{]*\{([^}]*)\}/g)) {
+    for (const ref of names(block[1] ?? "")) overrideRefs.add(ref);
   }
 }
 
-if (existsSync(BRAND_DIR)) {
-  for (const file of readdirSync(BRAND_DIR).filter((f) => f.endsWith(".css"))) {
-    const source = stripComments(readFileSync(join(BRAND_DIR, file), "utf8"));
-    for (const ref of source.matchAll(VAR_REF)) overrideRefs.add(ref[1]!);
-  }
-}
+const brandSources = [BRAND_DIR, BRAND_PACKAGE]
+  .filter(existsSync)
+  .flatMap((dir) => walk(dir, (f) => f.endsWith(".css")))
+  .map(load);
+for (const { text } of brandSources)
+  for (const ref of names(text)) overrideRefs.add(ref);
 
 /* --------------------------------------------------------------- consumers */
 
@@ -114,42 +124,16 @@ const consumers = [
   ...walk(COMPONENT_DIR, (f) => f.endsWith(".css")),
   "packages/ui/src/styles/base.css",
   ...walk("apps/site/src", (f) => f.endsWith(".css") || f.endsWith(".tsx")),
-].filter(existsSync);
+]
+  .filter(existsSync)
+  .map(load);
 
-interface Site {
-  file: string;
-  line: number;
-}
-const usage = new Map<string, Site[]>();
+const usage = new Map<string, Reference[]>();
 
-/**
- * Properties a single stylesheet declares and reads itself.
- *
- * Not tokens, and the difference matters: Banner names its severity once
- * as `--uix-banner-severity` and reads it from the fill, the rule and the
- * icon, which is what replaced four near-identical rules that each
- * re-pointed one border colour. Nothing outside Banner may set it, so it
- * has no place in the registry — but the checker saw a `var()` with no
- * declaration among the token files and called it a typo.
- *
- * The test is locality: declared and referenced inside the same file.
- */
-const localToFile = new Set<string>();
-
-for (const file of consumers) {
-  const source = stripComments(readFileSync(file, "utf8"));
-  for (const hit of source.matchAll(DECL)) {
-    const name = hit[1]!;
-    if (!declared.has(name)) localToFile.add(name);
-  }
-  const lines = source.split("\n");
-  lines.forEach((text, index) => {
-    for (const ref of text.matchAll(VAR_REF)) {
-      const sites = usage.get(ref[1]!) ?? [];
-      sites.push({ file: relative(ROOT, file), line: index + 1 });
-      usage.set(ref[1]!, sites);
-    }
-  });
+for (const reference of consumers.flatMap(references)) {
+  const sites = usage.get(reference.name) ?? [];
+  sites.push(reference);
+  usage.set(reference.name, sites);
 }
 
 /* ------------------------------------------------------------ reachability */
@@ -172,11 +156,10 @@ const dead = [...declared.keys()].filter((name) => !live.has(name)).sort();
 const slots = new Set(
   allTokens.filter((t) => t.level === "component").map((t) => t.name),
 );
-const unknown = [...usage.keys()]
-  .filter(
-    (name) => !declared.has(name) && !slots.has(name) && !localToFile.has(name),
-  )
-  .sort();
+const unknown = undeclared(
+  [...tokenSources, ...brandSources, ...consumers],
+  new Set([...declared.keys(), ...slots]),
+);
 
 const registry = new Map(allTokens.map((token) => [token.name, token]));
 const deprecatedInUse = [...usage.entries()]
@@ -226,8 +209,8 @@ if (mode === "report") {
 
   if (unknown.length) {
     console.log("\nReferenced but never declared (likely typos)\n");
-    for (const name of unknown) {
-      console.log(`  ${pad(name, 30)} ${usage.get(name)!.length} use(s)`);
+    for (const { name, file, line } of unknown) {
+      console.log(`  ${pad(name, 30)} ${file}:${line}`);
     }
   }
 
@@ -297,7 +280,10 @@ if (mode === "check") {
 
   if (unknown.length) {
     failures.push(
-      `${unknown.length} token(s) referenced but never declared: ${unknown.join(", ")}`,
+      `${unknown.length} token reference(s) never declared: ` +
+        unknown
+          .map(({ name, file, line }) => `${name} (${file}:${line})`)
+          .join(", "),
     );
   }
 
