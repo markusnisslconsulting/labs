@@ -1,7 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", ":semanticCommits"],
-  "schedule": ["weekly"],
+  "extends": ["config:recommended", ":semanticCommits", "schedule:weekly"],
   "rangeStrategy": "pin",
   "packageRules": [
     {
@@ -18,11 +17,11 @@
     },
     {
       "description": "Storybook/React-Familie gebuendelt",
-      "matchPackagePatterns": [
-        "^@storybook/",
-        "^storybook$",
-        "^react",
-        "^@base-ui-components/"
+      "matchPackageNames": [
+        "@storybook/**",
+        "storybook",
+        "react**",
+        "@base-ui-components/**"
       ],
       "groupName": "ui-ecosystem"
     }

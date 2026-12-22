@@ -334,11 +334,12 @@ it("deployment consumes CI artifacts without rebuilding or cancelling promotion"
     readFileSync(".github/workflows/deploy.yml", "utf8"),
   ) as {
     on: Record<string, unknown>;
-    concurrency: { "cancel-in-progress": boolean };
+    concurrency?: unknown;
     jobs: Record<
       string,
       {
         if: string;
+        concurrency: { group: string; "cancel-in-progress": boolean };
         steps: Array<{
           uses?: string;
           run?: string;
@@ -353,13 +354,18 @@ it("deployment consumes CI artifacts without rebuilding or cancelling promotion"
     types: ["completed"],
     branches: ["main"],
   });
-  expect(workflow.concurrency["cancel-in-progress"]).toBe(false);
+  // At workflow level a skipped run would replace a queued deployment.
+  expect(workflow.concurrency).toBeUndefined();
   const job = workflow.jobs["deploy"]!;
+  expect(job.concurrency["cancel-in-progress"]).toBe(false);
   expect(job.if).toContain("workflow_run.conclusion == 'success'");
   const commands = job.steps.flatMap((step) => (step.run ? [step.run] : []));
   expect(commands).toEqual([
     "pnpm exec tsx tooling/release/select-ci-cli.ts",
     "pnpm exec tsx tooling/release/extract-cli.ts",
+    expect.stringContaining(
+      'git restore --source="$RELEASE_SHA" -- tests/release',
+    ),
     "pnpm exec tsx tooling/release/deploy-cli.ts",
   ]);
   expect(

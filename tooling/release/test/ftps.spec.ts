@@ -89,6 +89,33 @@ describe("FTPS adapter", () => {
     );
     store.close();
   });
+  it("verifies a new file once, before it gets its name", async () => {
+    const store = connection();
+    await store.reconnect();
+    downloads("expected");
+    await store.create(publicRoot + "/asset.js", Buffer.from("expected"));
+    expect(Client.prototype.downloadTo).toHaveBeenCalledOnce();
+    expect(Client.prototype.downloadTo).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.stringContaining("/.labs-upload-"),
+    );
+    expect(Client.prototype.rename).toHaveBeenCalledOnce();
+    store.close();
+  });
+  it("opens further connections with the same verified TLS and closes a refused one", async () => {
+    const store = connection();
+    await store.reconnect();
+    (await store.fork()).close();
+    const calls = vi.mocked(Client.prototype.access).mock.calls;
+    expect(calls[1]).toEqual(calls[0]);
+    const close = vi.spyOn(Client.prototype, "close");
+    vi.mocked(Client.prototype.access).mockRejectedValueOnce(
+      new Error("421 too many connections"),
+    );
+    await expect(store.fork()).rejects.toThrow("421");
+    expect(close).toHaveBeenCalledTimes(2);
+    store.close();
+  });
   it("uses rename replacement and verifies the destination bytes", async () => {
     const store = connection();
     await store.reconnect();

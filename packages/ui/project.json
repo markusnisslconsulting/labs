@@ -222,7 +222,8 @@
           "pnpm exec attw --pack . --profile esm-only --exclude-entrypoints styles.css styles/* tokens/*"
         ],
         "parallel": false
-      }
+      },
+      "inputs": ["default", "^default", "gateScripts"]
     },
     "tokens-codemod": {
       "executor": "nx:run-commands",

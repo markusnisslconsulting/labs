@@ -70,10 +70,15 @@ secrets on port 21, with verified TLS for control and data transfers. The public
 destination remains `labs.markusnissl.com/public/`. Private transaction journals
 live beside it in `labs.markusnissl.com/.labs-deploy/`, outside the public root.
 The workflow serializes deployment and does not cancel an active promotion.
+The job stops after 60 minutes. A timeout during promotion skips the restore, so
+the next deployment recovers it.
 
 Each upload uses a temporary file, byte verification and rename. A private
 preflight checks replacement support and confirms that a fresh session can discover
-private backup paths and hidden files. Existing immutable files must match the artifact. Assets are uploaded first, then the
+private backup paths and hidden files. Existing immutable files must match the artifact. Up to four connections
+upload assets in parallel: each folder is listed once, and each new file is
+verified once before its rename. If the host refuses or drops extra connections,
+the first one finishes the work. Everything after that uses one connection. The
 previous entry bytes are backed up and the pending journal is written. Entry
 documents follow; `.htaccess` is last. There is no site-wide atomic switch.
 
@@ -88,7 +93,8 @@ clearing the journal. New immutable files and all older assets remain.
 To roll back, open **Deploy to Hetzner → Run workflow** on main and select a
 successful main CI run ID and attempt that still has its version 2 release
 archive. This publishes that verified artifact through the same transaction and
-smoke checks. No checkout rebuild is used. Archives are retained for 30 days;
+smoke checks. The checks come from the release's own commit, because they assert
+demo text that later commits may change. No checkout rebuild is used. Archives are retained for 30 days;
 older pre-migration runs without an archive cannot be selected this way.
 
 If a job is forcibly stopped or restoration loses its connection, the private

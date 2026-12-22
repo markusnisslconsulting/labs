@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { join, posix } from "node:path";
 import { z } from "zod";
 import { verifyRelease } from "./assemble.ts";
 import { manifestSchema } from "./schema.ts";
@@ -50,7 +50,18 @@ export interface ReleaseStore {
   write(path: string, data: Buffer): Promise<void>;
   remove(path: string): Promise<void>;
   reconnect(): Promise<void>;
+  /** File names in a directory; empty when it does not exist. */
+  list(directory: string): Promise<ReadonlySet<string>>;
+  /** Reads a file already known to exist. */
+  download(path: string): Promise<Buffer>;
+  /** Writes a file known to be absent, verified before it gets its name. */
+  create(path: string, data: Buffer): Promise<void>;
+  /** Opens another connection to the same destination. */
+  fork(): Promise<ReleaseStore>;
+  close(): void;
 }
+
+const extraConnections = 3;
 
 /** Fixed transaction outcomes that may be shown without exposing FTP replies. */
 export class DeploymentFailure extends Error {}
@@ -110,6 +121,55 @@ export async function recoverDeployment(store: ReleaseStore): Promise<boolean> {
   return true;
 }
 
+/**
+ * Uploads files no public document refers to yet, so their order does not
+ * matter. A host may refuse extra connections or drop them later: the file goes
+ * back to the queue and the caller's own connection finishes the work.
+ */
+async function uploadAssets(
+  store: ReleaseStore,
+  paths: string[],
+  transfer: (connection: ReleaseStore, path: string) => Promise<void>,
+) {
+  const queue = [...paths];
+  let failed = false;
+  const drain = async (connection: ReleaseStore) => {
+    for (let path; !failed && (path = queue.shift());)
+      try {
+        await transfer(connection, path);
+      } catch (error) {
+        queue.unshift(path);
+        throw error;
+      }
+  };
+  const main = async () => {
+    try {
+      await drain(store);
+    } catch (error) {
+      failed = true;
+      throw error;
+    }
+  };
+  let opened = 1;
+  const extra = async () => {
+    const connection = await store.fork().catch(() => undefined);
+    if (!connection) return;
+    opened += 1;
+    try {
+      await drain(connection).catch(() => undefined);
+    } finally {
+      connection.close();
+    }
+  };
+  const [result] = await Promise.allSettled([
+    main(),
+    ...Array.from({ length: extraConnections }, extra),
+  ]);
+  if (result.status === "rejected") throw result.reason;
+  await main();
+  return opened;
+}
+
 export async function deployRelease(options: {
   directory: string;
   sourceSha: string;
@@ -155,24 +215,33 @@ export async function deployRelease(options: {
     options.report?.("Recovered the interrupted deployment");
 
   const assets = files.filter((path) => path.startsWith(namespace)).sort();
-  for (const path of assets) {
-    const target = `${publicRoot}/${path}`;
-    const existing = await store.read(target);
-    if (existing && digest(existing) !== manifest.files[path]!.sha256)
-      throw new Error(
-        "An immutable release file already exists with different bytes",
-      );
-    if (existing) continue;
-    if (!existing)
-      await store.write(
-        target,
-        await readFile(join(options.directory, "public", path)),
-      );
-    const uploaded = await store.read(target);
-    if (!uploaded || digest(uploaded) !== manifest.files[path]!.sha256)
-      throw new Error("An uploaded release file failed verification");
-  }
-  options.report?.(`Verified ${assets.length} immutable release files`);
+  const started = Date.now();
+  const present = new Set<string>();
+  for (const directory of new Set(assets.map((path) => posix.dirname(path))))
+    for (const name of await store.list(`${publicRoot}/${directory}`))
+      present.add(`${directory}/${name}`);
+  const connections = await uploadAssets(
+    store,
+    assets,
+    async (connection, path) => {
+      const target = `${publicRoot}/${path}`;
+      const expected = manifest.files[path]!.sha256;
+      if (present.has(path)) {
+        if (digest(await connection.download(target)) !== expected)
+          throw new Error(
+            "An immutable release file already exists with different bytes",
+          );
+        return;
+      }
+      const bytes = await readFile(join(options.directory, "public", path));
+      if (digest(bytes) !== expected)
+        throw new Error("A release file changed after verification");
+      await connection.create(target, bytes);
+    },
+  );
+  options.report?.(
+    `Verified ${assets.length} immutable release files in ${Math.round((Date.now() - started) / 1000)} s over ${connections} connection(s)`,
+  );
   await options.beforePromotion?.();
 
   const entries: Journal["entries"] = [];

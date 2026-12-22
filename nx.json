@@ -46,7 +46,7 @@
     "typecheck": {
       "dependsOn": ["^build"],
       "cache": true,
-      "inputs": ["default", "{workspaceRoot}/tsconfig.base.json"]
+      "inputs": ["default", "^default", "{workspaceRoot}/tsconfig.base.json"]
     },
     "build": {
       "dependsOn": ["^build"],
@@ -82,6 +82,7 @@
       "inputs": [
         "storybook",
         "^production",
+        "gateScripts",
         "{workspaceRoot}/tsconfig.base.json"
       ]
     },
@@ -96,15 +97,17 @@
   "release": {
     "projects": ["ui", "undo-machine", "agent-stream", "reorder-desk"],
     "version": {
-      "generatorOptions": {
-        "currentVersionResolver": "git-tag"
-      }
+      "currentVersionResolver": "git-tag",
+      "fallbackCurrentVersionResolver": "disk"
     },
     "changelog": {
       "workspaceChangelog": {
         "createRelease": false
       }
     },
-    "releaseTagPattern": "v{version}"
-  }
+    "releaseTag": {
+      "pattern": "v{version}"
+    }
+  },
+  "analytics": false
 }

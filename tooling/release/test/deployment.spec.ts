@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { createHash } from "node:crypto";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, posix } from "node:path";
 import { assemble } from "../assemble.ts";
 import {
   deployRelease,
@@ -43,6 +44,26 @@ class MemoryStore implements ReleaseStore {
   async reconnect() {
     this.before("reconnect", "");
   }
+  async list(directory: string) {
+    return new Set(
+      [...this.files.keys()]
+        .filter((path) => posix.dirname(path) === directory)
+        .map((path) => posix.basename(path)),
+    );
+  }
+  async download(path: string) {
+    const bytes = await this.read(path);
+    if (!bytes) throw new Error("missing file");
+    return bytes;
+  }
+  create(path: string, bytes: Buffer) {
+    return this.write(path, bytes);
+  }
+  // Refused by default, so every failure below also covers a single connection.
+  fork(): Promise<ReleaseStore> {
+    return Promise.reject(new Error("too many connections"));
+  }
+  close() {}
 }
 
 async function fixture() {
@@ -335,6 +356,69 @@ describe("FTPS release transaction", () => {
     expect(
       f.store.operations.some((op) => op.path.startsWith(publicRoot + "/")),
     ).toBe(false);
+  });
+
+  /** Extra connections that share the files and fail as told. */
+  function forks(store: MemoryStore, fail: (path: string) => boolean) {
+    const active = { now: 0, most: 0, opened: 0, closed: 0 };
+    const create = async (path: string, bytes: Buffer) => {
+      active.most = Math.max(active.most, ++active.now);
+      await new Promise((resolve) => setTimeout(resolve, 1));
+      active.now -= 1;
+      await store.write(path, bytes);
+    };
+    store.create = create;
+    store.fork = async () => {
+      active.opened += 1;
+      const extra = new MemoryStore();
+      extra.files = store.files;
+      extra.create = async (path, bytes) => {
+        if (fail(path)) throw new Error("connection reset");
+        await create(path, bytes);
+      };
+      extra.close = () => void (active.closed += 1);
+      return extra;
+    };
+    return active;
+  }
+
+  it("uploads assets over several connections and entries over one", async () => {
+    const f = await fixture();
+    const active = forks(f.store, () => false);
+    await deployRelease(f);
+    expect(active.most).toBeGreaterThan(1);
+    expect(active).toMatchObject({ opened: 3, closed: 3, now: 0 });
+    const writes = f.store.operations.map((op) => op.path);
+    const assets = writes.filter((path) => path.includes("/releases/"));
+    expect(new Set(assets).size).toBe(assets.length);
+    expect(writes.lastIndexOf(assets.at(-1)!)).toBeLessThan(
+      writes.indexOf(pendingPath),
+    );
+  });
+
+  it("finishes every asset on the main connection when the extra ones fail", async () => {
+    const f = await fixture();
+    const active = forks(f.store, () => true);
+    await deployRelease(f);
+    expect(active).toMatchObject({ opened: 3, closed: 3 });
+    for (const [path, { sha256 }] of Object.entries(f.manifest.files))
+      expect(
+        createHash("sha256")
+          .update(f.store.files.get(`${publicRoot}/${path}`)!)
+          .digest("hex"),
+        path,
+      ).toBe(sha256);
+  });
+
+  it("closes the extra connections before reporting a failed upload", async () => {
+    const f = await fixture();
+    const active = forks(f.store, () => false);
+    f.store.create = async () => {
+      throw new Error("quota exceeded");
+    };
+    await expect(deployRelease(f)).rejects.toThrow("quota exceeded");
+    expect(active).toMatchObject({ opened: 3, closed: 3, now: 0 });
+    expectPrevious(f);
   });
 
   it("stops before public writes if private replacement is unsupported", async () => {

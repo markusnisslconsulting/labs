@@ -17,10 +17,6 @@ on:
         default: "1"
         type: string
 
-concurrency:
-  group: deploy-main
-  cancel-in-progress: false
-
 permissions:
   contents: read
   actions: read
@@ -34,7 +30,11 @@ jobs:
        github.event.workflow_run.head_repository.full_name == github.repository &&
        (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch'))
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # On the job, because a skipped run would still replace a queued deployment.
+    concurrency:
+      group: deploy-main
+      cancel-in-progress: false
+    timeout-minutes: 60
     steps:
       - name: Check out deployment tooling
         uses: actions/checkout@v7
@@ -68,6 +68,15 @@ jobs:
         env:
           RELEASE_SHA: ${{ steps.release.outputs.source_sha }}
         run: pnpm exec tsx tooling/release/extract-cli.ts
+
+      # An older release shows its own demo text, so its own checks apply.
+      - name: Use the smoke checks of the selected release
+        if: steps.release.outputs.deploy == 'true'
+        env:
+          RELEASE_SHA: ${{ steps.release.outputs.source_sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$RELEASE_SHA"
+          git restore --source="$RELEASE_SHA" -- tests/release
 
       - name: Publish over FTPS and verify in the browser
         if: steps.release.outputs.deploy == 'true'

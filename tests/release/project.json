@@ -1,6 +1,7 @@
 {
   "name": "release-tests",
   "tags": ["scope:shared", "type:tooling", "env:node"],
+  "implicitDependencies": ["site", "ui", "release-tools"],
   "metadata": {
     "testPolicy": {
       "kind": "integration",

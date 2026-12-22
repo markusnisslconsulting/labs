@@ -12,7 +12,6 @@ const same = (left: Buffer, right: Buffer) =>
 export class FtpsStore implements ReleaseStore {
   private readonly client = new Client(30_000);
   private loginRoot = "";
-  private readonly directories = new Set<string>();
 
   constructor(
     private readonly options: {
@@ -22,6 +21,7 @@ export class FtpsStore implements ReleaseStore {
       port?: number;
       ca?: string;
     },
+    private readonly directories = new Set<string>(),
   ) {
     if (
       [options.host, options.user, options.password].some(
@@ -32,6 +32,23 @@ export class FtpsStore implements ReleaseStore {
   }
 
   async reconnect() {
+    await this.connect();
+    this.directories.clear();
+    this.directories.add(this.loginRoot);
+  }
+
+  async fork() {
+    const store = new FtpsStore(this.options, this.directories);
+    try {
+      await store.connect();
+    } catch (error) {
+      store.close();
+      throw error;
+    }
+    return store;
+  }
+
+  private async connect() {
     this.client.close();
     await this.client.access({
       host: this.options.host,
@@ -46,8 +63,6 @@ export class FtpsStore implements ReleaseStore {
       },
     });
     this.loginRoot = await this.client.pwd();
-    this.directories.clear();
-    this.directories.add(this.loginRoot);
   }
 
   close() {
@@ -85,7 +100,21 @@ export class FtpsStore implements ReleaseStore {
     return true;
   }
 
-  private async download(path: string): Promise<Buffer> {
+  async list(directory: string) {
+    const path = this.path(directory);
+    if (!(await this.directoryExists(path))) return new Set<string>();
+    return new Set(
+      (await this.client.list(path))
+        .filter((entry) => !entry.isDirectory)
+        .map((entry) => entry.name),
+    );
+  }
+
+  download(relative: string) {
+    return this.retrieve(this.path(relative));
+  }
+
+  private async retrieve(path: string): Promise<Buffer> {
     const chunks: Buffer[] = [];
     let bytes = 0;
     const stream = new Writable({
@@ -110,10 +139,16 @@ export class FtpsStore implements ReleaseStore {
     if (!entry) return undefined;
     if (!entry.isFile || entry.size > maximumFileBytes)
       throw new Error("FTPS entry is not a supported regular file");
-    return this.download(path);
+    return this.retrieve(path);
   }
 
   async write(relative: string, data: Buffer) {
+    await this.create(relative, data);
+    if (!same(await this.download(relative), data))
+      throw new Error("FTPS replacement verification failed");
+  }
+
+  async create(relative: string, data: Buffer) {
     if (data.length > maximumFileBytes)
       throw new Error("FTPS upload exceeds the 64 MiB limit");
     const target = this.path(relative);
@@ -126,12 +161,10 @@ export class FtpsStore implements ReleaseStore {
     let renamed = false;
     try {
       await this.client.uploadFrom(Readable.from(data), temporary);
-      if (!same(await this.download(temporary), data))
+      if (!same(await this.retrieve(temporary), data))
         throw new Error("FTPS temporary upload verification failed");
       await this.client.rename(temporary, target);
       renamed = true;
-      if (!same(await this.download(target), data))
-        throw new Error("FTPS replacement verification failed");
     } finally {
       // A disconnected session can leave an unpublished temporary file.
       if (!renamed && !this.client.closed)
