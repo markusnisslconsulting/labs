@@ -31,6 +31,8 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { basename, join } from "node:path";
 
+import { stripComments } from "../tokens/references";
+
 const DIR = "packages/ui/src/components";
 
 /** Props that mean the same state through a controlled and an uncontrolled
@@ -164,13 +166,20 @@ function aliases(source: string): Map<string, string[]> {
   return out;
 }
 
+/** The props interface of the component itself, not of a part declared before it. */
+function ownProps(name: string, source: string): string {
+  const block = (interfaceName: string) =>
+    new RegExp(`interface ${interfaceName}\\b[^{]*\\{([\\s\\S]*?)\\n\\}`).exec(
+      source,
+    )?.[1];
+  return block(`${name}OwnProps`) ?? block(`${name}Props`) ?? "";
+}
+
 /** Union-typed props declared on the component's own props interface. */
-function unionProps(source: string): Map<string, string[]> {
+function unionProps(name: string, source: string): Map<string, string[]> {
   const alias = aliases(source);
   const out = new Map<string, string[]>();
-  const body = source.match(/interface \w*(?:Own)?Props[^{]*\{([\s\S]*?)\n\}/);
-  if (!body) return out;
-  for (const line of body[1]!.split("\n")) {
+  for (const line of ownProps(name, source).split("\n")) {
     const inline = line.match(
       /^\s*(\w+)\??:\s*((?:"[^"]*"\s*\|\s*)+"[^"]*")\s*;/,
     );
@@ -211,13 +220,11 @@ function defaults(source: string): Map<string, string> {
  * stylesheet is the evidence: if a component's CSS bothers to style a
  * state, the catalogue owes a picture of it.
  */
-function stateBooleans(source: string, css = ""): string[] {
-  const body = source.match(/interface \w*(?:Own)?Props[^{]*\{([\s\S]*?)\n\}/);
-  const declared = body
-    ? STATE_BOOLEANS.filter((prop) =>
-        new RegExp(`^\\s*${prop}\\??:\\s*boolean`, "m").test(body[1]!),
-      )
-    : [];
+function stateBooleans(name: string, source: string, css = ""): string[] {
+  const body = ownProps(name, source);
+  const declared = STATE_BOOLEANS.filter((prop) =>
+    new RegExp(`^\\s*${prop}\\??:\\s*boolean`, "m").test(body),
+  );
   // Only the states a native element can receive through `...rest`.
   // Deriving every state from the stylesheet over-reaches: RadioGroup's
   // CSS styles [data-checked] and Tabs' styles [data-active], but neither
@@ -243,7 +250,7 @@ function stateBooleans(source: string, css = ""): string[] {
  * comment. A gate that reads comments is measuring the wrong text.
  */
 function code(source: string): string {
-  return source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  return stripComments(source).replace(/^\s*\/\/.*$/gm, "");
 }
 
 /** Does the component render something a keyboard can reach? */
@@ -292,8 +299,12 @@ function photographed(text: string): string {
 }
 
 const results = load().map((component) => {
-  const unions = unionProps(component.source);
-  const booleans = stateBooleans(component.source, component.css ?? "");
+  const unions = unionProps(component.name, component.source);
+  const booleans = stateBooleans(
+    component.name,
+    component.source,
+    component.css ?? "",
+  );
   const exception = EXCEPTIONS[component.name];
   const text = code(component.stories);
 

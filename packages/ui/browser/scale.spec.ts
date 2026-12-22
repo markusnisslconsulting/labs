@@ -46,14 +46,6 @@ const SELECTORS = [
   ".uix-accordion-trigger",
 ];
 
-/**
- * The switch track is deliberately not on the scale. It is not a box
- * anyone aims into, it is a picture of a state, and at a control height
- * it reads as a pill-shaped button. Its label is the target, and the
- * label is inside a row that is on the scale.
- */
-const EXEMPT = [".uix-switch"];
-
 /** WCAG 2.2, 2.5.8 Target Size (Minimum). */
 const TARGET_MIN = 24;
 
@@ -63,10 +55,12 @@ const TARGET_MIN = 24;
  * requirement in WCAG 1.4.4 and the case a rem scale exists for.
  */
 const AXES = [
-  { density: "cozy", root: "16px" },
+  { density: "default", root: "16px" },
   { density: "compact", root: "16px" },
-  { density: "cozy", root: "20px" },
+  { density: "comfortable", root: "16px" },
+  { density: "default", root: "20px" },
   { density: "compact", root: "20px" },
+  { density: "comfortable", root: "20px" },
 ];
 
 const index = JSON.parse(
@@ -123,9 +117,8 @@ test("every component contributes a snapshotted story to measure", () => {
   const components = readdirSync("packages/ui/src/components").filter((f) =>
     f.endsWith(".stories.tsx"),
   );
-  // One photographed story per component is the policy; this is where a
-  // component that quietly stopped being photographed shows up.
-  expect(targets.length).toBeGreaterThanOrEqual(components.length - 3);
+  // One photographed story per component is the policy.
+  expect(targets).toHaveLength(components.length);
 });
 
 for (const id of targets) {
@@ -136,7 +129,7 @@ for (const id of targets) {
 
     for (const axis of AXES) {
       const result = await page.evaluate(
-        async ({ selectors, exempt, axis, targetMin }) => {
+        async ({ selectors, axis, targetMin }) => {
           const root = document.documentElement;
           root.setAttribute("data-density", axis.density);
           root.style.fontSize = axis.root;
@@ -188,7 +181,6 @@ for (const id of targets) {
           }
 
           for (const selector of selectors) {
-            if (exempt.includes(selector)) continue;
             for (const el of document.querySelectorAll(selector)) {
               const style = getComputedStyle(el);
               const box = el.getBoundingClientRect();
@@ -222,7 +214,7 @@ for (const id of targets) {
           }
           return { problems, floors: floorsFor(root) };
         },
-        { selectors: SELECTORS, exempt: EXEMPT, axis, targetMin: TARGET_MIN },
+        { selectors: SELECTORS, axis, targetMin: TARGET_MIN },
       );
 
       expect(

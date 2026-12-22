@@ -47,7 +47,10 @@ const source = new Map(
  * reads comments is measuring the wrong text.
  */
 function code(text: string): string {
-  return text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  // Strings first: the "*/*" of an accept list is not a comment.
+  return text
+    .replace(/("(?:[^"\\\n]|\\.)*")|\/\*[\s\S]*?\*\//g, "$1")
+    .replace(/^\s*\/\/.*$/gm, "");
 }
 
 function ownProps(text: string): string {
@@ -105,10 +108,8 @@ const ACCESSIBLE_NAME: Record<string, string> = {
   "Pagination.tsx": "label names the nav landmark, per instance",
   "Divider.tsx": "label names the separator",
   "IconButton.tsx": "label is the button's only name",
-  "NumberField.tsx": "label is the input's aria-label",
   "Panel.tsx": "label names the region",
   "SegmentedControl.tsx": "label names the group",
-  "Slider.tsx": "label is the slider's aria-label",
   "Tabs.tsx": "label names the tablist",
   "Dialog.tsx": "title is announced as the dialog's name",
   "Drawer.tsx":
@@ -378,9 +379,7 @@ describe("component API contract", () => {
      * one from the table, which is why it is not caught here.
      */
     for (const [file, text] of source) {
-      const words = [
-        ...code(text).matchAll(/>\s*([A-Za-z][A-Za-z'’ ]{2,})\s*</g),
-      ]
+      const words = [...code(text).matchAll(/>\s*([A-Za-z][A-Za-z'’ ]+)\s*</g)]
         .map((hit) => hit[1]!.trim())
         .filter((word) => !ALLOWED_TEXT.has(word));
       expect(
@@ -495,7 +494,7 @@ describe("component API contract", () => {
       const name = file.replace(/\.tsx$/, "");
       const body = code(text);
       const start = body.search(
-        new RegExp(`export function ${name}\\(|export const ${name} =`),
+        new RegExp(`export function ${name}[<(]|export const ${name} =`),
       );
       if (start === -1) continue;
       // Up to the next top-level declaration.
@@ -524,14 +523,11 @@ describe("component API contract", () => {
         if (/cx\(|cxState\(|renderAsElement\(/.test(body_!)) merged.add(name_!);
       }
 
-      /* The component's own returns, at the body's indentation. A
-         `\s*` here also matched a `return (` inside a `.map()` callback,
-         which is a different function and has no business merging the
-         component's className — it failed `Stepper` for rendering a list
-         item per step. Two spaces is the same assumption the `merged`
-         scan above already makes. */
-      const branches = [...fn.matchAll(/\n  return \(([\s\S]*?)\n  \);/g)];
-      for (const [, branch] of branches) {
+      // At the body's indentation or one `if` deeper; a map callback is deeper.
+      const branches = [
+        ...fn.matchAll(/\n( {2}| {4})return \(\n([\s\S]*?)\n\1\);/g),
+      ];
+      for (const [, , branch] of branches) {
         if ([...merged].some((name_) => branch!.includes(`{${name_}}`)))
           continue;
         expect(

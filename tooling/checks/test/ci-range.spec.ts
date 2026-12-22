@@ -184,6 +184,26 @@ describe("CI comparison", () => {
     ).toContain("requires review");
   });
 
+  it("includes an earlier push whose run was cancelled", () => {
+    const f = fixture();
+    f.write("packages/ui/api-surface.md", "Breaking API\n");
+    const cancelled = f.commit("Change API");
+    f.write("packages/site/index.ts", "export const later = true;\n");
+    const head = f.commit("Change site");
+    const push = {
+      eventName: "push",
+      event: { before: cancelled, after: head },
+    };
+    expect(
+      resolveComparison(f.root, { ...push, verified: f.initial }).base,
+    ).toBe(f.initial);
+    // Neither an unknown commit nor the pushed head may narrow the range.
+    for (const verified of ["", "a".repeat(40), head])
+      expect(resolveComparison(f.root, { ...push, verified }).base).toBe(
+        cancelled,
+      );
+  });
+
   it("compares the tested pull request merge with the event base rather than a moving branch ref", () => {
     const f = fixture();
     git(f.root, "checkout", "-b", "feature");

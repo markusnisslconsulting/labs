@@ -19,8 +19,7 @@ import type { Plugin } from "vite";
  * layer it could not find a block for, which is why the app also builds
  * with esbuild's CSS minifier.
  *
- * This prepends the declaration to each CSS asset and then asserts the
- * result, because a guarantee that is not checked is a comment.
+ * This prepends the declaration to each CSS asset.
  */
 const ORDER = "@layer tokens, base, components, print, overrides;";
 
@@ -37,17 +36,7 @@ export function layerOrder(): Plugin {
           /@layer\s+[a-z, ]+;\s*/g,
           (match) => (/\{/.test(match) ? match : ""),
         );
-        const next = `${ORDER}\n${withoutDeclaration}`;
-
-        const firstBlock = next.search(/@layer\s+[a-z]+\s*\{/);
-        const declaration = next.indexOf(ORDER);
-        if (firstBlock !== -1 && declaration > firstBlock) {
-          this.error(
-            `${asset.fileName}: the layer order must precede every @layer block, ` +
-              `otherwise the first block decides precedence`,
-          );
-        }
-        asset.source = next;
+        asset.source = `${ORDER}\n${withoutDeclaration}`;
       }
     },
   };

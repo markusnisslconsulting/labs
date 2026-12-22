@@ -16,46 +16,11 @@ import { test, expect, type Page } from "@playwright/test";
 import { openStory } from "./ready";
 
 /**
- * The page colours under a given theme, measured on a subtree.
- *
- * This used to set `data-theme` on `document.documentElement` and measure
- * there. That is the attribute Storybook's own `withThemeByDataAttribute`
- * decorator owns and rewrites from the toolbar globals, so the test and
- * the decorator were both writing the same attribute — and whichever ran
- * last decided the result. It held while the suite waited on
- * `networkidle`, which gave the decorator time to settle first, and broke
- * the moment the wait became precise: in CI the dark reading came back as
- * the light page colour and the failure blamed `color-scheme`.
- *
- * A subtree is the honest fixture. `[data-theme]` is not root-scoped —
- * the rules match any element — and `light-dark()` resolves against the
- * used `color-scheme` of the element that reads it, which is the whole
- * mechanism this file exists to check. So a themed `<div>` inside the
- * story tests the same contract, tests it somewhere the decorator has no
- * claim, and additionally proves the thing a product actually needs: a
- * dark panel on a light page.
- */
-/**
  * The page colours under a theme, driven through Storybook's globals.
  *
- * Two earlier shapes of this were wrong in instructive ways.
- *
- * It first set `data-theme` on `document.documentElement`. That is the
- * attribute Storybook's `withThemeByDataAttribute` decorator owns and
- * rewrites from the toolbar globals, so the test and the decorator both
- * wrote it and whichever ran last decided. It held while the suite waited
- * on `networkidle` — which gave the decorator time to settle first — and
- * broke the moment the wait became precise.
- *
- * The fix attempt was to measure on a themed subtree instead, which read
- * as the honest fixture and was simply not supported: light-dark() inside
- * a custom property resolves against the element where the property is
- * declared, and every theme role is declared on :root. That is now
- * written down in semantic.css and pinned by the last test in this file.
- *
- * So the theme comes from the globals, which is the path the toolbar and
- * a product both use, and nothing here writes an attribute anyone else
- * owns.
+ * The toolbar's decorator owns `data-theme` on the root, so a test that wrote
+ * it as well would race it. A themed subtree is not supported: every theme role
+ * is declared on :root, and light-dark() resolves where it is declared.
  */
 async function pageColours(page: Page, theme?: string) {
   await openStory(page, "components-button--matrix", {
@@ -130,16 +95,7 @@ test("an explicit theme overrides the system preference", async ({ page }) => {
 test("a brand's accent flips with the theme without a theme selector", async ({
   page,
 }) => {
-  // A brand used to need two extra selectors for this, and the compound
-  // one alone never matched a nested brand. One light-dark() replaced both.
-  /* The theme goes on an outer host, not on documentElement: that
-     attribute belongs to Storybook's theme decorator, and both writing it
-     made the result depend on which ran last. Nesting says the same thing
-     — a brand inside a themed ancestor — and says it somewhere nothing
-     else is writing. */
-  /* The theme comes from the globals so it lands on the root, where it
-     works; the brand is nested under it, which is the case that used to
-     need a compound selector and never matched. */
+  // The theme is on the root, from the globals; the brand is nested under it.
   const read = async (theme: string) => {
     await openStory(page, "components-button--matrix", {
       globals: `theme:${theme}`,

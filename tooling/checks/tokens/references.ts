@@ -10,8 +10,9 @@ export interface Reference extends Omit<Source, "text"> {
 
 /** Removes comments but keeps line breaks, so line numbers stay right. */
 export const stripComments = (source: string) =>
-  source.replace(/\/\*[\s\S]*?\*\//g, (comment) =>
-    comment.replace(/[^\n]/g, ""),
+  // Strings first: the "*/*" of an accept list is not a comment.
+  source.replace(/("(?:[^"\\\n]|\\.)*")|\/\*[\s\S]*?\*\//g, (text, string) =>
+    string ? text : text.replace(/[^\n]/g, ""),
   );
 
 /** Every `var(--uix-…)`, including one whose name is on the next line. */

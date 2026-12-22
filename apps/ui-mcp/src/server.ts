@@ -48,6 +48,8 @@ function describe(entry: InventoryComponent): string {
   }
 
   lines.push("", "## Props", "");
+  if (!entry.props.length)
+    lines.push("None of its own. It takes the attributes of its root element.");
   for (const prop of entry.props) {
     lines.push(
       `- \`${prop.name}${prop.required ? "" : "?"}: ${prop.type}\`` +

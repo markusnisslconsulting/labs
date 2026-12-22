@@ -33,8 +33,7 @@ const index = JSON.parse(
   >;
 };
 
-/* Only what a person browses. 81 of the 176 stories are interaction
-   tests carrying `!dev`; they render the resting state again after their
+/* Only what a person browses. Interaction tests carry `!dev`; they render the resting state again after their
    assertion, so sweeping them fills the contact sheets with duplicates of
    the examples and buries the thing you are looking for. */
 const stories = Object.values(index.entries).filter(

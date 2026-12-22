@@ -2,6 +2,7 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { format } from "prettier";
+import { stripComments } from "./tokens/references";
 import {
   inventorySchema,
   inventoryComponentSchema,
@@ -21,7 +22,7 @@ type Entry = Pick<
 
 /** Source with comments removed, for anything that must not read prose. */
 const code = (source: string) =>
-  source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  stripComments(source).replace(/^\s*\/\/.*$/gm, "");
 
 /**
  * A doc block collapsed to one line, with the comment gutter removed.

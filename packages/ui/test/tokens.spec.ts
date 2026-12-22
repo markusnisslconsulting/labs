@@ -32,7 +32,6 @@ const norm = (value: string) =>
     .replace(/\s*,\s*/g, ", ")
     .trim();
 
-/** Declarations in a file's base `:root` only — not theme or brand overrides. */
 /**
  * Drop conditional at-rule blocks, keeping their surroundings.
  *
@@ -66,6 +65,7 @@ function withoutConditionals(source: string): string {
   return out;
 }
 
+/** Declarations in a file's base `:root` only — not theme or brand overrides. */
 function rootDeclarations(path: string): Map<string, string> {
   const source = withoutConditionals(strip(readFileSync(path, "utf8")));
   const map = new Map<string, string>();
@@ -344,7 +344,6 @@ describe("the layering rules the architecture depends on", () => {
    */
   it("no snapshotted story mutates in play()", () => {
     const dir = "packages/ui/src/components";
-    const ALLOWED = ["Focus", "Dialog", "Modal", "OpenState"];
     for (const file of readdirSync(dir).filter((f) =>
       f.endsWith(".stories.tsx"),
     )) {
@@ -356,7 +355,6 @@ describe("the layering rules the architecture depends on", () => {
       ];
       for (const [, name, body] of stories) {
         if (!/disableSnapshot:\s*false/.test(body!)) continue;
-        if (ALLOWED.includes(name!)) continue;
         expect(
           /userEvent\.(click|type|keyboard|tab|selectOptions)|\.click\(\)/.test(
             body!,
@@ -674,28 +672,16 @@ describe("the layering rules the architecture depends on", () => {
   });
 
   /**
-   * A brand is usually scoped to a subtree while the theme sits on the
-   * root. A single compound selector demands both attributes on one
-   * element, so a nested brand silently keeps its light values under a
-   * dark root. Every brand must therefore ship the descendant spelling
-   * too.
+   * A brand sits on a subtree while the theme sits on the root, so a selector
+   * naming both misses one of the two arrangements. light-dark() has neither.
    */
-  it("a brand's theme overrides compose when the brand is nested", () => {
+  it("a brand follows the theme through light-dark(), not a theme selector", () => {
     for (const file of readdirSync(BRANDS).filter((name) =>
       name.endsWith(".css"),
-    )) {
-      const source = strip(readFileSync(join(BRANDS, file), "utf8"));
-      const brand = file.replace(/\.css$/, "");
-      const compound = source.includes(
-        `[data-brand="${brand}"][data-theme="dark"]`,
+    ))
+      expect(strip(readFileSync(join(BRANDS, file), "utf8")), file).not.toMatch(
+        /\[data-theme/,
       );
-      if (!compound) continue;
-      expect(
-        source.includes(`[data-theme="dark"] [data-brand="${brand}"]`),
-        `${file} overrides the dark theme only as a compound selector, so a ` +
-          `brand nested under a dark root keeps its light values`,
-      ).toBe(true);
-    }
   });
 
   it("a brand only re-points semantic tokens", () => {
@@ -854,12 +840,10 @@ describe("the neutral ramp", () => {
   );
 
   /**
-   * And the scrim darkens in both themes, which is the property the role
-   * exists to hold. Checked as a value rather than as a spelling: the old
-   * declaration named a token and was wrong, so naming the right token is
-   * not what makes it correct.
+   * Both arms mix from a value at the dark end of the palette. Which token is
+   * named does not matter; mixing toward the page background would.
    */
-  it("keeps the scrim darker than both page backgrounds", () => {
+  it("mixes both arms of the scrim from a dark value", () => {
     const semantic = readFileSync(join(TOKENS, "semantic.css"), "utf8");
     const scrim = semantic.match(/--uix-scrim:\s*([\s\S]*?);/)?.[1] ?? "";
     expect(scrim, "no --uix-scrim role").not.toBe("");
@@ -921,9 +905,8 @@ describe("colour properties name colour tokens", () => {
     "accent-color",
   ]);
 
-  /* Types that legitimately appear in a colour property. `elevation` is a
-     box-shadow, `opacity` shows up inside colour functions. */
-  const COLOUR_LIKE = new Set(["color", "elevation", "opacity"]);
+  // `opacity` shows up inside colour functions.
+  const COLOUR_LIKE = new Set(["color", "opacity"]);
 
   const typeOf = new Map(allTokens.map((token) => [token.name, token.type]));
 
@@ -933,23 +916,20 @@ describe("colour properties name colour tokens", () => {
       /* Comments first. This docstring names the exact pattern it forbids,
          and a check that read its own prose has been the bug five times in
          this repository. */
-      const lines = strip(source).split("\n");
-      lines.forEach((line, index) => {
-        const declaration = /^\s*([\w-]+)\s*:\s*(.+);\s*$/.exec(line);
-        if (!declaration) return;
-        if (!COLOUR_PROPERTIES.has(declaration[1]!)) return;
-        for (const [, name] of declaration[2]!.matchAll(
-          /var\((--uix-[\w-]+)/g,
-        )) {
+      for (const [, property, value] of strip(source).matchAll(
+        /(?<=[{;]\s*)([\w-]+)\s*:\s*([^;{}]+);/g,
+      )) {
+        if (!COLOUR_PROPERTIES.has(property!)) continue;
+        for (const [, name] of value!.matchAll(/var\(\s*(--uix-[\w-]+)/g)) {
           const kind = typeOf.get(name!);
           if (kind && !COLOUR_LIKE.has(kind)) {
             wrong.push(
-              `${file}:${index + 1} ${declaration[1]}: var(${name}) is a ` +
-                `"${kind}" token, so this declaration is dropped`,
+              `${file} ${property}: var(${name}) is a "${kind}" token, so ` +
+                `this declaration is dropped`,
             );
           }
         }
-      });
+      }
     }
     // Story render functions can pass token references directly to React styles.
     for (const file of readdirSync(COMPONENTS).filter((name) =>
@@ -1074,13 +1054,26 @@ describe("avatar sizes agree across the two components", () => {
  * repository, which is the only reason to believe it is worth having.
  */
 describe("the composition rules", () => {
-  /** A component's root rule: `.uix-<name>` with nothing else in the selector. */
+  /** Root classes that are not the component's name in kebab or flat case. */
+  const ROOTS: Record<string, string> = {
+    "CommandPalette.css": "palette",
+    "EmptyState.css": "empty",
+    "ProgressBar.css": "progress",
+    "SearchInput.css": "search",
+    "SegmentedControl.css": "segmented",
+    "StatusPill.css": "pill",
+    "Tabs.css": "tablist",
+  };
+
+  /** A component's root rules: its root class alone, or with a modifier or attribute. */
   const rootRules = () =>
     componentCss.flatMap(({ file, source }) => {
-      const name = file.replace(/\.css$/, "").toLowerCase();
+      const bare = file.replace(/\.css$/, "");
+      const kebab = bare.replace(/([a-z])([A-Z])/g, "$1-$2");
+      const name = ROOTS[file] ?? `(?:${bare}|${kebab})`;
       const css = strip(source);
       const pattern = new RegExp(
-        `(?:^|\\}|\\{)\\s*\\.uix-${name}\\s*\\{([^}]*)\\}`,
+        `(?:^|\\}|\\{)\\s*\\.uix-${name}(?:--[\\w-]+|\\[[^\\]]+\\])*\\s*\\{([^}]*)\\}`,
         "gmi",
       );
       return [...css.matchAll(pattern)].map((hit) => ({
@@ -1123,7 +1116,9 @@ describe("the composition rules", () => {
         const inert = parts.every((part) =>
           ["0", "0px", "0rem", "0em", "auto"].includes(part),
         );
-        if (!inert) offenders.push(`${file}: ${property}: ${value}`);
+        // A divider is the space between two things, and nothing else.
+        if (!inert && file !== "Divider.css")
+          offenders.push(`${file}: ${property}: ${value}`);
       }
     }
     expect(
@@ -1144,6 +1139,11 @@ describe("the composition rules", () => {
    * the thing being drawn.
    */
   const FIXED_WIDTH_OK: Record<string, string> = {
+    "Avatar.css": "a drawing; its size is a prop",
+    "CommandPalette.css": "an overlay, same as Dialog",
+    "Divider.css": "the vertical rule is a one-pixel drawing",
+    "Drawer.css": "an overlay, same as Dialog",
+    "Skeleton.css": "the circle stands in for an avatar",
     "Dialog.css":
       "an overlay in the top layer, not in any column. Already clamped to " +
       "the viewport, which is the responsive behaviour a caller wants and " +

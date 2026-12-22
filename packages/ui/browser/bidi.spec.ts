@@ -99,10 +99,11 @@ test("the interface still mirrors, so the text sits on the right", async ({
   // break this one, by pinning Arabic content to the left margin of an
   // Arabic page.
   await field(page, "rtl");
-  const viewport = page.viewportSize()!.width;
-  const hint = await page.locator(".uix-field-hint").first().boundingBox();
+  // The words, not their box: the box spans the field in either direction.
+  const word = await xOf(page, ".uix-field-hint", "guidance");
+  const hint = (await page.locator(".uix-field-hint").first().boundingBox())!;
   expect(
-    hint!.x + hint!.width,
+    word,
     "the hint is not aligned to the inline start of an RTL page",
-  ).toBeGreaterThan(viewport / 2);
+  ).toBeGreaterThan(hint.x + hint.width / 2);
 });

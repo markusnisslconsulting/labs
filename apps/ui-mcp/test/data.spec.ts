@@ -53,7 +53,7 @@ describe("the data the MCP server answers from", () => {
     const thin = inventory.filter(
       (entry) => !entry.useFor || !entry.insteadWhen || !entry.accessibility,
     );
-    /* `find_component` ranks on `useFor` and `insteadWhen`, and
+    /* `find_component` ranks on `useFor` and prints `insteadWhen`, and
        `describe_component` prints the accessibility line. A component
        missing one of them is a component this server answers about with a
        blank where the useful part goes. */

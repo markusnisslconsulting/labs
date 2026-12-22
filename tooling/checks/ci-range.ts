@@ -65,6 +65,8 @@ export function resolveComparison(
     event?: unknown;
     expectedHead?: string;
     base?: string;
+    /** Head of the last successful main run; earlier pushes may never have been checked. */
+    verified?: string;
   } = {},
 ): Comparison {
   const head = git(root, "rev-parse", "HEAD");
@@ -103,6 +105,13 @@ export function resolveComparison(
         "all",
         base,
         "Rewritten history: check all projects and compare the before/after trees",
+      );
+    const verified = options.verified && commit(root, options.verified);
+    if (verified && mergeBase(root, verified, base) === verified)
+      return result(
+        "affected",
+        verified,
+        "Compare every commit since the last successful run",
       );
     return result("affected", base, "Compare every commit in the push");
   }
@@ -166,6 +175,7 @@ export function comparisonFromEnvironment(
     eventName: env.GITHUB_EVENT_NAME,
     event: JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, "utf8")),
     expectedHead: env.GITHUB_SHA,
+    verified: env.VERIFIED_SHA,
   });
 }
 

@@ -56,9 +56,11 @@
       }
     },
     "accent": {
-      "$type": "color",
-      "$value": "#cbc4ff",
-      "$description": "Brand accent for actions and focus",
+      "default": {
+        "$type": "color",
+        "$value": "#cbc4ff",
+        "$description": "Brand accent for actions and focus"
+      },
       "on-dark": {
         "$type": "color",
         "$value": "#ffdaaa",

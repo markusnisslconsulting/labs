@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 /**
  * The state matrices, under every axis the toolbar offers.
  *
- * The story sweep renders 95 examples and every one of them is light
+ * The story sweep renders every example in the light
  * theme, left-to-right, default density, default brand. The dark theme,
  * RTL, the density scale and the coaching brand each have gates
  * asserting properties about them, and no picture anyone has looked at.
@@ -16,7 +16,7 @@ import { mkdirSync, readFileSync } from "node:fs";
  * that kept its light accent under a dark root."
  *
  * One story per component — the matrix, which is the frame each component
- * chose as showing all of its states — across six configurations. Small
+ * chose as showing all of its states — across the configurations below. Small
  * enough to look at, wide enough to catch a hue that does not flip.
  */
 const index = JSON.parse(

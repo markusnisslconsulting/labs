@@ -19,7 +19,7 @@
  */
 import { describe, expect, it } from "vitest";
 
-import { applyAll, rename } from "../tokens/codemod";
+import { applyAll, declares, rename } from "../tokens/codemod";
 
 describe("token codemod", () => {
   it("rewrites a var() call", () => {
@@ -54,6 +54,16 @@ describe("token codemod", () => {
     );
     expect(out).toContain("--uix-radius-inset");
     expect(out).not.toContain("--uix-radius-inseturface");
+  });
+
+  it("leaves the files that declare or export the old name alone", () => {
+    for (const file of [
+      "packages/ui/src/tokens.registry.ts",
+      "packages/ui/src/styles/tokens/semantic.css",
+      "packages/ui/tokens/labs.light.tokens.json",
+    ])
+      expect(declares(file), file).toBe(true);
+    expect(declares("packages/ui/src/components/Button.css")).toBe(false);
   });
 
   it("applies several renames and reports which ones matched", () => {

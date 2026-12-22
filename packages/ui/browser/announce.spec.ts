@@ -240,5 +240,5 @@ test("the error summary is written to once", async ({ page }) => {
     writes,
     "the summary was written to more than once, so a screen reader " +
       "announces it more than once",
-  ).toBeLessThanOrEqual(1);
+  ).toBe(1);
 });

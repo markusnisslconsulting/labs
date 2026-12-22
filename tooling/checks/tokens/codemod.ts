@@ -45,13 +45,7 @@ const renames = new Map(
  * produced `--uix-radius-inseturface`.
  */
 export function rename(source: string, from: string, to: string): string {
-  return source.replace(
-    new RegExp(
-      `${from.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")}(?![\\w-])`,
-      "g",
-    ),
-    to,
-  );
+  return source.replace(new RegExp(`${from}(?![\\w-])`, "g"), to);
 }
 
 export function applyAll(
@@ -67,6 +61,12 @@ export function applyAll(
   }
   return { text, hits };
 }
+
+/** Files that declare or export the old name; rewriting them erases the deprecation. */
+export const declares = (file: string) =>
+  /tokens\.registry\.ts$|styles\/tokens\/[^/]+\.css$|packages\/ui\/tokens\/[^/]+\.json$/.test(
+    file,
+  );
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir)) {
@@ -114,9 +114,7 @@ if (isMain) {
 
   for (const root of roots) {
     for (const file of walk(root)) {
-      // The registry is where the deprecation is declared; rewriting it
-      // would erase the declaration.
-      if (file.endsWith("tokens.registry.ts")) continue;
+      if (declares(file)) continue;
       const before = readFileSync(file, "utf8");
       const { text, hits } = applyAll(before, renames);
       if (!hits.length) continue;

@@ -175,21 +175,13 @@ describe("native control chrome", () => {
 });
 
 describe("severity", () => {
-  /**
-   * Banner changed its 4px edge per severity and nothing else, so all
-   * four shared one background and a danger banner was an info banner
-   * with a red sliver. Whatever carries severity has to change the fill
-   * too.
-   */
-  it("changes more than a border on the components that carry it", () => {
+  /** A banner spans the page, so its fill carries the severity as well as its edge. */
+  it("is styled on Alert and Banner, and fills the banner", () => {
     for (const name of ["Banner", "Alert"]) {
       const source = readFileSync(join(DIR, `${name}.css`), "utf8");
       const severity =
         source.match(/\[data-severity="danger"\][\s\S]*?\}/)?.[0] ?? "";
-      expect(
-        severity,
-        `${name} distinguishes danger by a border alone`,
-      ).not.toBe("");
+      expect(severity, `${name} does not style danger`).not.toBe("");
     }
     const banner = readFileSync(join(DIR, "Banner.css"), "utf8");
     expect(banner).toContain("--uix-banner-severity");

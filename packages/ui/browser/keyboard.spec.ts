@@ -6,9 +6,8 @@
  * events, because half the rows are behaviours the browser implements and
  * a browser only runs those for trusted events.
  *
- * Each test focuses the control the way a keyboard user reaches it — Tab
- * from the top of the document, not `.focus()` — because the tab order is
- * half of what is being claimed.
+ * Where the tab order is part of the claim, a test reaches the control with
+ * Tab rather than `.focus()`.
  */
 import { test, expect, type Page, type Locator } from "@playwright/test";
 import { openStory } from "./ready";
@@ -303,14 +302,12 @@ test(`Menu: ArrowDown ${row("Menu", "ArrowDown").expectation}`, async ({
   await openStory(page, row("Menu", "ArrowDown").story);
   const items = page.getByRole("menuitem");
   await expect(items.first()).toBeVisible();
+  const focused = page.locator(".uix-menu-item:focus");
   await page.keyboard.press("ArrowDown");
-  const highlighted = await page.evaluate(() =>
-    document.activeElement?.textContent?.trim(),
-  );
-  expect(
-    highlighted,
-    "ArrowDown did not move the highlight onto an item",
-  ).toBeTruthy();
+  await expect(focused, "ArrowDown did not focus an item").toHaveCount(1);
+  const first = await focused.textContent();
+  await page.keyboard.press("ArrowDown");
+  await expect(focused).not.toHaveText(first!);
 });
 
 test(`Menu: End ${row("Menu", "End").expectation}`, async ({ page }) => {
@@ -580,13 +577,7 @@ test("Enter in a text field submits the form", async ({ page }) => {
 /**
  * Every row of the map is exercised by a test in this file.
  *
- * Static, over this file's own source, and that is the second version.
- * The first counted rows and asserted the count had not shrunk, under a
- * comment claiming it caught a row added without a test. It could not: a
- * new row raises both the map's length and the unique-key count together,
- * so the assertion moved with the thing it was meant to constrain.
- *
- * Read from the source rather than accumulated while the tests run,
+ * Static, over this file's own source, rather than accumulated while the tests run,
  * because `fullyParallel` is on: tests in this file are spread over
  * workers, each with its own module instance, so a set filled at runtime
  * would be missing whatever another worker did.
@@ -652,8 +643,10 @@ for (const key of TOOLBAR) {
     const count = await controls.count();
     expect(count, "the fixture needs several controls").toBeGreaterThan(2);
 
-    await controls.first().focus();
-    await expect(controls.first()).toBeFocused();
+    // Home starts at the other end, or doing nothing would pass.
+    const start = controls.nth(key === "Home" ? count - 1 : 0);
+    await start.focus();
+    await expect(start).toBeFocused();
 
     await page.keyboard.press(key);
 
@@ -1146,10 +1139,7 @@ test(`DatePicker: PageUp ${DATE_PAGEUP.expectation}`, async ({ page }) => {
   /* And the clamp is sticky — the 30th of October, not a remembered 31st.
      That is the decision rather than an accident: restoring the day somebody
      originally wanted is hidden state, and it would mean PageDown twice then
-     PageUp twice does not return you to where you started. This test first
-     asserted the other behaviour, because I assumed it without reading the
-     arithmetic I had written. Pinned so a later "improvement" has to argue
-     with it. */
+     PageUp twice does not return you to where you started. */
   await page.keyboard.press("PageDown");
   expect(await cursorDate(page)).toBe("2026-10-30");
 

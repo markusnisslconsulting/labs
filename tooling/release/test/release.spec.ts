@@ -148,13 +148,13 @@ describe("assembled release", () => {
   });
 
   it.each([
-    "../escape.txt",
-    "/tmp/labs-escape.txt",
-    "public/../escape.txt",
-    "public/AGENTS.md",
+    ["../escape.txt", "Invalid or repeated archive path"],
+    ["/tmp/labs-escape.txt", "Invalid or repeated archive path"],
+    ["public/../escape.txt", "Invalid or repeated archive path"],
+    ["public/AGENTS.md", "Unexpected archive file or link"],
   ])(
     "rejects an archive entry outside the public contract (%s)",
-    async (path) => {
+    async (path, reason) => {
       const f = await fixture();
       const original = await assemble(f);
       const header = new Header({ path, size: 0, type: "File", mode: 0o644 });
@@ -166,7 +166,7 @@ describe("assembled release", () => {
       );
       await expect(
         extractRelease(archive, f.output, f.sourceSha),
-      ).rejects.toThrow();
+      ).rejects.toThrow(reason);
       expect(await verifyRelease(f.output)).toEqual(original);
     },
   );

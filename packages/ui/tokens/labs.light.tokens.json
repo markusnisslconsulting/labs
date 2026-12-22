@@ -865,18 +865,31 @@
       }
     },
     "accent": {
-      "$type": "color",
-      "$value": "{primitive.navy.900}",
-      "$description": "Brand accent for actions and focus",
-      "$extensions": {
-        "com.markusnissl.labs": {
-          "cssVariable": "--uix-accent",
-          "tier": "semantic"
+      "on-dark": {
+        "$type": "color",
+        "$value": "{primitive.sky.300}",
+        "$description": "Action on a fixed dark background",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-accent-on-dark",
+            "tier": "semantic"
+          }
+        }
+      },
+      "default": {
+        "$type": "color",
+        "$value": "{primitive.navy.900}",
+        "$description": "Brand accent for actions and focus",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-accent",
+            "tier": "semantic"
+          }
         }
       },
       "soft": {
         "$type": "color",
-        "$value": "color-mix(in srgb, {semantic.accent} 16%, transparent)",
+        "$value": "color-mix(in srgb, {semantic.accent.default} 16%, transparent)",
         "$description": "Accent washes",
         "$extensions": {
           "com.markusnissl.labs": {
@@ -900,7 +913,7 @@
       },
       "ring": {
         "$type": "color",
-        "$value": "{semantic.accent}",
+        "$value": "{semantic.accent.default}",
         "$description": "Keyboard focus indicator",
         "$extensions": {
           "com.markusnissl.labs": {
@@ -1505,7 +1518,7 @@
     "button": {
       "accent-bg": {
         "$type": "color",
-        "$value": "{semantic.accent}",
+        "$value": "{semantic.accent.default}",
         "$description": "Solid button background, accent tone",
         "$extensions": {
           "com.markusnissl.labs": {
@@ -1527,7 +1540,7 @@
       },
       "accent-hover-bg": {
         "$type": "color",
-        "$value": "color-mix(in srgb, {semantic.accent} 90%, {semantic.paper})",
+        "$value": "color-mix(in srgb, {semantic.accent.default} 90%, {semantic.paper})",
         "$description": "Solid accent background on hover and focus, unless --uix-button-accent-bg is set",
         "$extensions": {
           "com.markusnissl.labs": {
@@ -1538,7 +1551,7 @@
       },
       "link-hover-fg": {
         "$type": "color",
-        "$value": "{semantic.accent}",
+        "$value": "{semantic.accent.default}",
         "$description": "Link button label on hover and focus",
         "$extensions": {
           "com.markusnissl.labs": {
@@ -1650,7 +1663,7 @@
     "accordion": {
       "accent": {
         "$type": "color",
-        "$value": "{semantic.accent}",
+        "$value": "{semantic.accent.default}",
         "$description": "Trigger label on hover and focus, and the open marker",
         "$extensions": {
           "com.markusnissl.labs": {
@@ -1663,7 +1676,7 @@
     "article": {
       "card-accent": {
         "$type": "color",
-        "$value": "{semantic.accent}",
+        "$value": "{semantic.accent.default}",
         "$description": "Title link on hover and focus, and its arrow",
         "$extensions": {
           "com.markusnissl.labs": {
@@ -1676,7 +1689,7 @@
     "service": {
       "card-accent": {
         "$type": "color",
-        "$value": "{semantic.accent}",
+        "$value": "{semantic.accent.default}",
         "$description": "Action link on hover and focus, and its arrow",
         "$extensions": {
           "com.markusnissl.labs": {
@@ -1689,7 +1702,7 @@
     "practice": {
       "case-mark": {
         "$type": "color",
-        "$value": "{semantic.accent}",
+        "$value": "{semantic.accent.default}",
         "$description": "Short rule before the eyebrow",
         "$extensions": {
           "com.markusnissl.labs": {
@@ -1772,7 +1785,7 @@
     "panel": {
       "accent": {
         "$type": "color",
-        "$value": "{semantic.accent}",
+        "$value": "{semantic.accent.default}",
         "$description": "Panel label dot",
         "$extensions": {
           "com.markusnissl.labs": {
@@ -1997,7 +2010,7 @@
       },
       "track-on-bg": {
         "$type": "color",
-        "$value": "{semantic.accent}",
+        "$value": "{semantic.accent.default}",
         "$description": "Switch track, on",
         "$extensions": {
           "com.markusnissl.labs": {

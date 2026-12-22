@@ -27,14 +27,8 @@
  * 2. A string accessible name needs `exact: true`. A regex is fine — it
  *    says the looseness is deliberate.
  *
- * No exemptions, and paying for that was the point. The first version of
- * this file tried to fire only on a loose query *followed by* a
- * strict-mode escape, to keep the count at one. It caught nothing: prettier
- * wraps `page.locator(…)` onto its own line, and the real toolbar bug had a
- * `.locator()` between the query and the `.nth()`. It passed both breaks I
- * wrote for it, and the only thing it had ever flagged was the sentence in
- * its own docstring describing the pattern. Absolute rules cost ten
- * mechanical edits and are true.
+ * No exemptions: a rule that tries to spot only the harmful cases misses a
+ * query and its `.nth()` split over two lines.
  *
  * Playwright only. Testing Library matches a string name as the whole name,
  * so the trap is this library's default rather than a universal one.
@@ -75,8 +69,11 @@ function specs(): Array<[string, string]> {
   const out: Array<[string, string]> = [];
   for (const root of ROOTS) {
     if (!existsSync(root)) continue;
-    for (const entry of readdirSync(root)) {
-      if (!entry.endsWith(".ts")) continue;
+    for (const entry of readdirSync(root, {
+      recursive: true,
+      encoding: "utf8",
+    })) {
+      if (!entry.endsWith(".ts") || entry.includes("node_modules")) continue;
       /* Comments stripped first. The previous version of this rule flagged
          its own explanation, because a sentence describing a bad pattern
          contains the bad pattern — the fifth time in this repository that a

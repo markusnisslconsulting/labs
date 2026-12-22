@@ -102,9 +102,29 @@ function path(token: TokenDescriptor): string[] {
   const parts = bare.split("-");
   // Two segments is enough structure to be navigable and shallow enough
   // that a reference stays readable.
-  return parts.length > 1
-    ? [token.level, parts[0]!, parts.slice(1).join("-")]
-    : [token.level, bare];
+  if (parts.length > 1)
+    return [token.level, parts[0]!, parts.slice(1).join("-")];
+  // --uix-accent beside --uix-accent-on-dark: a group cannot also be a token.
+  const isGroup = allTokens.some(
+    (other) =>
+      other.level === token.level && other.name.startsWith(`${token.name}-`),
+  );
+  return isGroup ? [token.level, bare, "default"] : [token.level, bare];
+}
+
+/** Put a token in the tree, and refuse to replace a group or nest in a token. */
+function place(root: Group, segments: string[], leaf: Record<string, unknown>) {
+  let cursor = root;
+  for (const segment of segments.slice(0, -1)) {
+    cursor[segment] ??= {};
+    cursor = cursor[segment] as Group;
+    if ("$value" in cursor)
+      throw new Error(`${segments.join(".")} would nest inside a token`);
+  }
+  const taken = cursor[segments.at(-1)!];
+  if (taken && !("$value" in taken))
+    throw new Error(`${segments.join(".")} would replace a group`);
+  cursor[segments.at(-1)!] = leaf;
 }
 
 const byName = new Map(allTokens.map((token) => [token.name, token]));
@@ -225,13 +245,7 @@ function build(theme: "light" | "dark"): Group {
       if (token.supersededBy) labs["supersededBy"] = token.supersededBy;
     }
 
-    const segments = path(token);
-    let cursor = root;
-    for (const segment of segments.slice(0, -1)) {
-      cursor[segment] ??= {};
-      cursor = cursor[segment] as Group;
-    }
-    cursor[segments.at(-1)!] = leaf;
+    place(root, path(token), leaf);
   }
   return root;
 }
@@ -252,13 +266,7 @@ function buildBrand(brand: string, theme: "light" | "dark"): Group | null {
     if (!token) continue;
     const resolved = toReferences(pickScheme(raw!.trim(), theme));
     const type = dtcgType(token);
-    const segments = path(token);
-    let cursor = root;
-    for (const segment of segments.slice(0, -1)) {
-      cursor[segment] ??= {};
-      cursor = cursor[segment] as Group;
-    }
-    cursor[segments.at(-1)!] = {
+    place(root, path(token), {
       $type: type,
       $value:
         type === "shadow"
@@ -267,7 +275,7 @@ function buildBrand(brand: string, theme: "light" | "dark"): Group | null {
             ? ratioValue(resolved)
             : resolved,
       $description: token.description,
-    };
+    });
   }
   return root;
 }

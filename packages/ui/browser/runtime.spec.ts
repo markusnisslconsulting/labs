@@ -2,29 +2,20 @@
 import { test, expect, type Page } from "@playwright/test";
 import { openStory } from "./ready";
 
-/** Time one interaction, with the first run discarded as warm-up. */
-async function timed(page: Page, work: () => Promise<void>, runs = 5) {
-  const samples: number[] = [];
-  for (let index = 0; index <= runs; index += 1) {
-    const started = await page.evaluate(() => performance.now());
-    await work();
-    const ended = await page.evaluate(() => performance.now());
-    if (index > 0) samples.push(ended - started);
-  }
-  samples.sort((a, b) => a - b);
-  return samples[Math.floor(samples.length / 2)]!;
+/** Time one interaction by the page's own clock. */
+async function timed(page: Page, work: () => Promise<void>) {
+  const started = await page.evaluate(() => performance.now());
+  await work();
+  return (await page.evaluate(() => performance.now())) - started;
 }
 
 /**
- * A table's layout cost grows with its rows, not with their square.
+ * The table stylesheet's layout cost grows with the rows, not their square.
  *
- * The failure this guards against is a component that measures something
- * per row against something else per row — a width sync, a sticky header
- * reading offsetTop in a loop — which is invisible at ten rows and makes
- * a page unusable at ten thousand. A ratio rather than a duration,
- * because a ratio survives a slow runner and a duration does not.
+ * Plain markup under `.uix-table`, so this covers the CSS and not the
+ * component's rendering. A ratio rather than a duration, because a ratio survives a slow runner and a duration does not.
  */
-test("a table's cost grows with its rows, not their square", async ({
+test("the table stylesheet's cost grows with the rows, not their square", async ({
   page,
 }) => {
   await openStory(page, "components-table--ordering-desk");
@@ -103,16 +94,13 @@ test("a combobox filters a long list in linear time", async ({ page }) => {
 
   const perKeystroke: number[] = [];
   for (const character of "european".split("")) {
-    perKeystroke.push(
-      await timed(
-        page,
-        async () => {
-          await page.keyboard.type(character);
-        },
-        1,
-      ),
-    );
+    perKeystroke.push(await timed(page, () => page.keyboard.type(character)));
   }
+
+  await expect(
+    page.getByRole("option").first(),
+    "nothing matched, so no list was rendered",
+  ).toBeVisible();
 
   const first = perKeystroke[0]!;
   const last = perKeystroke[perKeystroke.length - 1]!;
@@ -143,7 +131,7 @@ test("a combobox filters a long list in linear time", async ({ page }) => {
  * that owns the state.
  */
 test("a toast arriving touches the stack, not the page", async ({ page }) => {
-  await openStory(page, "components-toaster--stack");
+  await openStory(page, "components-toaster--imperative");
 
   const observed = await page.evaluate(async () => {
     const root = document.querySelector("#storybook-root")!;
@@ -158,7 +146,7 @@ test("a toast arriving touches the stack, not the page", async ({ page }) => {
     });
     observer.observe(root, { childList: true, subtree: true });
 
-    const before = document.querySelectorAll("[data-labs-toast]").length;
+    const before = document.querySelectorAll(".uix-toast").length;
     root.querySelector("button")?.click();
     await new Promise((resolve) => setTimeout(resolve, 300));
     observer.disconnect();
@@ -167,9 +155,7 @@ test("a toast arriving touches the stack, not the page", async ({ page }) => {
        toast never arriving. A zero that means "nothing re-rendered" and a
        zero that means "nothing happened" are the same number, and the
        first version of this test could not tell them apart. */
-    const after = document.querySelectorAll(
-      "[role='status'], [role='alert'], .uix-toast",
-    ).length;
+    const after = document.querySelectorAll(".uix-toast").length;
     return { outsideTheStack, before, after };
   });
 
@@ -177,7 +163,7 @@ test("a toast arriving touches the stack, not the page", async ({ page }) => {
   expect(
     observed.after,
     "no toast appeared, so this test measured a click that did nothing",
-  ).toBeGreaterThan(0);
+  ).toBe(observed.before + 1);
 
   console.log(`toast arrival: ${counted} mutations outside the stack`);
 
@@ -776,8 +762,11 @@ test("a column grid answers to its box, in one viewport", async ({ page }) => {
 
   const counts = await page.locator(".uix-columns").evaluateAll((nodes) =>
     nodes.map((node) => ({
-      width: Math.round(node.getBoundingClientRect().width),
-      columns: getComputedStyle(node).gridTemplateColumns.split(" ").length,
+      // Collapsed `auto-fit` tracks are reported as 0px.
+      columns: getComputedStyle(node)
+        .gridTemplateColumns.split(" ")
+        .filter((track) => track !== "0px").length,
+      overflow: node.scrollWidth - node.clientWidth,
     })),
   );
   expect(counts.length, "no column grids on the page").toBeGreaterThan(1);
@@ -786,5 +775,10 @@ test("a column grid answers to its box, in one viewport", async ({ page }) => {
      which is what `min(100%, …)` is there for. */
   for (const grid of counts) {
     expect(grid.columns).toBeGreaterThan(0);
+    expect(grid.overflow).toBeLessThanOrEqual(1);
   }
+  expect(
+    new Set(counts.map((grid) => grid.columns)).size,
+    "every box resolved to the same number of columns",
+  ).toBeGreaterThan(1);
 });

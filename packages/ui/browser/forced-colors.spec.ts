@@ -29,13 +29,6 @@ async function open(page: Page, id: string) {
   await openStory(page, id);
 }
 
-/**
- * Storybook injects buttons of its own into the preview iframe — three
- * "Set string" controls sit outside the story — so a bare
- * locator("button") clicks the harness rather than the component.
- */
-const STORY = "#storybook-root";
-
 test("forced colours are actually in force", async ({ page }) => {
   await open(page, "components-chip--matrix");
   const active = await page.evaluate(
@@ -124,26 +117,18 @@ test("the active tab is still marked", async ({ page }) => {
 });
 
 const FLOATING = [
-  { id: "components-popover--open", selector: ".uix-popover", open: false },
-  { id: "components-menu--open", selector: ".uix-menu", open: false },
-  /* Was components-dialog--modal, whose dialog only existed after its
-     play function clicked the trigger — so this measured a closed dialog
-     the moment the play function moved into its own story. A fixture that
-     is open from the first frame cannot go ambiguous that way. */
+  { id: "components-popover--open", selector: ".uix-popover" },
+  { id: "components-menu--open", selector: ".uix-menu" },
+  // Open from the first frame, without a play function.
   {
     id: "components-dialog--open-with-page-behind",
     selector: ".uix-dialog",
-    open: false,
   },
 ];
 
-for (const { id, selector, open: needsOpening } of FLOATING) {
+for (const { id, selector } of FLOATING) {
   test(`${selector} has an edge without its shadow`, async ({ page }) => {
     await open(page, id);
-    if (needsOpening) {
-      // These are portalled and exist only while open.
-      await page.locator(`${STORY} button`).first().click();
-    }
     const popup = page.locator(selector).first();
     await expect(popup).toBeVisible();
     const width = await popup.evaluate(

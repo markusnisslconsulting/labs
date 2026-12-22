@@ -23,13 +23,8 @@ const stories = [
      the text does. Pixels were the only instrument that worked, and this is
      where this repository keeps pixels. */
   "components-select--matrix",
-  /* `foundations-brands--side-by-side` used to be here. It was deleted when
-     the brand comparison came out of the foundations pages, and this list
-     kept naming it, so every run since has failed on "element is not
-     visible" — `ui:visual-test` is not in `pnpm gates` (its baselines are
-     per-platform and CI has none), so nothing said so. The replacement is
-     the focus ring, which is a real cross-brand surface and does exist.
-     `packages/ui/test/audit.spec.ts` now refuses a story id in this file
+  /* `ui:visual-test` is not in `pnpm gates`, because its baselines are
+     per-platform and CI has none, so `packages/ui/test/audit.spec.ts` refuses a story id in this file
      that the built index does not have. */
   "foundations-focus--keyboard-ring",
 ] as const;
