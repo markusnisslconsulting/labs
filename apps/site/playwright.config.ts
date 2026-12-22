@@ -13,5 +13,7 @@ import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: fileURLToPath(new URL("./e2e", import.meta.url)),
   use: { baseURL: process.env["SITE_URL"] ?? "http://127.0.0.1:4620" },
+  // A first Storybook load takes over five seconds on a busy CI runner.
+  expect: { timeout: process.env["CI"] ? 15_000 : 5_000 },
   reporter: [["list"]],
 });
