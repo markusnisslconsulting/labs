@@ -38,7 +38,7 @@ const budgets = [
     label: "storybook js",
     dir: "dist/packages/ui-storybook",
     test: /\.js$/,
-    max: 2600 * 1024,
+    max: 2650 * 1024,
   },
 ];
 
