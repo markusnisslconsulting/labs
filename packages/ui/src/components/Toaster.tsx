@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentPropsWithRef, ReactNode } from "react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 
 import { cx } from "../cx";
@@ -95,10 +95,7 @@ export function Toaster({
   const labels = useStrings();
   return (
     <div
-      className={cx(
-        `uix-toaster uix-toaster--${position.replace("-", "-")}`,
-        className,
-      )}
+      className={cx(`uix-toaster uix-toaster--${position}`, className)}
       /*
        * A labelled div is not a landmark. Without a role, the container
        * had an accessible name that nothing could navigate to: a screen
@@ -107,6 +104,9 @@ export function Toaster({
        * named part of the page", and it needs the name it already had.
        */
       role="region"
+      /* An open dialog hides everything without `aria-live` from assistive
+         technology. Each toast has its own role, so nothing more is said. */
+      aria-live="off"
       aria-label={labels.notifications}
       {...rest}
     >
@@ -124,13 +124,20 @@ function ToastWithTimeout({
   toast: ToastItem;
   onDismiss: (id: string) => void;
 }) {
+  // The timer outlives renders, so it calls the handler of the latest one.
+  const latest = useRef(onDismiss);
+  useEffect(() => {
+    latest.current = onDismiss;
+  });
   // One timer per toast, set once. Without an effect, every re-render
   // would restart the timeout and remove the toast early.
   useEffect(() => {
     if (!toast.timeout) return;
-    const handle = window.setTimeout(() => onDismiss(toast.id), toast.timeout);
+    const handle = window.setTimeout(
+      () => latest.current(toast.id),
+      toast.timeout,
+    );
     return () => window.clearTimeout(handle);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [toast.id, toast.timeout]);
   return <Toast toast={toast} onDismiss={onDismiss} />;
 }

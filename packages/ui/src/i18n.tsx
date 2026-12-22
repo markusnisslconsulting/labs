@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, useMemo, type ReactNode } from "react";
 
 /**
  * The strings the components say, in one place.
@@ -34,6 +34,15 @@ export interface Strings {
   nextPage: string;
   /** A function, because "Page 4" does not put the number last in Hungarian. */
   page: (n: number) => string;
+  /**
+   * Where a pagination stands. Visible text in a narrow container, where the
+   * numbered buttons are hidden.
+   */
+  pageOf: (page: number, total: number) => string;
+  /** The people an `AvatarGroup` has no room to show, by name. */
+  morePeople: (names: string[]) => string;
+  /** A step's state in words, for a reader who cannot see its colour. */
+  stepState: (state: "completed" | "current" | "failed") => string;
   /** Accessible name of the toast region. */
   notifications: string;
   /** The dismiss control on a toast or an alert. */
@@ -123,6 +132,8 @@ export interface Strings {
    */
   filesAdded: (count: number) => string;
   fileRemoved: (file: string) => string;
+  /** Dropped files the field does not take. */
+  filesRefused: (count: number) => string;
   /**
    * How many commands match, as a live status.
    *
@@ -216,6 +227,9 @@ export const defaultStrings: Strings = {
   previousPage: "Previous page",
   nextPage: "Next page",
   page: (n) => `Page ${n}`,
+  pageOf: (page, total) => `Page ${page} of ${total}`,
+  morePeople: (names) => `${names.length} more: ${names.join(", ")}`,
+  stepState: (state) => state,
   notifications: "Notifications",
   dismiss: "Dismiss",
   loading: "Loading",
@@ -246,6 +260,8 @@ export const defaultStrings: Strings = {
   filesAdded: (count) =>
     count === 1 ? "1 file added" : `${count} files added`,
   fileRemoved: (file) => `${file} removed`,
+  filesRefused: (count) =>
+    count === 1 ? "1 file not accepted" : `${count} files not accepted`,
   editValue: (field) => `Edit ${field}`,
   editing: (field) => `Editing ${field}`,
   editSaved: (field) => `${field} saved`,
@@ -274,7 +290,8 @@ const StringsContext = createContext<Strings>(defaultStrings);
  *
  * Partial on purpose: an application translating four labels should not
  * have to restate the other seven, and adding a key here must not break
- * a consumer who translated the ones that existed.
+ * a consumer who translated the ones that existed. A nested provider adds to
+ * the one around it.
  */
 export function LabsStrings({
   strings,
@@ -283,7 +300,11 @@ export function LabsStrings({
   strings: Partial<Strings>;
   children: ReactNode;
 }) {
-  const merged = { ...defaultStrings, ...strings };
+  const inherited = useStrings();
+  const merged = useMemo(
+    () => ({ ...inherited, ...strings }),
+    [inherited, strings],
+  );
   return (
     <StringsContext.Provider value={merged}>{children}</StringsContext.Provider>
   );

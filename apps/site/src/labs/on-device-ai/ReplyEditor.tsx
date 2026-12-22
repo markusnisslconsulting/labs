@@ -78,28 +78,24 @@ export function ReplyEditor() {
   return (
     <div className="shop-split reply-editor">
       <Stack className="shop-case shop-info" gap="md">
-        <h2 className="shop-heading">Reply to Lena Meier</h2>
+        <h2 className="shop-heading">{s.reply.title}</h2>
         <Textarea
-          label="Reply draft"
-          hint={
-            draft === s.draft
-              ? "The sample includes two errors for Proofreader to find."
-              : undefined
-          }
+          label={s.reply.draft}
+          hint={draft === s.draft ? s.reply.draftHint : undefined}
           rows={8}
           disabled={op.busy}
           value={draft}
           onChange={(event) => updateDraft(event.target.value)}
         />
         <Cluster justify="between" gap="sm">
-          <span className="demo-caption">Local draft only</span>
+          <span className="demo-caption">{s.reply.local}</span>
           <Button
             size="sm"
             variant="outline"
             disabled={op.busy}
             onClick={() => updateDraft(s.draft)}
           >
-            Reset draft
+            {s.reply.reset}
           </Button>
         </Cluster>
       </Stack>
@@ -112,7 +108,7 @@ export function ReplyEditor() {
           op.clearError();
         }}
       >
-        <Tabs.List aria-label="Writing tools">
+        <Tabs.List aria-label={s.reply.tools}>
           {tools.map((id) => (
             <Tabs.Tab value={id} key={id} disabled={op.busy}>
               {s.names[id]}
@@ -130,7 +126,7 @@ export function ReplyEditor() {
               >
                 {tool === "writer" && (
                   <Textarea
-                    label="Instructions for Writer"
+                    label={s.reply.brief}
                     rows={4}
                     value={brief}
                     disabled={op.busy}
@@ -143,7 +139,7 @@ export function ReplyEditor() {
                 )}
                 {tool === "rewriter" && (
                   <Select
-                    label="Reply tone"
+                    label={s.reply.tone}
                     options={s.tones}
                     value={tone}
                     disabled={op.busy}
@@ -154,12 +150,7 @@ export function ReplyEditor() {
                     }}
                   />
                 )}
-                {tool === "proofreader" && (
-                  <p>
-                    Check the English draft and review the suggested changes
-                    before applying them.
-                  </p>
-                )}
+                {tool === "proofreader" && <p>{s.reply.proofread}</p>}
                 <Button
                   disabled={
                     op.busy ||
@@ -175,8 +166,8 @@ export function ReplyEditor() {
                   <Stack gap="md" className="demo-note">
                     <strong role="status">
                       {proposal.text === draft
-                        ? "No changes suggested"
-                        : "Suggested reply"}
+                        ? s.reply.unchanged
+                        : s.reply.suggested}
                     </strong>
                     {proposal.changes?.map(({ before, after }, i) => (
                       <span key={i}>
@@ -191,13 +182,13 @@ export function ReplyEditor() {
                             disabled={!proposal.text.trim()}
                             onClick={() => updateDraft(proposal.text)}
                           >
-                            Apply to draft
+                            {s.reply.apply}
                           </Button>
                           <Button
                             variant="outline"
                             onClick={() => setProposal(undefined)}
                           >
-                            Dismiss
+                            {s.reply.dismiss}
                           </Button>
                         </Cluster>
                       </>

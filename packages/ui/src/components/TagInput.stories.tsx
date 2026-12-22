@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { expect, userEvent } from "storybook/test";
+import { expect, fireEvent, userEvent } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { Button } from "./Button";
 import { Form } from "./Form";
 import { TagInput } from "./TagInput";
 
@@ -212,6 +213,7 @@ export const InAForm: Story = {
         onSubmit={() => setSubmits((n) => n + 1)}
       >
         <TagInput name="recipients" label="Recipients" />
+        <Button type="submit">Send</Button>
         <p data-testid="submits">{submits}</p>
       </Form>
     );
@@ -323,5 +325,36 @@ export const TabReachesEveryRemoveButton: Story = {
       canvas.getByRole("textbox", { name: "Recipients" }),
       "the field is the last stop, after the tags it holds",
     ).toHaveFocus();
+  },
+};
+
+/** The input leaves at the limit and returns below it, and focus goes along. */
+export const FocusSurvivesTheLimit: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { label: "" },
+  render: () => <TagInput label="Labels" max={1} />,
+  play: async ({ canvas }) => {
+    await userEvent.type(canvas.getByRole("textbox"), "urgent{Enter}");
+    const remove = canvas.getByRole("button", { name: "Remove urgent" });
+    await expect(remove).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect(canvas.getByRole("textbox")).toHaveFocus();
+  },
+};
+
+/** Enter that confirms a composed word adds nothing yet. */
+export const ComposingAddsNothing: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { label: "" },
+  render: () => <TagInput label="Labels" />,
+  play: async ({ canvas }) => {
+    const field = canvas.getByRole("textbox");
+    await userEvent.type(field, "東京");
+    await fireEvent.keyDown(field, { key: "Enter", isComposing: true });
+    await expect(canvas.queryByRole("listitem")).not.toBeInTheDocument();
+    await userEvent.keyboard("{Enter}");
+    await expect(canvas.getByRole("listitem")).toHaveTextContent("東京");
   },
 };

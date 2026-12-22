@@ -131,3 +131,27 @@ export const Matrix: StoryObj = {
     </div>
   ),
 };
+
+/** A link has no disabled state of its own, so activation is refused. */
+export const ADisabledLinkDoesNotActivate: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { label: "", children: null },
+  render: () => (
+    <IconButton
+      label="Settings"
+      disabled
+      // eslint-disable-next-line jsx-a11y/anchor-has-content -- IconButton supplies the name.
+      renderAs={<a href="#activated" />}
+    >
+      <Settings size={18} />
+    </IconButton>
+  ),
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole("link", { name: "Settings" });
+    await expect(link).toHaveAttribute("aria-disabled", "true");
+    await expect(link).not.toHaveAttribute("disabled");
+    await userEvent.click(link);
+    await expect(window.location.hash).not.toBe("#activated");
+  },
+};

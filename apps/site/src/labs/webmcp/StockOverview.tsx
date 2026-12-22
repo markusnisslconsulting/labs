@@ -49,11 +49,11 @@ export function StockOverview({
             Markus Nissl
           </text>
           <text x="229" y="179" fontSize="10" letterSpacing="3">
-            COFFEE
+            {s.brandLine.toUpperCase()}
           </text>
           <path stroke="var(--uix-accent-on-dark)" d="M197 194h62" />
           <text x="228" y="214" fontSize="12">
-            House Blend
+            {s.blend}
           </text>
         </g>
       </svg>
@@ -63,13 +63,13 @@ export function StockOverview({
             <span className="demo-caption">
               {s.productId} · {s.product}
             </span>
-            <h2 className="shop-heading">House Blend</h2>
+            <h2 className="shop-heading">{s.blend}</h2>
           </Stack>
           {children}
         </Cluster>
         <Cluster gap="xl">
           <Stack gap="xs">
-            <span className="demo-caption">In stock</span>
+            <span className="demo-caption">{s.inStock}</span>
             <strong className="demo-metric">{s.units(available)}</strong>
           </Stack>
           <Stack gap="xs">
@@ -84,7 +84,7 @@ export function StockOverview({
           </Stack>
           <span aria-live="polite">
             <Badge tone={available <= point ? "danger" : "success"}>
-              {available <= point ? "Reorder now" : "Stock healthy"}
+              {available <= point ? s.low : s.healthy}
             </Badge>
           </span>
         </Cluster>
@@ -130,17 +130,15 @@ export function StockOverview({
             />
           </svg>
           <Cluster justify="between" gap="sm" className="demo-caption">
-            <span>Stock · last 16 days</span>
-            <span className="stock-key">Reorder point</span>
+            <span>{s.history}</span>
+            <span className="stock-key">{s.point}</span>
           </Cluster>
         </Stack>
         <p className="demo-caption">
-          {available <= point
-            ? "The alert is on. Raise stock or lower the reorder point to clear it."
-            : "The dashed line is your reorder point. Drag stock down to the line to trigger the alert."}
+          {available <= point ? s.alertOn : s.alertOff}
         </p>
         <Slider
-          label="Simulate today’s stock"
+          label={s.simulateStock}
           value={available}
           onValueChange={onStockChange}
           max={1800}

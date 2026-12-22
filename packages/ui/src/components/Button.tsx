@@ -1,9 +1,9 @@
 "use client";
 
-import type { ComponentPropsWithRef, MouseEvent, ReactNode } from "react";
+import type { ComponentPropsWithRef, ReactNode } from "react";
 
 import { cx } from "../cx";
-import { renderAsElement, type Renderable } from "../renderAs";
+import { blocked, renderAsElement, type Renderable } from "../renderAs";
 import { Spinner } from "./Spinner";
 
 import "./Button.css";
@@ -99,10 +99,6 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const busy = loading && !disabled;
-  function blockActivation(event: MouseEvent<HTMLElement>) {
-    event.preventDefault();
-    event.stopPropagation();
-  }
 
   const content = (
     <>
@@ -150,8 +146,7 @@ export function Button({
       loading || disabled
         ? {
             ...presentation,
-            onClick: blockActivation,
-            onAuxClick: blockActivation,
+            ...blocked,
           }
         : undefined,
     );
@@ -164,7 +159,7 @@ export function Button({
       className={cx("uix-button", className)}
       {...presentation}
       disabled={disabled}
-      onClick={busy ? blockActivation : onClick}
+      onClick={busy ? blocked.onClick : onClick}
       {...rest}
     >
       {content}

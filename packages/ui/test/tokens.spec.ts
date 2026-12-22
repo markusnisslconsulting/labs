@@ -572,15 +572,16 @@ describe("the layering rules the architecture depends on", () => {
    * into the client bundle for nothing, which is the whole cost RSC
    * exists to avoid.
    *
-   * Eleven of the thirty-four render on the server: Avatar, Badge,
-   * Banner, Breadcrumb, Card, Divider, Panel, Skeleton, Spinner,
-   * StatusPill, Table. Keeping that number honest is the point.
+   * Badge, Card, Stack and Table are among those that render on the
+   * server.
    */
   it("only the components that need the client are marked as client", () => {
     const dir = "packages/ui/src/components";
     const NEEDS = [
-      // A hook is state, and state is the client.
-      /\buse(State|Effect|Ref|Id|Callback|Memo|Reducer|LayoutEffect|Transition)\b/,
+      // A hook reads state or context, React's own or one of ours, and
+      // neither exists on the server.
+      /\buse[A-Z]\w*\(/,
+      /\bcreateContext\b/,
       // Base UI is client-only throughout.
       /@base-ui-components/,
       // A component that binds a handler itself.

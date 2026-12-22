@@ -26,7 +26,8 @@
 
   /* The navigation moves above main when the shell's container narrows. */
   .uix-appshell-nav {
-    flex: 0 0 var(--uix-appshell-nav, 15rem);
+    --_width: var(--uix-appshell-nav, 15rem);
+    flex: 0 0 var(--_width);
     min-inline-size: 0;
     border-inline-end: 1px solid var(--uix-border-subtle);
   }
@@ -36,14 +37,14 @@
     min-inline-size: 0;
   }
 
-  .uix-appshell[data-nav-width="sm"] {
-    --uix-appshell-nav: 12rem;
+  .uix-appshell[data-nav-width="sm"] > .uix-appshell-body > .uix-appshell-nav {
+    --_width: 12rem;
   }
-  .uix-appshell[data-nav-width="md"] {
-    --uix-appshell-nav: 15rem;
+  .uix-appshell[data-nav-width="md"] > .uix-appshell-body > .uix-appshell-nav {
+    --_width: 15rem;
   }
-  .uix-appshell[data-nav-width="lg"] {
-    --uix-appshell-nav: 19rem;
+  .uix-appshell[data-nav-width="lg"] > .uix-appshell-body > .uix-appshell-nav {
+    --_width: 19rem;
   }
 
   .uix-appshell-header {

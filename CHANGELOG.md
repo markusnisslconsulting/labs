@@ -64,6 +64,31 @@ cut at the first release.
 - **Refs** — a `ref` passed to Dialog, Drawer, Textarea, Combobox,
   CommandPalette, Toolbar or Tree no longer disables their own behaviour.
 
+- **NumberField, TagInput, Combobox** — a form receives their values: the plain
+  number, one entry per tag or choice, and the value of an option instead of
+  its label.
+- **FileUpload** — dropped files follow `accept` and `multiple`.
+- **DataTable** — stays filled when rows disappear while scrolled down. Selecting
+  all rows keeps the selection on other pages.
+- **Textarea** — the counter follows a controlled value and a form reset.
+- **TagInput, Combobox, FileUpload** — removing an entry keeps keyboard focus.
+- **Toaster** — stays available while a Dialog or Drawer is open, and a timed
+  dismissal uses the current `onDismiss`.
+- **Stepper** — a failed step keeps `aria-current` when it is the current one.
+- **Chip** — `onClick` runs beside `onActiveChange`; `preventDefault` cancels the
+  toggle.
+- **IconButton** — a disabled link no longer activates.
+- **SplitButton** — the menu keeps the brand and density of its button.
+- **Card, Columns, AppShell, Split** — their size slots work when set on an
+  ancestor. The matching props win over them.
+- **Combobox, DatePicker, TagInput, Menu, Popover** — look disabled when they are.
+- **LabsStrings** — a nested provider adds to the one around it. New keys:
+  `pageOf`, `morePeople`, `stepState` and `filesRefused`.
+- **AvatarGroup, ArticleCard, Breadcrumb, PracticeCase, Section, ServiceCard,
+  Spinner** — carry `"use client"`, so they work in React Server Components
+  applications.
+- **Print** — tooltip triggers are printed; the tooltip text is not.
+
 - **RadioGroup.Option** inherits the group name, selection and change handler.
 
 - **Button** — neutral solid actions now use the tinted surface and primary

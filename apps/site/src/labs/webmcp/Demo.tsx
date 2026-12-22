@@ -334,23 +334,19 @@ export default function WebMcpDemo() {
                     " → " +
                     s.units(trace.result.units)
                   : trace.input["sku"] !== "4711"
-                    ? "Product not found"
-                    : "Invalid reorder point"}
+                    ? s.notFound
+                    : s.badPoint}
               </strong>
               <p>
-                {!trace.result.ok &&
-                  (trace.input["sku"] !== "4711"
-                    ? "Only House Blend (4711) is in this shop. The reorder point stayed the same. "
-                    : "Use a whole number of bags, zero or higher. The reorder point stayed the same. ")}
-                {trace.result.ok &&
-                  (stock === point
-                    ? "Stock exactly matches the reorder point. That counts, so the alert is on."
-                    : stock <= point
-                      ? "Stock is at or below the reorder point. The shop needs more coffee."
-                      : "Stock is above the reorder point. The shop has " +
-                        (stock - point).toLocaleString("en-US") +
-                        (stock - point === 1 ? " bag" : " bags") +
-                        " to sell before the alert.")}
+                {!trace.result.ok
+                  ? trace.input["sku"] !== "4711"
+                    ? s.notFoundHelp
+                    : s.badPointHelp
+                  : stock === point
+                    ? s.atPoint
+                    : stock < point
+                      ? s.belowPoint
+                      : s.abovePoint(stock - point)}
               </p>
             </Stack>
             <details>

@@ -5,6 +5,7 @@ import type { ReactNode, ComponentPropsWithRef } from "react";
 import { useState } from "react";
 
 import { cx } from "../cx";
+import { relay } from "../mergeProps";
 import { renderAsElement, type Renderable } from "../renderAs";
 import "./Chip.css";
 interface ChipOwnProps {
@@ -113,19 +114,21 @@ export function Chip({
   }
   // The interactive branch is a <button>, so the span attributes in
   // ChipProps do not all apply; the ones that do are forwarded, and
-  // className merges here as it does above. Before this it did neither,
-  // which made the filter chip the one closed component left.
+  // className merges here as it does above.
+  const { onClick, ...native } = rest as ComponentPropsWithRef<"button">;
   return (
     <button
       type="button"
       className={cx("uix-chip", className)}
       aria-pressed={pressed}
       disabled={disabled}
-      onClick={() => {
-        if (!isControlled) setUncontrolled(!pressed);
-        onActiveChange?.(!pressed);
-      }}
-      {...(rest as ComponentPropsWithRef<"button">)}
+      onClick={(event) =>
+        relay(event, onClick, () => {
+          if (!isControlled) setUncontrolled(!pressed);
+          onActiveChange?.(!pressed);
+        })
+      }
+      {...native}
     >
       {children}
     </button>

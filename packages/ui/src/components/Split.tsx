@@ -58,7 +58,7 @@ export type SplitProps = SplitOwnProps &
 export function Split({
   side,
   sidePosition = "start",
-  sideWidth = "md",
+  sideWidth,
   gap = "xl",
   children,
   className,

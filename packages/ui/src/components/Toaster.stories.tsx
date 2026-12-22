@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { NARROW_AND_RTL } from "../../.storybook/modes";
 import { useState } from "react";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { ToastProvider, useToast } from "../toast";
 import { Toaster, type ToastItem } from "./Toaster";
 import { Button } from "./Button";
+import { Dialog } from "./Dialog";
 
 const meta = {
   id: "components-toaster",
@@ -196,4 +197,80 @@ export const StackBehaviour: Story = {
     await expect(canvas.getByRole("alert")).toHaveTextContent("Stock low");
   },
   render: () => <ToasterDemo />,
+};
+
+/** A timer dismisses through the current handler, not the one it began with. */
+export const ATimeoutKeepsNewerToasts: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: function Render() {
+    const [toasts, setToasts] = useState<ToastItem[]>([
+      { id: "first", severity: "info", title: "First", timeout: 400 },
+    ]);
+    return (
+      <>
+        <Button
+          onClick={() =>
+            setToasts([
+              ...toasts,
+              { id: "second", severity: "info", title: "Second" },
+            ])
+          }
+        >
+          Add
+        </Button>
+        <Toaster
+          toasts={toasts}
+          onDismiss={(id) =>
+            setToasts(toasts.filter((toast) => toast.id !== id))
+          }
+        />
+      </>
+    );
+  },
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Add" }));
+    await waitFor(() =>
+      expect(canvas.queryByText("First")).not.toBeInTheDocument(),
+    );
+    await expect(canvas.getByText("Second")).toBeInTheDocument();
+  },
+};
+
+/** A message about an open dialog can be read and dismissed from it. */
+export const ReachableFromADialog: StoryObj = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: function Render() {
+    function Save() {
+      const toast = useToast();
+      return (
+        <Dialog defaultOpen title="Edit reorder point">
+          <Button onClick={() => toast.danger("Could not save")}>Save</Button>
+        </Dialog>
+      );
+    }
+    return (
+      <ToastProvider>
+        <Button>Behind the dialog</Button>
+        <Save />
+      </ToastProvider>
+    );
+  },
+  play: async ({ canvas }) => {
+    const body = within(document.body);
+    const dialog = await body.findByRole("dialog");
+    await userEvent.click(within(dialog).getByRole("button", { name: "Save" }));
+    const toast = await body.findByRole("alert");
+    await expect(toast.closest("[inert]")).toBeNull();
+    await expect(
+      canvas.getByText("Behind the dialog").closest("[inert]"),
+    ).not.toBeNull();
+
+    await userEvent.click(
+      within(toast).getByRole("button", { name: "Dismiss" }),
+    );
+    await waitFor(() => expect(toast).not.toBeInTheDocument());
+    await expect(dialog).toBeVisible();
+  },
 };

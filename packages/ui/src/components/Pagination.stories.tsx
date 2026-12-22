@@ -60,7 +60,7 @@ export const FirstPage: Story = {
  *
  * Nothing about Pagination changed: the provider supplies the strings and
  * the component reads them. Partial on purpose — this locale translates
- * four keys and inherits the rest, so adding a key upstream cannot break
+ * five keys and inherits the rest, so adding a key upstream cannot break
  * a consumer who translated the ones that existed.
  */
 export const Localized: StoryObj = {
@@ -72,6 +72,7 @@ export const Localized: StoryObj = {
         previousPage: "Vorherige Seite",
         nextPage: "Nächste Seite",
         page: (n) => `Seite ${n}`,
+        pageOf: (page, total) => `Seite ${page} von ${total}`,
       }}
     >
       <Pagination pageCount={9} defaultPage={4} />
@@ -210,5 +211,32 @@ export const NinePagesBehaviour: Story = {
     );
     // What a narrow viewer gets instead of the numbers.
     await expect(canvas.getByText("Page 4 of 9")).toBeInTheDocument();
+  },
+};
+
+/** A section can replace one label and keep the application's others. */
+export const NestedStrings: StoryObj = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <LabsStrings
+      strings={{
+        nextPage: "Nächste Seite",
+        pageOf: (page, total) => `Seite ${page} von ${total}`,
+      }}
+    >
+      <LabsStrings strings={{ previousPage: "Zurück" }}>
+        <Pagination pageCount={9} defaultPage={4} />
+      </LabsStrings>
+    </LabsStrings>
+  ),
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("button", { name: "Nächste Seite" }),
+    ).toBeInTheDocument();
+    await expect(
+      canvas.getByRole("button", { name: "Zurück" }),
+    ).toBeInTheDocument();
+    await expect(canvas.getByText("Seite 4 von 9")).toBeInTheDocument();
   },
 };

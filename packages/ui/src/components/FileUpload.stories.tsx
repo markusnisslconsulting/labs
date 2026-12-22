@@ -1,6 +1,6 @@
 import { exampleHref } from "../../.storybook/examplePages";
 import { useState } from "react";
-import { expect, userEvent } from "storybook/test";
+import { expect, fireEvent, userEvent } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { FileUpload, type UploadItem } from "./FileUpload";
@@ -279,5 +279,54 @@ export const RowsRenderedByTheCaller: Story = {
       canvas.getByRole("button", { name: "Remove contract-2026.pdf" }),
       "the remove button's name must survive a custom row",
     ).toBeInTheDocument();
+  },
+};
+
+/** The picker filters by itself. A drop has to be held to the same rules. */
+export const ADropFollowsTheSameRules: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { label: "" },
+  render: function Render() {
+    const [names, setNames] = useState("");
+    return (
+      <>
+        <FileUpload
+          label="Contract"
+          accept=".pdf, image/*"
+          onFilesSelected={(files) =>
+            setNames(files.map((file) => file.name).join(" "))
+          }
+        />
+        <p data-testid="names">{names}</p>
+      </>
+    );
+  },
+  play: async ({ canvas }) => {
+    const zone = canvas.getByText(/Drop files here/);
+    // `fireEvent.drop` copies the transfer and loses its files.
+    const drop = (...files: File[]) => {
+      const dataTransfer = new DataTransfer();
+      for (const file of files) dataTransfer.items.add(file);
+      return fireEvent(
+        zone,
+        new DragEvent("drop", {
+          bubbles: true,
+          cancelable: true,
+          dataTransfer,
+        }),
+      );
+    };
+    await drop(new File(["x"], "notes.txt", { type: "text/plain" }));
+    await expect(canvas.getByTestId("names")).toBeEmptyDOMElement();
+    await expect(canvas.getByRole("status")).toHaveTextContent(
+      "1 file not accepted",
+    );
+
+    await drop(
+      new File(["x"], "SIGNED.PDF"),
+      new File(["x"], "scan.png", { type: "image/png" }),
+    );
+    await expect(canvas.getByTestId("names")).toHaveTextContent(/^SIGNED.PDF$/);
   },
 };

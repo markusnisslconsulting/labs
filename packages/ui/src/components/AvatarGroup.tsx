@@ -1,6 +1,9 @@
+"use client";
+
 import type { ComponentPropsWithRef, ReactNode } from "react";
 
 import { cx } from "../cx";
+import { useStrings } from "../i18n";
 import { Avatar } from "./Avatar";
 import "./Avatar.css";
 import "./AvatarGroup.css";
@@ -87,6 +90,7 @@ export function AvatarGroup({
   className,
   ...rest
 }: AvatarGroupProps) {
+  const strings = useStrings();
   const shown = people.slice(0, max);
   const hidden = people.slice(max);
 
@@ -107,8 +111,9 @@ export function AvatarGroup({
 
           It also reads better. A block of five names after five silent
           images is not the same thing as five named faces. */}
-      {shown.map((entry) => (
-        <div key={entry.name} className="uix-avatargroup-item">
+      {shown.map((entry, index) => (
+        /* Two people can share a name. */
+        <div key={`${entry.name}-${index}`} className="uix-avatargroup-item">
           {renderPerson ? (
             renderPerson(entry)
           ) : (
@@ -132,9 +137,7 @@ export function AvatarGroup({
           /* The names, not just the number. "+3" tells a sighted reader
              there is more to see and tells a screen reader nothing, so the
              three names go in the label. */
-          aria-label={`${hidden.length} more: ${hidden
-            .map((person) => person.name)
-            .join(", ")}`}
+          aria-label={strings.morePeople(hidden.map((person) => person.name))}
           role="img"
         >
           +{hidden.length}

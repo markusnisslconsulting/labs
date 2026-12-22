@@ -68,8 +68,4 @@
     color: var(--uix-text-disabled);
     cursor: not-allowed;
   }
-
-  button.uix-chip:disabled:hover {
-    color: var(--uix-chip-fg, var(--uix-text-secondary));
-  }
 }

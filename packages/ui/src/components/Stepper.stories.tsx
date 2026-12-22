@@ -2,6 +2,7 @@ import { useState } from "react";
 import { expect, userEvent } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { LabsStrings } from "../i18n";
 import { Stepper, type StepperStep } from "./Stepper";
 
 const meta = {
@@ -244,5 +245,22 @@ export const MarkersRenderedByTheCaller: Story = {
       items[3],
       "the default numbering is still showing, so the marker prop is ignored",
     ).not.toHaveTextContent("4");
+  },
+};
+
+/** A step that failed is still where the reader is, in their language. */
+export const AFailedStepIsStillCurrent: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { label: "", current: 0, steps: [] },
+  render: () => (
+    <LabsStrings strings={{ stepState: (state) => `Status: ${state}` }}>
+      <Stepper label="Onboarding" current={1} errorAt={1} steps={STEPS} />
+    </LabsStrings>
+  ),
+  play: async ({ canvas }) => {
+    const step = canvas.getAllByRole("listitem")[1];
+    await expect(step).toHaveAttribute("aria-current", "step");
+    await expect(step).toHaveTextContent("(Status: failed)");
   },
 };

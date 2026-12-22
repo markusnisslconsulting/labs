@@ -162,7 +162,7 @@ export function Pagination({
           display:none and leave the accessibility tree with aria-current,
           so this sentence becomes the only statement of where you are. */}
       <span className="uix-pagination-summary">
-        Page {page} of {total}
+        {labels.pageOf(page, total)}
       </span>
       <Button
         variant="outline"

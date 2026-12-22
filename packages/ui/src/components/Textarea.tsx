@@ -111,17 +111,11 @@ export function Textarea({
   const areaRef = useMergedRef(area, ref);
 
   /**
-   * The length, read from the element rather than held in state.
-   *
-   * A counter that mirrored the value in state would make this component
-   * controlled-ish: a caller passing `defaultValue` and nothing else would
-   * still have its keystrokes routed through a re-render here. Reading the
-   * DOM on change costs nothing and keeps the component as uncontrolled as
-   * the caller left it.
+   * The length an uncontrolled field had at its last change. A controlled
+   * one is counted from `value`, which can change without an event here.
    */
-  const [length, setLength] = useState(
-    () => String(value ?? defaultValue ?? "").length,
-  );
+  const [typed, setTyped] = useState(() => String(defaultValue ?? "").length);
+  const length = value === undefined ? typed : String(value).length;
 
   const resize = useCallback(() => {
     const node = area.current;
@@ -154,6 +148,25 @@ export function Textarea({
   /* On mount as well as on change, because a field rendered with a value
      already in it starts at the wrong height otherwise. */
   useEffect(resize, [resize, value]);
+
+  /* A form reset changes the text without a change event, and announces it
+     before it happens. */
+  useEffect(() => {
+    const form = area.current?.form;
+    if (!form) return;
+    let timer = 0;
+    const onReset = () => {
+      timer = window.setTimeout(() => {
+        setTyped(area.current?.value.length ?? 0);
+        resize();
+      });
+    };
+    form.addEventListener("reset", onReset);
+    return () => {
+      window.clearTimeout(timer);
+      form.removeEventListener("reset", onReset);
+    };
+  }, [resize]);
 
   const remaining = maxLength === undefined ? null : maxLength - length;
   /* Announced only near the limit. A region that fired per keystroke would
@@ -197,7 +210,7 @@ export function Textarea({
               value={value}
               defaultValue={defaultValue}
               onChange={(event) => {
-                setLength(event.target.value.length);
+                setTyped(event.target.value.length);
                 resize();
                 onChange?.(event);
               }}

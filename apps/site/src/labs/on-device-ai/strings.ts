@@ -2,6 +2,42 @@ import { createContext, useContext } from "react";
 const english = {
   intro:
     "Help Lena Meier track her replacement lamp. Chrome processes messages on your device and may download a model.",
+  order: {
+    label: "Order details",
+    number: "Order #4711",
+    item: "Alba table lamp",
+    detail: "Terracotta · 1 item",
+    customer: "Lena Meier",
+    steps: [
+      { title: "Damage reported", detail: "Monday" },
+      { title: "Replacement approved", detail: "Tuesday" },
+      { title: "Shipped by express", detail: "Tracking #88231" },
+    ],
+  },
+  tools: {
+    label: "Message tools",
+    translate: "Translate",
+    detect: "Detect",
+    summary: "Summarize",
+    extract: "Extract",
+  },
+  useTranslation: "Use latest translation",
+  reply: {
+    title: "Reply to Lena Meier",
+    draft: "Reply draft",
+    draftHint: "The sample includes two errors for Proofreader to find.",
+    local: "Local draft only",
+    reset: "Reset draft",
+    tools: "Writing tools",
+    brief: "Instructions for Writer",
+    tone: "Reply tone",
+    proofread:
+      "Check the English draft and review the suggested changes before applying them.",
+    unchanged: "No changes suggested",
+    suggested: "Suggested reply",
+    apply: "Apply to draft",
+    dismiss: "Dismiss",
+  },
   example: "View sample output",
   sampleNote: "For the original example. No model runs in this preview.",
   sampleDetection: "de · German",
@@ -26,7 +62,7 @@ const english = {
   detected: (language: string, confidence: number) =>
     `${language} · confidence ${confidence.toFixed(3)}`,
   undetermined:
-    "Could not identify the language. Enter a source language tag above.",
+    "Could not identify the language. Enter the source language tag in the Translate tab.",
   alreadyEnglish:
     "The source is English; the original text is shown without calling Translator.",
   summary: "Summarize the conversation",
@@ -112,8 +148,6 @@ const english = {
   progress: (percent: number) => `Preparing model: ${percent}%`,
   error:
     "The browser rejected the call without a reason. Reload to retry; chrome://on-device-internals shows Chrome's model state.",
-  unsupported:
-    "This operation is unavailable. Use a supporting desktop Chrome configuration and check the requirements in the article.",
 };
 export const OnDeviceLabStrings = createContext(english);
 export const useStrings = () => useContext(OnDeviceLabStrings);

@@ -10,6 +10,7 @@ import {
 } from "react";
 
 import { cx } from "../cx";
+import { useStrings } from "../i18n";
 import "./Stepper.css";
 
 export interface StepperStep {
@@ -179,6 +180,7 @@ export type StepperStepProps = Omit<StepperStep, "label"> & {
 };
 
 function Step({ children, ...props }: StepperStepProps) {
+  const strings = useStrings();
   const context = useContext(StepContext);
   if (!context) throw new Error("Stepper.Step requires a Stepper parent");
   const { index, current, errorAt, marker, onStepChange } = context;
@@ -215,7 +217,9 @@ function Step({ children, ...props }: StepperStepProps) {
                       Colour alone is 1.4.1, and the mark in the circle is
                       aria-hidden, so it cannot carry it either. */}
           {state === "ahead" ? null : (
-            <span className="uix-visually-hidden">{` (${state})`}</span>
+            <span className="uix-visually-hidden">
+              {` (${strings.stepState(state)})`}
+            </span>
           )}
         </span>
         {step.hint ? (
@@ -231,8 +235,9 @@ function Step({ children, ...props }: StepperStepProps) {
       data-state={state}
       data-disabled={step.disabled || undefined}
       /* On the list item rather than on the control: the step is
-                 current whether or not it happens to be a button. */
-      aria-current={state === "current" ? "step" : undefined}
+                 current whether or not it happens to be a button, and
+                 whether or not it failed. */
+      aria-current={index === current ? "step" : undefined}
     >
       {navigable ? (
         <button

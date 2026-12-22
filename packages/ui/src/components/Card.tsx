@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, CSSProperties, ReactNode } from "react";
+import type { ComponentPropsWithRef, ReactNode } from "react";
 
 import { cx } from "../cx";
 import "./Card.css";
@@ -115,12 +115,7 @@ function MediaBase({
   return (
     <div
       className={cx("uix-card-media", className)}
-      style={
-        {
-          ...style,
-          "--uix-card-media-ratio": ratio ?? "16 / 9",
-        } as CSSProperties
-      }
+      style={ratio === undefined ? style : { aspectRatio: ratio, ...style }}
       {...rest}
     >
       {children}

@@ -3,7 +3,7 @@
 import type { ReactNode, ComponentPropsWithRef } from "react";
 
 import { cx } from "../cx";
-import { renderAsElement, type Renderable } from "../renderAs";
+import { blocked, renderAsElement, type Renderable } from "../renderAs";
 
 import "./IconButton.css";
 type Variant = "solid" | "outline" | "ghost";
@@ -46,6 +46,7 @@ export function IconButton({
   size = "md",
   className,
   renderAs,
+  disabled,
   ...rest
 }: IconButtonProps) {
   const variantClass =
@@ -59,14 +60,23 @@ export function IconButton({
     className: cx(variantClass, className),
     "data-size": size,
     "aria-label": label,
+    "aria-disabled": disabled || undefined,
   };
   return (
-    renderAsElement(renderAs, "uix-iconbutton", props, children) ?? (
+    renderAsElement(
+      renderAs,
+      "uix-iconbutton",
+      props,
+      children,
+      // Only a button has a native disabled state.
+      disabled ? { ...blocked, "aria-disabled": true } : undefined,
+    ) ?? (
       <button
         type="button"
         className={cx("uix-iconbutton", variantClass, className)}
         data-size={size}
         aria-label={label}
+        disabled={disabled}
         {...rest}
       >
         {children}

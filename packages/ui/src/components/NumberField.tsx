@@ -97,10 +97,12 @@ export function NumberField({
       nameBy="aria"
       {...rest}
     >
-      {({ control, invalid }) => (
+      {({ control: { name: fieldName, ...control }, invalid }) => (
         <BaseNumberField.Root
           /* On the root, because the steppers' aria-controls follows it. */
           id={control.id}
+          /* Submits the number. The visible input holds formatted text. */
+          name={fieldName}
           value={value}
           defaultValue={defaultValue}
           min={min}

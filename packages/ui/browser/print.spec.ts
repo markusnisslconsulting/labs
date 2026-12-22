@@ -108,3 +108,15 @@ test("nothing that cannot be operated is printed", async ({ page }) => {
     "the toast stack prints over the content it was floating above",
   ).toBe("none");
 });
+
+test("a tooltip's text is dropped and its trigger is kept", async ({
+  page,
+}) => {
+  await story(page, "components-tooltip--on-button");
+  const trigger = page.locator("#storybook-root .uix-tooltip").first();
+  await trigger.focus();
+  await expect(page.locator(".uix-tooltip-content")).toBeVisible();
+  await page.emulateMedia({ media: "print" });
+  await expect(trigger).toBeVisible();
+  await expect(page.locator(".uix-tooltip-content")).toBeHidden();
+});

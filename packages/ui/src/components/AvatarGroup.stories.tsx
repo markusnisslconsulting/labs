@@ -3,6 +3,7 @@ import { Badge } from "./Badge";
 import { expect } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { LabsStrings } from "../i18n";
 import { Avatar } from "./Avatar";
 import { AvatarGroup } from "./AvatarGroup";
 
@@ -127,4 +128,28 @@ export const FacesRenderedByTheCaller: Story = {
       <Badge tone="success">4 online</Badge>
     </Cluster>
   ),
+};
+
+/** The overflow is announced in the reader's language, and names may repeat. */
+export const TheOverflowIsTranslated: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { label: "", people: [] },
+  render: () => (
+    <LabsStrings
+      strings={{ morePeople: (names) => `und ${names.join(" und ")}` }}
+    >
+      <AvatarGroup
+        label="Team"
+        max={2}
+        people={["Mia", "Mia", "Leo"].map((name) => ({ name }))}
+      />
+    </LabsStrings>
+  ),
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("img", { name: "und Leo" }),
+    ).toBeInTheDocument();
+    await expect(canvas.getAllByText("Mia")).toHaveLength(2);
+  },
 };

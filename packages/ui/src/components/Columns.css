@@ -5,24 +5,26 @@
 
 @layer components {
   .uix-columns {
+    /* The prop wins over the slot, and neither reaches a nested grid. */
+    --_min: var(--uix-columns-min, 17rem);
     display: grid;
     /* `min()` against 100% so a single column still fits a container
        narrower than the minimum. Without it the grid overflows its parent
        on a phone, which is the classic auto-fit defect. */
     grid-template-columns: repeat(
       auto-fit,
-      minmax(min(100%, var(--uix-columns-min, 17rem)), 1fr)
+      minmax(min(100%, var(--_min)), 1fr)
     );
   }
 
   .uix-columns[data-min="sm"] {
-    --uix-columns-min: 12rem;
+    --_min: 12rem;
   }
   .uix-columns[data-min="md"] {
-    --uix-columns-min: 17rem;
+    --_min: 17rem;
   }
   .uix-columns[data-min="lg"] {
-    --uix-columns-min: 24rem;
+    --_min: 24rem;
   }
 
   .uix-columns[data-gap="none"] {

@@ -70,7 +70,7 @@ export function AppShell({
   nav,
   navLabel,
   footer,
-  navWidth = "md",
+  navWidth,
   children,
   className,
   ...rest

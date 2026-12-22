@@ -43,37 +43,34 @@ export default function OnDeviceDemo() {
   return (
     <Stack gap="lg">
       <div className="shop-split">
-        <aside className="shop-case" aria-label="Order details">
+        <aside className="shop-case" aria-label={s.order.label}>
           <img className="shop-art" src={lamp} alt="" />
           <Stack gap="lg" className="shop-info">
             <Stack gap="xs">
-              <span className="demo-caption">Order #4711</span>
-              <h2 className="shop-heading">Alba table lamp</h2>
-              <p className="demo-caption">Terracotta · 1 item</p>
+              <span className="demo-caption">{s.order.number}</span>
+              <h2 className="shop-heading">{s.order.item}</h2>
+              <p className="demo-caption">{s.order.detail}</p>
             </Stack>
             <Cluster gap="md">
-              <Avatar name="Lena Meier" decorative />
-              <strong>Lena Meier</strong>
+              <Avatar name={s.order.customer} decorative />
+              <strong>{s.order.customer}</strong>
             </Cluster>
             <ol className="shipment">
-              <li>
-                Damage reported<span>Monday</span>
-              </li>
-              <li>
-                Replacement approved<span>Tuesday</span>
-              </li>
-              <li>
-                Shipped by express<span>Tracking #88231</span>
-              </li>
+              {s.order.steps.map((step) => (
+                <li key={step.title}>
+                  {step.title}
+                  <span>{step.detail}</span>
+                </li>
+              ))}
             </ol>
           </Stack>
         </aside>
         <Tabs className="shop-tools" defaultValue="translate">
-          <Tabs.List aria-label="Message tools">
-            <Tabs.Tab value="translate">Translate</Tabs.Tab>
-            <Tabs.Tab value="detect">Detect</Tabs.Tab>
-            <Tabs.Tab value="summary">Summarize</Tabs.Tab>
-            <Tabs.Tab value="extract">Extract</Tabs.Tab>
+          <Tabs.List aria-label={s.tools.label}>
+            <Tabs.Tab value="translate">{s.tools.translate}</Tabs.Tab>
+            <Tabs.Tab value="detect">{s.tools.detect}</Tabs.Tab>
+            <Tabs.Tab value="summary">{s.tools.summary}</Tabs.Tab>
+            <Tabs.Tab value="extract">{s.tools.extract}</Tabs.Tab>
           </Tabs.List>
           <Tabs.Panel value="translate" keepMounted>
             <Exercise
@@ -332,7 +329,7 @@ function ExtractionExample({ translation }: { translation: string }) {
             setResult("");
           }}
         >
-          Use latest translation
+          {s.useTranslation}
         </Button>
       )}
       <Textarea

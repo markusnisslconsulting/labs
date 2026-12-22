@@ -83,6 +83,7 @@ export function Popover({
       <BasePopover.Trigger
         className={cxState("uix-button", className)}
         data-variant="outline"
+        data-tone="neutral"
         data-size="md"
         aria-haspopup="dialog"
         {...rest}

@@ -34,12 +34,13 @@ export function Skeleton({
   width,
   height,
   className,
+  style,
   ...rest
 }: SkeletonProps) {
   return (
     <span
       className={cx(`uix-skeleton uix-skeleton--${shape}`, className)}
-      style={{ width, height }}
+      style={{ width, height, ...style }}
       aria-hidden
       {...rest}
     />

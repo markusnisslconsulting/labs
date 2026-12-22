@@ -32,8 +32,16 @@ export function CatalogPage({
   const hydrated = useHydrated();
   const filters = readFilters(hydrated ? params : new URLSearchParams());
   // Keep bookmarked catalog searches usable without showing filters on the homepage.
+  // Clearing them must not remove the field someone is typing in.
+  const filtering =
+    hydrated &&
+    Boolean((location.state as { filtering?: boolean } | null)?.filtering);
   const home =
-    !directory && !filters.query && !filters.tag && !filters.execution;
+    !directory &&
+    !filtering &&
+    !filters.query &&
+    !filters.tag &&
+    !filters.execution;
   const entries = directory
     ? catalog.filter(
         (entry) => entry.kind === (directory === "demos" ? "demo" : "pattern"),
@@ -50,12 +58,17 @@ export function CatalogPage({
   // History changes before React finishes a route transition. Read that URL
   // when composing edits so a second control cannot overwrite the first one.
   const currentParams = () => new URLSearchParams(window.location.search);
+  const apply = (next: URLSearchParams) =>
+    setParams(next, {
+      replace: true,
+      state: { ...(location.state as object | null), filtering: true },
+    });
   const change = (key: "q" | "tag" | "execution", value: string) =>
-    setParams(updateFilter(currentParams(), key, value), { replace: true });
+    apply(updateFilter(currentParams(), key, value));
   const clear = () => {
     const next = currentParams();
     for (const key of ["q", "tag", "execution"]) next.delete(key);
-    setParams(next, { replace: true });
+    apply(next);
     searchRef.current?.focus();
   };
   return (

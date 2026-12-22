@@ -112,6 +112,24 @@ function bytes(size: number, locale?: string): string {
   }).format(value)} ${units[unit]}`;
 }
 
+/** The picker applies `accept` itself; a drop arrives unfiltered. */
+function accepted(file: File, accept?: string): boolean {
+  if (!accept) return true;
+  const name = file.name.toLowerCase();
+  return accept
+    .toLowerCase()
+    .split(",")
+    .map((token) => token.trim())
+    .some((token) =>
+      token.startsWith(".")
+        ? name.endsWith(token)
+        : token === "*/*" ||
+          (token.endsWith("/*")
+            ? file.type.startsWith(token.slice(0, -1))
+            : token !== "" && file.type === token),
+    );
+}
+
 export function FileUpload({
   label,
   hint,
@@ -137,10 +155,16 @@ export function FileUpload({
   const [announcement, setAnnouncement] = useState("");
 
   const take = useCallback(
-    (files: File[]) => {
-      if (!files.length) return;
-      onFilesSelected?.(files);
-      setAnnouncement(strings.filesAdded(files.length));
+    (files: File[], refused = 0) => {
+      if (files.length) onFilesSelected?.(files);
+      setAnnouncement(
+        [
+          files.length ? strings.filesAdded(files.length) : "",
+          refused ? strings.filesRefused(refused) : "",
+        ]
+          .filter(Boolean)
+          .join(". "),
+      );
     },
     [onFilesSelected, strings],
   );
@@ -150,9 +174,12 @@ export function FileUpload({
       event.preventDefault();
       setOver(false);
       if (disabled) return;
-      take(Array.from(event.dataTransfer.files));
+      const files = Array.from(event.dataTransfer.files);
+      const fitting = files.filter((file) => accepted(file, accept));
+      const taken = multiple ? fitting : fitting.slice(0, 1);
+      take(taken, files.length - taken.length);
     },
-    [disabled, take],
+    [disabled, accept, multiple, take],
   );
 
   return (
@@ -187,6 +214,9 @@ export function FileUpload({
           >
             <input
               {...control}
+              /* Emptied after every choice, so the list decides. */
+              required={required && !items.length}
+              aria-required={required || undefined}
               ref={input}
               type="file"
               className="uix-visually-hidden"
@@ -244,6 +274,8 @@ export function FileUpload({
                       disabled={disabled}
                       onClick={() => {
                         onRemove(entry.id);
+                        // This button is about to go, and focus with it.
+                        input.current?.focus();
                         setAnnouncement(strings.fileRemoved(entry.name));
                       }}
                     >

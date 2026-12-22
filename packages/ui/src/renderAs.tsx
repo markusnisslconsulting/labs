@@ -1,4 +1,9 @@
-import { cloneElement, isValidElement, type ReactElement } from "react";
+import {
+  cloneElement,
+  isValidElement,
+  type MouseEvent,
+  type ReactElement,
+} from "react";
 
 import { cx } from "./cx";
 
@@ -28,6 +33,17 @@ import { cx } from "./cx";
  *     slots still work when it renders an anchor.
  */
 export type Renderable = ReactElement<Record<string, unknown>>;
+
+/** Locked props for a rendered element that must not activate. */
+export const blocked = {
+  onClick: refuse,
+  onAuxClick: refuse,
+};
+
+function refuse(event: MouseEvent<HTMLElement>) {
+  event.preventDefault();
+  event.stopPropagation();
+}
 
 export function renderAsElement(
   element: Renderable | undefined,

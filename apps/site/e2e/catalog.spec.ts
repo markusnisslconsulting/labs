@@ -170,3 +170,22 @@ test("consecutive filter events compose before a route transition renders", asyn
   expect(params.get("tag")).toBe("agents");
   expect(params.get("execution")).toBe("native");
 });
+
+test("clearing a homepage search keeps the field, its focus and every letter", async ({
+  page,
+}) => {
+  await page.goto("/?q=a");
+  const search = page.getByRole("searchbox", {
+    name: "Search the labs",
+    exact: true,
+  });
+  await expect(search).toHaveValue("a");
+  await search.press("ControlOrMeta+a");
+  await search.press("Backspace");
+  await expect(page).toHaveURL(/\/$/);
+  await expect(search).toBeFocused();
+  await search.pressSequentially("web");
+  await expect(search).toHaveValue("web");
+  await page.getByRole("banner").getByRole("link").first().click();
+  await expect(search).toHaveCount(0);
+});

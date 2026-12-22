@@ -2,6 +2,7 @@
 
 import {
   useCallback,
+  useEffect,
   useId,
   useRef,
   useState,
@@ -117,6 +118,9 @@ export function TagInput({
   const strings = useStrings();
   const listId = useId();
   const input = useRef<HTMLInputElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  /** A tag changed from the keyboard, so focus must not get lost. */
+  const follow = useRef(false);
 
   const [internal, setInternal] = useState<string[]>(defaultValue);
   const tags = value ?? internal;
@@ -170,15 +174,32 @@ export function TagInput({
     [tags, commit, strings],
   );
 
+  /* The input comes and goes at the limit, and takes focus with it. */
+  useEffect(() => {
+    if (!follow.current) return;
+    follow.current = false;
+    if (document.activeElement !== document.body) return;
+    (
+      input.current ??
+      list.current?.querySelector<HTMLElement>("li:last-child button")
+    )?.focus();
+  }, [tags]);
+
   const onKeyDown = useCallback(
     (event: KeyboardEvent<HTMLInputElement>) => {
+      // Enter also confirms a word in an input method editor.
+      if (event.nativeEvent.isComposing) return;
       if (event.key === "Enter" || event.key === ",") {
         /* Enter must not submit the surrounding form while there is a
            draft: someone typing a third recipient and pressing Enter means
            "add this one". With the field empty, Enter is left alone so a
            form still submits from here. */
-        if (!draft.trim()) return;
+        if (!draft.trim()) {
+          if (event.key === ",") event.preventDefault();
+          return;
+        }
         event.preventDefault();
+        follow.current = true;
         add(draft);
         return;
       }
@@ -206,11 +227,28 @@ export function TagInput({
          the draft field rather than to the set of tags. */
       nameBy="aria"
     >
-      {({ control, invalid }) => (
-        <div className="uix-taginput" data-invalid={invalid} {...rest}>
+      {({ control: { name: fieldName, ...control }, invalid }) => (
+        <div
+          className="uix-taginput"
+          data-invalid={invalid}
+          data-disabled={disabled || undefined}
+          {...rest}
+        >
+          {/* One value per tag, as a multiple select submits. */}
+          {fieldName
+            ? tags.map((tag) => (
+                <input
+                  key={tag}
+                  type="hidden"
+                  name={fieldName}
+                  value={tag}
+                  disabled={disabled}
+                />
+              ))
+            : null}
           {/* A list, because that is what it is. A row of chips built from
               divs is a row a reader cannot count. */}
-          <ul className="uix-taginput-tags" id={listId}>
+          <ul className="uix-taginput-tags" id={listId} ref={list}>
             {tags.map((tag) => (
               <li key={tag} className="uix-taginput-tag">
                 <span className="uix-taginput-text">
@@ -225,6 +263,7 @@ export function TagInput({
                   aria-label={strings.removeTag(tag)}
                   disabled={disabled}
                   onClick={() => {
+                    follow.current = true;
                     remove(tag);
                     /* Focus back to the input. Removing the button that
                        had focus otherwise drops the keyboard at the top of
@@ -241,6 +280,9 @@ export function TagInput({
           {atLimit ? null : (
             <input
               {...control}
+              /* Satisfied by the tags, not by the text being typed. */
+              required={required && !tags.length}
+              aria-required={required || undefined}
               ref={input}
               type="text"
               className="uix-taginput-input"

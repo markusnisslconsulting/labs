@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { expect, userEvent } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
@@ -238,5 +239,43 @@ export const ACallersRefKeepsItGrowing: Story = {
     const before = area.offsetHeight;
     await userEvent.type(area, "one{Enter}two{Enter}three");
     await expect(area.offsetHeight).toBeGreaterThan(before);
+  },
+};
+
+/** The count follows text that changes without a keystroke. */
+export const TheCounterFollowsTheText: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { label: "" },
+  render: function Render() {
+    const [note, setNote] = useState("Hello");
+    return (
+      <form>
+        <Textarea
+          label="Controlled"
+          value={note}
+          onChange={(event) => setNote(event.target.value)}
+          maxLength={100}
+          showCount
+        />
+        <Textarea label="Uncontrolled" maxLength={50} showCount />
+        <button type="button" onClick={() => setNote("")}>
+          Clear
+        </button>
+        <button type="reset">Reset</button>
+      </form>
+    );
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("95 characters left")).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Clear" }));
+    await expect(canvas.getByText("100 characters left")).toBeInTheDocument();
+
+    await userEvent.type(canvas.getByLabelText("Uncontrolled"), "Hi");
+    await expect(canvas.getByText("48 characters left")).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Reset" }));
+    await expect(
+      await canvas.findByText("50 characters left"),
+    ).toBeInTheDocument();
   },
 };

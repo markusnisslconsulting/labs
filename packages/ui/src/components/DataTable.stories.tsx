@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { expect, userEvent } from "storybook/test";
+import { expect, userEvent, waitFor } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { DataTable, type DataColumn } from "./DataTable";
@@ -319,5 +319,71 @@ export const TabReachesEveryControl: StoryObj = {
       "Region has no comparator and no onSortChange, so it must not be a " +
         "control that does nothing",
     ).not.toBeInTheDocument();
+  },
+};
+
+/** Fewer rows can arrive while the reader is scrolled past their end. */
+export const FewerRowsStillFillTheTable: StoryObj = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: function Render() {
+    const [rows, setRows] = useState(MANY);
+    return (
+      <>
+        <button type="button" onClick={() => setRows(MANY.slice(0, 20))}>
+          Filter
+        </button>
+        <DataTable
+          caption="Suppliers"
+          columns={COLUMNS}
+          rows={rows}
+          rowKey={(row) => row.id}
+          rowHeight={40}
+          height={200}
+        />
+      </>
+    );
+  },
+  play: async ({ canvas }) => {
+    const viewport = canvas.getByRole("region", { name: "Suppliers" });
+    viewport.scrollTop = 200_000;
+    await waitFor(() =>
+      expect(canvas.queryByText(MANY[0]!.name)).not.toBeInTheDocument(),
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "Filter" }));
+    await expect(canvas.getByText(MANY[19]!.name)).toBeInTheDocument();
+  },
+};
+
+/** Selecting a page leaves the selection on the other pages alone. */
+export const SelectAllKeepsOtherPages: StoryObj = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: function Render() {
+    const [selected, setSelected] = useState(["elsewhere"]);
+    return (
+      <>
+        <DataTable
+          caption="Suppliers"
+          columns={COLUMNS}
+          rows={SUPPLIERS.slice(0, 2)}
+          rowKey={(row) => row.id}
+          selectable
+          selected={selected}
+          onSelectedChange={setSelected}
+        />
+        <p data-testid="selected">{selected.join(" ")}</p>
+      </>
+    );
+  },
+  play: async ({ canvas }) => {
+    const all = canvas.getByRole("checkbox", { name: "Select all rows" });
+    const selected = canvas.getByTestId("selected");
+    await userEvent.click(all);
+    await expect(selected).toHaveTextContent(
+      ["elsewhere", ...SUPPLIERS.slice(0, 2).map((row) => row.id)].join(" "),
+    );
+    await userEvent.click(all);
+    await expect(selected).toHaveTextContent(/^elsewhere$/);
   },
 };

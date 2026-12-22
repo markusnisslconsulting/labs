@@ -1,3 +1,5 @@
+"use client";
+
 import type { ComponentPropsWithRef } from "react";
 import { cx } from "../cx";
 import { useStrings } from "../i18n";

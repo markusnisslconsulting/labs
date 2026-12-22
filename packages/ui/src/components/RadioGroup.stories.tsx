@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { expect, userEvent } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Form } from "./Form";
 import { RadioGroup } from "./RadioGroup";
 
 const meta = {
@@ -170,5 +171,30 @@ export const RequiredWithError: Story = {
     required: true,
     hint: "Overnight is unavailable for pallet freight.",
     error: "Choose a shipping speed.",
+  },
+};
+
+/** The summary's link lands on an option that can take focus. */
+export const TheSummarySkipsADisabledOption: StoryObj = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <Form errors={{ speed: "Choose a speed." }} summaryOn="always">
+      <Form.Summary />
+      <RadioGroup
+        name="speed"
+        legend="Shipping speed"
+        options={[
+          { value: "standard", label: "Standard", disabled: true },
+          { value: "express", label: "Express" },
+        ]}
+      />
+    </Form>
+  ),
+  play: async ({ canvas }) => {
+    await userEvent.click(
+      await canvas.findByRole("link", { name: "Shipping speed" }),
+    );
+    await expect(canvas.getByRole("radio", { name: "Express" })).toHaveFocus();
   },
 };

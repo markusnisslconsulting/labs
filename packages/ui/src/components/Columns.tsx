@@ -58,7 +58,7 @@ export type ColumnsProps = ColumnsOwnProps &
  * Accessibility: a `div` with no role. `renderAs={<ul />}` when it is a list.
  */
 export function Columns({
-  min = "md",
+  min,
   gap = "lg",
   renderAs,
   children,

@@ -74,6 +74,30 @@ const english = {
     "The browser invokes a registered callback, which calls setReorderPoint. Save calls that same function. Remove the tool to check that Save keeps working.",
   localNote:
     "Try 1,240. The alert turns on whenever stock is at or below your number. No order is placed.",
+  brandLine: "Coffee",
+  blend: "House Blend",
+  inStock: "In stock",
+  low: "Reorder now",
+  healthy: "Stock healthy",
+  history: "Stock · last 16 days",
+  point: "Reorder point",
+  alertOn:
+    "The alert is on. Raise stock or lower the reorder point to clear it.",
+  alertOff:
+    "The dashed line is your reorder point. Drag stock down to the line to trigger the alert.",
+  simulateStock: "Simulate today’s stock",
+  notFound: "Product not found",
+  notFoundHelp:
+    "Only House Blend (4711) is in this shop. The reorder point stayed the same.",
+  badPoint: "Invalid reorder point",
+  badPointHelp:
+    "Use a whole number of bags, zero or higher. The reorder point stayed the same.",
+  atPoint:
+    "Stock exactly matches the reorder point. That counts, so the alert is on.",
+  belowPoint:
+    "Stock is at or below the reorder point. The shop needs more coffee.",
+  abovePoint: (bags: number) =>
+    `Stock is above the reorder point. The shop has ${bags.toLocaleString("en-US")} ${bags === 1 ? "bag" : "bags"} to sell before the alert.`,
   units: (value: number) => `${value.toLocaleString("en-US")} units`,
 };
 export const WebMcpLabStrings = createContext(english);

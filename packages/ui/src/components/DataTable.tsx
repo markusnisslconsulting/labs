@@ -255,7 +255,12 @@ export function DataTable<Row>({
   const window = useMemo(() => {
     if (!virtual) return { start: 0, end: ordered.length, before: 0, after: 0 };
     const visible = Math.ceil(height / rowHeight);
-    const start = Math.max(0, Math.floor(scrollTop / rowHeight) - OVERSCAN);
+    /* Fewer rows can arrive while scrolled past their end. */
+    const first = Math.min(
+      Math.floor(scrollTop / rowHeight),
+      ordered.length - visible,
+    );
+    const start = Math.max(0, first - OVERSCAN);
     const end = Math.min(ordered.length, start + visible + OVERSCAN * 2);
     return {
       start,
@@ -340,9 +345,18 @@ export function DataTable<Row>({
                       if (node) node.indeterminate = someSelected;
                     }}
                     aria-label={strings.selectAllRows}
-                    onChange={(event) =>
-                      applySelected(event.target.checked ? allKeys : [])
-                    }
+                    /* Rows on other pages keep their selection. */
+                    onChange={(event) => {
+                      const here = new Set(allKeys);
+                      const elsewhere = activeSelected.filter(
+                        (key) => !here.has(key),
+                      );
+                      applySelected(
+                        event.target.checked
+                          ? [...elsewhere, ...allKeys]
+                          : elsewhere,
+                      );
+                    }}
                   />
                 </th>
               ) : null}

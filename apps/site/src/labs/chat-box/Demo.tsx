@@ -196,14 +196,14 @@ function ProtocolDemo({ mode, id }: { mode: Mode; id: TicketId }) {
             ) : (
               <>
                 <Cluster justify="between" gap="sm">
-                  <strong>Music Plus</strong>
-                  <Badge>Monthly plan</Badge>
+                  <strong>{s.product}</strong>
+                  <Badge>{s.plan}</Badge>
                 </Cluster>
                 <div className="shop-ledger">
                   {["09:41", "09:42"].map((time) => (
                     <Cluster key={time} justify="between" gap="sm">
-                      <span className="demo-caption">12 May · {time}</span>
-                      <strong>€9.99</strong>
+                      <span className="demo-caption">{s.charge(time)}</span>
+                      <strong>{s.price}</strong>
                     </Cluster>
                   ))}
                 </div>
@@ -229,7 +229,7 @@ function ProtocolDemo({ mode, id }: { mode: Mode; id: TicketId }) {
               <Avatar name={s.customer} decorative />
               <Stack gap="xs">
                 <strong>{s.customer}</strong>
-                <span className="demo-caption">Ticket {id} · 12 May</span>
+                <span className="demo-caption">{s.received(id)}</span>
               </Stack>
             </Cluster>
             <h2 className="shop-heading">{s.ticketTitle}</h2>
@@ -239,8 +239,8 @@ function ProtocolDemo({ mode, id }: { mode: Mode; id: TicketId }) {
             <Stack gap="lg">
               {mode === "agui" && phase === "idle" && (
                 <Stack gap="sm">
-                  <strong>Who would you send this to?</strong>
-                  <Cluster gap="sm" role="group" aria-label="Your prediction">
+                  <strong>{s.guess}</strong>
+                  <Cluster gap="sm" role="group" aria-label={s.guessLabel}>
                     {(["billing", "technical-support"] as const).map((team) => (
                       <Button
                         key={team}
@@ -305,10 +305,8 @@ function ProtocolDemo({ mode, id }: { mode: Mode; id: TicketId }) {
                             {guess && (
                               <p className="demo-note">
                                 {guess === view.state.proposedTeamId
-                                  ? "You and the assistant picked the same team."
-                                  : "You picked " +
-                                    s.teams[guess] +
-                                    ". Try A2UI to choose your own team."}
+                                  ? s.sameGuess
+                                  : s.otherGuess(s.teams[guess])}
                               </p>
                             )}
                             <p>
@@ -458,7 +456,7 @@ export default function ChatDemo() {
   const [id, setId] = useState<TicketId>("T-104");
   return (
     <Stack gap="lg">
-      <div className="music-inbox" role="group" aria-label="Choose a ticket">
+      <div className="music-inbox" role="group" aria-label={s.tickets}>
         {(["T-104", "T-105"] as const).map((key) => {
           const item = key === "T-104" ? s : s.playback;
           return (

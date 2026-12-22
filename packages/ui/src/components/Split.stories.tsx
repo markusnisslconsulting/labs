@@ -31,7 +31,7 @@ export const Matrix: StoryObj = {
   render: () => (
     <Stack gap="2xl">
       <Split side={side("default")}>{main("default")}</Split>
-      <Split side={side("side last")} sidePosition="end">
+      <Split side={side("side last")} sidePosition="end" sideWidth="md">
         {main("side last")}
       </Split>
       <Split side={side("narrow side")} sideWidth="sm">

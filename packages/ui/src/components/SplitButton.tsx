@@ -5,6 +5,7 @@ import { ChevronDown } from "lucide-react";
 import type { ComponentPropsWithRef, ReactNode } from "react";
 
 import { cx, cxState } from "../cx";
+import { usePortalAppearance } from "../usePortalAppearance";
 import { Button } from "./Button";
 import { Menu, type MenuItemDescriptor } from "./Menu";
 
@@ -93,6 +94,7 @@ export function SplitButton({
   className,
   ...rest
 }: SplitButtonProps) {
+  const appearance = usePortalAppearance();
   return (
     <div
       className={cx("uix-splitbutton", className)}
@@ -126,7 +128,8 @@ export function SplitButton({
         >
           <ChevronDown size={16} aria-hidden />
         </BaseMenu.Trigger>
-        <BaseMenu.Portal>
+        {appearance.anchor}
+        <BaseMenu.Portal {...appearance.props}>
           <BaseMenu.Positioner
             className="uix-menu-positioner"
             sideOffset={6}

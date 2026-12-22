@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@labs/ui/components/Button";
 import { Cluster } from "@labs/ui/components/Cluster";
 import { Stack } from "@labs/ui/components/Stack";
+import { useStrings } from "./strings";
 
 const seconds = 6;
 const gap = (t: number) => t >= 2.25 && t < 3;
@@ -46,10 +47,11 @@ function phrase(context: AudioContext, broken: boolean) {
   return buffer;
 }
 
-type Take = "Reported" | "Original";
+type Take = "reported" | "original";
 export function Playback() {
+  const s = useStrings().playback;
   const player = useRef<AudioContext | null>(null);
-  const [take, setTake] = useState<Take>("Reported");
+  const [take, setTake] = useState<Take>("reported");
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState(false);
@@ -73,7 +75,7 @@ export function Playback() {
       await context.resume();
       if (player.current !== context) return;
       const source = context.createBufferSource();
-      source.buffer = phrase(context, next === "Reported");
+      source.buffer = phrase(context, next === "reported");
       source.connect(context.destination);
       const start = context.currentTime;
       source.onended = () => {
@@ -99,21 +101,17 @@ export function Playback() {
   return (
     <Stack gap="md">
       <Cluster justify="between">
-        <strong>Night Train</strong>
-        <span className="demo-caption">0:06</span>
+        <strong>{s.track}</strong>
+        <span className="demo-caption">{s.duration}</span>
       </Cluster>
       <svg
         viewBox="0 0 240 40"
         role="img"
-        aria-label={
-          take === "Reported"
-            ? "Audio drops out just before three seconds"
-            : "Continuous audio"
-        }
+        aria-label={take === "reported" ? s.gapWaveform : s.fullWaveform}
       >
         {Array.from({ length: 64 }, (_, i) => {
           const height =
-            take === "Reported" && gap((i * seconds) / 64)
+            take === "reported" && gap((i * seconds) / 64)
               ? 1
               : Math.round((17 - (i % 4) * 4) * (0.76 + 0.2 * Math.sin(i)));
           return (
@@ -129,26 +127,18 @@ export function Playback() {
         })}
       </svg>
       <Cluster gap="sm">
-        {(["Reported", "Original"] as const).map((item) => (
+        {(["reported", "original"] as const).map((item) => (
           <Button
             key={item}
             size="sm"
             variant={take === item ? "solid" : "outline"}
             onClick={() => void play(item)}
           >
-            {playing && item === take
-              ? "Stop"
-              : item === "Reported"
-                ? "Play report"
-                : "Play original"}
+            {playing && item === take ? s.stop : s[item]}
           </Button>
         ))}
       </Cluster>
-      <span className="demo-caption">
-        {error
-          ? "Audio is unavailable. Compare the gaps in the waveforms."
-          : "Can you hear where the music cuts out?"}
-      </span>
+      <span className="demo-caption">{error ? s.noAudio : s.listen}</span>
     </Stack>
   );
 }

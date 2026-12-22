@@ -123,6 +123,7 @@ export function Menu({
       <BaseMenu.Trigger
         className={cxState("uix-button", className)}
         data-variant="outline"
+        data-tone="neutral"
         data-size="md"
         aria-haspopup="menu"
         {...rest}

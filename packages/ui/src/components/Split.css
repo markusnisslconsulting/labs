@@ -16,7 +16,8 @@
      mechanism: no query, so no viewport assumption, so it behaves the same
      inside a drawer as it does on a page. */
   .uix-split-side {
-    flex: 0 1 var(--uix-split-side, 18rem);
+    --_width: var(--uix-split-side, 18rem);
+    flex: 0 1 var(--_width);
     min-inline-size: 0;
   }
 
@@ -25,14 +26,14 @@
     min-inline-size: 0;
   }
 
-  .uix-split[data-side-width="sm"] {
-    --uix-split-side: 14rem;
+  .uix-split[data-side-width="sm"] > .uix-split-side {
+    --_width: 14rem;
   }
-  .uix-split[data-side-width="md"] {
-    --uix-split-side: 18rem;
+  .uix-split[data-side-width="md"] > .uix-split-side {
+    --_width: 18rem;
   }
-  .uix-split[data-side-width="lg"] {
-    --uix-split-side: 24rem;
+  .uix-split[data-side-width="lg"] > .uix-split-side {
+    --_width: 24rem;
   }
 
   .uix-split[data-gap="none"] {

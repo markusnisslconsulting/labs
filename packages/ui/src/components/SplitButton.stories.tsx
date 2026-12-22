@@ -230,3 +230,27 @@ export const WithMenuParts: Story = {
     </SplitButton>
   ),
 };
+
+/** The menu keeps the brand and density of the button that opened it. */
+export const TheMenuKeepsItsScope: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { label: "", menuLabel: "" },
+  render: () => (
+    <div data-brand="coaching" data-density="compact">
+      <SplitButton label="Save" menuLabel="More" items={OPTIONS} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "More" }));
+    const menu = await within(document.body).findByRole("menu");
+    await expect(menu.closest("[data-brand]")).toHaveAttribute(
+      "data-brand",
+      "coaching",
+    );
+    await expect(menu.closest("[data-density]")).toHaveAttribute(
+      "data-density",
+      "compact",
+    );
+  },
+};

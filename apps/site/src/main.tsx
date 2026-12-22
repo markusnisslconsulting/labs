@@ -17,7 +17,9 @@ import { SiteStringsProvider } from "./i18n/SiteStrings";
 const root = document.getElementById("root")!;
 const application = (
   <StrictMode>
-    <BrowserRouter>
+    {/* Search fields read their value from the URL. A deferred update would
+        put back the old text and drop letters typed quickly. */}
+    <BrowserRouter useTransitions={false}>
       <SiteStringsProvider>
         <App />
       </SiteStringsProvider>

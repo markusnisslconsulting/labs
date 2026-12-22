@@ -4,10 +4,12 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Button } from "./Button";
 import { Checkbox } from "./Checkbox";
+import { Combobox } from "./Combobox";
 import { RadioGroup } from "./RadioGroup";
 import { Form } from "./Form";
 import { NumberField } from "./NumberField";
 import { Select } from "./Select";
+import { TagInput } from "./TagInput";
 import { TextField } from "./TextField";
 
 const meta = {
@@ -552,5 +554,57 @@ export const AFieldThatLeftIsNotLinked: Story = {
     await userEvent.click(canvas.getByRole("button"));
     await expect(canvas.getByRole("alert")).toHaveTextContent(/unknown/);
     await expect(canvas.queryByRole("link")).not.toBeInTheDocument();
+  },
+};
+
+/** What a submit sends: values, never the text a field shows for them. */
+export const FieldsSubmitTheirValues: StoryObj = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: function Render() {
+    const [sent, setSent] = useState("");
+    return (
+      <Form
+        onSubmit={(event: FormEvent<HTMLFormElement>) =>
+          setSent(
+            JSON.stringify([...new FormData(event.currentTarget).entries()]),
+          )
+        }
+      >
+        <NumberField name="units" label="Units" defaultValue={12345} />
+        <TagInput
+          name="tags"
+          label="Tags"
+          defaultValue={["urgent", "export"]}
+        />
+        <Combobox
+          name="region"
+          label="Region"
+          defaultValue="eu"
+          options={[{ value: "eu", label: "European Union" }]}
+        />
+        <Combobox
+          name="carrier"
+          label="Carriers"
+          multiple
+          defaultValue={["dhl", "ups"]}
+          options={["dhl", "ups", "dpd"]}
+        />
+        <Button type="submit">Save</Button>
+        <output>{sent}</output>
+      </Form>
+    );
+  },
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Save" }));
+    const sent = canvas.getByText(/units/, { selector: "output" });
+    await expect(JSON.parse(sent.textContent)).toEqual([
+      ["units", "12345"],
+      ["tags", "urgent"],
+      ["tags", "export"],
+      ["region", "eu"],
+      ["carrier", "dhl"],
+      ["carrier", "ups"],
+    ]);
   },
 };

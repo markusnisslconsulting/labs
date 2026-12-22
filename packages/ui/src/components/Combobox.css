@@ -35,6 +35,13 @@
     border-color: var(--uix-status-danger);
   }
 
+  .uix-combobox-row:has(.uix-combobox-input:disabled) {
+    background: var(--uix-bg-disabled);
+    border-color: var(--uix-border-disabled);
+    color: var(--uix-text-disabled);
+    cursor: not-allowed;
+  }
+
   .uix-combobox-input {
     align-self: stretch;
     flex: 1 1 6ch;
@@ -55,6 +62,13 @@
     flex: none;
     display: inline-flex;
     color: var(--uix-text-secondary);
+  }
+
+  .uix-combobox-row :disabled,
+  .uix-combobox-row:has(.uix-combobox-input:disabled)
+    :is(.uix-combobox-token, .uix-combobox-affordance) {
+    color: inherit;
+    cursor: not-allowed;
   }
 
   .uix-combobox-chosen {

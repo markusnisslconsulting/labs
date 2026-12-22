@@ -1016,6 +1016,7 @@ export declare function IconButton({
   size,
   className,
   renderAs,
+  disabled,
   ...rest
 }: IconButtonProps): import("react").JSX.Element;
 export {};
@@ -1639,6 +1640,7 @@ export declare function Skeleton({
   width,
   height,
   className,
+  style,
   ...rest
 }: SkeletonProps): import("react").JSX.Element;
 export {};

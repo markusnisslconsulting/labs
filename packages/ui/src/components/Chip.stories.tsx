@@ -140,3 +140,27 @@ export const StaticTagBehaviour: Story = {
     await expect(canvas.queryByRole("button")).toBeNull();
   },
 };
+
+/** A click handler runs beside the toggle and can cancel it. */
+export const AClickHandlerKeepsTheToggle: StoryObj = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <>
+      <Chip interactive onClick={() => {}}>
+        Toggles
+      </Chip>
+      <Chip interactive onClick={(event) => event.preventDefault()}>
+        Refuses
+      </Chip>
+    </>
+  ),
+  play: async ({ canvas }) => {
+    const toggles = canvas.getByRole("button", { name: "Toggles" });
+    const refuses = canvas.getByRole("button", { name: "Refuses" });
+    await userEvent.click(toggles);
+    await userEvent.click(refuses);
+    await expect(toggles).toHaveAttribute("aria-pressed", "true");
+    await expect(refuses).toHaveAttribute("aria-pressed", "false");
+  },
+};

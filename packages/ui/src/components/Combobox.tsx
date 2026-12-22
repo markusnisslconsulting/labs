@@ -365,7 +365,7 @@ export function Combobox({
          `multiple` the chosen values sit outside that input. */
       nameBy="aria"
     >
-      {({ control, invalid }) => (
+      {({ control: { name: fieldName, ...control }, invalid }) => (
         <div
           className="uix-combobox"
           ref={rootRef}
@@ -383,6 +383,18 @@ export function Combobox({
           }
           {...rest}
         >
+          {/* The chosen values. The visible input holds a label or a query. */}
+          {fieldName
+            ? [...chosen].map((held) => (
+                <input
+                  key={held}
+                  type="hidden"
+                  name={fieldName}
+                  value={held}
+                  disabled={disabled}
+                />
+              ))
+            : null}
           <div className="uix-combobox-row">
             {/* The chosen values, when there is more than one to show. A
                 list, so a reader can count them, and each remove control
@@ -399,9 +411,13 @@ export function Combobox({
                         className="uix-combobox-untoken"
                         aria-label={strings.removeValue(textOf(all, held))}
                         disabled={disabled}
-                        onClick={() =>
-                          commit([...chosen].filter((one) => one !== held))
-                        }
+                        onClick={() => {
+                          commit([...chosen].filter((one) => one !== held));
+                          // This button is about to go, and focus with it.
+                          root.current
+                            ?.querySelector<HTMLElement>(".uix-combobox-input")
+                            ?.focus();
+                        }}
                       >
                         <X size={12} aria-hidden />
                       </button>
@@ -413,6 +429,8 @@ export function Combobox({
 
             <input
               {...control}
+              required={required && !chosen.size}
+              aria-required={required || undefined}
               type="text"
               className="uix-combobox-input"
               role="combobox"

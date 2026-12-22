@@ -24,6 +24,11 @@ import { useEffect } from "react";
  * popup. Portalled popups are body children themselves, so the rule is
  * "everything but the branch I am in" rather than a list of app roots —
  * a list is a thing that goes out of date with the host.
+ *
+ * A `Toaster` stays available: it is drawn above the dialog and often reports
+ * on it. When one sits inside a branch, the branch's other children are marked
+ * instead of the branch. It has to be mounted before the dialog opens, which
+ * `ToastProvider` takes care of.
  */
 export function useInertBackground(active: boolean, popup: Element | null) {
   useEffect(() => {
@@ -32,13 +37,21 @@ export function useInertBackground(active: boolean, popup: Element | null) {
     const body = document.body;
     const marked: Element[] = [];
 
-    for (const child of Array.from(body.children)) {
-      if (popup && child.contains(popup)) continue;
-      // Never fight another modal that got here first.
-      if (child.hasAttribute("inert")) continue;
-      child.setAttribute("inert", "");
-      marked.push(child);
-    }
+    const mark = (parent: Element) => {
+      for (const child of Array.from(parent.children)) {
+        if (popup && child.contains(popup)) continue;
+        // Never fight another modal that got here first.
+        if (child.hasAttribute("inert")) continue;
+        if (child.matches(".uix-toaster")) continue;
+        if (child.querySelector(".uix-toaster")) {
+          mark(child);
+          continue;
+        }
+        child.setAttribute("inert", "");
+        marked.push(child);
+      }
+    };
+    mark(body);
 
     return () => {
       for (const child of marked) child.removeAttribute("inert");

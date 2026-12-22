@@ -50,7 +50,7 @@
     /* Nothing here can be operated on paper, and each of them would print
        over the content it floats above. */
     .uix-toaster,
-    .uix-tooltip,
+    .uix-tooltip-content,
     .uix-dialog-backdrop {
       display: none;
     }

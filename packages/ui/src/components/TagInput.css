@@ -31,6 +31,17 @@
     border-color: var(--uix-status-danger);
   }
 
+  .uix-taginput[data-disabled] {
+    background: var(--uix-bg-disabled);
+    border-color: var(--uix-border-disabled);
+    cursor: not-allowed;
+  }
+
+  .uix-taginput[data-disabled] .uix-taginput-tag,
+  .uix-taginput[data-disabled] .uix-taginput-input {
+    color: var(--uix-text-disabled);
+  }
+
   .uix-taginput-tags {
     display: contents;
     list-style: none;

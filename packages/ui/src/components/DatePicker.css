@@ -28,6 +28,18 @@
     border-color: var(--uix-status-danger);
   }
 
+  .uix-datepicker-row:has(.uix-datepicker-input:disabled) {
+    background: var(--uix-bg-disabled);
+    border-color: var(--uix-border-disabled);
+    color: var(--uix-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .uix-datepicker-row :disabled {
+    color: inherit;
+    cursor: not-allowed;
+  }
+
   .uix-datepicker-input {
     flex: 1;
     min-inline-size: 0;
