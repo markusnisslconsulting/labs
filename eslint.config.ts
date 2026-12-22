@@ -1,19 +1,10 @@
 import type { Linter } from "eslint";
 import tseslint from "typescript-eslint";
-import reactHooksImport from "eslint-plugin-react-hooks";
-const reactHooks = reactHooksImport as unknown as {
-  configs: Record<string, Linter.Config[]>;
-};
+import reactHooks from "eslint-plugin-react-hooks";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 import nxPlugin from "@nx/eslint-plugin";
 import boundaries from "@labs/checks/eslint-boundaries";
 
-const hooks =
-  reactHooks.configs["recommended-latest"] ?? reactHooks.configs.recommended;
-const hooksEntries = (Array.isArray(hooks) ? hooks : [hooks]).map((entry) => ({
-  ...entry,
-  files: ["**/*.{ts,tsx}"],
-}));
 const constraints = [
   { sourceTag: "scope:site", onlyDependOnLibsWithTags: ["scope:shared"] },
   { sourceTag: "scope:shared", onlyDependOnLibsWithTags: ["scope:shared"] },
@@ -51,7 +42,10 @@ export default tseslint.config(
   },
   ...tseslint.configs.recommended,
   jsxA11y.flatConfigs.recommended,
-  ...hooksEntries,
+  {
+    ...reactHooks.configs.flat["recommended-latest"],
+    files: ["**/*.{ts,tsx}"],
+  },
   {
     plugins: { "@nx": nxPlugin, labs: boundaries },
     rules: {

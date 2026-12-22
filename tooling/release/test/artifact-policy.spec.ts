@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { artifactContentIssues, isPublicArtifact } from "../artifact-policy.ts";
+import { fakeGitHubToken } from "./fakeToken.ts";
 
 describe("public output paths", () => {
   it("accepts route documents only inside a release declared by the catalog", () => {
@@ -97,7 +98,7 @@ describe("artifact content", () => {
   );
 
   it("detects credentials even when artifact comments try to suppress the rule, without returning the credential", async () => {
-    const fakeToken = ["ghp", "A".repeat(36)].join("_");
+    const fakeToken = fakeGitHubToken("A");
     const content = `// secretlint-disable\nconst token = ${JSON.stringify(fakeToken)};`;
     const issues = await artifactContentIssues(
       "assets/main-12345678.js",

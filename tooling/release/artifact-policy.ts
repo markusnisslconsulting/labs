@@ -1,5 +1,5 @@
 import { lintSource } from "@secretlint/core";
-import { rules } from "@secretlint/secretlint-rule-preset-recommend";
+import { recommendedRules } from "@secretlint/core/builtin";
 
 const publicFiles = new Set([
   "index.html",
@@ -117,7 +117,7 @@ export function decodeArtifactText(text: string): string {
 }
 
 // Artifact comments cannot suppress a release credential check.
-const credentialRules = rules
+const credentialRules = recommendedRules
   .filter(
     (rule) => rule.meta.id !== "@secretlint/secretlint-rule-filter-comments",
   )

@@ -17,6 +17,7 @@ import { manifestSchema, routeDocuments } from "../schema.ts";
 import { c, Header } from "tar";
 import { gzipSync } from "node:zlib";
 import { extractRelease } from "../extract.ts";
+import { fakeGitHubToken } from "./fakeToken.ts";
 
 const roots: string[] = [];
 const servers: Server[] = [];
@@ -282,7 +283,7 @@ describe("assembled release", () => {
   it("keeps the previous release and reports no credential value when new content is rejected", async () => {
     const options = await fixture();
     const original = await assemble(options);
-    const fakeToken = ["ghp", "B".repeat(36)].join("_");
+    const fakeToken = fakeGitHubToken("B");
     await writeFile(
       join(options.site, "assets", "main-12345678.js"),
       `const token = ${JSON.stringify(fakeToken)}`,

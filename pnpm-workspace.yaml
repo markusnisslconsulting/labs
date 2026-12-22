@@ -10,6 +10,11 @@ overrides:
   "minimatch@10": 11.0.12
   "glob@13": 14.0.9
 
+# The accessibility rules work with ESLint 10 but do not declare it yet.
+peerDependencyRules:
+  allowedVersions:
+    "eslint-plugin-jsx-a11y>eslint": "10"
+
 # Native build helpers allowed during dependency installation.
 allowBuilds:
   nx: true
