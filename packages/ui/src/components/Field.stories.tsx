@@ -26,7 +26,7 @@ type Story = StoryObj<typeof meta>;
  * `aria-describedby` by hand.
  *
  * Use it directly for a control that is not in the library: a colour
- * picker, an uploader, a masked input. The render prop hands over the id
+ * picker or a masked input. The render prop hands over the id
  * Field minted, the `aria-describedby` it assembled, and whether the
  * field is invalid.
  */
@@ -60,10 +60,8 @@ export const AroundACustomControl: Story = {
 /**
  * Every state Field can be in, in one frame.
  *
- * The required row is the one worth looking at: the asterisk is
- * `aria-hidden` and the word beside it is not, so a screen reader says
- * "required" rather than "star" — and the word comes from the strings
- * table, so a German product gets "erforderlich" without a fork.
+ * On the required row the asterisk is `aria-hidden`. The control's own
+ * `required` attribute announces the state in the reader's language.
  */
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
@@ -84,6 +82,7 @@ export const Matrix: StoryObj = {
         },
         { label: "With an aside", aside: "0 / 40" },
         { label: "Label hidden from view", hideLabel: true },
+        { label: "Named through aria-labelledby", nameBy: "aria" as const },
       ].map((props) => (
         <Field key={String(props.label)} {...props}>
           {({ control, invalid }) => (

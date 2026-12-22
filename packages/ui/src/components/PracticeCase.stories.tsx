@@ -25,3 +25,38 @@ export const German: StoryObj = {
   },
   render: () => <CaseStudy lang="de" />,
 };
+
+/** The component itself. The examples above show the markup it stands for. */
+export const Component: StoryObj = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <PracticeCase
+      eyebrow="Case study"
+      title="Why is there never a free room?"
+      labels={{
+        situation: "Situation",
+        finding: "Finding",
+        approach: "Approach",
+      }}
+      situation="Four rooms, all booked."
+      finding="One booking in three went unused."
+    >
+      Release a room after ten minutes.
+    </PracticeCase>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("heading")).toHaveTextContent("free room");
+    const pairs = canvas
+      .getAllByRole("definition")
+      .map((node) => [
+        node.previousElementSibling?.textContent,
+        node.textContent,
+      ]);
+    await expect(pairs).toEqual([
+      ["Situation", "Four rooms, all booked."],
+      ["Finding", "One booking in three went unused."],
+      ["Approach", "Release a room after ten minutes."],
+    ]);
+  },
+};

@@ -128,13 +128,13 @@ export const ReselectingTheSameFileFiresAgain: Story = {
   },
   play: async ({ canvas }) => {
     const input = canvas.getByLabelText("Contract") as HTMLInputElement;
-    const file = () =>
-      new File(["x"], "contract.pdf", { type: "application/pdf" });
+    // The same object: a new File would fire even without a cleared input.
+    const file = new File(["x"], "contract.pdf", { type: "application/pdf" });
 
-    await userEvent.upload(input, file());
+    await userEvent.upload(input, file);
     await expect(canvas.getByTestId("calls")).toHaveTextContent("contract.pdf");
 
-    await userEvent.upload(input, file());
+    await userEvent.upload(input, file);
     await expect(
       canvas.getByTestId("calls"),
       "the same file chosen twice reported once, so a retry does nothing",

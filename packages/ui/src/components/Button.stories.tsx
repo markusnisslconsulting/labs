@@ -144,6 +144,9 @@ export const Matrix: StoryObj = {
           <Button variant="ghost" disabled>
             Disabled ghost
           </Button>
+          <Button variant="link" disabled>
+            Disabled link
+          </Button>
           <Button leading="+">Leading</Button>
           <Button trailing="→">Trailing</Button>
         </Cluster>
@@ -183,7 +186,7 @@ export const AsLink: Story = {
 };
 
 /**
- * Reachable and operable from the keyboard. Interaction only, so it does
+ * Reachable from the keyboard. Interaction only, so it does
  * not snapshot: the frame after tabbing is a focus state, not the
  * component's resting appearance.
  */

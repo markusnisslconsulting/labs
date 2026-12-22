@@ -1,6 +1,7 @@
 import { expect } from "storybook/test";
 import { NARROW } from "../../.storybook/modes";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Heading } from "../heading";
 import { Button } from "./Button";
 import { Section } from "./Section";
 import { Stack } from "./Stack";
@@ -89,12 +90,12 @@ export const AnExplicitLevelWins: Story = {
   args: { title: "", children: null },
   render: () => (
     <Section title="Inferred">
-      <h3 data-testid="explicit">Written by hand</h3>
+      <Heading level={2}>Written by hand</Heading>
     </Section>
   ),
   play: async ({ canvas }) => {
     await expect(canvas.getByText("Inferred").tagName).toBe("H2");
-    await expect(canvas.getByTestId("explicit").tagName).toBe("H3");
+    await expect(canvas.getByText("Written by hand").tagName).toBe("H2");
   },
 };
 

@@ -18,7 +18,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const SUPPLIERS = ["Northwind", "Adria", "Kestrel", "Vale", "Halden", "Orsted"];
+const SUPPLIERS = [
+  "Northwind",
+  "Adria",
+  "Kestrel",
+  "Valewood",
+  "Halden",
+  "Osterby",
+];
 
 const Tile = ({ name }: { name: string }) => (
   <Card>
@@ -105,10 +112,10 @@ export const ItDoesNotOverflowANarrowContainer: Story = {
     const box = canvas.getByTestId("tiny");
     const grid = box.firstElementChild as HTMLElement;
     await expect(
-      grid.getBoundingClientRect().width,
-      "the grid is wider than its container, which is the classic auto-fit " +
+      grid.scrollWidth,
+      "a column is wider than the grid, which is the classic auto-fit " +
         "defect that min(100%, …) exists to prevent",
-    ).toBeLessThanOrEqual(box.getBoundingClientRect().width + 1);
+    ).toBeLessThanOrEqual(grid.clientWidth + 1);
   },
 };
 

@@ -143,7 +143,7 @@
     cursor: not-allowed;
   }
 
-  /* Outline keeps its surface, ghost keeps nothing. Only the solid
+  /* Outline keeps its surface, ghost and link keep nothing. Only the solid
      variants take the disabled fill.
      The three variants are three levels of emphasis, and being
      unavailable is not a reason to move between them: an outline button
@@ -155,8 +155,14 @@
     background: var(--uix-button-outline-bg, var(--uix-bg-surface));
   }
 
-  .uix-button[data-variant="ghost"][data-tone]:disabled,
-  .uix-button[data-variant="ghost"][data-tone][aria-disabled="true"] {
+  .uix-button:is(
+      [data-variant="ghost"],
+      [data-variant="link"]
+    )[data-tone]:disabled,
+  .uix-button:is(
+      [data-variant="ghost"],
+      [data-variant="link"]
+    )[data-tone][aria-disabled="true"] {
     background: transparent;
     border-color: transparent;
   }

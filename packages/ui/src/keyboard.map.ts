@@ -49,7 +49,7 @@ export interface KeyboardRow {
 export const KEYBOARD_MAP: KeyboardRow[] = [
   {
     component: "SiteHeader",
-    story: "components-siteheader--english",
+    story: "components-siteheader--component",
     owner: "component",
     key: "Escape",
     expectation: "Closes the mobile navigation and focuses its summary.",

@@ -47,16 +47,6 @@ export const ToneIsNeverTheOnlySignal: Story = {
 };
 
 /**
- * Every state in one frame.
- *
- * This is the story Chromatic photographs; the per-state stories above
- * opt out, so one component costs one image per theme instead of one per
- * variant. They still run as tests — disabling a snapshot does not
- * disable a play function — and they still document each state on its own
- * in the docs page. A reviewer also sees every combination side by side,
- * which is easier to judge than five separate images.
- */
-/**
  * As a link, without copying the class names.
  *
  * `renderAs` is now the one convention across Button, IconButton, Badge,
@@ -92,6 +82,16 @@ export const AsLink: StoryObj = {
   },
 };
 
+/**
+ * Every state in one frame.
+ *
+ * This is the story Chromatic photographs; the per-state stories above
+ * opt out, so one component costs one image per theme instead of one per
+ * variant. They still run as tests — disabling a snapshot does not
+ * disable a play function — and they still document each state on its own
+ * in the docs page. A reviewer also sees every combination side by side,
+ * which is easier to judge than five separate images.
+ */
 export const Matrix: StoryObj = {
   parameters: { chromatic: { disableSnapshot: false } },
   render: () => (

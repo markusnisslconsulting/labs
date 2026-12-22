@@ -123,7 +123,7 @@ interface DatePickerOwnProps {
  * Accessibility: **a text input with a calendar beside it**, not a calendar
  * alone. Typing is faster than clicking for anybody who already knows the
  * date, and for many people using assistive technology it is the only
- * practical route — a month grid is thirty-five stops to reach one day. The
+ * practical route — a month grid is forty-two stops to reach one day. The
  * input is the control; the calendar is the enhancement, the same way
  * `FileUpload`'s drop zone sits over a real file input.
  *
@@ -553,7 +553,7 @@ export function DatePicker({
      focusable. It must not be: the grid has a roving tabindex on its cells,
      so exactly one *day* is focusable at a time. A focusable grid would be
      an extra tab stop in front of a control whose whole point is that
-     reaching one day costs one stop rather than thirty-five.
+     reaching one day costs one stop rather than forty-two.
 
      `click-events-have-key-events` wants a keyboard listener beside each
      cell's click handler. The listener is on the grid, because every key it
@@ -740,7 +740,7 @@ export function DatePicker({
                       data-refused={refused(cell.date) || undefined}
                       aria-selected={selected(cell.date)}
                       aria-disabled={refused(cell.date) || undefined}
-                      /* One tab stop for the grid, on the cursor. Thirty-five
+                      /* One tab stop for the grid, on the cursor. Forty-two
                          stops to reach one day is the reason this pattern
                          needs a roving tabindex. */
                       tabIndex={cell.date === cursor ? 0 : -1}

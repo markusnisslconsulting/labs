@@ -30,3 +30,20 @@ export const German: StoryObj = {
   },
   render: () => <Colophon lang="de" />,
 };
+
+/** The component itself. The examples above show the markup it stands for. */
+export const Component: StoryObj = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <SiteFooter identity="© Lindgren Studio" navigationLabel="Footer">
+      <a href="#top">Back to top</a>
+    </SiteFooter>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("contentinfo")).toHaveTextContent("Lindgren");
+    await expect(
+      canvas.getByRole("navigation", { name: "Footer" }),
+    ).toHaveTextContent("Back to top");
+  },
+};

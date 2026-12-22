@@ -25,7 +25,7 @@ function CyclingBar() {
   return <ProgressBar label="Uploading catalogue" value={value} />;
 }
 
-/** The fill animates via transform; this story cycles the value so
+/** The fill animates its width; this story cycles the value so
     the transition is visible instead of a frozen frame. */
 export const Determinate: StoryObj = {
   parameters: { chromatic: { disableSnapshot: true } },

@@ -100,3 +100,20 @@ export const German: StoryObj = {
     </div>
   ),
 };
+
+/** The component itself. The examples above show the markup it stands for. */
+export const Component: StoryObj = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <SiteBand surface="navy" spacing="compact" data-testid="band">
+      Book an intro call
+    </SiteBand>
+  ),
+  play: async ({ canvas }) => {
+    const band = canvas.getByTestId("band");
+    await expect(band).toHaveAttribute("data-uix-surface", "navy");
+    await expect(band).toHaveAttribute("data-spacing", "compact");
+    await expect(getComputedStyle(band).colorScheme).toContain("dark");
+  },
+};

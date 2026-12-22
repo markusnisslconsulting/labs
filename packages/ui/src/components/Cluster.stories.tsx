@@ -112,7 +112,9 @@ export const FiltersAboveResults: Story = {
     <Stack gap="md">
       <Cluster gap="sm">
         {NOTES.slice(0, 5).map((r) => (
-          <Chip key={r}>{r}</Chip>
+          <Chip key={r} interactive>
+            {r}
+          </Chip>
         ))}
       </Cluster>
       <p>Three coffees match these tasting notes.</p>

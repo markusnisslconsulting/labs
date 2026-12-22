@@ -13,8 +13,8 @@ import "./_field.css";
 
 /**
  * **Use it for** building a control that needs a label, a hint, an error
- * and the aria wiring between them — a date picker, a currency input, an
- * uploader, anything not already in this library. **Reach for something
+ * and the aria wiring between them — a colour picker or a masked input, anything
+ * not already in this library. **Reach for something
  * else when** the control exists here already: TextField, Select,
  * Combobox, NumberField and Slider are all Field underneath, and using
  * them means the wiring is already right.
@@ -40,13 +40,13 @@ import "./_field.css";
  *     complaint;
  *   - `aria-invalid` when there is an error, which is the part hand-rolled
  *     versions forget — a red border is not a state;
- *   - the required marker, and its announcement, which is the other part
- *     they forget: an asterisk is not a word.
+ *   - the required marker, and `required` on the control, which is what
+ *     announces it.
  *
  * Accessibility: this owns the four things a hand-rolled field forgets —
  * a label bound by `htmlFor` to a real `id`, `aria-describedby` covering
  * whichever of hint and error exist, `aria-invalid` whenever there is an
- * error, and the required state as a word rather than only an asterisk.
+ * error, and `required` on the control beside the visible asterisk.
  * What the caller still owes: putting the id on the control it renders,
  * and writing an error message that says what to do rather than that
  * something is wrong.

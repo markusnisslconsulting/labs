@@ -87,11 +87,10 @@ export const TheKeyboardAddsAndRemoves: Story = {
       "ada@example.com|grace@example.com",
     );
 
-    /* Backspace on an empty field removes the last. Two presses: the first
-       is on an empty field only because the comma cleared it. */
+    // Backspace on an empty field removes the last tag.
     await userEvent.type(field, "{Backspace}");
     await expect(canvas.getByTestId("tags")).toHaveTextContent(
-      "ada@example.com",
+      /^ada@example\.com$/,
     );
 
     // And typing then backspacing edits the draft rather than a tag.
@@ -99,7 +98,7 @@ export const TheKeyboardAddsAndRemoves: Story = {
     await expect(
       canvas.getByTestId("tags"),
       "Backspace ate a tag while the draft was not empty",
-    ).toHaveTextContent("ada@example.com");
+    ).toHaveTextContent(/^ada@example\.com$/);
   },
 };
 
@@ -244,8 +243,7 @@ export const InAForm: Story = {
 /**
  * Tags rendered by the caller.
  *
- * The door out of `string[]`, and the third component here to need one —
- * `AvatarGroup` and `Tree` have one too, all called `item`. A tag is a string
+ * The door out of `string[]`, called `item` as on `AvatarGroup` and `Tree`. A tag is a string
  * because that is what gets submitted; what it looks like is a different
  * question, and a coloured dot or a link to the label's definition cannot
  * be said in a string.

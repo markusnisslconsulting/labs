@@ -59,7 +59,7 @@ export const Matrix: StoryObj = {
 };
 
 /**
- * Reachable and operable from the keyboard. Interaction only, so it does
+ * Reachable from the keyboard. Interaction only, so it does
  * not snapshot: the frame after tabbing is a focus state, not the
  * component's resting appearance.
  */

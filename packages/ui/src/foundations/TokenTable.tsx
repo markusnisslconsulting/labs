@@ -45,7 +45,7 @@ function Preview({ token }: { token: TokenDescriptor }) {
           style={{
             display: "block",
             // Fill the preview column instead of a fixed 8rem: the column
-            // is 5rem, so the bar used to run under the next column.
+            // is narrower, so the bar used to run under the next column.
             width: "100%",
             height: "0.9rem",
             background: "var(--uix-bg-subtle)",
@@ -68,7 +68,7 @@ function Preview({ token }: { token: TokenDescriptor }) {
         </span>
       );
     case "typography": {
-      if (token.name.includes("family")) {
+      if (/^--uix-font-(?!size|weight)/.test(token.name)) {
         return (
           <span style={{ fontFamily: token.value, fontSize: "1.2rem" }}>
             Aa
@@ -76,10 +76,14 @@ function Preview({ token }: { token: TokenDescriptor }) {
         );
       }
       if (token.name.includes("weight")) {
-        return <span style={{ fontWeight: Number(token.value) }}>Aa</span>;
+        // Strings, so an alias such as var(--uix-font-weight-bold) works.
+        return <span style={{ fontWeight: token.value as "bold" }}>Aa</span>;
       }
-      if (token.name.includes("line-height")) {
-        return <span style={{ lineHeight: Number(token.value) }}>Aa Aa</span>;
+      if (/line-height|leading/.test(token.name)) {
+        return <span style={{ lineHeight: token.value }}>Aa Aa</span>;
+      }
+      if (token.name.includes("tracking")) {
+        return <span style={{ letterSpacing: token.value }}>Aa Aa</span>;
       }
       return <span style={{ fontSize: token.value }}>Aa</span>;
     }

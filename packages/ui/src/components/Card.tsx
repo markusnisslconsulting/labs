@@ -47,8 +47,8 @@ export interface CardMediaProps extends ComponentPropsWithRef<"div"> {
  *
  * The ratio is a slot as well as a prop because a brand usually wants one
  * answer for every card, and setting it per card is how a grid of cards
- * ends up with its titles out of line. `Card.Media`'s `ratio` prop writes
- * this same property inline, so the prop wins where both are set.
+ * ends up with its titles out of line. `Card.Media`'s `ratio` prop sets
+ * `aspect-ratio` inline, so the prop wins where both are set.
  */
 export function Card({ children, className, ...rest }: CardProps) {
   return (

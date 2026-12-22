@@ -207,8 +207,7 @@ export const RefusingKeepsTheDraft: Story = {
 /**
  * The reading state rendered by the caller.
  *
- * The fourth component here with this door, after `AvatarGroup`, `Stepper`
- * and `TagInput`. A value is a string because that is what gets saved; how
+ * A value is a string because that is what gets saved; how
  * it reads is a separate question — a currency, a date, a name with a status
  * beside it.
  */

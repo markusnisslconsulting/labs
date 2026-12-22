@@ -13,7 +13,7 @@ const meta = {
 
 export default meta;
 
-/** Open state rendered deterministically for the assertion. */
+/** Closed until the button is hovered or focused; Controls can open it. */
 export const OnButton: StoryObj<typeof meta> = {
   decorators: [booleanState("open", "onOpenChange")],
   argTypes: { open: { control: "boolean" }, defaultOpen: { control: false } },

@@ -455,7 +455,7 @@ export const WCAG_22_AA: Criterion[] = [
     status: "gate",
     evidence:
       "label is required on every field, hint is available on every field, " +
-      "and required is announced as a word rather than an asterisk.",
+      "and a required control carries the native attribute beside its asterisk.",
   },
   {
     id: "3.3.3",

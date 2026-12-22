@@ -68,9 +68,7 @@ export const Matrix: StoryObj = {
       {/* All three sides in one frame, which works because they do not
           overlap: inline-start is the left edge in this direction,
           inline-end the right, and block-end a strip along the bottom.
-          One is modal so the scrim is photographed too, and the other two
-          are not — a scrim over an operable page is a state worth being
-          able to see the absence of. */}
+          One is modal so the scrim is photographed too. */}
       <Drawer
         defaultOpen
         side="inline-end"
@@ -95,7 +93,7 @@ export const Matrix: StoryObj = {
         side="inline-start"
         size="18rem"
         title="Filters"
-        description="Not modal: no scrim, and the list stays usable."
+        description="At the inline start."
       >
         <p>Region, supplier size, contract status.</p>
       </Drawer>
@@ -141,6 +139,24 @@ export const NonModalFilterPanel: Story = {
       </Drawer>
     </div>
   ),
+};
+
+/** Working in the page leaves a non-modal panel open. */
+export const NonModalStaysOpen: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { title: "" },
+  render: NonModalFilterPanel.render,
+  play: async ({ canvas }) => {
+    const panel = await within(document.body).findByRole("dialog", {
+      name: "Filters",
+    });
+    const outside = canvas.getByRole("button", { name: /Still usable/ });
+    await userEvent.click(outside);
+    await expect(outside).toHaveFocus();
+    await expect(panel).toBeVisible();
+    await expect(panel).toHaveAttribute("data-open");
+  },
 };
 
 /**

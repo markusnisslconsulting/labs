@@ -59,12 +59,12 @@ function DialogDemo({
   );
 }
 
-/**
- * These keep their snapshots deliberately: an open dialog is the state
- * worth baselining, and it only exists after the play function opens it.
- */
+/** Opened from its own button. */
 export const Modal: Story = {
-  parameters: { chromatic: { disableSnapshot: false, modes: { ...NARROW } } },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+    controls: { include: ["title", "open"] },
+  },
   decorators: [booleanState("open", "onOpenChange")],
   argTypes: { open: { control: "boolean" }, defaultOpen: { control: false } },
   render: (args) => (
@@ -110,6 +110,7 @@ export const Confirm: Story = {
      `!dev` so the catalogue lists states a reader can look at, and
      kept in the test run by the default `test` tag. */
   tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
   render: () => <ConfirmDemo />,
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole("button", { name: /Delete lab/ }));
@@ -149,18 +150,14 @@ export const KeyboardReachable: StoryObj = {
 /**
  * Open from the first frame, with something focusable behind it.
  *
- * A fixture rather than a demonstration. The Modal story opens its dialog
- * inside `play()`, so anything loading the page without running play sees
- * an ambiguous state — which is what made the focus test assert against a
- * dialog that may or may not have been open. `defaultOpen` exists now, so
- * the fixture can simply be open.
+ * The story Chromatic photographs, and the fixture for the focus tests.
  *
  * The button behind is the point: a focus trap is only observable if there
  * is something outside to escape to.
  */
 export const OpenWithPageBehind: Story = {
   tags: ["standalone"],
-  parameters: { chromatic: { disableSnapshot: true } },
+  parameters: { chromatic: { disableSnapshot: false, modes: { ...NARROW } } },
   render: () => (
     <>
       <Button>Behind the modal</Button>
@@ -195,6 +192,7 @@ export const ModalBehaviour: Story = {
       name: /Edit reorder point/,
     });
     await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAccessibleDescription(/SKU 4711/);
   },
   render: () => <DialogDemo />,
 };

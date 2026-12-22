@@ -223,7 +223,7 @@ export const TheWeekStartsWhereTheLocaleSays: Story = {
 /**
  * One tab stop for the grid, and the arrows change the month by themselves.
  *
- * Thirty-five stops to reach one day is why this pattern needs a roving
+ * Forty-two stops to reach one day is why this pattern needs a roving
  * tabindex. Moving the cursor past the end of a month pages the calendar, so
  * a reader never has to go and find the paging buttons to keep going — which
  * is asserted here because it is the part that is easy to leave out.
@@ -249,7 +249,7 @@ export const TheGridIsOneTabStop: Story = {
 
     await expect(
       canvas.getAllByRole("gridcell").filter((cell) => cell.tabIndex === 0),
-      "more than one day is a tab stop, so the grid is thirty-five stops",
+      "more than one day is a tab stop, so the grid is forty-two stops",
     ).toHaveLength(1);
     await expect(cursor()).toHaveAttribute("data-date", "2026-08-31");
 

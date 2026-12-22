@@ -110,8 +110,8 @@ interface FormOwnProps {
  * says what to do.
  *
  * Performance: one context for the errors and a second for the submit
- * flag, so pressing the button does not re-render the fields. Field
- * registration is a ref write, so mounting a field does not either.
+ * flag, so pressing the button does not re-render the fields. Fields
+ * register when they mount, which updates the form once per batch.
  */
 export type FormProps = FormOwnProps &
   Omit<ComponentPropsWithRef<"form">, keyof FormOwnProps>;

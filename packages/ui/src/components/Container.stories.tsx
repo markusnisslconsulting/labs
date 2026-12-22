@@ -47,11 +47,10 @@ export const Matrix: StoryObj = {
 };
 
 /**
- * The measure is in `ch`, so enlarging text does not narrow the line.
+ * The measure is in `ch`, so it follows the element's own font size.
  *
- * Asserted because the alternative reads the same in review: a maximum in
- * `rem` scales with the root font size, which keeps the characters per line
- * constant and defeats the reason somebody enlarged the text.
+ * A maximum in `rem` follows only the root font size, so larger text in the
+ * same container would get fewer characters per line.
  */
 export const TheProseMeasureTracksTheFont: Story = {
   tags: ["!dev"],
@@ -65,18 +64,12 @@ export const TheProseMeasureTracksTheFont: Story = {
   play: async ({ canvas }) => {
     const node = canvas.getByTestId("prose");
     const before = Number.parseFloat(getComputedStyle(node).maxInlineSize);
-    const root = document.documentElement;
-    const original = root.style.fontSize;
-    root.style.fontSize = "32px";
-    try {
-      const after = Number.parseFloat(getComputedStyle(node).maxInlineSize);
-      await expect(
-        after,
-        "the prose measure did not grow with the font, so it is not in ch",
-      ).toBeGreaterThan(before * 1.5);
-    } finally {
-      root.style.fontSize = original;
-    }
+    node.style.fontSize = "32px";
+    const after = Number.parseFloat(getComputedStyle(node).maxInlineSize);
+    await expect(
+      after,
+      "the prose measure did not grow with the element's font, so it is not in ch",
+    ).toBeGreaterThan(before * 1.5);
   },
 };
 
@@ -96,6 +89,7 @@ export const ItCentresItself: Story = {
     const element = canvas.getByTestId("centred");
     await element.ownerDocument.fonts.ready;
     const style = getComputedStyle(element);
+    await expect(parseFloat(style.marginInlineStart)).toBeGreaterThan(0);
     // A ch-based width can leave auto margins one layout unit apart.
     await expect(
       Math.abs(
@@ -113,9 +107,8 @@ export const ProseInsideAPage: Story = {
     <Container width="app">
       <Container width="prose" flush>
         <p>
-          A measure in characters rather than in rem, so the line length stays
-          readable when somebody enlarges the text instead of holding the same
-          number of characters and shrinking the type against the page.
+          A measure in characters, so a line holds about as many words when the
+          text is set larger, and stays comfortable to read.
         </p>
       </Container>
     </Container>

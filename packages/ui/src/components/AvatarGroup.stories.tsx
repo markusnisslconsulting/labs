@@ -19,12 +19,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const PEOPLE = [
-  { name: "Ada Lovelace" },
-  { name: "Grace Hopper" },
-  { name: "Katherine Johnson" },
-  { name: "Radia Perlman" },
-  { name: "Barbara Liskov" },
-  { name: "Frances Allen" },
+  { name: "Mara Lindgren" },
+  { name: "Jonas Reuter" },
+  { name: "Aylin Demir" },
+  { name: "Tom Novak" },
+  { name: "Sara Costa" },
+  { name: "Nils Berg" },
 ];
 
 /**
@@ -85,7 +85,7 @@ export const TheOverflowStillNamesPeople: Story = {
       counter,
       "the four hidden people have to be in the label, or they are gone",
     ).toHaveAccessibleName(
-      "4 more: Katherine Johnson, Radia Perlman, Barbara Liskov, Frances Allen",
+      "4 more: Aylin Demir, Tom Novak, Sara Costa, Nils Berg",
     );
 
     /* The shown names are readable too, and exactly once each. Every
@@ -93,9 +93,9 @@ export const TheOverflowStillNamesPeople: Story = {
        come from the text beside them — otherwise a reader says the word
        "image" once per face, which is the noise that makes people turn a
        page off. */
-    await expect(canvas.getByText("Ada Lovelace")).toBeInTheDocument();
+    await expect(canvas.getByText("Mara Lindgren")).toBeInTheDocument();
     await expect(
-      canvas.queryAllByRole("img", { name: "Ada Lovelace" }),
+      canvas.queryAllByRole("img", { name: "Mara Lindgren" }),
     ).toHaveLength(0);
   },
 };

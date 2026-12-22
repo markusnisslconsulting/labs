@@ -62,8 +62,8 @@ export const SeveralOpen: Story = {
 /** Composed, for a heading that carries more than text. */
 export const ComposedSections: Story = {
   args: { items: undefined },
-  render: () => (
-    <Accordion>
+  render: (args) => (
+    <Accordion multiple={args.multiple}>
       <Accordion.Item value="stock">
         <Accordion.Trigger>
           Stock levels <StatusPill tone="warn">3 low</StatusPill>
@@ -109,7 +109,7 @@ export const OpeningOneClosesTheOther: Story = {
 };
 
 /**
- * Reachable and operable from the keyboard. Interaction only, so it does
+ * Reachable from the keyboard. Interaction only, so it does
  * not snapshot: the frame after tabbing is a focus state, not the
  * component's resting appearance.
  */

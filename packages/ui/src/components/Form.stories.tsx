@@ -256,7 +256,7 @@ export const AFieldsOwnErrorWins: Story = {
 };
 
 /**
- * A form still submits, and busy stops the second attempt.
+ * A form still submits.
  *
  * `noValidate` is set, so the browser's own bubbles never appear — they
  * are not themeable, not translatable, and show one at a time. The
@@ -587,8 +587,8 @@ export const FieldsSubmitTheirValues: StoryObj = {
           name="carrier"
           label="Carriers"
           multiple
-          defaultValue={["dhl", "ups"]}
-          options={["dhl", "ups", "dpd"]}
+          defaultValue={["nordfracht", "alpenpost"]}
+          options={["nordfracht", "alpenpost", "seelinie"]}
         />
         <Button type="submit">Save</Button>
         <output>{sent}</output>
@@ -603,8 +603,8 @@ export const FieldsSubmitTheirValues: StoryObj = {
       ["tags", "urgent"],
       ["tags", "export"],
       ["region", "eu"],
-      ["carrier", "dhl"],
-      ["carrier", "ups"],
+      ["carrier", "nordfracht"],
+      ["carrier", "alpenpost"],
     ]);
   },
 };

@@ -43,8 +43,8 @@
    * reordering its neighbours, and the base direction inside stays
    * inherited. `plaintext` is the rule that asks the content.
    *
-   * Alignment still follows the interface: `text-align: start` is the
-   * page's direction, so an Arabic hint under an Arabic UI sits on the
+   * Alignment still follows the interface. `text-align: start` would ask
+   * the content here too; `match-parent` takes the page's direction, so an Arabic hint under an Arabic UI sits on the
    * right and reads right to left, and an English one under the same UI
    * sits on the right and reads left to right. That is the correct
    * result for both, and it is what mixed-direction content does all
@@ -54,7 +54,8 @@
   .uix-field-aside,
   .uix-field-adornment {
     unicode-bidi: plaintext;
-    text-align: start;
+    text-align: -webkit-match-parent; /* Chromium */
+    text-align: match-parent;
   }
 
   .uix-field-aside {

@@ -121,7 +121,7 @@
       "status": "stable",
       "useFor": "an article teaser with a linked heading and publication details",
       "insteadWhen": "a service needs a separate action",
-      "accessibility": "The title names the link. Supply meaningful alternative text for informative covers. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-article-card-accent` | `var(--uix-accent)` | Title link on hover and focus, and its arrow |"
+      "accessibility": "The title names the link. Supply meaningful alternative text for informative covers. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-article-card-accent` | `var(--uix-accent)` | Title link on hover and focus, and any icon in it |"
     },
     {
       "component": "Avatar",
@@ -847,7 +847,7 @@
       "status": "beta",
       "useFor": "picking a day, or two ends of a span",
       "insteadWhen": "the reader knows the date and there is nothing to browse: a `TextField` with a pattern is faster to type into and far cheaper, and a calendar adds nothing to \"enter your date of birth\"",
-      "accessibility": "**a text input with a calendar beside it**, not a calendar alone. Typing is faster than clicking for anybody who already knows the date, and for many people using assistive technology it is the only practical route — a month grid is thirty-five stops to reach one day. The input is the control; the calendar is the enhancement, the same way `FileUpload`'s drop zone sits over a real file input. A ran"
+      "accessibility": "**a text input with a calendar beside it**, not a calendar alone. Typing is faster than clicking for anybody who already knows the date, and for many people using assistive technology it is the only practical route — a month grid is forty-two stops to reach one day. The input is the control; the calendar is the enhancement, the same way `FileUpload`'s drop zone sits over a real file input. A range"
     },
     {
       "component": "Dialog",
@@ -966,7 +966,7 @@
           "name": "title",
           "type": "ReactNode",
           "required": true,
-          "doc": "What is not here, as a heading."
+          "doc": "What is not here."
         },
         {
           "name": "description",
@@ -1061,9 +1061,9 @@
       "parts": [],
       "slots": [],
       "status": "stable",
-      "useFor": "building a control that needs a label, a hint, an error and the aria wiring between them — a date picker, a currency input, an uploader, anything not already in this library",
+      "useFor": "building a control that needs a label, a hint, an error and the aria wiring between them — a colour picker or a masked input, anything not already in this library",
       "insteadWhen": "the control exists here already: TextField, Select, Combobox, NumberField and Slider are all Field underneath, and using them means the wiring is already right",
-      "accessibility": "this owns the four things a hand-rolled field forgets — a label bound by `htmlFor` to a real `id`, `aria-describedby` covering whichever of hint and error exist, `aria-invalid` whenever there is an error, and the required state as a word rather than only an asterisk. What the caller still owes: putting the id on the control it renders, and writing an error message that says what to do rather than "
+      "accessibility": "this owns the four things a hand-rolled field forgets — a label bound by `htmlFor` to a real `id`, `aria-describedby` covering whichever of hint and error exist, `aria-invalid` whenever there is an error, and `required` on the control beside the visible asterisk. What the caller still owes: putting the id on the control it renders, and writing an error message that says what to do rather than that"
     },
     {
       "component": "FileUpload",

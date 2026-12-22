@@ -67,7 +67,7 @@ interface CommandPaletteOwnProps {
    * The key legend along the bottom.
    *
    * Defaults to the three keys the palette actually binds. Pass `null` for
-   * no legend, or your own node to add to it — a product that opens this
+   * no legend, or your own node to replace it — a product that opens this
    * with a shortcut usually wants to say so here, and only the product
    * knows what that shortcut is.
    *

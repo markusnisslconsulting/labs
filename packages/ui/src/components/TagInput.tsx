@@ -48,8 +48,7 @@ interface TagInputOwnProps {
   /**
    * Render a tag's contents yourself.
    *
-   * The door out of `string[]`, and the third component here to need one —
-   * `AvatarGroup` and `Tree` have one too, all called `item`. A tag is a string
+   * The door out of `string[]`, called `item` as on `AvatarGroup` and `Tree`. A tag is a string
    * because that is what gets submitted; what it *looks* like is a different
    * question, and an avatar beside a recipient or a link to the label's
    * definition cannot be said in a string.

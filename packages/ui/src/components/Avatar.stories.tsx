@@ -33,7 +33,7 @@ export const WithImage: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
   args: {
     name: "Ada Lovelace",
-    src: "https://i.pravatar.cc/80?img=5",
+    src: "./logo.webp",
   },
 };
 

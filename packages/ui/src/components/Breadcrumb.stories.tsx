@@ -38,7 +38,7 @@ export const Trail: Story = {
 };
 
 /**
- * Reachable and operable from the keyboard. Interaction only, so it does
+ * Reachable from the keyboard. Interaction only, so it does
  * not snapshot: the frame after tabbing is a focus state, not the
  * component's resting appearance.
  */
@@ -74,8 +74,8 @@ export const TrailBehaviour: Story = {
 /**
  * A deep trail, because the shallow one answers nothing about the case
  * that goes wrong. Six levels is where a breadcrumb starts competing with
- * the page title for the first line, and where a narrow viewport has to
- * decide what to drop.
+ * the page title for the first line, and where it wraps on a narrow
+ * viewport.
  *
  * The current page keeps its full label even when the ancestors are long:
  * it is the one crumb that says where the reader is.

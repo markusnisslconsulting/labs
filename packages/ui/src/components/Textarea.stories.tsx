@@ -154,8 +154,8 @@ export const InAForm: Story = {
 /**
  * Growing, beside a fixed one, so the difference is visible.
  *
- * The reason `autoGrow` is opt-in rather than the default: the box on the
- * right moves everything below it on every line, which is right for a
+ * The reason `autoGrow` is opt-in rather than the default: the second
+ * box moves everything below it on every line, which is right for a
  * message somebody composes and wrong in a form they are filling in.
  */
 export const GrowingAndFixed: Story = {
@@ -186,9 +186,7 @@ export const GrowingAndFixed: Story = {
  *
  * The keyboard difference between this and every other field, and the one
  * people notice: Enter belongs to the textarea, so a textarea inside a form
- * must not submit on it. Tab is the way out — which is why taking the resize
- * handle away matters, since that is the other control a keyboard user has
- * over a box whose text does not fit.
+ * must not submit on it. Tab is the way out.
  */
 export const TabLeavesAndEnterDoesNot: Story = {
   tags: ["!dev"],

@@ -177,6 +177,7 @@ export const KeywordsMatchAndTheHighlightSurvives: Story = {
     const body = within(document.body);
     const field = body.getByRole("combobox", { name: "Commands" });
 
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}{ArrowDown}");
     await userEvent.type(field, "delete");
     const options = body.getAllByRole("option");
     await expect(
@@ -184,6 +185,10 @@ export const KeywordsMatchAndTheHighlightSurvives: Story = {
       "a keyword the label does not contain did not match",
     ).toHaveLength(1);
     await expect(options[0]).toHaveTextContent("Archive selected");
+    await expect(
+      field,
+      "the highlight points past the end of the shorter list",
+    ).toHaveAttribute("aria-activedescendant", options[0]!.id);
 
     /* The count is announced, once, because it changed. */
     await expect(body.getByRole("status")).toHaveTextContent("1 command");

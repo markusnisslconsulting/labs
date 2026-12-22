@@ -28,7 +28,7 @@ export type ArticleCardProps = ArticleCardOwnProps &
  *
  * | Token | Default | Meaning |
  * | --- | --- | --- |
- * | `--uix-article-card-accent` | `var(--uix-accent)` | Title link on hover and focus, and its arrow |
+ * | `--uix-article-card-accent` | `var(--uix-accent)` | Title link on hover and focus, and any icon in it |
  */
 export function ArticleCard({
   title,

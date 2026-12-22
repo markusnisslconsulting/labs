@@ -263,6 +263,7 @@ export function Combobox({
       }
       commit(entry.value);
       setQuery("");
+      onQueryChange?.("");
       setOpen(false);
     },
     [multiple, current, commit, onQueryChange],

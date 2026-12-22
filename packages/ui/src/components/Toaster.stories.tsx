@@ -205,7 +205,7 @@ export const ATimeoutKeepsNewerToasts: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
   render: function Render() {
     const [toasts, setToasts] = useState<ToastItem[]>([
-      { id: "first", severity: "info", title: "First", timeout: 400 },
+      { id: "first", severity: "info", title: "First", timeout: 1500 },
     ]);
     return (
       <>
@@ -230,8 +230,12 @@ export const ATimeoutKeepsNewerToasts: Story = {
   },
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Add" }));
-    await waitFor(() =>
-      expect(canvas.queryByText("First")).not.toBeInTheDocument(),
+    // Both are on screen before the timer ends, or this proves nothing.
+    await expect(canvas.getByText("First")).toBeInTheDocument();
+    await expect(canvas.getByText("Second")).toBeInTheDocument();
+    await waitFor(
+      () => expect(canvas.queryByText("First")).not.toBeInTheDocument(),
+      { timeout: 5000 },
     );
     await expect(canvas.getByText("Second")).toBeInTheDocument();
   },

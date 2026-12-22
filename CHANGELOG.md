@@ -64,6 +64,18 @@ cut at the first release.
 - **Refs** — a `ref` passed to Dialog, Drawer, Textarea, Combobox,
   CommandPalette, Toolbar or Tree no longer disables their own behaviour.
 
+- **Drawer** — with `modal={false}`, working in the page leaves the panel open.
+- **Combobox** — choosing an option reports the cleared query to
+  `onQueryChange`.
+- **Button** — a disabled `link` button keeps its plain look.
+- **Field, Combobox** — in a right-to-left page, left-to-right hints, errors and
+  options start at the right edge.
+- **SiteHeader** — the menu closes on a click or focus outside it.
+- **ArticleCard** — `featured` has no tinted background and puts the artwork
+  after the text.
+- **Token export** — `--uix-accent` is `semantic.accent.default`, and
+  `--uix-accent-on-dark` is no longer missing.
+
 - **NumberField, TagInput, Combobox** — a form receives their values: the plain
   number, one entry per tag or choice, and the value of an option instead of
   its label.

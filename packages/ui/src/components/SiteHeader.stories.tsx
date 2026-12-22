@@ -34,6 +34,23 @@ export const German: StoryObj = {
   },
   render: () => <Masthead lang="de" />,
 };
+/** The component itself. The examples above show the markup it stands for. */
+export const Component: StoryObj = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <SiteHeader
+      logo={<a href="#services">Lindgren Studio</a>}
+      languages={<a href="#services">DE</a>}
+      action={<a href="#services">Book a call</a>}
+      menuLabel="Menu"
+      navigationLabel="Primary"
+    >
+      <a href="#services">Services</a>
+      <a href="#services">Articles</a>
+    </SiteHeader>
+  ),
+};
 export const MobileMenu: StoryObj = {
   tags: ["!dev"],
   parameters: {
@@ -41,7 +58,7 @@ export const MobileMenu: StoryObj = {
   },
   render: () => (
     <div style={{ maxWidth: "24rem" }}>
-      <Masthead lang="en" />
+      {Component.render!({}, {} as never)}
     </div>
   ),
   play: async ({ canvas }) => {
@@ -56,5 +73,30 @@ export const MobileMenu: StoryObj = {
     await userEvent.keyboard("{Escape}");
     await expect(menu).toHaveFocus();
     await expect(menu.parentElement).not.toHaveAttribute("open");
+  },
+};
+
+/** Moving on to the page closes the menu, by pointer or by keyboard. */
+export const MenuClosesOutside: StoryObj = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <div style={{ maxInlineSize: "22rem" }}>
+      {Component.render!({}, {} as never)}
+      <button type="button" style={{ marginBlockStart: "20rem" }}>
+        Page action
+      </button>
+    </div>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const details = canvasElement.querySelector("details")!;
+    const outside = canvas.getByRole("button", { name: "Page action" });
+    await userEvent.click(details.querySelector("summary")!);
+    await expect(details).toHaveAttribute("open");
+    await userEvent.click(outside);
+    await expect(details).not.toHaveAttribute("open");
+    await userEvent.click(details.querySelector("summary")!);
+    outside.focus();
+    await expect(details).not.toHaveAttribute("open");
   },
 };

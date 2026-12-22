@@ -20,10 +20,7 @@ const meta = {
 export default meta;
 type Story = StoryObj;
 
-/**
- * Trigger wiring asserted; the lazy popup (title, body, close) is
- * Base UI's own tested surface — same policy as Menu and Tooltip.
- */
+/** Closed until the trigger is pressed. */
 export const Details: Story = {
   /* Not photographed. The open popover carries everything a closed trigger would. */
   parameters: { chromatic: { disableSnapshot: true, modes: { ...RTL } } },
@@ -40,7 +37,7 @@ export const Details: Story = {
 };
 
 /**
- * Reachable and operable from the keyboard. Interaction only, so it does
+ * Reachable from the keyboard. Interaction only, so it does
  * not snapshot: the frame after tabbing is a focus state, not the
  * component's resting appearance.
  */

@@ -47,6 +47,7 @@ export const FirstPage: Story = {
      `!dev` so the catalogue lists states a reader can look at, and
      kept in the test run by the default `test` tag. */
   tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
   args: { pageCount: 3 },
   play: async ({ canvas }) => {
     await expect(
@@ -201,10 +202,7 @@ export const NinePagesBehaviour: Story = {
     // snapshotted one, so the baseline showed page 5 under a name and
     // args that both said page 4.
     //
-    // getByLabelText, not getByRole: this story also renders in the
-    // narrow mode, where the numbered buttons are display:none and so
-    // absent from the accessibility tree that getByRole searches. The
-    // label query reads the DOM, so the assertion holds at both widths.
+    // By label: the numbered buttons are hidden in a narrow container.
     await expect(canvas.getByLabelText("Page 4")).toHaveAttribute(
       "aria-current",
       "page",

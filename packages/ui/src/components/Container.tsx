@@ -8,9 +8,9 @@ interface ContainerOwnProps {
   /**
    * How wide the content may grow.
    *
-   * `prose` is a reading measure in `ch`, so it tracks the font rather than
-   * the viewport: text stays readable when someone doubles their font size,
-   * which a `rem` maximum does not do. `app` is the widest a dense screen
+   * `prose` is a reading measure in `ch`, so it follows the container's own
+   * font size and keeps the number of characters per line. A `rem` maximum
+   * follows only the root font size. `app` is the widest a dense screen
    * should grow before a table starts needing a head turn. `full` opts out
    * and is there so opting out is visible at the call site rather than done
    * by not using the component.

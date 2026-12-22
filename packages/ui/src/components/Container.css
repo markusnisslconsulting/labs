@@ -24,9 +24,8 @@
     max-inline-size: var(--uix-measure-app, 80rem);
   }
 
-  /* `ch` on purpose: a measure in `rem` grows with the root font size and
-     so keeps the same number of characters per line at every zoom level,
-     which is the opposite of what someone enlarging text wants. */
+  /* `ch` follows this element's font size, so a line keeps its number of
+     characters. `rem` follows only the root. */
   .uix-container[data-width="prose"] {
     max-inline-size: var(--uix-measure-prose, 68ch);
   }

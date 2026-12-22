@@ -117,8 +117,8 @@ interface DataTableOwnProps<Row> {
   /** Keep the header visible while the body scrolls. */
   stickyHeader?: boolean;
   /**
-   * Row height in pixels. **Setting it turns on virtualisation**, and
-   * nothing else does.
+   * Row height in pixels. **Together with `height` it turns on
+   * virtualisation.**
    *
    * Windowing needs to know how tall a row is before rendering it, so a
    * fixed height is not a limitation that could be lifted with more work:

@@ -26,12 +26,6 @@ export const ReorderPoint: Story = {
   },
 };
 
-/** Interaction only: the value moves, so it does not snapshot. */
-export const Stepping: Story = {
-  args: ReorderPoint.args,
-  parameters: { chromatic: { disableSnapshot: true } },
-};
-
 /**
  * Every state in one frame, and the component's only snapshotted story.
  */
@@ -68,7 +62,7 @@ export const KeyboardReachable: Story = {
 /** Stepping, asserted. Hidden: it renders the example above again. */
 export const SteppingBehaviour: Story = {
   tags: ["!dev"],
-  args: Stepping.args,
+  args: ReorderPoint.args,
   parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvas }) => {
     await canvas.getByRole("button", { name: /Increase/ }).click();

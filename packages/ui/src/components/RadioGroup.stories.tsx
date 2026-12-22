@@ -122,7 +122,7 @@ export const SelectingAnOption: Story = {
 };
 
 /**
- * Reachable and operable from the keyboard. Interaction only, so it does
+ * Reachable from the keyboard. Interaction only, so it does
  * not snapshot: the frame after tabbing is a focus state, not the
  * component's resting appearance.
  */
@@ -139,9 +139,10 @@ export const KeyboardReachable: Story = {
   },
 };
 
-/** Kept for the assertion; the picture lives in the photographed story. */
+/** The whole group unavailable. */
 export const Disabled: Story = {
-  args: { disabled: true },
+  // Radios with one name are one group across the whole docs page.
+  args: { disabled: true, name: "shipping-disabled" },
   parameters: { chromatic: { disableSnapshot: true } },
 };
 
@@ -168,6 +169,8 @@ export const RequiredWithError: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
   args: {
     ...meta.args,
+    name: "shipping-error",
+    defaultValue: undefined,
     required: true,
     hint: "Overnight is unavailable for pallet freight.",
     error: "Choose a shipping speed.",

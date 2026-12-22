@@ -13,11 +13,13 @@ const meta = {
   },
 } satisfies Meta<typeof MainPage>;
 export default meta;
-export const English: StoryObj = {
+type Story = StoryObj<typeof meta>;
+export const English: Story = {
+  args: { lang: "en" },
   parameters: {
     chromatic: { disableSnapshot: false, modes: { ...NARROW } },
   },
-  render: () => <MainPage lang="en" />,
+  render: (args) => <MainPage lang={args.lang} />,
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("main")).toBeVisible();
     await expect(
@@ -25,9 +27,10 @@ export const English: StoryObj = {
     ).toBeVisible();
   },
 };
-export const German: StoryObj = {
+export const German: Story = {
+  args: { lang: "de" },
   parameters: {
     chromatic: { disableSnapshot: true },
   },
-  render: () => <MainPage lang="de" />,
+  render: (args) => <MainPage lang={args.lang} />,
 };

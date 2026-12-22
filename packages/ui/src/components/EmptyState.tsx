@@ -5,7 +5,7 @@ import "./EmptyState.css";
 
 interface EmptyStateOwnProps {
   /**
-   * What is not here, as a heading.
+   * What is not here.
    *
    * Required, and the wording is the whole component. "No results" states
    * the obvious; "No supplier matches this filter" says which of the two
@@ -35,8 +35,7 @@ interface EmptyStateOwnProps {
   /**
    * The heading level, when this sits inside a page that has headings.
    *
-   * Defaults to none: the title renders as a `<p>` with the region labelled
-   * by it. An empty state inside a table cell or a card is not a section of
+   * Defaults to none: the title renders as a `<p>`. An empty state inside a table cell or a card is not a section of
    * the document, and a stray `<h2>` in the middle of a heading outline is
    * a worse defect than a missing one — it makes the outline unreadable for
    * anyone navigating by headings. Pass a level where the empty state

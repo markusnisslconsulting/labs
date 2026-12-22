@@ -27,12 +27,7 @@ const meta = {
 export default meta;
 type Story = StoryObj;
 
-/**
- * Trigger wiring is asserted here. The lazy popup (items, keyboard,
- * typeahead-free menu navigation) is Base UI's own tested surface —
- * the headless runner's synthetic click does not reach it, the real
- * browser does.
- */
+/** Actions for one row, with a destructive one at the end. */
 export const RowActions: Story = {
   /* Not photographed. The open, structured menu is the one frame that shows the item
      vocabulary; a closed trigger is a Button and Button photographs it. */
@@ -48,7 +43,7 @@ export const RowActions: Story = {
 };
 
 /**
- * Reachable and operable from the keyboard. Interaction only, so it does
+ * Reachable from the keyboard. Interaction only, so it does
  * not snapshot: the frame after tabbing is a focus state, not the
  * component's resting appearance.
  */
@@ -124,8 +119,7 @@ export const Structured: Story = {
 };
 
 /**
- * Every placement, so the four sides and three alignments are visible
- * rather than described. Placement is a prop because a popup flips on its
+ * Four sides and three alignments. Open a menu to see where it lands. Placement is a prop because a popup flips on its
  * own only when it runs out of room, and a menu in a toolbar at the foot
  * of a page runs out of room every time.
  */

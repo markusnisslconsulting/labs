@@ -1,5 +1,10 @@
 "use client";
-import type { ComponentPropsWithRef, ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  type ComponentPropsWithRef,
+  type ReactNode,
+} from "react";
 import { Menu, X } from "lucide-react";
 import { cx } from "../cx";
 import { Cluster } from "./Cluster";
@@ -35,6 +40,19 @@ export function SiteHeader({
   className,
   ...rest
 }: SiteHeaderProps) {
+  const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const dismiss = (event: Event) => {
+      if (event.target instanceof Node && !menu.current?.contains(event.target))
+        menu.current?.removeAttribute("open");
+    };
+    document.addEventListener("pointerdown", dismiss, true);
+    document.addEventListener("focusin", dismiss, true);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss, true);
+      document.removeEventListener("focusin", dismiss, true);
+    };
+  }, []);
   return (
     <header className={cx("uix-site-header", className)} {...rest}>
       <SiteBand surface="navy" spacing="compact">
@@ -47,6 +65,7 @@ export function SiteHeader({
             {languages}
             {action}
             <details
+              ref={menu}
               className="uix-mobile-nav"
               onKeyDownCapture={(event) => {
                 if (event.key === "Escape") {

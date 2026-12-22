@@ -179,8 +179,11 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     /* The option's own characters decide its direction, so a supplier named
-       in Arabic reads correctly inside a left-to-right list. */
+       in Arabic reads correctly inside a left-to-right list. The list's
+       direction still decides the side it starts from. */
     unicode-bidi: plaintext;
+    text-align: -webkit-match-parent; /* Chromium */
+    text-align: match-parent;
   }
 
   .uix-combobox-check {

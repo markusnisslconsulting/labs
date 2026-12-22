@@ -60,7 +60,7 @@ const MANY: Supplier[] = Array.from({ length: 10_000 }, (_, index) => ({
 /**
  * Every state the table has, in one frame.
  *
- * Plain, sorted, selected, sticky, and empty. The sortable columns show
+ * Plain, sorted, selected, and empty. The sortable columns show
  * their arrow in both states, because a header that changes width when the
  * sort lands on it is the same defect as a column that jumps when the rows
  * change — `table-layout: fixed` and a drawn-both-ways arrow are what stop
@@ -106,8 +106,7 @@ export const Matrix: StoryObj = {
 /**
  * Ten thousand rows, and a bounded number of them in the DOM.
  *
- * Setting `rowHeight` is what turns virtualisation on, and it is the only
- * switch: windowing has to know a row's height before rendering it, so a
+ * `rowHeight` and `height` together turn virtualisation on: windowing has to know a row's height before rendering it, so a
  * fixed height is the premise rather than a limitation to lift later.
  *
  * The sticky header is on, because the two together are where a naive

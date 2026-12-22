@@ -3,6 +3,7 @@ import { expect, userEvent } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { LabsStrings } from "../i18n";
+import { Button } from "./Button";
 import { Stepper, type StepperStep } from "./Stepper";
 
 const meta = {
@@ -174,12 +175,15 @@ export const TabReachesOnlyWhatWorks: Story = {
   parameters: { chromatic: { disableSnapshot: true } },
   args: { label: "", current: 0, steps: [] },
   render: () => (
-    <Stepper
-      label="Onboarding"
-      current={3}
-      steps={STEPS}
-      onStepChange={() => {}}
-    />
+    <>
+      <Stepper
+        label="Onboarding"
+        current={3}
+        steps={STEPS}
+        onStepChange={() => {}}
+      />
+      <Button>After</Button>
+    </>
   ),
   play: async ({ canvas }) => {
     const stops = ["Account", "Company", "Suppliers"];
@@ -192,9 +196,7 @@ export const TabReachesOnlyWhatWorks: Story = {
 
     // Tabbing again leaves the stepper: the current step is not a stop.
     await userEvent.tab();
-    await expect(
-      canvas.queryByRole("button", { name: /Review/ }),
-    ).not.toBeInTheDocument();
+    await expect(canvas.getByRole("button", { name: "After" })).toHaveFocus();
   },
 };
 

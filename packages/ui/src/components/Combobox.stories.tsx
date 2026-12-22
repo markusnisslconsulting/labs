@@ -204,6 +204,12 @@ export const AsyncOptions: Story = {
       canvas.getAllByRole("option"),
       "the component filtered the server's answer and hid rows it returned",
     ).toHaveLength(3);
+
+    await userEvent.click(canvas.getAllByRole("option")[0]!);
+    await expect(
+      canvas.getByTestId("query"),
+      "the caller still searches for text the field no longer shows",
+    ).toHaveTextContent("—");
   },
 };
 

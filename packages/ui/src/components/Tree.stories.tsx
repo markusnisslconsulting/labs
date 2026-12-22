@@ -187,6 +187,10 @@ export const DisabledIsReachableAndSaysSo: Story = {
     const ch = canvas.getByRole("treeitem", { name: "Switzerland" });
     await expect(ch).toHaveAttribute("aria-disabled", "true");
 
+    await userEvent.tab();
+    await userEvent.keyboard("{End}");
+    await expect(ch).toHaveFocus();
+
     await userEvent.click(ch);
     await expect(
       canvas.getByTestId("selected"),
@@ -198,7 +202,7 @@ export const DisabledIsReachableAndSaysSo: Story = {
 /**
  * Labels rendered by the caller.
  *
- * The sixth component here with this door. A `TreeNode` is data because that
+ * A `TreeNode` is data because that
  * is what a caller has; a badge with a count, an icon per folder type, or a
  * name greyed by permission is a separate question — and the depth is handed
  * back, because a row's treatment usually depends on its level.

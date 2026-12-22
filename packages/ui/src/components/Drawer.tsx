@@ -130,6 +130,8 @@ export function Drawer({
       open={open}
       defaultOpen={defaultOpen}
       modal={modal}
+      // Without a modal the page stays in use, so a click there is not a dismissal.
+      disablePointerDismissal={modal === false}
       onOpenChange={(next) => onOpenChange?.(Boolean(next))}
     >
       {appearance.anchor}

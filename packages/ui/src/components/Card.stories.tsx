@@ -72,6 +72,10 @@ export const SlotsForwardTheirPropsBehaviour: Story = {
     await expect(
       canvas.getByRole("article", { name: "Supplier card" }),
     ).toBeVisible();
+    await expect(canvas.getByText("Nordwind Logistik")).toHaveAttribute(
+      "id",
+      "supplier-header",
+    );
   },
   render: () => (
     <Card aria-label="Supplier card">

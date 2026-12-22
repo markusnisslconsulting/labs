@@ -55,7 +55,7 @@ export const ThreePanels: Story = {
 /**
  * Every state in one frame, and the component's only snapshotted story.
  * It keeps the narrow and RTL modes: a tablist is the component most
- * likely to overflow, and its underline sits on the inline edge.
+ * likely to overflow, and its tabs follow the reading direction.
  */
 export const Matrix: Story = {
   parameters: {
@@ -158,7 +158,7 @@ export const SwitchingPanels: Story = {
 };
 
 /**
- * Reachable and operable from the keyboard. Interaction only, so it does
+ * Reachable from the keyboard. Interaction only, so it does
  * not snapshot: the frame after tabbing is a focus state, not the
  * component's resting appearance.
  */
