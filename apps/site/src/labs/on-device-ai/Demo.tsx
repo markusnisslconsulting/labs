@@ -8,7 +8,7 @@ import { TextField } from "@labs/ui/components/TextField";
 import { Textarea } from "@labs/ui/components/Textarea";
 import { Select } from "@labs/ui/components/Select";
 import { Checkbox } from "@labs/ui/components/Checkbox";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useStrings } from "./strings";
 
 import {
@@ -20,6 +20,13 @@ import {
   useOperation,
 } from "./Exercise";
 import { ReplyEditor } from "./ReplyEditor";
+const isLanguageTag = (value: string) => {
+  try {
+    return Intl.getCanonicalLocales(value).length === 1;
+  } catch {
+    return false;
+  }
+};
 const detectorAvailability = () => LanguageDetector.availability();
 export default function OnDeviceDemo() {
   const s = useStrings();
@@ -32,13 +39,18 @@ export default function OnDeviceDemo() {
     [source],
   );
   const checkPair = useCallback(() => Translator.availability(pair), [pair]);
-  const translationState = useAvailability("Translator", checkPair);
+  const translationOp = useOperation();
+  const detectionOp = useOperation();
+  const translationState = useAvailability(
+    "Translator",
+    checkPair,
+    translationOp.busy,
+  );
   const detectionState = useAvailability(
     "LanguageDetector",
     detectorAvailability,
+    detectionOp.busy,
   );
-  const translationOp = useOperation();
-  const detectionOp = useOperation();
 
   return (
     <Stack gap="lg">
@@ -92,6 +104,7 @@ export default function OnDeviceDemo() {
               <TextField
                 label={s.source}
                 hint={s.sourceHint}
+                error={isLanguageTag(source) ? undefined : s.sourceInvalid}
                 value={source}
                 disabled={translationOp.busy || detectionOp.busy}
                 onChange={(event) => {
@@ -101,8 +114,8 @@ export default function OnDeviceDemo() {
               />
 
               <Button
+                loading={translationOp.busy}
                 disabled={
-                  translationOp.busy ||
                   detectionOp.busy ||
                   !message.trim() ||
                   (source !== "en" && !usable(translationState))
@@ -148,9 +161,9 @@ export default function OnDeviceDemo() {
               <p className="demo-caption">{s.detectionIntro}</p>
 
               <Button
+                loading={detectionOp.busy}
                 disabled={
                   !usable(detectionState) ||
-                  detectionOp.busy ||
                   translationOp.busy ||
                   !message.trim()
                 }
@@ -217,8 +230,8 @@ function SummaryExample() {
     [type],
   );
   const check = useCallback(() => Summarizer.availability(options), [options]);
-  const state = useAvailability("Summarizer", check);
   const operation = useOperation();
+  const state = useAvailability("Summarizer", check, operation.busy);
   return (
     <Exercise
       title={s.summary}
@@ -256,7 +269,8 @@ function SummaryExample() {
       />
 
       <Button
-        disabled={!usable(state) || operation.busy || !thread.trim()}
+        loading={operation.busy}
+        disabled={!usable(state) || !thread.trim()}
         onClick={() =>
           operation.run(async () => {
             setResult("");
@@ -306,8 +320,9 @@ function ExtractionExample({ translation }: { translation: string }) {
   const s = useStrings();
   const [message, setMessage] = useState(s.extractionMessage);
   const [result, setResult] = useState("");
-  const state = useAvailability("LanguageModel", checkPrompt);
   const operation = useOperation();
+  const state = useAvailability("LanguageModel", checkPrompt, operation.busy);
+  const input = useRef<HTMLTextAreaElement>(null);
   return (
     <Exercise
       title={s.extraction}
@@ -327,12 +342,15 @@ function ExtractionExample({ translation }: { translation: string }) {
           onClick={() => {
             setMessage(translation);
             setResult("");
+            // This button disappears with the click.
+            input.current?.focus();
           }}
         >
           {s.useTranslation}
         </Button>
       )}
       <Textarea
+        ref={input}
         rows={5}
         label={s.extractionInput}
         value={message}
@@ -344,7 +362,8 @@ function ExtractionExample({ translation }: { translation: string }) {
       />
 
       <Button
-        disabled={!usable(state) || operation.busy || !message.trim()}
+        loading={operation.busy}
+        disabled={!usable(state) || !message.trim()}
         onClick={() =>
           operation.run(async () => {
             setResult("");

@@ -70,6 +70,23 @@ test("back restores the card and scroll position on a narrow screen", async ({
     .toBeCloseTo(before, 0);
 });
 
+test("a reload and a return from another site keep the scroll position", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.goto("/");
+  await page.evaluate(() => window.scrollTo(0, 400));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(400);
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(400);
+  await page.goto("about:blank");
+  await page.goBack();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(400);
+  // Another document's first entry must not inherit the position.
+  await page.goto("/demos");
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test("empty results can be cleared without losing unrelated URL parameters", async ({
   page,
 }) => {

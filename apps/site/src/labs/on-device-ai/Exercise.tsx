@@ -10,12 +10,18 @@ type ApiState = Availability | "absent" | "checking" | "failed";
 export function useAvailability(
   name: string,
   check: () => Promise<Availability>,
+  busy: boolean,
 ) {
   const [state, setState] = useState<ApiState>("checking");
+  const checked = useRef<typeof check | null>(null);
+  // Creating an instance can finish a download, so ask again after each run.
   useEffect(() => {
+    if (busy) return;
     let active = true;
     async function probe() {
-      setState("checking");
+      // A repeated check keeps the last answer, or it would disable the button in use.
+      if (checked.current !== check) setState("checking");
+      checked.current = check;
       if (!(name in self)) {
         setState("absent");
         return;
@@ -31,7 +37,7 @@ export function useAvailability(
     return () => {
       active = false;
     };
-  }, [name, check]);
+  }, [name, check, busy]);
   return state;
 }
 export const usable = (state: ApiState) =>

@@ -102,7 +102,6 @@ export const english = {
   invalid:
     "The message could not be applied. Use valid JSON and the supported catalog shapes; the existing surface has been kept.",
   catalog: "View the six-component catalog",
-  noSurface: "Send a request to create the surface.",
   local:
     "The assistant follows a local script. Switching tickets or tabs resets the example.",
   teams: {

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+// WEBMCP_NATIVE=1 runs against installed Chrome with its own WebMCP; the default uses a double.
 const native = process.env["WEBMCP_NATIVE"] === "1";
 test.use(
   native

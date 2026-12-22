@@ -47,9 +47,10 @@ const english = {
   sharedMessage: "Message from translation",
   translation: "Translate a customer message",
   message: "Message to translate",
-  defaultMessage: "Der Kunde Meier fragt, wo Bestellung 4711 bleibt.",
+  defaultMessage: "Die Kundin Meier fragt, wo Bestellung 4711 bleibt.",
   source: "Source language tag",
   sourceHint: "Use de for German or run language detection to fill this in.",
+  sourceInvalid: "Enter a language tag such as de or en-GB.",
   translate: "Translate to English",
   translationResult: "English translation",
   translationCheck:
@@ -89,7 +90,7 @@ const english = {
   quota: (used: number, limit: number) =>
     `Input usage: ${used} of ${limit} model input units.`,
   tooLong:
-    "This conversation is too long for one call. Shorten it or select fewer messages.",
+    "This conversation is too long for one call. Shorten it and try again.",
   extraction: "Find the order number",
   extractionInput: "English message to extract from",
   extractionMessage: "Customer Meier asks where order 4711 is.",

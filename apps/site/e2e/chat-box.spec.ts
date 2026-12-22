@@ -28,13 +28,17 @@ async function payloads(page: Page): Promise<Record<string, unknown>[]> {
 test("AG-UI receives proposal state and returns the real service outcome in a follow-up run", async ({
   page,
 }) => {
+  await page.clock.install({ time: 0 });
   await start(page);
+  // Hold the clock, so the pending save can be inspected.
+  await page.clock.pauseAt(600_000);
   await expect(page.getByTestId("saved-team")).toHaveText("General Support");
   await page
     .getByRole("button", { name: "Save assignment", exact: true })
     .click();
   await expect(page.getByRole("status")).toHaveText("Saving…");
   await expect(page.getByTestId("saved-team")).toHaveText("General Support");
+  await page.clock.resume();
   await expect(page.getByRole("status")).toHaveText(
     "Saved: this ticket is assigned to Billing.",
   );
@@ -186,6 +190,7 @@ test("A2UI refusal updates status, allows retry, and discard deletes its surface
   ).toBeEnabled();
   await page.getByRole("button", { name: "Discard", exact: true }).click();
   await expect(page.getByRole("status")).toContainText("discarded");
+  await expect(page.getByText(/^Send a request/)).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Save assignment", exact: true }),
   ).toHaveCount(0);
@@ -329,4 +334,19 @@ test("the playback report routes to Technical Support in both protocols", async 
     .getByRole("button", { name: "Save assignment", exact: true })
     .click();
   await expect(page.getByTestId("saved-team")).toHaveText("Technical Support");
+});
+
+test("focus moves to the conversation when a step takes its button away", async ({
+  page,
+}) => {
+  for (const mode of ["agui", "a2ui"] as const) {
+    await start(page, mode);
+    const conversation = page.locator(".shop-assistant");
+    await expect(conversation).toBeFocused();
+    await page
+      .getByRole("button", { name: "Save assignment", exact: true })
+      .press("Enter");
+    await expect(page.getByTestId("saved-team")).toHaveText("Billing");
+    await expect(conversation).toBeFocused();
+  }
 });

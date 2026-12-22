@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Button } from "@labs/ui/components/Button";
 import { Cluster } from "@labs/ui/components/Cluster";
 import { Select } from "@labs/ui/components/Select";
@@ -41,7 +41,9 @@ export function ReplyEditor() {
     return Proofreader.availability(language);
   }, [tool, tone]);
   const api = s.names[tool];
-  const state = useAvailability(api, check);
+  const state = useAvailability(api, check, op.busy);
+  const draftField = useRef<HTMLTextAreaElement>(null);
+  const suggestButton = useRef<HTMLButtonElement>(null);
   const copy = s.writing[tool];
   function updateDraft(text: string) {
     op.clearError();
@@ -80,6 +82,7 @@ export function ReplyEditor() {
       <Stack className="shop-case shop-info" gap="md">
         <h2 className="shop-heading">{s.reply.title}</h2>
         <Textarea
+          ref={draftField}
           label={s.reply.draft}
           hint={draft === s.draft ? s.reply.draftHint : undefined}
           rows={8}
@@ -152,8 +155,9 @@ export function ReplyEditor() {
                 )}
                 {tool === "proofreader" && <p>{s.reply.proofread}</p>}
                 <Button
+                  ref={suggestButton}
+                  loading={op.busy}
                   disabled={
-                    op.busy ||
                     !usable(state) ||
                     !(tool === "writer" ? brief : draft).trim()
                   }
@@ -180,13 +184,20 @@ export function ReplyEditor() {
                         <Cluster gap="md">
                           <Button
                             disabled={!proposal.text.trim()}
-                            onClick={() => updateDraft(proposal.text)}
+                            onClick={() => {
+                              updateDraft(proposal.text);
+                              // Both review buttons disappear with the click.
+                              draftField.current?.focus();
+                            }}
                           >
                             {s.reply.apply}
                           </Button>
                           <Button
                             variant="outline"
-                            onClick={() => setProposal(undefined)}
+                            onClick={() => {
+                              setProposal(undefined);
+                              suggestButton.current?.focus();
+                            }}
                           >
                             {s.reply.dismiss}
                           </Button>

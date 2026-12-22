@@ -37,7 +37,7 @@ const result = await page.evaluate(async (names) => {
   const apis: Record<string, string> = {};
   for (const name of names) {
     const ctor = (globalThis as Record<string, unknown>)[name] as {
-      availability?: () => Promise<string>;
+      availability?: (options?: object) => Promise<string>;
     };
     if (!ctor) {
       apis[name] = "not present";
@@ -46,7 +46,12 @@ const result = await page.evaluate(async (names) => {
     try {
       apis[name] =
         typeof ctor.availability === "function"
-          ? await ctor.availability()
+          ? await ctor.availability(
+              // Translator answers only for a language pair.
+              name === "Translator"
+                ? { sourceLanguage: "de", targetLanguage: "en" }
+                : undefined,
+            )
           : "present, no availability()";
     } catch (error) {
       apis[name] = `error: ${(error as Error).message}`;

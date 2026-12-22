@@ -2,6 +2,22 @@ import { useLayoutEffect, useRef } from "react";
 import { useLocation, useNavigationType } from "react-router";
 
 type Position = { x: number; y: number; focusId?: string };
+const STORE = "labs-positions";
+
+function stored(): Array<[string, Position]> {
+  try {
+    return JSON.parse(sessionStorage.getItem(STORE) ?? "[]");
+  } catch {
+    return [];
+  }
+}
+
+/** Whether the browser reopened this document rather than following a link. */
+function reopened() {
+  const [entry] = performance.getEntriesByType("navigation");
+  const type = (entry as PerformanceNavigationTiming | undefined)?.type;
+  return type === "reload" || type === "back_forward";
+}
 
 /** Keep route transitions separate from query edits, which retain input focus. */
 export function Navigation() {
@@ -13,7 +29,17 @@ export function Navigation() {
   useLayoutEffect(() => {
     const restoration = window.history.scrollRestoration;
     window.history.scrollRestoration = "manual";
+    positions.current = new Map(stored());
+    const store = () => {
+      try {
+        sessionStorage.setItem(STORE, JSON.stringify([...positions.current]));
+      } catch {
+        /* Without storage, a reload starts at the top. */
+      }
+    };
+    window.addEventListener("pagehide", store);
     return () => {
+      window.removeEventListener("pagehide", store);
       window.history.scrollRestoration = restoration;
     };
   }, []);
@@ -21,7 +47,10 @@ export function Navigation() {
   useLayoutEffect(() => {
     const last = previous.current;
     const pathChanged = last !== null && last.pathname !== location.pathname;
-    const saved = positions.current.get(location.key);
+    // The first entry of every document has the same key.
+    const entry = location.key + location.pathname;
+    const saved = positions.current.get(entry);
+    const returned = last === null && saved && reopened();
     const focus = (element: HTMLElement | null) => {
       if (!element) return;
       if (
@@ -43,7 +72,9 @@ export function Navigation() {
         window.scrollTo(0, 0);
       }
     }
-    if (location.hash) {
+    if (returned) {
+      window.scrollTo(saved.x, saved.y);
+    } else if (location.hash) {
       try {
         const target = document.getElementById(
           decodeURIComponent(location.hash.slice(1)),
@@ -58,7 +89,7 @@ export function Navigation() {
     }
     previous.current = { key: location.key, pathname: location.pathname };
     const save = () => {
-      positions.current.set(location.key, {
+      positions.current.set(entry, {
         x: window.scrollX,
         y: window.scrollY,
         focusId:

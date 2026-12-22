@@ -1,10 +1,8 @@
 # FAQ composition
 
-Source mapping: the main site's `src/components/home/Faq.tsx` uses a section
-heading and a list of questions, with the first answer initially open. This
-example preserves the one-answer-at-a-time behavior using `Section` and the
-compound `Accordion` parts. Its workshop content is fictional and stored in
-`content.ts`; it imports no main-site copy or source.
+A section heading and a list of questions, with the first answer initially open
+and one answer open at a time. It uses `Section` and the compound `Accordion`
+parts. Its workshop content is fictional and stored in `content.ts`.
 
 For an existing FAQ, replace custom disclosure buttons, panel IDs and conditional
 panel rendering with `Faq`. Keep stable question IDs and product content in the

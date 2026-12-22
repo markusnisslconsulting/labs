@@ -317,3 +317,52 @@ test("writing tools share the reviewed draft and release each session", async ({
   await click("Reset draft");
   await expect(draft).toHaveValue(original);
 });
+
+test("running a tool and reviewing its reply keep the keyboard focus", async ({
+  page,
+}) => {
+  await installApis(page);
+  await page.goto("/on-device-ai");
+  const button = (name: string) =>
+    page.getByRole("button", { name, exact: true });
+  await button("Translate to English").press("Enter");
+  await expect(page.getByLabel("English translation")).toBeVisible();
+  await expect(button("Translate to English")).toBeFocused();
+  await page.getByRole("tab", { name: "Extract", exact: true }).click();
+  await page.getByLabel("English message to extract from").fill("Order 4711");
+  await button("Use latest translation").press("Enter");
+  await expect(
+    page.getByLabel("English message to extract from"),
+  ).toBeFocused();
+
+  await button("Generate reply").press("Enter");
+  await button("Dismiss").press("Enter");
+  await expect(button("Generate reply")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await button("Apply to draft").press("Enter");
+  await expect(page.getByLabel("Reply draft")).toBeFocused();
+});
+
+test("availability is checked again after a run, and a bad tag is explained", async ({
+  page,
+}) => {
+  await installApis(page);
+  await page.goto("/on-device-ai");
+  const pill = page.getByText("Model available", { exact: true });
+  await expect(
+    page.getByRole("button", { name: "Translate to English", exact: true }),
+  ).toBeEnabled();
+  await expect(pill).toHaveCount(0);
+  await page.evaluate(() => {
+    const translator = (
+      window as unknown as { Translator: { availability: unknown } }
+    ).Translator;
+    translator.availability = async () => "available";
+  });
+  await page
+    .getByRole("button", { name: "Translate to English", exact: true })
+    .click();
+  await expect(pill).toBeVisible();
+  await page.getByLabel("Source language tag").fill("not a tag");
+  await expect(page.getByText(/Enter a language tag such as/)).toBeVisible();
+});

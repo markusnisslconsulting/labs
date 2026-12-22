@@ -75,6 +75,11 @@ function ProtocolDemo({ mode, id }: { mode: Mode; id: TicketId }) {
   const abort = useRef<AbortController | null>(null);
   useEffect(() => () => abort.current?.abort(), []);
   const busy = phase === "receiving" || phase === "saving";
+  const assistant = useRef<HTMLElement>(null);
+  // Each step disables or removes the button that started it.
+  useEffect(() => {
+    if (busy) assistant.current?.focus();
+  }, [busy]);
   const log = (direction: string, name: string, payload: unknown) =>
     setEntries((previous) => [
       ...previous,
@@ -292,7 +297,12 @@ function ProtocolDemo({ mode, id }: { mode: Mode; id: TicketId }) {
             </Stack>
           </Panel>
           {phase !== "idle" && (
-            <Panel className="shop-assistant" label={s.conversation}>
+            <Panel
+              ref={assistant}
+              tabIndex={-1}
+              className="shop-assistant"
+              label={s.conversation}
+            >
               <Stack gap="md">
                 {mode === "agui" ? (
                   <>
@@ -361,7 +371,7 @@ function ProtocolDemo({ mode, id }: { mode: Mode; id: TicketId }) {
                     }}
                   />
                 ) : (
-                  <p>{s.noSurface}</p>
+                  phase === "receiving" && <p>{s.preparing}</p>
                 )}
                 {(phase === "saving" || notice) && (
                   <p

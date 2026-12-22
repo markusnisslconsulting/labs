@@ -305,7 +305,7 @@ export default function WebMcpDemo() {
           </p>
           <Cluster gap="md" className="demo-actions">
             {canInvoke && (
-              <Button disabled={pending} onClick={() => void call("native")}>
+              <Button loading={pending} onClick={() => void call("native")}>
                 {pending && mode === "form" ? s.waiting : s.run}
               </Button>
             )}
