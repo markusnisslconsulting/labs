@@ -1459,6 +1459,7 @@ export declare function SearchInput({
 
 ```ts
 interface SectionOwnProps {
+  eyebrow?: ReactNode;
   title?: ReactNode;
   description?: ReactNode;
   actions?: ReactNode;
@@ -1469,6 +1470,7 @@ interface SectionOwnProps {
 export type SectionProps = SectionOwnProps &
   Omit<ComponentPropsWithRef<"section">, keyof SectionOwnProps>;
 export declare function Section({
+  eyebrow,
   title,
   description,
   actions,

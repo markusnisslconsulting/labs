@@ -1692,6 +1692,12 @@
       "component": "Section",
       "props": [
         {
+          "name": "eyebrow",
+          "type": "ReactNode",
+          "required": false,
+          "doc": "A short line above the heading, such as its place in a series."
+        },
+        {
           "name": "title",
           "type": "ReactNode",
           "required": false,

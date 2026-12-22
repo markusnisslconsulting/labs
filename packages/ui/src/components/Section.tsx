@@ -13,6 +13,8 @@ import type { StackGap } from "./Stack";
 import "./Section.css";
 
 interface SectionOwnProps {
+  /** A short line above the heading, such as its place in a series. */
+  eyebrow?: ReactNode;
   /** The section's heading. Its level comes from how deeply it sits. */
   title?: ReactNode;
   /** A line under the heading, for what the section is. */
@@ -65,6 +67,7 @@ export type SectionProps = SectionOwnProps &
  * rather than as a label.
  */
 export function Section({
+  eyebrow,
   title,
   description,
   actions,
@@ -96,9 +99,10 @@ export function Section({
       aria-labelledby={title && headingId ? headingId : undefined}
       {...rest}
     >
-      {title || description || actions ? (
+      {eyebrow || title || description || actions ? (
         <div className="uix-section-header">
           <div className="uix-section-headings">
+            {eyebrow ? <p className="uix-section-eyebrow">{eyebrow}</p> : null}
             {title ? (
               <Heading level={own} id={headingId} className="uix-section-title">
                 {title}

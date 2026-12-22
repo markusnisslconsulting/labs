@@ -334,7 +334,8 @@ cut at the first release.
 - **Steps** — a numbered explanation as a connected list or as columns.
 - **SignupForm** — one email field and its button, with a status line. The
   caller owns validation, the request and the consent text.
-- **Section** — `layout="beside"` places the heading next to the content.
+- **Section** — `layout="beside"` places the heading next to the content, and
+  `eyebrow` puts a short line above it.
 - **Styles** — `@labs/ui/styles/visually-hidden.css` is a separate file for sites
   that use components without `styles.css`. Fields set their own text colour, so
   they stay readable on a dark section.

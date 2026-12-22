@@ -39,6 +39,7 @@ export const Matrix: StoryObj = {
       <Section
         layout="beside"
         gap="2xl"
+        eyebrow="Part 1 of 3"
         title="Heading beside the content"
         description="It moves above the content on a narrow screen."
       >
