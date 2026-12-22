@@ -75,6 +75,8 @@ export function LabCard({
           {article ? (
             <a href={article.href} target="_blank" rel="noopener noreferrer">
               {strings.readArticle}
+              {"\u00a0"}
+              <span aria-hidden="true">↗</span>
             </a>
           ) : null}
         </Cluster>

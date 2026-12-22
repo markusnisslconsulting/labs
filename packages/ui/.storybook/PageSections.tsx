@@ -7,7 +7,7 @@ const sections = [
   { value: "MainPage", label: "Page layout" },
   { value: "Masthead", label: "Navigation and mobile menu" },
   { value: "Introduction", label: "Headline and actions" },
-  { value: "Services", label: "Service cards" },
+  { value: "Services", label: "Topic selection" },
   { value: "CaseStudy", label: "Case study" },
   { value: "Articles", label: "Featured article and list" },
   { value: "Colophon", label: "Footer" },

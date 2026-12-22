@@ -69,6 +69,12 @@ export type AccordionProps = AccordionOwnProps &
  *   </Accordion.Item>
  * </Accordion>
  * ```
+ *
+ * ### Theming
+ *
+ * | Token | Default | Meaning |
+ * | --- | --- | --- |
+ * | `--uix-accordion-accent` | `var(--uix-accent)` | Trigger label on hover and focus, and the open marker |
  */
 export function Accordion({
   items,

@@ -254,6 +254,16 @@ export const colourPairs = [
     foreground: labs.surface.light,
     background: palette.navy,
   },
+  {
+    name: "Link hover on field",
+    foreground: palette.sealInk,
+    background: palette.field,
+  },
+  {
+    name: "Button label on hover",
+    foreground: labs.surface.light,
+    background: palette.muted,
+  },
   { name: "Sky on navy", foreground: palette.sky, background: palette.navy },
   {
     name: "Labs accent on light page",

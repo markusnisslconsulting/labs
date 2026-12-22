@@ -44,11 +44,23 @@
     color: var(--uix-button-accent-fg, var(--uix-text-on-accent));
   }
 
-  .uix-button[data-variant="solid"][data-tone="accent"]:hover {
-    background: color-mix(
+  .uix-button[data-variant="solid"][data-tone="accent"]:is(
+      :hover,
+      :focus-visible
+    ) {
+    /* Invalid, and so skipped, unless something fills the background slot:
+       a custom button keeps its own hue, the default one takes the brand's. */
+    --_custom-hover: color-mix(
       in srgb,
-      var(--uix-button-accent-bg, var(--uix-accent)) 90%,
+      var(--uix-button-accent-bg) 90%,
       var(--uix-paper)
+    );
+    background: var(
+      --_custom-hover,
+      var(
+        --uix-button-accent-hover-bg,
+        color-mix(in srgb, var(--uix-accent) 90%, var(--uix-paper))
+      )
     );
   }
 
@@ -170,7 +182,8 @@
     text-underline-offset: 0.25em;
     padding-inline: var(--uix-gap-xs);
   }
-  .uix-button[data-variant="link"]:hover {
+  .uix-button[data-variant="link"]:is(:hover, :focus-visible) {
+    color: var(--uix-button-link-hover-fg, var(--uix-accent));
     text-decoration-thickness: 2px;
   }
   a.uix-button:not([data-variant="link"]) {

@@ -41,7 +41,23 @@
   --mn-heading: max(1.625rem, 7.25vw);
   }
 }
+  :where([data-brand]) {
+    --uix-button-accent-hover-bg: initial;
+    --uix-button-link-hover-fg: initial;
+    --uix-accordion-accent: initial;
+    --uix-article-card-accent: initial;
+    --uix-service-card-accent: initial;
+    --uix-practice-case-mark: initial;
+  }
   :root:not([data-brand]), [data-brand="consulting"] {
+  --mn-editorial-mark: light-dark(#e5173f, #a8cef9);
+  --mn-editorial-link: light-dark(#c41235, #a8cef9);
+    --uix-button-accent-hover-bg: light-dark(#4b5870, #dce8f8);
+    --uix-button-link-hover-fg: var(--mn-editorial-link);
+    --uix-accordion-accent: var(--mn-editorial-link);
+    --uix-article-card-accent: var(--mn-editorial-link);
+    --uix-service-card-accent: var(--mn-editorial-link);
+    --uix-practice-case-mark: var(--mn-editorial-mark);
     --uix-font-body: "Atkinson Hyperlegible", "Segoe UI", Helvetica, Arial, sans-serif;
     --uix-font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
     --uix-bg-page: light-dark(#f5f6f8, #101828);

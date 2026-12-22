@@ -17,7 +17,7 @@ export const English: StoryObj = {
   render: () => <Articles lang="en" />,
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("link", { name: "The Chat Box Is a Log" }),
+      canvas.getByRole("link", { name: "A Desk Is Not a Meeting Room" }),
     ).toBeVisible();
   },
 };
@@ -35,22 +35,22 @@ export const Variants: StoryObj = {
     <Stack>
       <ArticleCard
         variant="featured"
-        title="The Chat Box Is a Log"
+        title="A Desk Is Not a Meeting Room"
         href="#article-summary"
-        meta="User interfaces"
+        meta="Workspaces"
       >
-        Where can your team see which changes still need approval?
+        Where can short conversations go?
       </ArticleCard>
       <ArticleCard
         variant="list"
-        title="Declare Your Product's Verbs"
+        title="Measure the Doors First"
         href="#article-summary"
-        meta="Product development"
+        meta="Moving"
       >
-        Define the actions an AI agent can take in your application.
+        What to measure before moving day.
       </ArticleCard>
       <p id="article-summary">
-        Both articles explore how teams work with AI agents.
+        Both articles are fictional and look at how teams use their office.
       </p>
     </Stack>
   ),
@@ -61,7 +61,7 @@ export const Keyboard: StoryObj = {
   render: Variants.render,
   play: async ({ canvas }) => {
     const links = canvas.getAllByRole("link");
-    canvas.getByRole("link", { name: "The Chat Box Is a Log" }).focus();
+    canvas.getByRole("link", { name: "A Desk Is Not a Meeting Room" }).focus();
     await userEvent.tab();
     await expect(links[1]).toHaveFocus();
   },
@@ -72,13 +72,13 @@ export const Standard: StoryObj = {
     <Card className="uix-article-card" data-variant="standard">
       <Card.Body>
         <Stack gap="sm">
-          <div>Browser AI</div>
+          <div>Lighting</div>
           <h2>
             <a href="./iframe.html?id=examples-main-page--english&viewMode=story#articles">
-              On-Device AI in Chrome: What You Can Ship Today
+              Daylight Reaches Further Than You Think
             </a>
           </h2>
-          <div>Which AI tasks can run directly on a user’s device?</div>
+          <div>Which desks can do without a lamp until noon?</div>
         </Stack>
       </Card.Body>
     </Card>

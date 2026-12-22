@@ -11,6 +11,8 @@ const palette = {
   rule: "#d5dbe6",
   sky: "#a8cef9",
   tint: "#dce8f8",
+  seal: "#e5173f",
+  sealInk: "#c41235",
 } as const;
 
 /** Brand identity and the existing Labs accessibility mapping. */

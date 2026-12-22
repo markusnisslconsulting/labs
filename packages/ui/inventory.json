@@ -19,7 +19,9 @@
         { "name": "children", "type": "ReactNode", "required": false }
       ],
       "parts": ["Accordion.Item", "Accordion.Trigger", "Accordion.Panel"],
-      "slots": [],
+      "slots": [
+        { "token": "--uix-accordion-accent", "default": "var(--uix-accent)" }
+      ],
       "status": "stable",
       "useFor": "sections where only one answer matters at a time",
       "insteadWhen": "the sections are peer views to navigate between (Tabs)",
@@ -113,11 +115,13 @@
         { "name": "children", "type": "ReactNode", "required": true }
       ],
       "parts": [],
-      "slots": [],
+      "slots": [
+        { "token": "--uix-article-card-accent", "default": "var(--uix-accent)" }
+      ],
       "status": "stable",
       "useFor": "an article teaser with a linked heading and publication details",
       "insteadWhen": "a service needs a separate action",
-      "accessibility": "The title names the link. Supply meaningful alternative text for informative covers"
+      "accessibility": "The title names the link. Supply meaningful alternative text for informative covers. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-article-card-accent` | `var(--uix-accent)` | Title link on hover and focus, and its arrow |"
     },
     {
       "component": "Avatar",
@@ -291,6 +295,14 @@
         {
           "token": "--uix-button-accent-fg",
           "default": "var(--uix-text-on-accent)"
+        },
+        {
+          "token": "--uix-button-accent-hover-bg",
+          "default": "color-mix(in srgb, var(--uix-accent) 90%, var(--uix-paper))"
+        },
+        {
+          "token": "--uix-button-link-hover-fg",
+          "default": "var(--uix-accent)"
         },
         {
           "token": "--uix-button-ghost-fg",
@@ -1521,11 +1533,13 @@
         }
       ],
       "parts": [],
-      "slots": [],
+      "slots": [
+        { "token": "--uix-practice-case-mark", "default": "var(--uix-accent)" }
+      ],
       "status": "stable",
       "useFor": "a short case with a finding and an approach",
       "insteadWhen": "the reader should follow an ArticleCard to a full report",
-      "accessibility": "The terms and descriptions are read in sequence. Supply a distinct heading"
+      "accessibility": "The terms and descriptions are read in sequence. Supply a distinct heading. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-practice-case-mark` | `var(--uix-accent)` | Short rule before the eyebrow |"
     },
     {
       "component": "ProgressBar",
@@ -1774,11 +1788,13 @@
         { "name": "children", "type": "ReactNode", "required": true }
       ],
       "parts": [],
-      "slots": [],
+      "slots": [
+        { "token": "--uix-service-card-accent", "default": "var(--uix-accent)" }
+      ],
       "status": "stable",
       "useFor": "a numbered service summary in Columns",
       "insteadWhen": "a Card has several destinations",
-      "accessibility": "Give each link a distinct destination name. The decorative index is hidden"
+      "accessibility": "Give each link a distinct destination name. The decorative index is hidden. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-service-card-accent` | `var(--uix-accent)` | Action link on hover and focus, and its arrow |"
     },
     {
       "component": "SiteBand",

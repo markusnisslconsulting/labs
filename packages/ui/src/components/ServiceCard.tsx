@@ -19,6 +19,12 @@ export type ServiceCardProps = ServiceCardOwnProps &
  * **Use it for** a numbered service summary in Columns. **Reach for something else when** a Card has several destinations. Give the action a distinct name.
  *
  * Accessibility: Give each link a distinct destination name. The decorative index is hidden.
+ *
+ * ### Theming
+ *
+ * | Token | Default | Meaning |
+ * | --- | --- | --- |
+ * | `--uix-service-card-accent` | `var(--uix-accent)` | Action link on hover and focus, and its arrow |
  */
 export function ServiceCard({
   title,

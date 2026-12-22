@@ -20,28 +20,28 @@ export const English: StoryObj = {
         data-uix-surface="paper"
         data-spacing="section"
       >
-        <Container>AI consulting in Vienna</Container>
+        <Container>Office planning in Sampletown</Container>
       </div>
       <div
         className="uix-site-band"
         data-uix-surface="white"
         data-spacing="compact"
       >
-        <Container>Enterprise AI &amp; RAG</Container>
+        <Container>Meeting rooms and quiet areas</Container>
       </div>
       <div
         className="uix-site-band"
         data-uix-surface="tint"
         data-spacing="compact"
       >
-        <Container>Independent AI second opinion</Container>
+        <Container>A second opinion on your floor plan</Container>
       </div>
       <div
         className="uix-site-band"
         data-uix-surface="field"
         data-spacing="compact"
       >
-        <Container>AI agents in production</Container>
+        <Container>Moving to a new office</Container>
       </div>
       <div
         className="uix-site-band"
@@ -53,7 +53,9 @@ export const English: StoryObj = {
     </div>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByText("AI consulting in Vienna")).toBeVisible();
+    await expect(
+      canvas.getByText("Office planning in Sampletown"),
+    ).toBeVisible();
   },
 };
 export const German: StoryObj = {
@@ -65,28 +67,28 @@ export const German: StoryObj = {
         data-uix-surface="paper"
         data-spacing="section"
       >
-        <Container>KI-Beratung in Wien</Container>
+        <Container>Büroplanung in Beispielstadt</Container>
       </div>
       <div
         className="uix-site-band"
         data-uix-surface="white"
         data-spacing="compact"
       >
-        <Container>Enterprise-KI-Architektur und RAG</Container>
+        <Container>Besprechungsräume und Ruhezonen</Container>
       </div>
       <div
         className="uix-site-band"
         data-uix-surface="tint"
         data-spacing="compact"
       >
-        <Container>Unabhängige KI-Zweitmeinung</Container>
+        <Container>Zweitmeinung zu Ihrem Grundriss</Container>
       </div>
       <div
         className="uix-site-band"
         data-uix-surface="field"
         data-spacing="compact"
       >
-        <Container>KI-Agenten zuverlässig in Produktion</Container>
+        <Container>Umzug in ein neues Büro</Container>
       </div>
       <div
         className="uix-site-band"

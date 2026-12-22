@@ -29,6 +29,10 @@
     gap: var(--uix-gap-sm);
     align-self: flex-start;
   }
+  .uix-service-card a svg,
+  .uix-service-card a:is(:hover, :focus-visible) {
+    color: var(--uix-service-card-accent, var(--uix-accent));
+  }
   .uix-service-card:focus-within,
   .uix-service-card:hover {
     border-color: var(--uix-accent);

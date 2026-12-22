@@ -22,6 +22,12 @@ export type PracticeCaseProps = PracticeCaseOwnProps &
  * **Use it for** a short case with a finding and an approach. **Reach for something else when** the reader should follow an ArticleCard to a full report.
  *
  * Accessibility: The terms and descriptions are read in sequence. Supply a distinct heading.
+ *
+ * ### Theming
+ *
+ * | Token | Default | Meaning |
+ * | --- | --- | --- |
+ * | `--uix-practice-case-mark` | `var(--uix-accent)` | Short rule before the eyebrow |
  */
 export function PracticeCase({
   title,

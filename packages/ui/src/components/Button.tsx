@@ -72,6 +72,8 @@ export type ButtonProps = ButtonOwnProps &
  * | --- | --- | --- |
  * | `--uix-button-accent-bg` | `var(--uix-accent)` | Solid button background, accent tone |
  * | `--uix-button-accent-fg` | `var(--uix-text-on-accent)` | Solid button label, accent tone |
+ * | `--uix-button-accent-hover-bg` | `color-mix(in srgb, var(--uix-accent) 90%, var(--uix-paper))` | Solid accent background on hover and focus, unless `--uix-button-accent-bg` is set |
+ * | `--uix-button-link-hover-fg` | `var(--uix-accent)` | Link button label on hover and focus |
  * | `--uix-button-ghost-fg` | `var(--uix-text-primary)` | Ghost button label |
  * | `--uix-button-ghost-hover-bg` | `var(--uix-bg-subtle)` | Ghost button hover surface |
  * | `--uix-button-neutral-bg` | `var(--uix-bg-tint)` | Solid button background, neutral tone |

@@ -103,9 +103,12 @@
   .directory-card-title a {
     color: var(--uix-text-primary);
   }
-  .lab-card-title a:hover,
-  .directory-card-title a:hover {
-    color: var(--uix-accent);
+  .lab-card-title a:is(:hover, :focus-visible),
+  .directory-card-title a:is(:hover, :focus-visible),
+  .lab-card-actions a[target="_blank"]:is(:hover, :focus-visible),
+  .lab-card-actions a[target="_blank"] span,
+  .directory-nav a:not([aria-current]):is(:hover, :focus-visible) {
+    color: var(--mn-editorial-link);
   }
   .lab-card-summary {
     margin: 0;

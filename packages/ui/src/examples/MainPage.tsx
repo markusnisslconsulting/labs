@@ -10,11 +10,11 @@ import "../components/ArticleCard.css";
 import { Badge } from "../components/Badge";
 import { Button } from "../components/Button";
 import { Cluster } from "../components/Cluster";
-import { Columns } from "../components/Columns";
+import { Tabs } from "../components/Tabs";
+import "./MainPage.css";
 import { PageHeader } from "../components/PageHeader";
 import "../components/PracticeCase.css";
 import { Section } from "../components/Section";
-import "../components/ServiceCard.css";
 import "../components/SiteBand.css";
 import "../components/SiteFooter.css";
 import "../components/SiteHeader.css";
@@ -23,7 +23,7 @@ import { Stack } from "../components/Stack";
 export type Language = "de" | "en";
 const page = (lang: Language) =>
   `./iframe.html?id=examples-main-page--${lang === "de" ? "german" : "english"}&viewMode=story`;
-const email = "contact@markusnissl.com";
+const email = "hello@lindgren.example";
 
 export function Masthead({ lang }: { lang: Language }) {
   const de = lang === "de";
@@ -126,10 +126,9 @@ export function Colophon({ lang }: { lang: Language }) {
       >
         <Container>
           <Cluster justify="between" gap="xl">
-            <span>© Markus Nissl Consulting GmbH</span>
+            <span>© Lindgren Studio</span>
             <nav aria-label={de ? "Fußnavigation" : "Footer"}>
               <Cluster gap="xl">
-                <a href={page(lang) + "#contact"}>{email}</a>
                 <a href={page(lang) + "#services"}>
                   {de ? "Leistungen" : "Services"}
                 </a>
@@ -160,18 +159,18 @@ export function Introduction({ lang }: { lang: Language }) {
       variant="hero"
       breadcrumb={
         <Badge tone="eyebrow">
-          {de ? "KI-Beratung · Wien" : "AI consulting · Vienna"}
+          {de ? "Büroplanung · Beispielstadt" : "Office planning · Sampletown"}
         </Badge>
       }
       title={
         de
-          ? "Was darf Ihr KI-Agent selbst entscheiden?"
-          : "What can your AI agent decide on its own?"
+          ? "Der Plan sieht gut aus. Lässt sich darin arbeiten?"
+          : "The floor plan looks good. Can your team work in it?"
       }
       description={
         de
-          ? "Mit Unternehmen und Softwareteams in Österreich kläre ich, welche Daten ein Agent lesen darf und wann ein Mensch eine Aktion freigeben muss."
-          : "I help businesses and software teams across Austria decide which data an agent can read and which actions need human approval."
+          ? "Wir begleiten Ihr Team einen Tag lang und zeigen, wo Platz fehlt und welche Räume leer bleiben."
+          : "We follow your team for a day to see where space runs short and which rooms stay empty."
       }
       actions={
         <>
@@ -200,80 +199,89 @@ export function Introduction({ lang }: { lang: Language }) {
   );
 }
 
-const services = {
-  en: [
-    [
-      "Enterprise AI & RAG",
-      "We check whether your chatbot finds the current version of a policy and cites the right passage.",
-      "Discuss document search",
-    ],
-    [
-      "AI agents in production",
-      "We set permissions so an agent can draft an order but needs approval to send it.",
-      "Discuss agent permissions",
-    ],
-    [
-      "Knowledge Graph consulting",
-      "We connect products, parts and suppliers so your team can find every product affected by a delayed delivery.",
-      "Discuss knowledge graphs",
-    ],
-    [
-      "Agentic Engineering workshop for developer teams",
-      "Your developers practise giving a coding agent a small task, checking its changes and testing the result.",
-      "Plan a team workshop",
-    ],
-    [
-      "Independent AI second opinion",
-      "I review the proposed architecture with your IT team and flag what to test before choosing a vendor.",
-      "Discuss an architecture review",
-    ],
-  ],
-  de: [
-    [
-      "Enterprise-KI-Architektur und RAG",
-      "Wir prüfen, ob Ihr Chatbot die aktuelle Fassung einer Richtlinie findet und die richtige Stelle zitiert.",
-      "Dokumentensuche besprechen",
-    ],
-    [
-      "KI-Agenten zuverlässig in Produktion",
-      "Wir richten die Rechte so ein, dass ein Agent eine Bestellung vorbereiten kann, sie aber erst nach Freigabe abschickt.",
-      "Zugriffsrechte besprechen",
-    ],
-    [
-      "Knowledge-Graph-Beratung",
-      "Wir verknüpfen Produkte, Bauteile und Lieferanten. So sieht Ihr Team, welche Produkte von einer Lieferverzögerung betroffen sind.",
-      "Wissensgraph besprechen",
-    ],
-    [
-      "KI-Workshop für Entwicklerteams",
-      "Ihr Team übt, einem Coding-Agenten eine Aufgabe zu stellen, seine Änderungen zu prüfen und das Ergebnis zu testen.",
-      "Workshop planen",
-    ],
-    [
-      "Unabhängige KI-Zweitmeinung",
-      "Ich prüfe die vorgeschlagene Architektur mit Ihrer IT und zeige, was Sie vor der Anbieterwahl testen sollten.",
-      "Architekturprüfung besprechen",
-    ],
-  ],
-} as const;
 export function Services({ lang }: { lang: Language }) {
+  const de = lang === "de";
   const level = nextHeadingLevel(useHeadingLevel());
+  const situations: [string, string][] = de
+    ? [
+        [
+          "Zu laut",
+          "Wo kann das Team telefonieren, ohne die anderen zu stören?",
+        ],
+        [
+          "Zu wenig Platz",
+          "Zehn Personen kommen dazu. Welche Räume lassen sich anders nutzen?",
+        ],
+        [
+          "Leere Räume",
+          "Warum ist der große Besprechungsraum gebucht und trotzdem leer?",
+        ],
+        [
+          "Umzug planen",
+          "Welche Möbel kommen mit und was braucht der neue Standort?",
+        ],
+        [
+          "Angebote vergleichen",
+          "Welches Angebot passt auch zu unserem Grundriss?",
+        ],
+      ]
+    : [
+        [
+          "Too much noise",
+          "Where can people take calls without disturbing everyone else?",
+        ],
+        [
+          "Not enough space",
+          "Ten people are joining. Which rooms could we use differently?",
+        ],
+        [
+          "Empty rooms",
+          "Why is the large meeting room booked and still empty?",
+        ],
+        [
+          "Planning a move",
+          "Which furniture comes along and what does the new site need?",
+        ],
+        [
+          "Comparing proposals",
+          "Which proposal will work with our own floor plan?",
+        ],
+      ];
   return (
-    <Columns lang={lang}>
-      {services[lang].map(([title, summary, action], i) => (
-        <Card key={title} className="uix-service-card">
-          <Card.Body>
-            <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-            <Heading level={level}>{title}</Heading>
-            <div>{summary}</div>
-            <a href={page(lang) + "#contact"}>
-              {action}
-              <ArrowRight size={18} aria-hidden="true" />
-            </a>
-          </Card.Body>
-        </Card>
+    <Tabs
+      orientation="vertical"
+      defaultValue="0"
+      lang={lang}
+      className="mn-situations"
+    >
+      <Tabs.List aria-label={de ? "Anliegen" : "Topics"}>
+        {situations.map(([label], index) => (
+          <Tabs.Tab key={label} value={String(index)}>
+            {label}
+            <ArrowRight size={18} aria-hidden />
+          </Tabs.Tab>
+        ))}
+      </Tabs.List>
+      {situations.map(([label, question], index) => (
+        <Tabs.Panel key={label} value={String(index)}>
+          <Heading level={level}>{question}</Heading>
+          <Button
+            renderAs={
+              // eslint-disable-next-line jsx-a11y/anchor-has-content -- Button supplies the link text.
+              <a href={page(lang) + (index === 0 ? "#case" : "#contact")} />
+            }
+          >
+            {index === 0
+              ? de
+                ? "Zum Praxisbeispiel"
+                : "See an example"
+              : de
+                ? "Erstgespräch"
+                : "Book a call"}
+          </Button>
+        </Tabs.Panel>
       ))}
-    </Columns>
+    </Tabs>
   );
 }
 export function CaseStudy({ lang }: { lang: Language }) {
@@ -285,28 +293,28 @@ export function CaseStudy({ lang }: { lang: Language }) {
         <Badge tone="eyebrow">{de ? "Aus der Praxis" : "Case study"}</Badge>
         <Heading level={level}>
           {de
-            ? "Warum die Suche wichtige Urteile übersieht"
-            : "Why a legal search misses relevant judgments"}
+            ? "Warum ist nie ein Raum frei?"
+            : "Why is there never a free room?"}
         </Heading>
       </Stack>
       <dl>
         <dt>Situation</dt>
         <dd>
           {de
-            ? "Eine Kanzlei testet die Suche mit Fragen aus dem Alltag. In der Trefferliste fehlen Urteile, die das Team kennt."
-            : "A law firm tests its search tool with everyday questions. Judgments the team knows are relevant are missing."}
+            ? "Ein Team mit 40 Personen teilt sich vier Besprechungsräume. Im Kalender sind alle vier bis Freitag ausgebucht."
+            : "A team of 40 shares four meeting rooms. The calendar shows all four booked until Friday."}
         </dd>
         <dt>{de ? "Befund" : "Finding"}</dt>
         <dd>
           {de
-            ? "Gerichte verwenden andere Begriffe als die Fragenden. Die Ähnlichkeitssuche allein erkennt den Zusammenhang nicht immer."
-            : "Courts use different terms for the same issue. Similarity search alone can miss the connection."}
+            ? "Eine Woche lang wurde gezählt. Jede dritte Buchung blieb ungenutzt, meist waren es alte Serientermine."
+            : "We counted for a week. One booking in three went unused, mostly old recurring meetings."}
         </dd>
         <dt>{de ? "Vorgehen" : "Approach"}</dt>
         <dd>
           {de
-            ? "Die Kanzlei ordnet Alltagsbegriffen die passenden Rechtsbegriffe zu. An bekannten Fällen prüft sie, ob die kombinierte Suche die fehlenden Urteile findet."
-            : "The team pairs everyday phrases with legal terms and reruns the same searches to check whether the missing judgments appear."}
+            ? "Das Team löscht alte Serientermine und gibt Räume nach zehn Minuten frei. Danach wird noch einmal gezählt."
+            : "The team clears old recurring meetings and releases a room after ten minutes. Then we count again."}
         </dd>
       </dl>
     </article>
@@ -365,18 +373,17 @@ export function Articles({ lang }: { lang: Language }) {
         </Card.Media>
         <Card.Body>
           <Stack gap="sm">
-            <div>
-              {de ? "Benutzeroberflächen · Englisch" : "User interfaces"}
-            </div>
+            <div>{de ? "Arbeitsräume · Englisch" : "Workspaces"}</div>
             <Heading level={level}>
               <a href={href}>
-                <span lang="en">The Chat Box Is a Log</span>
+                <span lang="en">A Desk Is Not a Meeting Room</span>{" "}
+                <ArrowRight size={18} aria-hidden />
               </a>
             </Heading>
             <div>
               {de
-                ? "Der Chat zeigt den Gesprächsverlauf. Wo sieht das Team, welche Änderungen noch auf Freigabe warten?"
-                : "Chat shows what was said. Where can your team see which changes still need approval?"}
+                ? "Videoanrufe am Schreibtisch stören alle. Wo finden kurze Gespräche Platz?"
+                : "Video calls at a desk disturb everyone nearby. Where can short conversations go?"}
             </div>
           </Stack>
         </Card.Body>
@@ -384,18 +391,17 @@ export function Articles({ lang }: { lang: Language }) {
       <Card className="uix-article-card" data-variant="list">
         <Card.Body>
           <Stack gap="sm">
-            <div>
-              {de ? "Produktentwicklung · Englisch" : "Product development"}
-            </div>
+            <div>{de ? "Umzug · Englisch" : "Moving"}</div>
             <Heading level={level}>
               <a href={href}>
-                <span lang="en">Declare Your Product&apos;s Verbs</span>
+                <span lang="en">Measure the Doors First</span>{" "}
+                <ArrowRight size={18} aria-hidden />
               </a>
             </Heading>
             <div>
               {de
-                ? "Wie Sie festlegen, welche Aktionen ein KI-Agent in Ihrer Anwendung ausführen darf."
-                : "How to define the actions an AI agent can take in your application."}
+                ? "Was Sie vor dem Umzugstag messen sollten, damit die Möbel durch das Treppenhaus passen."
+                : "What to measure before moving day so the furniture fits through the stairwell."}
             </div>
           </Stack>
         </Card.Body>
@@ -411,7 +417,7 @@ export function MainPage({ lang }: { lang: Language }) {
       <main>
         <div
           className="uix-site-band"
-          data-uix-surface="paper"
+          data-uix-surface="navy"
           data-spacing="section"
         >
           <Container>
@@ -420,14 +426,16 @@ export function MainPage({ lang }: { lang: Language }) {
         </div>
         <div
           className="uix-site-band"
-          data-uix-surface="field"
+          data-uix-surface="white"
           data-spacing="section"
         >
           <Container>
             <Section
               gap="2xl"
               id="services"
-              title={de ? "Leistungen" : "Services"}
+              title={
+                de ? "Was beschäftigt Sie gerade?" : "What are you working on?"
+              }
             >
               <Services lang={lang} />
             </Section>
@@ -435,7 +443,7 @@ export function MainPage({ lang }: { lang: Language }) {
         </div>
         <div
           className="uix-site-band"
-          data-uix-surface="white"
+          data-uix-surface="field"
           data-spacing="section"
           id="case"
         >
@@ -478,8 +486,8 @@ export function MainPage({ lang }: { lang: Language }) {
                   <Accordion.Panel>
                     <p>
                       {de
-                        ? "Ein anonymisiertes Beispiel genügt. Beschreiben Sie, was die KI tun sollte und was stattdessen passiert ist."
-                        : "Bring one anonymised example. Describe what you expected the AI to do and what happened instead."}
+                        ? "Ein Grundriss genügt. Markieren Sie, wo es eng wird und welche Räume meist leer stehen."
+                        : "Bring a floor plan. Mark where it gets crowded and which rooms are usually empty."}
                     </p>
                   </Accordion.Panel>
                 </Accordion.Item>
@@ -490,8 +498,8 @@ export function MainPage({ lang }: { lang: Language }) {
                   <Accordion.Panel>
                     <p>
                       {de
-                        ? "Laden Sie eine Person ein, die den Ablauf im Alltag kennt, und eine aus der IT, die die Systeme betreut."
-                        : "Invite someone who knows the day-to-day process and someone from IT who knows the systems involved."}
+                        ? "Laden Sie eine Person ein, die täglich im Büro arbeitet, und eine, die Räume und Möbel verwaltet."
+                        : "Invite someone who works in the office every day and someone who looks after rooms and furniture."}
                     </p>
                   </Accordion.Panel>
                 </Accordion.Item>

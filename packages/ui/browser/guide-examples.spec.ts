@@ -290,7 +290,7 @@ test("the page source exposes the layout and its card slots", async ({
   await expect(listing).toContainText("<Card.Media");
   await expect(listing).toContainText("<Card.Body>");
   await section.selectOption("Services");
-  await expect(listing).toContainText("<Columns");
+  await expect(listing).toContainText("<Tabs.Panel");
   await expect(listing).not.toContainText("<ServiceCard");
   await page
     .getByRole("switch", { name: "Show code", exact: true })

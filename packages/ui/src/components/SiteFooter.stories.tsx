@@ -20,9 +20,7 @@ export const English: StoryObj = {
   },
   render: () => <Colophon lang="en" />,
   play: async ({ canvas }) => {
-    await expect(
-      canvas.getByText("© Markus Nissl Consulting GmbH"),
-    ).toBeVisible();
+    await expect(canvas.getByText("© Lindgren Studio")).toBeVisible();
     await expect(canvas.getByRole("link", { name: "Questions" })).toBeVisible();
   },
 };

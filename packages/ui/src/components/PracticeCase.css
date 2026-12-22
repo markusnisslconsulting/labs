@@ -1,4 +1,13 @@
 @layer components {
+  .uix-practice-case .uix-badge[data-tone="eyebrow"]::before {
+    content: "";
+    display: inline-block;
+    vertical-align: middle;
+    inline-size: 1.6rem;
+    block-size: 0.2rem;
+    margin-inline-end: var(--uix-gap-md);
+    background: var(--uix-practice-case-mark, var(--uix-accent));
+  }
   .uix-practice-case {
     display: flex;
     flex-wrap: wrap;

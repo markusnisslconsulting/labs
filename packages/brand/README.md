@@ -15,7 +15,7 @@ import "@labs/ui/styles.css";
 import "@labs/brand/labs.css";
 ```
 
-The adapter uses existing semantic roles. It applies to an unbranded root and
+The adapter fills existing semantic roles and a few component slots, such as the hover colours. It applies to an unbranded root and
 explicit `data-brand="consulting"` scopes. The UI package supplies the coaching palette, spacing and type metrics. Import `fonts.css` alone when the application supplies its own
 mapping. Font faces are loaded from the bundled assets, with `font-display: swap`;
 there is no font-service request at runtime.
@@ -60,7 +60,7 @@ Embedded tools and control labels keep their UI sizes.
 
 ## Colour mapping
 
-Consulting uses navy `#172b4d` on paper `#f5f6f8` and sky `#a8cef9` on dark surfaces. Tint `#dce8f8` and field `#e8eef6` separate sections. Red is reserved for danger states.
+Consulting uses navy `#172b4d` on paper `#f5f6f8` and sky `#a8cef9` on dark surfaces. Tint `#dce8f8` and field `#e8eef6` separate sections. Seal red `#e5173f` marks short rules, and seal ink `#c41235` marks arrows, hovered links and focused links on light surfaces. Both switch to sky on dark surfaces. Actions stay navy, and danger states keep their own status colour.
 
 ## Logo
 

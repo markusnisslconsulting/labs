@@ -21,6 +21,12 @@ export type ArticleCardProps = ArticleCardOwnProps &
  * **Use it for** an article teaser with a linked heading and publication details. **Reach for something else when** a service needs a separate action. List rows omit the cover.
  *
  * Accessibility: The title names the link. Supply meaningful alternative text for informative covers.
+ *
+ * ### Theming
+ *
+ * | Token | Default | Meaning |
+ * | --- | --- | --- |
+ * | `--uix-article-card-accent` | `var(--uix-accent)` | Title link on hover and focus, and its arrow |
  */
 export function ArticleCard({
   title,

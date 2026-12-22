@@ -26,8 +26,10 @@ a separate adoption change, documented in the package README.
 The Labs adapter uses existing semantic roles. It retains the current accessible
 accent and surface values, supplies the actual body/interface font, and assigns
 Bricolage to display text. It applies only to an unbranded root or an explicit
-consulting scope. Coaching keeps its serif body/display choice. No semantic role
-is added, and decorative logo red is not substituted for the action accent.
+consulting scope. Coaching uses the same two typefaces with its own metrics and
+violet palette. No semantic role is added. The decorative reds never replace the
+action accent: the adapter puts them only into component slots for short rules,
+arrows and hovered or focused links, and nested brands reset those slots.
 Explicit consulting sections set their own geometry and type metrics; a density
 attribute on the section takes precedence over its brand default. Browser checks
 compare each section under both root brands in Chromium and WebKit.

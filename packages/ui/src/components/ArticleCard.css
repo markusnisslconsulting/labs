@@ -10,7 +10,11 @@
   .uix-article-card a {
     text-decoration: none;
   }
-  .uix-article-card a:hover {
+  .uix-article-card a svg {
+    color: var(--uix-article-card-accent, var(--uix-accent));
+  }
+  .uix-article-card a:is(:hover, :focus-visible) {
+    color: var(--uix-article-card-accent, var(--uix-accent));
     text-decoration: underline;
   }
   .uix-article-card[data-variant="featured"] {

@@ -74,3 +74,29 @@ for (const theme of ["light", "dark"]) {
     expect(compact).toBeGreaterThanOrEqual(24);
   });
 }
+
+test("a custom button colour keeps its hue on hover, and the brand colours the rest", async ({
+  page,
+}) => {
+  await openStory(page, "foundations-brands--comparison", {
+    globals: "theme:light",
+  });
+  const hovered = async (name: string, custom?: string) => {
+    const save = page
+      .getByRole("region", { name, exact: true })
+      .getByRole("button", { name: "Save example", exact: true });
+    await save.evaluate((node, value) => {
+      node.style.transition = "none";
+      if (value) node.style.setProperty("--uix-button-accent-bg", value);
+    }, custom);
+    await save.hover();
+    return save.evaluate((node) => getComputedStyle(node).backgroundColor);
+  };
+  const slate = await hovered("Consulting");
+  expect(slate).toBe("rgb(75, 88, 112)");
+  expect(await hovered("Coaching")).not.toBe(slate);
+  const custom = await hovered("Consulting", "rgb(0, 128, 0)");
+  const [red, green, blue] = custom.match(/[\d.]+/g)!.map(Number);
+  expect(green, custom).toBeGreaterThan(red!);
+  expect(green, custom).toBeGreaterThan(blue!);
+});

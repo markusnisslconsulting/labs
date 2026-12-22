@@ -268,6 +268,12 @@ export const semanticTokens: TokenDescriptor[] = [
 export const componentTokens: TokenDescriptor[] = [
   t("--uix-button-accent-bg", "var(--uix-accent)", "component", "color", "Solid button background, accent tone"),
   t("--uix-button-accent-fg", "var(--uix-text-on-accent)", "component", "color", "Solid button label, accent tone"),
+  t("--uix-button-accent-hover-bg", "color-mix(in srgb, var(--uix-accent) 90%, var(--uix-paper))", "component", "color", "Solid accent background on hover and focus, unless --uix-button-accent-bg is set"),
+  t("--uix-button-link-hover-fg", "var(--uix-accent)", "component", "color", "Link button label on hover and focus"),
+  t("--uix-accordion-accent", "var(--uix-accent)", "component", "color", "Trigger label on hover and focus, and the open marker"),
+  t("--uix-article-card-accent", "var(--uix-accent)", "component", "color", "Title link on hover and focus, and its arrow"),
+  t("--uix-service-card-accent", "var(--uix-accent)", "component", "color", "Action link on hover and focus, and its arrow"),
+  t("--uix-practice-case-mark", "var(--uix-accent)", "component", "color", "Short rule before the eyebrow"),
   t("--uix-button-ghost-fg", "var(--uix-text-primary)", "component", "color", "Ghost button label"),
   t("--uix-button-ghost-hover-bg", "var(--uix-bg-subtle)", "component", "color", "Ghost button hover surface"),
   t("--uix-button-neutral-bg", "var(--uix-bg-tint)", "component", "color", "Solid button background, neutral tone"),

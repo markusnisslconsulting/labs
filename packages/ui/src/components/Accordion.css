@@ -36,8 +36,9 @@
     text-align: start;
   }
 
-  .uix-accordion-trigger:hover {
-    color: var(--uix-accent);
+  .uix-accordion-trigger:is(:hover, :focus-visible),
+  .uix-accordion-trigger[aria-expanded="true"] .uix-accordion-chevron {
+    color: var(--uix-accordion-accent, var(--uix-accent));
   }
 
   .uix-accordion-chevron {

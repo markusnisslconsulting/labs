@@ -1,0 +1,58 @@
+@layer components {
+  .mn-situations {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--mn-space);
+  }
+  .mn-situations .uix-tablist {
+    flex-direction: column;
+    border: 0;
+  }
+  .mn-situations .uix-tab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--uix-gap-md);
+    padding-block: var(--uix-gap-md);
+    text-align: start;
+    color: var(--uix-text-primary);
+    border: 0;
+    border-radius: var(--uix-radius-control);
+  }
+  .mn-situations .uix-tab:not([data-active]):hover {
+    background: var(--uix-bg-subtle);
+  }
+  .mn-situations .uix-tab[data-active] {
+    background: var(--uix-accent);
+    color: var(--uix-text-on-accent);
+  }
+  .mn-situations .uix-tab[data-active]:focus-visible {
+    outline-color: currentColor;
+    outline-offset: -4px;
+  }
+  .mn-situations .uix-tabpanel {
+    background: var(--uix-bg-subtle);
+    border-radius: var(--uix-radius-container);
+    padding: var(--mn-card-inset);
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    gap: var(--uix-gap-xl);
+  }
+  .mn-situations .uix-tabpanel[hidden] {
+    display: none;
+  }
+  .mn-situations .uix-tabpanel :is(h2, h3, h4) {
+    font-size: var(--mn-subheading);
+    margin: 0;
+  }
+  @container (max-width: 46rem) {
+    .mn-situations {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--uix-gap-lg);
+    }
+    .mn-situations .uix-tab svg {
+      transform: rotate(90deg);
+    }
+  }
+}

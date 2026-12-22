@@ -29,10 +29,11 @@ cut at the first release.
 
 ### breaking
 
-- **Consulting colours** — replace the retired red palette and Tailwind seal
-  keys with navy, sky or tint. Use `--uix-accent` for actions and
-  `--uix-status-danger` for errors in place of `--uix-red-600`. The choice
-  depends on the meaning of the control, so it requires a manual review.
+- **Consulting colours** — navy, sky and tint replace red for actions. The
+  `seal` and `seal-ink` Tailwind keys remain for short rules and link accents.
+  Use `--uix-accent` for actions and `--uix-status-danger` for errors in place
+  of `--uix-red-600`. The choice depends on the meaning of the control, so it
+  requires a manual review.
 
 - **agent-stream** — callers now provide a `Scheduler`. The package no longer reads global timers, so it can run in a neutral JavaScript environment. Pass `{ set: (fn, delay) => setTimeout(fn, delay), clear: (handle) => clearTimeout(handle) }` from a browser adapter, or a queue in tests. The previous `timeoutScheduler` export has been removed; all workspace consumers already inject scheduling.
 
@@ -262,6 +263,10 @@ cut at the first release.
   no stylesheet at all.
 
 ### added
+
+- **Button, Accordion, ArticleCard, ServiceCard, PracticeCase** — component
+  slots for hover, focus and decorative accents. The consulting brand fills
+  them; a custom `--uix-button-accent-bg` keeps its own hue on hover.
 
 - **Modern** is available in the Storybook brand selector and through
   `@labs/ui/styles/brands/modern.css` with `data-brand="modern"`.

@@ -69,10 +69,16 @@ it("preserves the library's current accessible palette and adds no semantic role
     "packages/ui/src/styles/tokens/semantic.css",
     "utf8",
   );
+  const registry = readFileSync("packages/ui/src/tokens.registry.ts", "utf8");
+  const slots = new Set(
+    [...registry.matchAll(/t\(\s*"(--uix-[\w-]+)",[^\n]*"component"/g)].map(
+      (match) => match[1],
+    ),
+  );
   for (const match of readFileSync(join(source, "labs.css"), "utf8").matchAll(
     /(--uix-[\w-]+):/g,
   ))
-    expect(semantic).toContain(`${match[1]}:`);
+    if (!slots.has(match[1])) expect(semantic).toContain(`${match[1]}:`);
 });
 
 it("builds an isolated consumer from the artifact's public exports with local font and logo assets", async () => {

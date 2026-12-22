@@ -1525,6 +1525,28 @@
           }
         }
       },
+      "accent-hover-bg": {
+        "$type": "color",
+        "$value": "color-mix(in srgb, {semantic.accent} 90%, {semantic.paper})",
+        "$description": "Solid accent background on hover and focus, unless --uix-button-accent-bg is set",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-button-accent-hover-bg",
+            "tier": "component"
+          }
+        }
+      },
+      "link-hover-fg": {
+        "$type": "color",
+        "$value": "{semantic.accent}",
+        "$description": "Link button label on hover and focus",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-button-link-hover-fg",
+            "tier": "component"
+          }
+        }
+      },
       "ghost-fg": {
         "$type": "color",
         "$value": "{semantic.text.primary}",
@@ -1620,6 +1642,58 @@
         "$extensions": {
           "com.markusnissl.labs": {
             "cssVariable": "--uix-button-radius",
+            "tier": "component"
+          }
+        }
+      }
+    },
+    "accordion": {
+      "accent": {
+        "$type": "color",
+        "$value": "{semantic.accent}",
+        "$description": "Trigger label on hover and focus, and the open marker",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-accordion-accent",
+            "tier": "component"
+          }
+        }
+      }
+    },
+    "article": {
+      "card-accent": {
+        "$type": "color",
+        "$value": "{semantic.accent}",
+        "$description": "Title link on hover and focus, and its arrow",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-article-card-accent",
+            "tier": "component"
+          }
+        }
+      }
+    },
+    "service": {
+      "card-accent": {
+        "$type": "color",
+        "$value": "{semantic.accent}",
+        "$description": "Action link on hover and focus, and its arrow",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-service-card-accent",
+            "tier": "component"
+          }
+        }
+      }
+    },
+    "practice": {
+      "case-mark": {
+        "$type": "color",
+        "$value": "{semantic.accent}",
+        "$description": "Short rule before the eyebrow",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-practice-case-mark",
             "tier": "component"
           }
         }
