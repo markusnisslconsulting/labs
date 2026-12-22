@@ -5,8 +5,9 @@ packages:
   - tooling/fixtures/*
   - tests/*
 
-# TypeScript ESLint and Storybook still request older glob matchers.
+# Nx pins undici. TypeScript ESLint and Storybook still request older glob matchers.
 overrides:
+  "nx@24.1.1>undici": 7.30.5
   "minimatch@10": 11.0.12
   "glob@13": 14.0.9
 
