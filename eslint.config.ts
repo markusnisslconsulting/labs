@@ -46,6 +46,7 @@ export default tseslint.config(
       "**/node_modules/**",
       "**/.nx/**",
       "**/storybook-static/**",
+      "**/test-results/**",
     ],
   },
   ...tseslint.configs.recommended,
