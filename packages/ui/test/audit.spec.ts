@@ -137,6 +137,33 @@ describe("the WCAG 2.2 table", () => {
     expect(dead, "a conformance claim pointing at nothing").toEqual([]);
   });
 
+  it("names a file or an existing target wherever it claims a check", () => {
+    const targets = (project: string) =>
+      Object.keys(
+        (
+          JSON.parse(readFileSync(`${project}/project.json`, "utf8")) as {
+            targets: Record<string, unknown>;
+          }
+        ).targets,
+      );
+    const known = new Set([
+      ...targets("packages/ui").map((name) => `ui:${name}`),
+      ...targets("apps/site").map((name) => `site:${name}`),
+    ]);
+    const unsupported = WCAG_22_AA.filter((row) => row.status === "gate")
+      .filter((row) => {
+        const named = row.evidence.match(/\b(?:ui|site):[\w-]+/g) ?? [];
+        const spec = /[\w./-]+\.spec\.ts\b|tooling\/checks\//.test(
+          row.evidence,
+        );
+        return (
+          named.some((name) => !known.has(name)) || (!named.length && !spec)
+        );
+      })
+      .map((row) => row.id);
+    expect(unsupported, "a claimed check that names none").toEqual([]);
+  });
+
   /**
    * And the one rule about honesty that can be mechanised: the count of
    * criteria claiming a check may not rise without the checks rising with
@@ -148,7 +175,7 @@ describe("the WCAG 2.2 table", () => {
     const gated = WCAG_22_AA.filter(
       (criterion) => criterion.status === "gate",
     ).length;
-    expect(gated).toBeGreaterThanOrEqual(25);
+    expect(gated).toBeGreaterThanOrEqual(23);
     expect(
       gated,
       "more than two thirds of WCAG gated by CI would be a claim no " +

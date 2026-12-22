@@ -578,10 +578,21 @@ describe("the field family", () => {
     "Checkbox",
     "RadioGroup",
     "Switch",
+    "Textarea",
+    "DatePicker",
+    "TagInput",
+    "FileUpload",
   ];
 
-  it.each(FIELDS)("%s takes hint, error and required", (name) => {
+  it.each(FIELDS)("%s needs a name and takes its messages", (name) => {
     const text = readFileSync(join(DIR, `${name}.tsx`), "utf8");
+    // The field's own props, since an option type has a label too.
+    const own = text.slice(
+      text.search(new RegExp(`interface ${name}\\w*Props`)),
+    );
+    expect(own, `${name} can be used without a label`).toMatch(
+      /^ {2}(?:label|legend): /m,
+    );
     for (const prop of ["hint?:", "error?:", "required?:"]) {
       expect(text, `${name} cannot express ${prop.slice(0, -2)}`).toContain(
         prop,
@@ -590,8 +601,8 @@ describe("the field family", () => {
   });
 
   /**
-   * And derives the wiring in one place. Nine components each computing
-   * their own `aria-describedby` is nine chances to forget the error id,
+   * And derives the wiring in one place. Each component computing its own
+   * `aria-describedby` is one more chance to forget the error id,
    * which is what TextField's neighbours all did.
    */
   it.each(FIELDS)("%s does not re-derive the aria wiring", (name) => {

@@ -225,10 +225,11 @@ export const WCAG_22_AA: Criterion[] = [
     id: "2.2.1",
     level: "A",
     name: "Timing Adjustable",
-    status: "gate",
+    status: "manual",
     evidence:
       "Toast timeouts are per severity and warning/danger default to 0 — " +
-      "they stay until dismissed. Every timeout is a caller-settable prop.",
+      "they stay until dismissed. Every timeout is a caller-settable prop. " +
+      "No gate asserts the defaults.",
   },
   {
     id: "2.2.2",
@@ -321,10 +322,11 @@ export const WCAG_22_AA: Criterion[] = [
     id: "2.5.1",
     level: "A",
     name: "Pointer Gestures",
-    status: "gate",
+    status: "manual",
     evidence:
       "Slider is a native range: it moves with a single pointer and with " +
-      "arrows. No component requires a path or a multipoint gesture.",
+      "arrows. No component requires a path or a multipoint gesture, and no " +
+      "gate asserts that.",
   },
   {
     id: "2.5.2",
@@ -452,7 +454,7 @@ export const WCAG_22_AA: Criterion[] = [
     name: "Labels or Instructions",
     status: "gate",
     evidence:
-      "label is required on every field, hint is available on every field, " +
+      "api.spec.ts requires label and hint on every field, " +
       "and a required control carries the native attribute beside its asterisk.",
   },
   {
@@ -510,6 +512,7 @@ export const WCAG_22_AA: Criterion[] = [
     status: "gate",
     evidence:
       "Alert maps severity to role=status or role=alert, Toaster announces " +
-      "in a live region, and Spinner carries a status role with text.",
+      "in a live region, and Spinner carries a status role with text. The " +
+      "Toaster stories assert both roles in ui:test-storybook.",
   },
 ];

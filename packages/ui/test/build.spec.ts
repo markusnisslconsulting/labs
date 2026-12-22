@@ -35,16 +35,20 @@ interface NxConfig {
 }
 
 const nx = JSON.parse(readFileSync("nx.json", "utf8")) as NxConfig;
+const ui = JSON.parse(readFileSync("packages/ui/project.json", "utf8")) as {
+  targets: Record<string, { inputs?: string[] }>;
+};
 
 /**
- * Flatten a target's inputs, following named-input references.
+ * Flatten a target's inputs, following named-input references. Inputs in the
+ * project replace the workspace defaults.
  *
  * Nx resolves a bare string as a named input when one exists and as a glob
  * otherwise, so this does the same. Depth is bounded by the set of names,
  * which is what stops a cycle.
  */
 function patterns(target: string): string[] {
-  const start = nx.targetDefaults[target]?.inputs;
+  const start = ui.targets[target]?.inputs ?? nx.targetDefaults[target]?.inputs;
   if (!start) throw new Error(`${target} declares no inputs`);
 
   const out: string[] = [];

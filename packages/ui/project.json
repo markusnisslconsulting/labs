@@ -118,6 +118,7 @@
         "{workspaceRoot}/docs/screen-reader-pass.md",
         "{workspaceRoot}/tooling/visual/regression/visual.spec.ts",
         "{workspaceRoot}/nx.json",
+        "{workspaceRoot}/apps/site/project.json",
         "gateScripts",
         "{workspaceRoot}/apps/site/e2e/**/*",
         "{workspaceRoot}/tests/release/**/*"
