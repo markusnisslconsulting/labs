@@ -94,6 +94,14 @@
     color: var(--uix-text-primary);
   }
 
+  .uix-switch-row:has(.uix-switch[data-disabled]) {
+    cursor: not-allowed;
+  }
+
+  .uix-switch-row:has(.uix-switch[data-disabled]) .uix-switch-label {
+    color: var(--uix-text-disabled);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .uix-switch,
     .uix-switch-thumb {

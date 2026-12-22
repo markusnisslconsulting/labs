@@ -96,10 +96,6 @@
     stroke: var(--uix-text-disabled);
   }
 
-  .uix-checkbox-label {
-    color: var(--uix-text-primary);
-  }
-
   @media (forced-colors: active) {
     .uix-checkbox[data-checked] .uix-checkbox-indicator {
       background: Highlight;
@@ -109,6 +105,10 @@
     .uix-checkbox[data-checked] .uix-checkbox-check,
     .uix-checkbox[data-checked] .uix-checkbox-dash {
       stroke: HighlightText;
+    }
+
+    .uix-checkbox[data-indeterminate] .uix-checkbox-dash {
+      stroke: Highlight;
     }
   }
 }

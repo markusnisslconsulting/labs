@@ -197,3 +197,41 @@ test("the modal scrim covers the viewport", async ({ page }) => {
   expect(measured.width).toBeGreaterThanOrEqual(measured.viewport.width);
   expect(measured.position).toBe("fixed");
 });
+
+/* The mode leaves strokes alone and drops gradients, so these marks have to
+   name a system colour themselves. */
+test("the partial and selected marks use the highlight colour", async ({
+  page,
+}) => {
+  const read = (selector: string, property: "stroke" | "backgroundColor") =>
+    page.evaluate(
+      ([target, name]) => {
+        const probe = document.createElement("i");
+        probe.style.color = "Highlight";
+        document.body.append(probe);
+        const highlight = getComputedStyle(probe).color;
+        probe.remove();
+        const mark = document.querySelector(target!);
+        if (!mark) throw new Error(`no ${target} in this story`);
+        return {
+          highlight,
+          mark: getComputedStyle(mark)[name as "stroke" | "backgroundColor"],
+        };
+      },
+      [selector, property] as const,
+    );
+
+  await open(page, "components-checkbox--indeterminate");
+  const dash = await read(
+    ".uix-checkbox[data-indeterminate] .uix-checkbox-dash",
+    "stroke",
+  );
+  expect(dash.mark).toBe(dash.highlight);
+
+  await open(page, "components-radiogroup--shipping-speed");
+  const dot = await read(
+    ".uix-radio-input:checked + .uix-radio-dot",
+    "backgroundColor",
+  );
+  expect(dot.mark).toBe(dot.highlight);
+});

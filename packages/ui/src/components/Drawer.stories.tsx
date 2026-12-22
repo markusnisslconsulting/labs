@@ -285,3 +285,39 @@ export const EscapeReturnsFocus: Story = {
     );
   },
 };
+
+/**
+ * A positioned page header stays under the panel. Non-modal, because a modal
+ * drawer makes the page inert and hit testing skips inert elements.
+ */
+export const CoversThePageHeader: Story = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { title: "" },
+  render: () => (
+    <>
+      <div
+        style={{
+          position: "fixed",
+          inset: "0 0 auto",
+          blockSize: "4rem",
+          zIndex: "var(--uix-z-dropdown)",
+        }}
+      />
+      <Drawer defaultOpen modal={false} title="Details">
+        <p>Content</p>
+      </Drawer>
+    </>
+  ),
+  play: async () => {
+    const panel = await within(document.body).findByRole("dialog", {
+      name: "Details",
+    });
+    await waitFor(() => {
+      const box = panel.getBoundingClientRect();
+      return expect(
+        panel.contains(document.elementFromPoint(box.left + 40, 20)),
+      ).toBe(true);
+    });
+  },
+};

@@ -35,4 +35,12 @@
       transparent 40%
     );
   }
+
+  /* This mode drops gradients, so the dot is a solid fill inside padding. */
+  @media (forced-colors: active) {
+    .uix-radio-input:checked + .uix-radio-dot {
+      padding: 0.2rem;
+      background: Highlight content-box;
+    }
+  }
 }

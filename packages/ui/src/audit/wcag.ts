@@ -68,7 +68,7 @@ export const WCAG_22_AA: Criterion[] = [
     name: "Info and Relationships",
     status: "gate",
     evidence:
-      "Field owns the label/hint/error wiring for all nine field " +
+      "Field owns the label/hint/error wiring for all field " +
       "components and api.spec.ts fails a field that re-derives it; axe " +
       "checks the resulting relationships per story.",
   },
@@ -132,7 +132,7 @@ export const WCAG_22_AA: Criterion[] = [
     name: "Contrast (Minimum)",
     status: "gate",
     evidence:
-      "ui:contrast-check — 200 pairings across two brands, two themes and " +
+      "ui:contrast-check — every pairing in each brand, two themes and " +
       "two contrast settings, each against its 4.5 or 3.0 target.",
   },
   {
@@ -237,7 +237,7 @@ export const WCAG_22_AA: Criterion[] = [
     status: "manual",
     evidence:
       "Spinner and the indeterminate ProgressBar animate indefinitely. " +
-      "prefers-reduced-motion stops them; the criterion's five-second rule " +
+      "prefers-reduced-motion slows them; the criterion's five-second rule " +
       "for auto-updating content is unreviewed.",
   },
   {
@@ -245,7 +245,7 @@ export const WCAG_22_AA: Criterion[] = [
     level: "A",
     name: "Three Flashes or Below Threshold",
     status: "n/a",
-    evidence: "No animation flashes; the fastest is a 600ms spin.",
+    evidence: "No animation flashes; the fastest is a 700ms spin.",
   },
   {
     id: "2.4.1",
@@ -269,9 +269,8 @@ export const WCAG_22_AA: Criterion[] = [
     name: "Focus Order",
     status: "gate",
     evidence:
-      "browser/keyboard.spec.ts reaches every control by Tab from the top " +
-      "of the document rather than by .focus(), so the order is part of " +
-      "what each row asserts.",
+      "browser/keyboard.spec.ts reaches a control by Tab where the order is " +
+      "part of the claim, and browser/focus.spec.ts covers dialogs.",
   },
   {
     id: "2.4.4",
@@ -315,9 +314,8 @@ export const WCAG_22_AA: Criterion[] = [
     status: "manual",
     new22: true,
     evidence:
-      "Nothing here pins a sticky header, which is the usual cause. A " +
-      "product with one owes the check; no gate can see it from the " +
-      "library.",
+      "DataTable can pin its header over its own rows, and a product may pin " +
+      "one over the page. No gate checks either.",
   },
   {
     id: "2.5.1",
@@ -334,8 +332,8 @@ export const WCAG_22_AA: Criterion[] = [
     name: "Pointer Cancellation",
     status: "manual",
     evidence:
-      "Every action fires on click, not pointerdown, but no gate asserts " +
-      "it. Worth a rule.",
+      "Buttons and links act on click. Menu and Combobox open on press, " +
+      "which commits nothing. No gate asserts either.",
   },
   {
     id: "2.5.3",
@@ -361,8 +359,8 @@ export const WCAG_22_AA: Criterion[] = [
     status: "gate",
     new22: true,
     evidence:
-      "The only draggable control is Slider, and browser/keyboard.spec.ts " +
-      "asserts arrows, Home and End reach every value without dragging.",
+      "FileUpload also opens the file dialog on click. Slider moves with " +
+      "arrows, Home and End, which browser/keyboard.spec.ts asserts.",
   },
   {
     id: "2.5.8",
@@ -445,7 +443,7 @@ export const WCAG_22_AA: Criterion[] = [
     status: "gate",
     evidence:
       "Field sets aria-invalid whenever there is an error and points " +
-      "aria-describedby at it; api.spec.ts requires all nine fields to " +
+      "aria-describedby at it; api.spec.ts requires every field to " +
       "take the prop.",
   },
   {

@@ -11,6 +11,7 @@
        theme. A theme-following scrim was near-white on dark, so the
        "dimmed" page behind a modal was brighter than the page itself. */
     background: var(--uix-scrim);
+    z-index: var(--uix-z-modal);
   }
 
   .uix-drawer {
@@ -29,6 +30,7 @@
     color: var(--uix-text-primary);
     box-shadow: var(--uix-elevation-modal);
     overflow-y: auto;
+    z-index: var(--uix-z-modal);
   }
 
   /* Logical insets, so the side follows the reading direction rather than

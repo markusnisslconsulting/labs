@@ -112,3 +112,21 @@ test("pagination keeps its width where the parent would shrink it", async ({
       `parent; container-type means its width has to come from outside it`,
   ).toBeGreaterThan(400);
 });
+
+test("narrow pagination puts its arrows at the edges", async ({ page }) => {
+  await page.setViewportSize({ width: NARROW, height: 700 });
+  await openStory(page, "components-pagination--nine-pages");
+  const gaps = await page.evaluate(() => {
+    const nav = document.querySelector(".uix-pagination")!;
+    const shown = [...nav.children].filter(
+      (child) => getComputedStyle(child).display !== "none",
+    );
+    const box = nav.getBoundingClientRect();
+    return {
+      start: shown[0]!.getBoundingClientRect().left - box.left,
+      end: box.right - shown.at(-1)!.getBoundingClientRect().right,
+    };
+  });
+  expect(Math.abs(gaps.start)).toBeLessThan(2);
+  expect(Math.abs(gaps.end)).toBeLessThan(2);
+});

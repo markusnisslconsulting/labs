@@ -17,9 +17,7 @@
     display: contents;
   }
 
-  /* Label and its aside on one row. A grid rather than flex with
-     space-between: with a hidden label the aside would otherwise jump to
-     the start, because a visually-hidden element still holds a slot. */
+  /* Label and its aside on one row. */
   .uix-field-head {
     display: flex;
     align-items: baseline;
@@ -44,11 +42,10 @@
    * inherited. `plaintext` is the rule that asks the content.
    *
    * Alignment still follows the interface. `text-align: start` would ask
-   * the content here too; `match-parent` takes the page's direction, so an Arabic hint under an Arabic UI sits on the
-   * right and reads right to left, and an English one under the same UI
-   * sits on the right and reads left to right. That is the correct
-   * result for both, and it is what mixed-direction content does all
-   * day in a real product. */
+   * the content here too; `match-parent` takes the page's direction, so an
+   * Arabic hint under an Arabic UI sits on the right and reads right to
+   * left, and an English one under the same UI sits on the right and reads
+   * left to right. */
   .uix-field-hint,
   .uix-field-error,
   .uix-field-aside,
@@ -67,7 +64,7 @@
   }
 
   /* The required marker is red because that is the convention, and it is
-     never the only signal: the word next to it is read aloud. */
+     never the only signal: the control itself is marked required. */
   .uix-field-required {
     color: var(--uix-status-danger);
   }

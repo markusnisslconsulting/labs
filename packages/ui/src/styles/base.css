@@ -135,7 +135,9 @@
   h1,
   h2,
   h3,
-  h4 {
+  h4,
+  h5,
+  h6 {
     font-family: var(--uix-font-display);
     font-weight: var(--uix-weight-display);
     line-height: var(--uix-leading-display);

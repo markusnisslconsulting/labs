@@ -70,6 +70,11 @@ cut at the first release.
 - **Button** — a disabled `link` button keeps its plain look.
 - **Field, Combobox** — in a right-to-left page, left-to-right hints, errors and
   options start at the right edge.
+- **Drawer** — the panel and its backdrop cover positioned page headers.
+- **Checkbox, Switch** — the label of a disabled control looks disabled.
+- **Checkbox, RadioGroup** — partial and selected marks use a system colour in
+  high contrast.
+- **Pagination** — in a narrow container the arrows sit at the edges.
 - **SiteHeader** — the menu closes on a click or focus outside it.
 - **ArticleCard** — `featured` has no tinted background and puts the artwork
   after the text.

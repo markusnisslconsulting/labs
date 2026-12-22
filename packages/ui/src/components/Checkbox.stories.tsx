@@ -156,3 +156,20 @@ export const AnErrorKeepsFocusAndState: Story = {
     await expect(control).toHaveAttribute("aria-checked", "true");
   },
 };
+
+/** The label is part of the control, so it reads as unavailable with it. */
+export const DisabledLabel: StoryObj = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <div>
+      <Checkbox label="Available" />
+      <Checkbox label="Unavailable" disabled />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const colour = (text: string) =>
+      getComputedStyle(canvas.getByText(text)).color;
+    await expect(colour("Unavailable")).not.toBe(colour("Available"));
+  },
+};
