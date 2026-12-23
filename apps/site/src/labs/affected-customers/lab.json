@@ -1,0 +1,65 @@
+{
+  "slug": "affected-customers",
+  "kind": "demo",
+  "title": { "en": "Which Customers Are Affected?" },
+  "summary": {
+    "en": "A supplier stops delivering a part. See which customers a text search finds, which ones it misses, and how linked records lead to all of them."
+  },
+  "explanation": {
+    "en": [
+      "Search matches the part’s name and number with the words in nine short documents. It finds every document that mentions the part. Most orders name only the machine, so their customers are missing from the result.",
+      "The links connect the same facts: part, machine, order, customer. Following them reaches customers whose documents never mention the part, and the path shows why each one is on the list. A wrong or missing link makes this answer wrong too.",
+      "This search compares words. A search by meaning can find other wordings, and an AI assistant that receives the parts lists and all orders can combine them. The result still depends on finding every relevant document. For a question whose answer is written in a text, search is the better tool."
+    ]
+  },
+  "tags": ["knowledge-graphs", "search"],
+  "resources": [
+    {
+      "kind": "article",
+      "title": {
+        "en": "“Which Customers Are Affected?” Is an Architecture Question"
+      },
+      "href": "https://www.markusnissl.com/blog/which-customers-are-affected"
+    },
+    {
+      "kind": "article",
+      "title": { "en": "What Is a Knowledge Graph?" },
+      "href": "https://www.markusnissl.com/knowledge/what-is-a-knowledge-graph"
+    },
+    {
+      "kind": "source",
+      "title": { "en": "Source on GitHub" },
+      "href": "https://github.com/markusnisslconsulting/labs/tree/main/apps/site/src/labs/affected-customers/answers.ts"
+    }
+  ],
+  "requirements": [],
+  "scenarios": [
+    {
+      "id": "part",
+      "title": { "en": "Switch the part" },
+      "description": {
+        "en": "Compare the customers found by text search and by following the links."
+      },
+      "execution": "scripted",
+      "requirements": []
+    },
+    {
+      "id": "link",
+      "title": { "en": "Remove one link" },
+      "description": {
+        "en": "Change a parts list or cancel an order and compare both answers again."
+      },
+      "execution": "scripted",
+      "requirements": []
+    }
+  ],
+  "relatedComponents": [
+    "Badge",
+    "Columns",
+    "Panel",
+    "SegmentedControl",
+    "Select",
+    "Stack"
+  ],
+  "renderer": { "type": "demo", "entry": "labs/affected-customers/LabDemo.tsx" }
+}

@@ -1,0 +1,70 @@
+{
+  "slug": "agent-rules",
+  "kind": "demo",
+  "title": { "en": "May the Agent Do That?" },
+  "summary": {
+    "en": "An agent proposes a refund. Change the amount, the customer or the day and see which rule allows it, refuses it or asks a person."
+  },
+  "explanation": {
+    "en": [
+      "The agent only proposes. The application checks the proposal against four rules before anything happens. The first rule that applies decides, so the same request always gets the same answer and the same reason.",
+      "Rules change. This company lowered its limit on 1 December, and each version keeps its start date. That makes it possible to explain later why a refund was allowed in November.",
+      "In a real system, the check belongs in the service that sends the money, where the agent cannot go around it. The amount paid and the customer’s history come from the company’s records, not from the agent’s message."
+    ]
+  },
+  "tags": ["agents", "rules"],
+  "resources": [
+    {
+      "kind": "article",
+      "title": {
+        "en": "AI Agent Architecture: A Replenishment System Example"
+      },
+      "href": "https://www.markusnissl.com/blog/four-questions-agent-architecture"
+    },
+    {
+      "kind": "article",
+      "title": { "en": "RAG, Knowledge Graph or Fixed Rules" },
+      "href": "https://www.markusnissl.com/knowledge/rag-knowledge-graph-or-rules"
+    },
+    {
+      "kind": "article",
+      "title": { "en": "The Past Changes After Your AI Has Used It" },
+      "href": "https://www.markusnissl.com/blog/the-past-changes-after-your-ai-has-used-it"
+    },
+    {
+      "kind": "source",
+      "title": { "en": "Source on GitHub" },
+      "href": "https://github.com/markusnisslconsulting/labs/tree/main/apps/site/src/labs/agent-rules/rules.ts"
+    }
+  ],
+  "requirements": [],
+  "scenarios": [
+    {
+      "id": "request",
+      "title": { "en": "Change the request" },
+      "description": {
+        "en": "Change the amount or the customer and see which rule decides."
+      },
+      "execution": "scripted",
+      "requirements": []
+    },
+    {
+      "id": "day",
+      "title": { "en": "Change the day" },
+      "description": {
+        "en": "Compare the decision under last month’s limit and today’s."
+      },
+      "execution": "scripted",
+      "requirements": []
+    }
+  ],
+  "relatedComponents": [
+    "Badge",
+    "Columns",
+    "Panel",
+    "SegmentedControl",
+    "Slider",
+    "Stack"
+  ],
+  "renderer": { "type": "demo", "entry": "labs/agent-rules/LabDemo.tsx" }
+}

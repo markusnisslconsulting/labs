@@ -1,0 +1,88 @@
+@layer overrides {
+  .lab-demo .demo-task h3,
+  .lab-demo .record-heading {
+    font: var(--mn-card-weight) var(--uix-font-size-400)/1.25
+      var(--uix-font-display);
+    margin: 0;
+  }
+  .record-controls {
+    align-items: start;
+  }
+  .lab-demo .uix-stack > p.record-summary {
+    color: var(--uix-text-primary);
+    font-size: 1rem;
+    font-weight: var(--uix-weight-ui);
+  }
+  .record-list > li {
+    padding-block: var(--uix-gap-sm);
+    border-block-start: 1px solid var(--uix-border-subtle);
+  }
+  .record-list > li > span {
+    display: block;
+    color: var(--uix-text-secondary);
+    font-size: var(--uix-font-size-200);
+  }
+  .record-list mark {
+    background: var(--uix-accent-soft);
+    color: var(--uix-text-primary);
+    font-weight: var(--uix-weight-ui);
+    text-decoration: underline;
+  }
+  .link-columns {
+    display: flex;
+    justify-content: space-between;
+    margin-block-end: var(--uix-gap-sm);
+    font-size: var(--uix-font-size-200);
+    color: var(--uix-text-secondary);
+  }
+  .link-columns > span {
+    inline-size: 21%;
+    text-align: center;
+  }
+  .link-canvas {
+    position: relative;
+    block-size: 17rem;
+  }
+  .link-canvas svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .link-canvas line {
+    stroke: var(--uix-border-strong);
+    stroke-width: 1;
+    opacity: 0.6;
+  }
+  .link-canvas line[data-state="active"] {
+    stroke: var(--uix-accent);
+    stroke-width: 3.5;
+    opacity: 1;
+  }
+  .link-canvas line[data-state="removed"] {
+    stroke: var(--uix-status-danger);
+    stroke-width: 2;
+    stroke-dasharray: 5 5;
+    opacity: 1;
+  }
+  .link-canvas > span {
+    position: absolute;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    min-block-size: 3rem;
+    padding: var(--uix-gap-xs);
+    text-align: center;
+    line-height: 1.2;
+    font-size: var(--uix-font-size-200);
+    color: var(--uix-text-secondary);
+    background: var(--uix-bg-surface);
+    border: 1px solid var(--uix-border-subtle);
+    border-radius: var(--uix-radius-control);
+  }
+  .link-canvas > span[data-active="true"] {
+    color: var(--uix-text-primary);
+    border: 2px solid var(--uix-accent);
+    font-weight: var(--uix-weight-ui);
+  }
+}
