@@ -466,5 +466,15 @@ describe("assembled release", () => {
     expect((await fetch(base + "/%XX")).status).toBe(400);
     expect((await fetch(base + "/%2e%2e%2fprivate.txt")).status).toBe(404);
     expect((await fetch(base + "/outside.html")).status).toBe(404);
+    // Whether a file exists outside the root must not show in the answer.
+    const [existing, missing] = await Promise.all(
+      ["//etc/hosts", "//etc/no-such-file"].map(async (path) => {
+        const response = await fetch(base + path, {
+          headers: { Accept: "text/html" },
+        });
+        return [response.status, await response.text()];
+      }),
+    );
+    expect(existing).toEqual(missing);
   });
 });

@@ -178,15 +178,15 @@ export async function assemble(options: {
       "robots.txt",
     ]) {
       const source = join(releaseRoot, path);
-      const exists = await lstat(source).catch(
+      const data = await readFile(source).catch(
         (error: NodeJS.ErrnoException) => {
           if (error.code === "ENOENT") return undefined;
           throw error;
         },
       );
-      if (exists) {
+      if (data) {
         await mkdir(dirname(join(publicRoot, path)), { recursive: true });
-        await writeFile(join(publicRoot, path), await readFile(source));
+        await writeFile(join(publicRoot, path), data);
       }
     }
     for (const path of [
