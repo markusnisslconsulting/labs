@@ -1658,6 +1658,61 @@
             "tier": "component"
           }
         }
+      },
+      "font": {
+        "$type": "fontFamily",
+        "$value": "{semantic.font.ui}",
+        "$description": "Button label typeface, every size",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-button-font",
+            "tier": "component"
+          }
+        }
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "inherit",
+        "$description": "Button label size, md",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-button-font-size",
+            "tier": "component"
+          }
+        }
+      },
+      "lg-font-size": {
+        "$type": "dimension",
+        "$value": "{primitive.font.size-500}",
+        "$description": "Button label size, lg",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-button-lg-font-size",
+            "tier": "component"
+          }
+        }
+      },
+      "lg-pad-x": {
+        "$type": "dimension",
+        "$value": "{semantic.gap.2xl}",
+        "$description": "Button horizontal padding, lg",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-button-lg-pad-x",
+            "tier": "component"
+          }
+        }
+      },
+      "lg-gap": {
+        "$type": "dimension",
+        "$value": "{semantic.gap.sm}",
+        "$description": "Gap between button label and icon, lg",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-button-lg-gap",
+            "tier": "component"
+          }
+        }
       }
     },
     "accordion": {
@@ -1681,6 +1736,28 @@
         "$extensions": {
           "com.markusnissl.labs": {
             "cssVariable": "--uix-article-card-accent",
+            "tier": "component"
+          }
+        }
+      },
+      "card-title-font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.text.heading}",
+        "$description": "Article card title size",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-article-card-title-font-size",
+            "tier": "component"
+          }
+        }
+      },
+      "card-gap": {
+        "$type": "dimension",
+        "$value": "{semantic.gap.sm}",
+        "$description": "Gap between an article card's meta, title and summary",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-article-card-gap",
             "tier": "component"
           }
         }
@@ -1710,6 +1787,17 @@
             "tier": "component"
           }
         }
+      },
+      "list-pad-y": {
+        "$type": "dimension",
+        "$value": "{semantic.gap.md}",
+        "$description": "Padding above and below each question",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-question-list-pad-y",
+            "tier": "component"
+          }
+        }
       }
     },
     "steps": {
@@ -1720,6 +1808,17 @@
         "$extensions": {
           "com.markusnissl.labs": {
             "cssVariable": "--uix-steps-line",
+            "tier": "component"
+          }
+        }
+      },
+      "number-bg": {
+        "$type": "color",
+        "$value": "transparent",
+        "$description": "Fill behind a step's number",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-steps-number-bg",
             "tier": "component"
           }
         }
@@ -1913,6 +2012,41 @@
         }
       }
     },
+    "section": {
+      "title-font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.text.heading}",
+        "$description": "Section heading size",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-section-title-font-size",
+            "tier": "component"
+          }
+        }
+      },
+      "heading-gap": {
+        "$type": "dimension",
+        "$value": "{semantic.gap.xs}",
+        "$description": "Gap between a section's eyebrow, heading and description",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-section-heading-gap",
+            "tier": "component"
+          }
+        }
+      },
+      "content-min": {
+        "$type": "dimension",
+        "$value": "24rem",
+        "$description": "Width a section's content needs before the beside layout stacks",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-section-content-min",
+            "tier": "component"
+          }
+        }
+      }
+    },
     "columns": {
       "min": {
         "$type": "dimension",
@@ -1963,6 +2097,30 @@
         }
       }
     },
+    "siteband": {
+      "gutter": {
+        "$type": "dimension",
+        "$value": "clamp({semantic.gap.lg}, 5%, 4rem)",
+        "$description": "Distance between a site band's content and its edge",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-siteband-gutter",
+            "tier": "component"
+          }
+        }
+      },
+      "compact-pad-y": {
+        "$type": "dimension",
+        "$value": "{semantic.gap.md}",
+        "$description": "Padding above and below the content of a compact site band",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-siteband-compact-pad-y",
+            "tier": "component"
+          }
+        }
+      }
+    },
     "card": {
       "media-ratio": {
         "$type": "number",
@@ -1971,6 +2129,28 @@
         "$extensions": {
           "com.markusnissl.labs": {
             "cssVariable": "--uix-card-media-ratio",
+            "tier": "component"
+          }
+        }
+      },
+      "pad-x": {
+        "$type": "dimension",
+        "$value": "{semantic.gap.xl}",
+        "$description": "Horizontal padding of a card's header, body and footer",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-card-pad-x",
+            "tier": "component"
+          }
+        }
+      },
+      "pad-y": {
+        "$type": "dimension",
+        "$value": "{semantic.gap.xl}",
+        "$description": "Vertical padding of a card's body",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-card-pad-y",
             "tier": "component"
           }
         }

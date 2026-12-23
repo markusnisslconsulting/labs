@@ -9,6 +9,8 @@ import "./Steps.css";
 interface StepsOwnProps {
   /** A connected list, or columns that reflow to one on a narrow screen. */
   layout?: "list" | "columns";
+  /** `plain` sets the number as 01, 02 in the code typeface, without a circle. */
+  variant?: "circle" | "plain";
 }
 export type StepsProps = StepsOwnProps &
   Omit<ComponentPropsWithRef<"ol">, keyof StepsOwnProps>;
@@ -37,8 +39,14 @@ export type StepsItemProps = StepsItemOwnProps &
  * | Token | Default | Meaning |
  * | --- | --- | --- |
  * | `--uix-steps-line` | `var(--uix-border-strong)` | Number outline and the line between steps |
+ * | `--uix-steps-number-bg` | `transparent` | Fill behind the number |
  */
-export function Steps({ layout = "list", className, ...rest }: StepsProps) {
+export function Steps({
+  layout = "list",
+  variant = "circle",
+  className,
+  ...rest
+}: StepsProps) {
   return (
     // Safari drops list semantics from a list without markers.
     // eslint-disable-next-line jsx-a11y/no-redundant-roles
@@ -46,6 +54,7 @@ export function Steps({ layout = "list", className, ...rest }: StepsProps) {
       role="list"
       className={cx("uix-steps", className)}
       data-layout={layout}
+      data-variant={variant}
       {...rest}
     />
   );

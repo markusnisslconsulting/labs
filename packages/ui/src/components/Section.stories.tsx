@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { expect } from "storybook/test";
 import { NARROW } from "../../.storybook/modes";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -145,4 +146,38 @@ export const NestedRegions: Story = {
       </Section>
     </Section>
   ),
+};
+
+/** Set on an ancestor. A SiteBand has its own heading size, so set it inside. */
+export const HeadingSizeAndSpacing: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
+  args: { title: "", children: null },
+  render: () => (
+    <div
+      style={
+        {
+          "--uix-section-title-font-size": "2.5rem",
+          "--uix-section-heading-gap": "1rem",
+          "--uix-section-content-min": "30rem",
+        } as CSSProperties
+      }
+    >
+      <Section
+        layout="beside"
+        gap="2xl"
+        title="Delivery windows"
+        description="Per supplier, per region."
+      >
+        <p>Weekly, Tuesday and Friday.</p>
+      </Section>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const title = canvas.getByRole("heading");
+    await expect(getComputedStyle(title).fontSize).toBe("40px");
+    const gap =
+      canvas.getByText(/^Per supplier/).getBoundingClientRect().top -
+      title.getBoundingClientRect().bottom;
+    await expect(gap).toBeCloseTo(16, 0);
+  },
 };

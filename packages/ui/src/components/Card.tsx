@@ -44,6 +44,11 @@ export interface CardMediaProps extends ComponentPropsWithRef<"div"> {
  * | Token | Default | Meaning |
  * | --- | --- | --- |
  * | `--uix-card-media-ratio` | `16 / 9` | Box a card's banner image is cropped to |
+ * | `--uix-card-pad-x` | `var(--uix-gap-xl)` | Horizontal padding of header, body and footer |
+ * | `--uix-card-pad-y` | `var(--uix-gap-xl)` | Vertical padding of the body |
+ * | `--uix-panel-bg` | `var(--uix-bg-surface)` | Background, shared with Panel |
+ * | `--uix-panel-border` | `var(--uix-border-subtle)` | Border, shared with Panel |
+ * | `--uix-panel-radius` | `var(--uix-radius-container)` | Corner radius, shared with Panel |
  *
  * The ratio is a slot as well as a prop because a brand usually wants one
  * answer for every card, and setting it per card is how a grid of cards

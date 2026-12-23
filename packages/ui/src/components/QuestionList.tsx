@@ -35,6 +35,7 @@ export type QuestionListItemProps = QuestionListItemOwnProps &
  * | Token | Default | Meaning |
  * | --- | --- | --- |
  * | `--uix-question-list-accent` | `var(--uix-accent)` | Question on hover and focus, and the mark of an open one |
+ * | `--uix-question-list-pad-y` | `var(--uix-gap-md)` | Padding above and below each question |
  */
 export function QuestionList({ className, ...rest }: QuestionListProps) {
   return <div className={cx("uix-question-list", className)} {...rest} />;

@@ -24,6 +24,7 @@
     place-items: center;
     inline-size: var(--uix-control-md);
     block-size: var(--uix-control-md);
+    background: var(--uix-steps-number-bg, transparent);
     border: 1px solid var(--uix-steps-line, var(--uix-border-strong));
     border-radius: var(--uix-radius-pill);
     font-weight: var(--uix-weight-ui);
@@ -31,6 +32,20 @@
   }
   .uix-steps-number::before {
     content: counter(uix-steps);
+  }
+  .uix-steps[data-variant="plain"] .uix-steps-number {
+    border-color: transparent;
+    font-family: var(--uix-font-code);
+    letter-spacing: var(--uix-tracking-ui);
+  }
+  .uix-steps[data-variant="plain"] .uix-steps-number::before {
+    content: counter(uix-steps, decimal-leading-zero);
+  }
+  /* No connecting line to centre on, so the number starts with its text. */
+  .uix-steps[data-variant="plain"][data-layout="columns"] .uix-steps-number {
+    inline-size: auto;
+    block-size: auto;
+    justify-items: start;
   }
   .uix-steps[data-layout="list"] > li:not(:last-child)::before {
     content: "";

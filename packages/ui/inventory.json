@@ -123,16 +123,30 @@
           "type": "\"standard\" | \"featured\" | \"list\"",
           "required": false
         },
+        {
+          "name": "alignRows",
+          "type": "boolean",
+          "required": false,
+          "doc": "Lines up cover, meta, title and summary with the cards beside it."
+        },
         { "name": "children", "type": "ReactNode", "required": true }
       ],
       "parts": [],
       "slots": [
-        { "token": "--uix-article-card-accent", "default": "var(--uix-accent)" }
+        {
+          "token": "--uix-article-card-accent",
+          "default": "var(--uix-accent)"
+        },
+        {
+          "token": "--uix-article-card-title-font-size",
+          "default": "var(--uix-text-heading)"
+        },
+        { "token": "--uix-article-card-gap", "default": "var(--uix-gap-sm)" }
       ],
       "status": "stable",
       "useFor": "an article teaser with a linked heading and publication details",
       "insteadWhen": "a service needs a separate action",
-      "accessibility": "The title names the link. Supply meaningful alternative text for informative covers. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-article-card-accent` | `var(--uix-accent)` | Title link on hover and focus, and any icon in it |"
+      "accessibility": "The title names the link. Supply meaningful alternative text for informative covers. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-article-card-accent` | `var(--uix-accent)` | Title link on hover and focus, and any icon in it | | `--uix-article-card-title-font-size` | `var(--uix-text-heading)` | Title size. `featured` sets it to `--uix-text-display` | | `--uix-article-card"
     },
     {
       "component": "Avatar",
@@ -347,7 +361,15 @@
         {
           "token": "--uix-button-radius",
           "default": "var(--uix-radius-control)"
-        }
+        },
+        { "token": "--uix-button-font", "default": "var(--uix-font-ui)" },
+        { "token": "--uix-button-font-size", "default": "inherit" },
+        {
+          "token": "--uix-button-lg-font-size",
+          "default": "var(--uix-font-size-500)"
+        },
+        { "token": "--uix-button-lg-pad-x", "default": "var(--uix-gap-2xl)" },
+        { "token": "--uix-button-lg-gap", "default": "var(--uix-gap-sm)" }
       ],
       "status": "stable",
       "useFor": "anything that performs an action",
@@ -358,12 +380,25 @@
       "component": "Card",
       "props": [],
       "parts": ["Card.Media", "Card.Header", "Card.Body", "Card.Footer"],
-      "slots": [{ "token": "--uix-card-media-ratio", "default": "16 / 9" }],
+      "slots": [
+        { "token": "--uix-card-media-ratio", "default": "16 / 9" },
+        { "token": "--uix-card-pad-x", "default": "var(--uix-gap-xl)" },
+        { "token": "--uix-card-pad-y", "default": "var(--uix-gap-xl)" },
+        { "token": "--uix-panel-bg", "default": "var(--uix-bg-surface)" },
+        {
+          "token": "--uix-panel-border",
+          "default": "var(--uix-border-subtle)"
+        },
+        {
+          "token": "--uix-panel-radius",
+          "default": "var(--uix-radius-container)"
+        }
+      ],
       "passthrough": true,
       "status": "stable",
       "useFor": "a summary that links somewhere else",
       "insteadWhen": "the surface is a section of this page (Panel)",
-      "accessibility": "name the article with `aria-labelledby` pointing to the heading in `Card.Header`. Keep controls outside that heading. Every slot forwards native attributes and refs. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-card-media-ratio` | `16 / 9` | Box a card's banner image is cropped to | The ratio is a slot as well as a prop because a brand usually wants one answer for every c"
+      "accessibility": "name the article with `aria-labelledby` pointing to the heading in `Card.Header`. Keep controls outside that heading. Every slot forwards native attributes and refs. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-card-media-ratio` | `16 / 9` | Box a card's banner image is cropped to | | `--uix-card-pad-x` | `var(--uix-gap-xl)` | Horizontal padding of header, body and footer"
     },
     {
       "component": "Checkbox",
@@ -1584,13 +1619,14 @@
         {
           "token": "--uix-question-list-accent",
           "default": "var(--uix-accent)"
-        }
+        },
+        { "token": "--uix-question-list-pad-y", "default": "var(--uix-gap-md)" }
       ],
       "passthrough": true,
       "status": "stable",
       "useFor": "questions and answers on a published page",
       "insteadWhen": "an application controls which section is open (`Accordion`)",
-      "accessibility": "the browser announces each question as a disclosure with its state. Enter and Space toggle it. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-question-list-accent` | `var(--uix-accent)` | Question on hover and focus, and the mark of an open one |"
+      "accessibility": "the browser announces each question as a disclosure with its state. Enter and Space toggle it. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-question-list-accent` | `var(--uix-accent)` | Question on hover and focus, and the mark of an open one | | `--uix-question-list-pad-y` | `var(--uix-gap-md)` | Padding above and below each question |"
     },
     {
       "component": "RadioGroup",
@@ -1730,7 +1766,17 @@
         { "name": "children", "type": "ReactNode", "required": true }
       ],
       "parts": [],
-      "slots": [],
+      "slots": [
+        {
+          "token": "--uix-section-title-font-size",
+          "default": "var(--uix-text-heading)"
+        },
+        {
+          "token": "--uix-section-heading-gap",
+          "default": "var(--uix-gap-xs)"
+        },
+        { "token": "--uix-section-content-min", "default": "24rem" }
+      ],
       "status": "stable",
       "useFor": "a titled region of a page",
       "insteadWhen": "the region is a surface with a border (`Panel`), a summary that links away (`Card`), or has no heading at all, where a `Stack` is the whole answer",
@@ -1917,11 +1963,21 @@
         { "name": "children", "type": "ReactNode", "required": true }
       ],
       "parts": [],
-      "slots": [],
+      "slots": [
+        {
+          "token": "--uix-siteband-gutter",
+          "default": "clamp(var(--uix-gap-lg), 5%, 4rem)"
+        },
+        {
+          "token": "--uix-siteband-compact-pad-y",
+          "default": "var(--uix-gap-md)"
+        },
+        { "token": "--uix-measure-app", "default": "80rem" }
+      ],
       "status": "stable",
       "useFor": "a full-width background around a measured Container",
       "insteadWhen": "a bare Container is enough",
-      "accessibility": "The wrapper is silent. Provide a heading inside each named section"
+      "accessibility": "The wrapper is silent. Provide a heading inside each named section. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-siteband-gutter` | `clamp(var(--uix-gap-lg), 5%, 4rem)` | Distance between the content and the band's edge | | `--uix-siteband-compact-pad-y` | `var(--uix-gap-md)` | Padding above and below the content of a compact band | | `--uix-measure-app` | `80rem` | Wides"
     },
     {
       "component": "SiteFooter",
@@ -1931,11 +1987,21 @@
         { "name": "children", "type": "ReactNode", "required": true }
       ],
       "parts": [],
-      "slots": [],
+      "slots": [
+        {
+          "token": "--uix-siteband-gutter",
+          "default": "clamp(var(--uix-gap-lg), 5%, 4rem)"
+        },
+        {
+          "token": "--uix-siteband-compact-pad-y",
+          "default": "var(--uix-gap-md)"
+        },
+        { "token": "--uix-measure-app", "default": "80rem" }
+      ],
       "status": "stable",
       "useFor": "closing site links and a publisher credit outside main",
       "insteadWhen": "actions belong to a single Card",
-      "accessibility": "Place the content information landmark outside main and give its navigation a distinct name"
+      "accessibility": "Place the content information landmark outside main and give its navigation a distinct name. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-siteband-gutter` | `clamp(var(--uix-gap-lg), 5%, 4rem)` | Distance between the content and the band's edge | | `--uix-siteband-compact-pad-y` | `var(--uix-gap-md)` | Padding above and below the content of a compact band | | `--uix-measu"
     },
     {
       "component": "SiteHeader",
@@ -1958,11 +2024,21 @@
         }
       ],
       "parts": [],
-      "slots": [],
+      "slots": [
+        {
+          "token": "--uix-siteband-gutter",
+          "default": "clamp(var(--uix-gap-lg), 5%, 4rem)"
+        },
+        {
+          "token": "--uix-siteband-compact-pad-y",
+          "default": "var(--uix-gap-md)"
+        },
+        { "token": "--uix-measure-app", "default": "80rem" }
+      ],
       "status": "stable",
       "useFor": "a site banner with language links and a primary action",
       "insteadWhen": "a workspace needs AppShell",
-      "accessibility": "Label the primary navigation and the language links. Escape closes the mobile disclosure and returns focus to its summary"
+      "accessibility": "Label the primary navigation and the language links. Escape closes the mobile disclosure and returns focus to its summary. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-siteband-gutter` | `clamp(var(--uix-gap-lg), 5%, 4rem)` | Distance between the content and the band's edge | | `--uix-siteband-compact-pad-y` | `var(--uix-gap-md)` | Padding above and below the content of a"
     },
     {
       "component": "Skeleton",
@@ -2297,16 +2373,23 @@
           "type": "\"list\" | \"columns\"",
           "required": false,
           "doc": "A connected list, or columns that reflow to one on a narrow screen."
+        },
+        {
+          "name": "variant",
+          "type": "\"circle\" | \"plain\"",
+          "required": false,
+          "doc": "`plain` sets the number as 01, 02 in the code typeface, without a circle."
         }
       ],
       "parts": ["Steps.Item"],
       "slots": [
-        { "token": "--uix-steps-line", "default": "var(--uix-border-strong)" }
+        { "token": "--uix-steps-line", "default": "var(--uix-border-strong)" },
+        { "token": "--uix-steps-number-bg", "default": "transparent" }
       ],
       "status": "stable",
       "useFor": "explaining how something works in a fixed order",
       "insteadWhen": "the reader is moving through the steps and needs to see progress (`Stepper`)",
-      "accessibility": "an ordered list, so the position is announced by the list and the visible number is hidden. Each title is a heading one level below its section. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-steps-line` | `var(--uix-border-strong)` | Number outline and the line between steps |"
+      "accessibility": "an ordered list, so the position is announced by the list and the visible number is hidden. Each title is a heading one level below its section. ### Theming | Token | Default | Meaning | | --- | --- | --- | | `--uix-steps-line` | `var(--uix-border-strong)` | Number outline and the line between steps | | `--uix-steps-number-bg` | `transparent` | Fill behind the number |"
     },
     {
       "component": "Switch",

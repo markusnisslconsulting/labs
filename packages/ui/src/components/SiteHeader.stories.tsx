@@ -64,10 +64,17 @@ export const MobileMenu: StoryObj = {
   play: async ({ canvas }) => {
     const menu = canvas.getByText("Menu").closest("summary")!;
     await expect(menu).toBeVisible();
+    const target = menu.getBoundingClientRect();
+    await expect(target.width).toBeGreaterThanOrEqual(44);
+    await expect(target.height).toBeGreaterThanOrEqual(44);
     await expect(menu.parentElement).not.toHaveAttribute("open");
     await userEvent.click(menu);
     await expect(menu).toHaveFocus();
     await expect(menu.parentElement).toHaveAttribute("open");
+    await expect(
+      canvas.getByRole("link", { name: "Services" }).getBoundingClientRect()
+        .height,
+    ).toBeGreaterThanOrEqual(44);
     await userEvent.tab();
     await expect(canvas.getByRole("link", { name: "Services" })).toHaveFocus();
     await userEvent.keyboard("{Escape}");

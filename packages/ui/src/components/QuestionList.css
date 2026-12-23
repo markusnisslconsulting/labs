@@ -15,7 +15,7 @@
     justify-content: space-between;
     gap: var(--uix-gap-lg);
     min-block-size: var(--uix-control-md);
-    padding-block: var(--uix-gap-md);
+    padding-block: var(--uix-question-list-pad-y, var(--uix-gap-md));
     color: var(--uix-text-primary);
     font-weight: var(--uix-weight-ui);
     list-style: none;

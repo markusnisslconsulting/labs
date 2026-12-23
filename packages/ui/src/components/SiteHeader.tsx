@@ -29,6 +29,14 @@ export type SiteHeaderProps = SiteHeaderOwnProps &
  * **Use it for** a site banner with language links and a primary action. **Reach for something else when** a workspace needs AppShell. Supply links without fixed IDs. Place outside main.
  *
  * Accessibility: Label the primary navigation and the language links. Escape closes the mobile disclosure and returns focus to its summary.
+ *
+ * ### Theming
+ *
+ * | Token | Default | Meaning |
+ * | --- | --- | --- |
+ * | `--uix-siteband-gutter` | `clamp(var(--uix-gap-lg), 5%, 4rem)` | Distance between the content and the band's edge |
+ * | `--uix-siteband-compact-pad-y` | `var(--uix-gap-md)` | Padding above and below the content of a compact band |
+ * | `--uix-measure-app` | `80rem` | Widest the content grows, gutters included |
  */
 export function SiteHeader({
   logo,

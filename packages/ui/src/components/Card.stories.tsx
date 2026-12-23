@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { consulting } from "@markusnisslconsulting/brand";
 import { expect } from "storybook/test";
 import { NARROW } from "../../.storybook/modes";
@@ -269,4 +270,33 @@ export const Matrix: Story = {
       </Card>
     </div>
   ),
+};
+
+/** Header, body and footer take the same horizontal padding. */
+export const Padding: Story = {
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <Card
+      aria-label="Coffee subscription"
+      style={
+        {
+          "--uix-card-pad-x": "1rem",
+          "--uix-card-pad-y": "2rem",
+        } as CSSProperties
+      }
+    >
+      <Card.Header>Coffee subscription</Card.Header>
+      <Card.Body>Two bags delivered every month.</Card.Body>
+      <Card.Footer>Next delivery on Friday</Card.Footer>
+    </Card>
+  ),
+  play: async ({ canvas }) => {
+    for (const text of [/^Coffee/, /^Two bags/, /^Next/])
+      await expect(
+        getComputedStyle(canvas.getByText(text)).paddingInlineStart,
+      ).toBe("16px");
+    await expect(
+      getComputedStyle(canvas.getByText(/^Two bags/)).paddingBlockStart,
+    ).toBe("32px");
+  },
 };

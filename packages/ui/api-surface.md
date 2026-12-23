@@ -131,6 +131,7 @@ interface ArticleCardOwnProps {
   meta: ReactNode;
   cover?: ReactNode;
   variant?: "standard" | "featured" | "list";
+  alignRows?: boolean;
   children: ReactNode;
 }
 export type ArticleCardProps = ArticleCardOwnProps &
@@ -142,6 +143,7 @@ export declare function ArticleCard({
   meta,
   cover,
   variant,
+  alignRows,
   children,
   className,
   ...rest
@@ -1951,6 +1953,7 @@ export {};
 ```ts
 interface StepsOwnProps {
   layout?: "list" | "columns";
+  variant?: "circle" | "plain";
 }
 export type StepsProps = StepsOwnProps &
   Omit<ComponentPropsWithRef<"ol">, keyof StepsOwnProps>;
@@ -1962,6 +1965,7 @@ export type StepsItemProps = StepsItemOwnProps &
   Omit<ComponentPropsWithRef<"li">, keyof StepsItemOwnProps>;
 export declare function Steps({
   layout,
+  variant,
   className,
   ...rest
 }: StepsProps): import("react").JSX.Element;

@@ -26,8 +26,8 @@
     cursor: pointer;
     display: grid;
     place-items: center;
-    min-inline-size: var(--uix-control-sm);
-    min-block-size: var(--uix-control-md);
+    min-inline-size: 44px;
+    min-block-size: max(44px, var(--uix-control-md));
     list-style: none;
   }
   .uix-mobile-nav summary::-webkit-details-marker {
@@ -42,7 +42,8 @@
     background: var(--uix-bg-masthead);
   }
   .uix-mobile-nav nav a {
-    padding-block: var(--uix-gap-sm);
+    /* A 44px target, whatever the density and line height. */
+    padding-block: max(var(--uix-gap-sm), (44px - 1lh) / 2);
     border-block-start: 1px solid var(--uix-border-strong);
     font-family: var(--uix-font-display);
     font-weight: var(--uix-weight-ui);

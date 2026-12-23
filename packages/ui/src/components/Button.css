@@ -9,12 +9,23 @@
     align-items: center;
     justify-content: center;
     gap: var(--uix-gap-sm);
+    /* A link rendered as a button inherits prose settings; a button does not. */
+    font-family: var(--uix-button-font, var(--uix-font-ui));
+    font-size: var(--uix-button-font-size, inherit);
     font-weight: var(--uix-weight-ui);
+    text-align: center;
     cursor: pointer;
     border: 1px solid transparent;
     background: transparent;
-    min-height: var(--uix-control-md);
-    padding-block: 0;
+    --_height: var(--uix-control-md);
+    min-height: var(--_height);
+    /* Keeps a wrapped label off the edges. Limited to the free space around
+       one line, so a single-line button keeps its control height. */
+    padding-block: clamp(
+      0px,
+      (var(--_height) - 2px - 1lh) / 2,
+      var(--uix-gap-xs)
+    );
     padding-inline: var(--uix-gap-xl);
     border-radius: var(--uix-button-radius, var(--uix-radius-control));
   }
@@ -25,7 +36,7 @@
   }
 
   .uix-button[data-size="sm"] {
-    min-height: var(--uix-control-sm);
+    --_height: var(--uix-control-sm);
     padding-inline: var(--uix-gap-md);
     font-size: var(--uix-font-size-200);
     gap: var(--uix-gap-sm);
@@ -33,9 +44,10 @@
   }
 
   .uix-button[data-size="lg"] {
-    min-height: var(--uix-control-lg);
-    padding-inline: var(--uix-gap-2xl);
-    font-size: var(--uix-font-size-500);
+    --_height: var(--uix-control-lg);
+    gap: var(--uix-button-lg-gap, var(--uix-gap-sm));
+    padding-inline: var(--uix-button-lg-pad-x, var(--uix-gap-2xl));
+    font-size: var(--uix-button-lg-font-size, var(--uix-font-size-500));
     border-radius: var(--uix-radius-container);
   }
 

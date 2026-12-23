@@ -65,6 +65,14 @@ export type SectionProps = SectionOwnProps &
  * skipped rather than left unnamed. What the caller still owes: an `id` when
  * the region is worth jumping to, and a `title` that reads as a destination
  * rather than as a label.
+ *
+ * ### Theming
+ *
+ * | Token | Default | Meaning |
+ * | --- | --- | --- |
+ * | `--uix-section-title-font-size` | `var(--uix-text-heading)` | Heading size. SiteBand sets a larger one for the sections in it |
+ * | `--uix-section-heading-gap` | `var(--uix-gap-xs)` | Gap between eyebrow, heading and description |
+ * | `--uix-section-content-min` | `24rem` | Width the content needs before `beside` stacks |
  */
 export function Section({
   eyebrow,

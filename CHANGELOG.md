@@ -22,6 +22,33 @@ the implementation: it holds every component's exported signatures with
 the prose stripped, and `nx run ui:api-surface` fails when it drifts. If
 that file changed, this one needs an entry.
 
+## Unreleased
+
+### added
+
+- **Button** — `--uix-button-font` and `--uix-button-font-size`, and
+  `--uix-button-lg-font-size`, `--uix-button-lg-pad-x` and
+  `--uix-button-lg-gap` for the large size.
+- **Card** — `--uix-card-pad-x` and `--uix-card-pad-y`.
+- **ArticleCard** — `alignRows` lines up cover, meta, title and summary with the
+  cards beside it. `--uix-article-card-title-font-size` and
+  `--uix-article-card-gap` set the type and spacing, and
+  `--uix-card-media-ratio` on the card changes the shape of its cover.
+- **Section** — `--uix-section-title-font-size`, `--uix-section-heading-gap` and
+  `--uix-section-content-min`.
+- **QuestionList** — `--uix-question-list-pad-y`.
+- **Steps** — `variant="plain"` shows 01, 02 without a circle.
+  `--uix-steps-number-bg` fills the number.
+- **SiteBand, SiteHeader, SiteFooter** — `--uix-siteband-gutter` and
+  `--uix-siteband-compact-pad-y`, which can be set on the header or footer.
+
+### fixed
+
+- **SiteHeader** — the menu button and the links in the open menu are at least
+  44 pixels high, and the button is as wide.
+- **Button** — a link rendered as a button uses the interface typeface and centres
+  a wrapped label, as a button does. A wrapped label no longer touches the edges.
+
 ## 0.1.1 — 2026-12-23
 
 No change to the components. The first version staged by the release workflow.
