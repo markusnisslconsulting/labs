@@ -27,7 +27,7 @@ describe("workspace import boundaries", () => {
     ["packages/reorder-desk/src/probe.ts", "node:fs", "Node APIs"],
     ["apps/site/src/probe.ts", "node:fs", "Node APIs"],
     ["apps/site/src/probe.ts", "@labs/ui/i18n", "public package export"],
-    ["apps/site/src/probe.ts", "lucide-react", "Declare lucide-react"],
+    ["apps/site/src/probe.ts", "@base-ui/react", "Declare @base-ui/react"],
     [
       "apps/site/src/labs/chat-box/probe.ts",
       "../webmcp/strings",

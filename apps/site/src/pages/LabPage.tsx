@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { Link, useLocation, useParams } from "react-router";
 import { Button } from "@labs/ui/components/Button";
 import { Cluster } from "@labs/ui/components/Cluster";
@@ -70,11 +71,13 @@ export function LabPage() {
             {lab.resources.map((resource) => (
               <li key={resource.href}>
                 <a
+                  className="external-link"
                   href={resource.href}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {localize(resource.title, locale)} ↗
+                  {localize(resource.title, locale)}
+                  <ArrowUpRight aria-hidden />
                 </a>
               </li>
             ))}

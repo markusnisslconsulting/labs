@@ -47,6 +47,11 @@
     letter-spacing: var(--mn-card-tracking);
     overflow-wrap: anywhere;
   }
+  /* Links that look like buttons lead on to a page. Controls keep the UI font. */
+  .mn-frame a.uix-button {
+    font-family: var(--uix-font-display);
+    font-weight: var(--mn-card-weight);
+  }
   .mn-copy {
     font-size: var(--mn-body);
     line-height: var(--mn-body-leading);
@@ -80,9 +85,12 @@
     block-size: auto;
   }
   .uix-wide-nav a,
-  .uix-site-footer .uix-site-band,
-  .uix-site-footer a,
   .uix-languages a {
+    font-family: var(--uix-font-display);
+    font-weight: var(--mn-display-weight);
+  }
+  .uix-site-footer .uix-site-band,
+  .uix-site-footer a {
     font-weight: var(--uix-font-weight-regular);
   }
   .uix-wide-nav .uix-cluster,
@@ -109,6 +117,10 @@
     padding-inline: 0.875rem;
     min-block-size: var(--uix-control-md);
     font-size: 0.9375rem;
+  }
+  .uix-header-tools .uix-button svg {
+    inline-size: 1rem;
+    block-size: 1rem;
   }
   .uix-header-tools .uix-button:hover {
     color: var(--uix-bg-masthead);

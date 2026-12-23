@@ -21,7 +21,7 @@ export function routeMetadata(
         : directory
           ? strings.directories[directory].title
           : known
-            ? strings.catalogTitle
+            ? `${strings.catalogTitle} ${strings.catalogHighlight}`
             : strings.notFound,
     ),
     description: entry

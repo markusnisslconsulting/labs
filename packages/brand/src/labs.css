@@ -22,8 +22,8 @@
   --mn-card-leading: 1.16;
   --mn-display-weight: 550;
   --mn-card-weight: 620;
-  --mn-display-tracking: -.04em;
-  --mn-card-tracking: -.028em;
+  --mn-display-tracking: -.022em;
+  --mn-card-tracking: -.015em;
 }
 @media screen and (max-width: 44rem) {
   :root {

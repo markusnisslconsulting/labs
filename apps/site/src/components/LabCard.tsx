@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
 import { Button } from "@labs/ui/components/Button";
 import { Badge } from "@labs/ui/components/Badge";
@@ -73,10 +74,14 @@ export function LabCard({
             {entry.kind === "demo" ? strings.openDemo : strings.openLab}
           </Button>
           {article ? (
-            <a href={article.href} target="_blank" rel="noopener noreferrer">
+            <a
+              className="external-link"
+              href={article.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {strings.readArticle}
-              {"\u00a0"}
-              <span aria-hidden="true">↗</span>
+              <ArrowUpRight aria-hidden />
             </a>
           ) : null}
         </Cluster>

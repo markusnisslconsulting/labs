@@ -40,8 +40,9 @@ export const consulting = {
     "card-leading": "1.16",
     "display-weight": "550",
     "card-weight": "620",
-    "display-tracking": "-.04em",
-    "card-tracking": "-.028em",
+    // Tighter than this, Bricolage letters touch at display sizes ("KI-B").
+    "display-tracking": "-.022em",
+    "card-tracking": "-.015em",
   },
   narrow: {
     "44rem": { body: "1.0625rem" },

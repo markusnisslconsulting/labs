@@ -57,7 +57,10 @@ export const english = {
   privacy: "Privacy policy",
   footerDescription: "Labs by Markus Nissl Consulting.",
   catalogTitle: "Interactive examples",
+  catalogHighlight: "from my articles",
   catalogDescription: "Explore the demos from Markus Nissl’s articles.",
+  catalogIntro:
+    "Try each idea in your browser. The people, orders and messages are fictional.",
   search: "Search the labs",
   filterTags: "Filter by tag",
   allTags: "All",

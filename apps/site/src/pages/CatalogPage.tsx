@@ -8,6 +8,7 @@ import { EmptyState } from "@labs/ui/components/EmptyState";
 import { PageHeader } from "@labs/ui/components/PageHeader";
 import { SearchInput } from "@labs/ui/components/SearchInput";
 import { Select } from "@labs/ui/components/Select";
+import { SiteBand } from "@labs/ui/components/SiteBand";
 import { Stack } from "@labs/ui/components/Stack";
 import { catalog } from "../catalog";
 import {
@@ -71,21 +72,15 @@ export function CatalogPage({
     apply(next);
     searchRef.current?.focus();
   };
-  return (
+  const content = (
     <Stack gap="xl" className="page">
-      <PageHeader
-        className="mn-header"
-        title={
-          directory
-            ? strings.directories[directory].title
-            : strings.catalogTitle
-        }
-        description={
-          directory
-            ? strings.directories[directory].description
-            : strings.catalogDescription
-        }
-      />
+      {directory && (
+        <PageHeader
+          className="mn-header"
+          title={strings.directories[directory].title}
+          description={strings.directories[directory].description}
+        />
+      )}
       {!home && (
         <>
           <Stack gap="md" role="search" aria-label={strings.search}>
@@ -177,5 +172,25 @@ export function CatalogPage({
         />
       )}
     </Stack>
+  );
+  if (directory) return content;
+  return (
+    <>
+      <SiteBand surface="navy">
+        <PageHeader
+          variant="hero"
+          title={
+            <>
+              {strings.catalogTitle}{" "}
+              <span className="intro-highlight">
+                {strings.catalogHighlight}
+              </span>
+            </>
+          }
+          description={strings.catalogIntro}
+        />
+      </SiteBand>
+      <SiteBand surface="white">{content}</SiteBand>
+    </>
   );
 }

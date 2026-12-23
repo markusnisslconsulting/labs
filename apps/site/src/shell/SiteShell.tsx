@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ArrowRight } from "lucide-react";
 import { Link, useLocation } from "react-router";
 import { Button } from "@labs/ui/components/Button";
 import { SiteHeader } from "@labs/ui/components/SiteHeader";
@@ -38,7 +39,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         action={
           <Button
             variant="outline"
-            trailing={<span aria-hidden>→</span>}
+            trailing={<ArrowRight aria-hidden />}
             renderAs={<a href={storybookUrl}>{strings.storybook}</a>}
           >
             {strings.storybook}
@@ -51,13 +52,19 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <a href="https://www.markusnissl.com/blog">{strings.writing}</a>
       </SiteHeader>
       <main id="main" tabIndex={-1}>
-        <SiteBand>
-          {directoryAt(pathname) && <DirectoryNav />}
-          <noscript>
+        <noscript>
+          <SiteBand spacing="compact">
             <p>{strings.javascriptRequired}</p>
-          </noscript>
-          {children}
-        </SiteBand>
+          </SiteBand>
+        </noscript>
+        {pathname === "/" ? (
+          children
+        ) : (
+          <SiteBand>
+            {directoryAt(pathname) && <DirectoryNav />}
+            {children}
+          </SiteBand>
+        )}
       </main>
       <SiteFooter
         identity={strings.footerDescription}

@@ -137,7 +137,7 @@ test("a page failure can retry and focus the restored main content", async ({
   await page.evaluate(() => Reflect.set(window, "recoveryFixtureFails", false));
   await retry.click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Interactive examples",
+    "Interactive examples from my articles",
   );
   await expect(page.getByRole("main")).toBeFocused();
 });
@@ -175,7 +175,7 @@ test("the page fallback returns to the catalog with a fresh document", async ({
     .getByRole("link", { name: "Back to the catalog", exact: true })
     .click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Interactive examples",
+    "Interactive examples from my articles",
   );
 });
 

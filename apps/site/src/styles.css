@@ -19,6 +19,16 @@
     background: currentColor;
     mask: url("/logo.webp") center / contain no-repeat;
   }
+  .intro-highlight {
+    display: block;
+    color: var(--uix-accent);
+  }
+  .external-link svg {
+    inline-size: 1em;
+    block-size: 1em;
+    margin-inline-start: 0.25em;
+    vertical-align: -0.125em;
+  }
   .site-nav a {
     color: var(--uix-text-secondary);
     font-size: var(--uix-text-ui);
@@ -103,7 +113,7 @@
   }
   .lab-card-title a:is(:hover, :focus-visible),
   .lab-card-actions a[target="_blank"]:is(:hover, :focus-visible),
-  .lab-card-actions a[target="_blank"] span,
+  .lab-card-actions a[target="_blank"] svg,
   .directory-nav a:not([aria-current]):is(:hover, :focus-visible) {
     color: var(--mn-editorial-link);
   }

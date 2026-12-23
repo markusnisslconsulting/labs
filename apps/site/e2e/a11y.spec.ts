@@ -95,7 +95,7 @@ for (const entry of entries) {
     for (const resource of entry.resources) {
       await expect(
         page.locator(".link-row").getByRole("link", {
-          name: `${localize(resource.title)} ↗`,
+          name: localize(resource.title),
           exact: true,
         }),
       ).toHaveAttribute("href", resource.href);

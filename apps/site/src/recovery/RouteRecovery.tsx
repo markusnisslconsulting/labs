@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useLocation } from "react-router";
+import { SiteBand } from "@labs/ui/components/SiteBand";
 import { catalogReturn } from "../catalog/filters";
 import { RecoveryBoundary } from "./RecoveryBoundary";
 import { RecoveryNotice } from "./RecoveryNotice";
@@ -13,13 +14,21 @@ export function RouteRecovery({ children }: { children: ReactNode }) {
       onReset={() =>
         document.getElementById("main")?.focus({ preventScroll: true })
       }
-      fallback={(_error, retry) => (
-        <RecoveryNotice
-          kind="page"
-          returnTo={catalogReturn(state?.catalogReturn)}
-          retry={retry}
-        />
-      )}
+      fallback={(_error, retry) => {
+        const notice = (
+          <RecoveryNotice
+            kind="page"
+            returnTo={catalogReturn(state?.catalogReturn)}
+            retry={retry}
+          />
+        );
+        // The start page brings its own bands, so its failure needs one too.
+        return location.pathname === "/" ? (
+          <SiteBand>{notice}</SiteBand>
+        ) : (
+          notice
+        );
+      }}
     >
       {children}
     </RecoveryBoundary>
