@@ -5,11 +5,13 @@ Running companions to the articles on
 [labs.markusnissl.com](https://labs.markusnissl.com). The homepage pairs each demo with its article. The header opens
 [Storybook](https://labs.markusnissl.com/storybook/index.html?path=/docs/introduction--docs) directly.
 
-| Lab                                                                                              | Article                                                                                                           |
-| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| [AG-UI and A2UI: Connecting an Agent to Your Application](https://labs.markusnissl.com/chat-box) | [AG-UI and A2UI: Connecting an Agent to Your Application](https://www.markusnissl.com/blog/the-chat-box-is-a-log) |
-| [WebMCP: When a Page Declares Its Actions](https://labs.markusnissl.com/webmcp)                  | [WebMCP: When a Page Declares Its Actions](https://www.markusnissl.com/blog/webmcp-the-page-as-a-tool-surface)    |
-| [On-device AI in Chrome](https://labs.markusnissl.com/on-device-ai)                              | [On-Device AI in Chrome](https://www.markusnissl.com/blog/chrome-built-in-ai-apis)                                |
+| Lab                                                                                              | Article                                                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| [Which Customers Are Affected?](https://labs.markusnissl.com/affected-customers)                 | [“Which Customers Are Affected?” Is an Architecture Question](https://www.markusnissl.com/blog/which-customers-are-affected) |
+| [May the Agent Do That?](https://labs.markusnissl.com/agent-rules)                               | [AI Agent Architecture: A Replenishment System Example](https://www.markusnissl.com/blog/four-questions-agent-architecture)  |
+| [AG-UI and A2UI: Connecting an Agent to Your Application](https://labs.markusnissl.com/chat-box) | [AG-UI and A2UI: Connecting an Agent to Your Application](https://www.markusnissl.com/blog/the-chat-box-is-a-log)            |
+| [WebMCP: When a Page Declares Its Actions](https://labs.markusnissl.com/webmcp)                  | [WebMCP: When a Page Declares Its Actions](https://www.markusnissl.com/blog/webmcp-the-page-as-a-tool-surface)               |
+| [On-device AI in Chrome](https://labs.markusnissl.com/on-device-ai)                              | [On-Device AI in Chrome](https://www.markusnissl.com/blog/chrome-built-in-ai-apis)                                           |
 
 ## The design system (`@markusnisslconsulting/ui`)
 
