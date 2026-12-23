@@ -15,11 +15,16 @@ export default defineConfig({
   },
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
-    {
-      name: "webkit",
-      testMatch:
-        /(?:field-containment|brand-scope|guide-examples|appearance)\.spec\.ts/,
-      use: { ...devices["Desktop Safari"] },
-    },
+    // CI installs WebKit only for its complete runs.
+    ...(process.env["CI"] && process.env["COMPLETE"] !== "true"
+      ? []
+      : [
+          {
+            name: "webkit",
+            testMatch:
+              /(?:field-containment|brand-scope|guide-examples|appearance)\.spec\.ts/,
+            use: { ...devices["Desktop Safari"] },
+          },
+        ]),
   ],
 });

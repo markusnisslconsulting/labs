@@ -61,8 +61,8 @@ pnpm nx run ui:visual-sweep
 
 `pnpm gates` runs formatting, the dependency audit, the Nx targets declared in
 `tooling/checks/gates.ts`, build-backed bundle budgets and the changelog check.
-CI calls the same command: affected checks on pull requests, full checks on main
-and manual runs. [ADR 0016](docs/adr/0016-ci-comparison-and-gates.md) defines the
+CI calls the same command: affected checks on pull requests and main, full checks
+including WebKit every night and on manual runs. [ADR 0016](docs/adr/0016-ci-comparison-and-gates.md) defines the
 comparison ranges, missing-history behavior and local `NX_BASE` override.
 
 Inspect the visual sweep for component or layout changes. Automated DOM and axe

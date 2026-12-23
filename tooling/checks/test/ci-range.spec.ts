@@ -271,6 +271,15 @@ describe("CI comparison", () => {
     },
   );
 
+  it("checks the whole workspace every night", () => {
+    const f = fixture();
+    f.write("packages/ui/index.ts", "export const next = true;\n");
+    const head = f.commit("Change UI");
+    expect(
+      resolveComparison(f.root, { eventName: "schedule", expectedHead: head }),
+    ).toMatchObject({ mode: "all", base: f.initial, head });
+  });
+
   it("requires a changelog base for manual full-workspace verification", () => {
     const f = fixture();
     expect(() =>

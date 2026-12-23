@@ -16,17 +16,19 @@ shell commands and checks that the checkout matches the workflow SHA.
 
 | Event                           | Comparison                                           | Project selection                                                              |
 | ------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Normal push                     | Event `before` to tested `after`                     | Full workspace in CI; range available to Chromatic                             |
+| Normal push                     | Last successful main run, else `before`, to `after`  | Affected projects                                                              |
 | Pull request                    | Merge base of event base SHA and tested merge commit | Affected projects                                                              |
 | New ref                         | Empty tree to tested commit                          | Full workspace                                                                 |
 | Force push or rewritten history | Before/after trees, when both are available          | Full workspace                                                                 |
 | Manual workflow                 | Explicit `base` input to tested commit               | Full workspace                                                                 |
+| Nightly schedule                | Previous commit to tested commit                     | Full workspace                                                                 |
 | Missing history                 | Unavailable                                          | Full workspace; changelog fails until history is fetched or a base is supplied |
 
 These inputs follow GitHub's [push payload](https://docs.github.com/en/webhooks/webhook-events-and-payloads#push)
 and [pull request checkout semantics](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request).
-Main runs the whole graph so cancelling an earlier run cannot leave its changes
-unchecked in a later release. Manual runs also check the whole graph.
+Main compares with its last successful run, so cancelling an earlier run cannot
+leave its changes unchecked in a later release. The nightly and manual runs
+check the whole graph and are the only ones that test in WebKit.
 
 `pnpm gates` is the single entry point for formatting, the dependency
 audit, Nx targets, build-backed bundle budgets and the changelog check. The audit

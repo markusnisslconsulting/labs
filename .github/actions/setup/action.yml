@@ -2,7 +2,7 @@ name: Workspace setup
 description: Install the workspace with the repository's Node and pnpm versions
 inputs:
   browser:
-    description: Install Chromium and its system dependencies
+    description: Install Chromium
     default: "false"
 runs:
   using: composite
@@ -14,6 +14,7 @@ runs:
         cache: pnpm
     - run: pnpm install --frozen-lockfile
       shell: bash
+    # The runner image already has Chromium's system libraries.
     - if: inputs.browser == 'true'
-      run: pnpm exec playwright install --with-deps chromium
+      run: pnpm exec playwright install chromium
       shell: bash
