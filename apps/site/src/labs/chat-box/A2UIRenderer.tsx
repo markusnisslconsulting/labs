@@ -1,7 +1,7 @@
-import { Button } from "@labs/ui/components/Button";
-import { Panel } from "@labs/ui/components/Panel";
-import { Select } from "@labs/ui/components/Select";
-import { Stack } from "@labs/ui/components/Stack";
+import { Button } from "@markusnisslconsulting/ui/components/Button";
+import { Panel } from "@markusnisslconsulting/ui/components/Panel";
+import { Select } from "@markusnisslconsulting/ui/components/Select";
+import { Stack } from "@markusnisslconsulting/ui/components/Stack";
 import type { ReactNode } from "react";
 import { resolve, type Surface } from "./a2ui";
 import { useStrings } from "./strings";

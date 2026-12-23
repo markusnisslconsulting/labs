@@ -24,7 +24,7 @@ Every component stylesheet lives in `@layer components`. A chunk arriving
 late over the network therefore still lands in the right place, and can beat
 neither the tokens nor a product's `overrides`.
 
-Consumption goes through subpath exports (`@labs/ui/components/Button`). The
+Consumption goes through subpath exports (`@markusnisslconsulting/ui/components/Button`). The
 barrel stays for prototypes, but pulls in every stylesheet, because a CSS
 import is a side effect and cannot be optimised away.
 

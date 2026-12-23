@@ -1,10 +1,10 @@
 import { useCallback, useRef, useState } from "react";
-import { Button } from "@labs/ui/components/Button";
-import { Cluster } from "@labs/ui/components/Cluster";
-import { Select } from "@labs/ui/components/Select";
-import { Stack } from "@labs/ui/components/Stack";
-import { Tabs } from "@labs/ui/components/Tabs";
-import { Textarea } from "@labs/ui/components/Textarea";
+import { Button } from "@markusnisslconsulting/ui/components/Button";
+import { Cluster } from "@markusnisslconsulting/ui/components/Cluster";
+import { Select } from "@markusnisslconsulting/ui/components/Select";
+import { Stack } from "@markusnisslconsulting/ui/components/Stack";
+import { Tabs } from "@markusnisslconsulting/ui/components/Tabs";
+import { Textarea } from "@markusnisslconsulting/ui/components/Textarea";
 import {
   Exercise,
   OperationStatus,

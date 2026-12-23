@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { TypographySpecimens } from "../../.storybook/brand/BrandSpecimens";
-import { consulting } from "@labs/brand";
+import { consulting } from "@markusnisslconsulting/brand";
 import { expect } from "storybook/test";
 import { Card } from "../components/Card";
 import { Container } from "../components/Container";

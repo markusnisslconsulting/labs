@@ -11,7 +11,7 @@
  * What is counted, per product file:
  *
  *   - **System elements**: JSX tags that resolve to an import from
- *     `@labs/ui`.
+ *     `@markusnisslconsulting/ui`.
  *   - **Bespoke elements**: JSX tags carrying a class the product invented
  *     — anything that is not a `uix-` class. A `<div>` with no class is
  *     layout and counted as neither; it is not a missed component.
@@ -59,7 +59,7 @@ function inspect(file: string): FileReport {
   // What this file imports from the design system, including aliases.
   const imported = new Set<string>();
   for (const hit of source.matchAll(
-    /import\s*\{([^}]+)\}\s*from\s*["']@labs\/ui[^"']*["']/g,
+    /import\s*\{([^}]+)\}\s*from\s*["']@markusnisslconsulting\/ui[^"']*["']/g,
   )) {
     for (const part of hit[1]!.split(",")) {
       const name = part

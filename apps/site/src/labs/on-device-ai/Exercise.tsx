@@ -1,7 +1,7 @@
-import { StatusPill } from "@labs/ui/components/StatusPill";
-import { Cluster } from "@labs/ui/components/Cluster";
+import { StatusPill } from "@markusnisslconsulting/ui/components/StatusPill";
+import { Cluster } from "@markusnisslconsulting/ui/components/Cluster";
 import type { ReactNode } from "react";
-import { Panel } from "@labs/ui/components/Panel";
+import { Panel } from "@markusnisslconsulting/ui/components/Panel";
 import { useStrings } from "./strings";
 import { useEffect, useRef, useState } from "react";
 type Availability =

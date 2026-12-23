@@ -1,7 +1,7 @@
 import { Link } from "react-router";
-import { Button } from "@labs/ui/components/Button";
-import { PageHeader } from "@labs/ui/components/PageHeader";
-import { Stack } from "@labs/ui/components/Stack";
+import { Button } from "@markusnisslconsulting/ui/components/Button";
+import { PageHeader } from "@markusnisslconsulting/ui/components/PageHeader";
+import { Stack } from "@markusnisslconsulting/ui/components/Stack";
 import { useSiteStrings } from "../i18n/SiteStrings";
 
 export function NotFoundPage() {

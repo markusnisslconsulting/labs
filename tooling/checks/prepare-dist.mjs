@@ -62,13 +62,15 @@ if (!publishConfig?.exports) {
 const manifest = {
   name: source.name,
   version: source.version,
+  description: source.description,
+  license: source.license,
+  repository: source.repository,
+  homepage: source.homepage,
   type: source.type,
   sideEffects: source.sideEffects,
   peerDependencies: source.peerDependencies,
   dependencies: source.dependencies,
-  // Kept private on purpose: this repo does not publish. The manifest
-  // exists so the shape can be validated, not so it can be pushed.
-  private: true,
+  publishConfig: { access: publishConfig.access },
   exports: publishConfig.exports,
   files: ["**/*"],
 };
@@ -100,6 +102,9 @@ async function minifyCss(text) {
   // Tailwind only follows an import with a space before its path.
   return out.code.replaceAll('@import"', '@import "');
 }
+
+cpSync(join(packageDir, "README.md"), join(distDir, "README.md"));
+cpSync("LICENSE", join(distDir, "LICENSE"));
 
 const copied = [];
 for (const relative of ["src/styles.css", "src/styles", "tokens"]) {

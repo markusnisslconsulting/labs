@@ -74,7 +74,7 @@ server.registerTool(
   {
     title: "List every component",
     description:
-      "Every component in @labs/ui with its status and the one line saying " +
+      "Every component in @markusnisslconsulting/ui with its status and the one line saying " +
       "what it is for. Start here when you do not know what exists.",
     inputSchema: {},
   },

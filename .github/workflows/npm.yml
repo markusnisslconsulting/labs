@@ -1,0 +1,42 @@
+name: Publish to npm
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      # npm exchanges this identity for a short-lived publishing permission.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check that the tag is on main and matches both packages
+        run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+          for name in ui brand; do
+            version=$(node -p "require('./packages/$name/package.json').version")
+            test "v$version" = "$GITHUB_REF_NAME"
+          done
+      - uses: ./.github/actions/setup
+      - run: pnpm nx run-many -t build package-check --projects=ui,brand
+      - name: Publish
+        run: |
+          for folder in dist/packages/ui packages/brand/dist; do
+            name=$(node -p "require('./$folder/package.json').name")
+            version=$(node -p "require('./$folder/package.json').version")
+            # A rerun continues with the package that is still missing.
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is already published"
+            else
+              npm publish "./$folder"
+            fi
+          done

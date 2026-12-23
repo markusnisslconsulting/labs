@@ -2,7 +2,7 @@
   "slug": "workbench",
   "kind": "component",
   "title": {
-    "en": "@labs/ui workbench"
+    "en": "@markusnisslconsulting/ui workbench"
   },
   "summary": {
     "en": "Every demo component, isolated in Storybook: states you can drive on your own, accessibility checks on each render, and the props visible next to the pixels."

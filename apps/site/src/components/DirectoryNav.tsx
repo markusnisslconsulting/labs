@@ -1,5 +1,5 @@
 import { NavLink } from "react-router";
-import { Cluster } from "@labs/ui/components/Cluster";
+import { Cluster } from "@markusnisslconsulting/ui/components/Cluster";
 import { directories } from "../catalog/directories";
 import { useSiteStrings } from "../i18n/SiteStrings";
 

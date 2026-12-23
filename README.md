@@ -11,7 +11,7 @@ Running companions to the articles on
 | [WebMCP: When a Page Declares Its Actions](https://labs.markusnissl.com/webmcp)                  | [WebMCP: When a Page Declares Its Actions](https://www.markusnissl.com/blog/webmcp-the-page-as-a-tool-surface)    |
 | [On-device AI in Chrome](https://labs.markusnissl.com/on-device-ai)                              | [On-Device AI in Chrome](https://www.markusnissl.com/blog/chrome-built-in-ai-apis)                                |
 
-## The design system (`@labs/ui`)
+## The design system (`@markusnisslconsulting/ui`)
 
 A token-driven component library on
 [Base UI](https://base-ui.com) headless parts.
@@ -30,9 +30,9 @@ Three tiers separate raw values, product intent and component overrides:
   layer a product overrides** — dark mode and the density switch are
   both just semantic remaps (`data-theme="dark"`,
   `data-density="compact"`), and each brand has its own override block. The consulting palette is the default,
-  and importing `@labs/ui/styles/brands/coaching.css` enables the
+  and importing `@markusnisslconsulting/ui/styles/brands/coaching.css` enables the
   `data-brand="coaching"` scope. It remaps colour, shape, type, elevation
-  and density from one file. Import `@labs/ui/styles/brands/modern.css`
+  and density from one file. Import `@markusnisslconsulting/ui/styles/brands/modern.css`
   for the independent `data-brand="modern"` scope.
 - **Component** — per-part bindings: `--uix-button-accent-bg`,
   `--uix-chip-active-bg`, `--uix-panel-radius`. What a product themes
@@ -57,7 +57,7 @@ The first pattern is a [FAQ composition](apps/site/src/patterns/faq/README.md).
 ### Brand assets
 
 The site and workbench load local fonts and the consulting mapping from
-[`@labs/brand`](packages/brand/README.md). Foundations / Brands compares consulting
+[`@markusnisslconsulting/brand`](packages/brand/README.md). Foundations / Brands compares consulting
 and coaching with the same components. The package also supplies a versioned
 artifact and Tailwind adapter for main-site adoption; the generic UI library
 does not require consumers to load these fonts.
@@ -113,7 +113,7 @@ apps/
   ui-mcp/               component inventory tools
 packages/
   brand/                local fonts, logos and consumer brand mappings
-  ui/                   @labs/ui design system + Storybook
+  ui/                   @markusnisslconsulting/ui design system + Storybook
   ui-catalog/           shared inventory validation contract
   reorder-desk/         desk state + tool descriptor
 tooling/

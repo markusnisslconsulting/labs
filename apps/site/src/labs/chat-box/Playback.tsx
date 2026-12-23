@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Button } from "@labs/ui/components/Button";
-import { Cluster } from "@labs/ui/components/Cluster";
-import { Stack } from "@labs/ui/components/Stack";
+import { Button } from "@markusnisslconsulting/ui/components/Button";
+import { Cluster } from "@markusnisslconsulting/ui/components/Cluster";
+import { Stack } from "@markusnisslconsulting/ui/components/Stack";
 import { useStrings } from "./strings";
 
 const seconds = 6;

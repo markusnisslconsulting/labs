@@ -23,7 +23,7 @@ import { join } from "node:path";
 import { argv, exit } from "node:process";
 import { pathToFileURL } from "node:url";
 
-import { allTokens } from "@labs/ui/tokens.registry";
+import { allTokens } from "@markusnisslconsulting/ui/tokens.registry";
 
 const DEFAULT_PATHS = ["packages", "apps"];
 const EXTENSIONS = [".css", ".ts", ".tsx", ".mdx", ".json"];

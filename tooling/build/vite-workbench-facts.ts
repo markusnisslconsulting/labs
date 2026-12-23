@@ -20,7 +20,7 @@ export function readWorkbenchFacts(
     .sort();
   if (JSON.stringify(names) !== JSON.stringify(Object.keys(components)))
     throw new Error(
-      "Build @labs/ui: the inventory and package components differ.",
+      "Build @markusnisslconsulting/ui: the inventory and package components differ.",
     );
   const costs = Object.entries(components)
     .map(([name, size]) => ({ name, ...size }))

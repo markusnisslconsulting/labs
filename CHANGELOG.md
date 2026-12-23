@@ -22,10 +22,9 @@ the implementation: it holds every component's exported signatures with
 the prose stripped, and `nx run ui:api-surface` fails when it drifts. If
 that file changed, this one needs an entry.
 
-## Unreleased
+## 0.1.0 — 2026-12-23
 
-Nothing is published yet, so this section is the whole history. It will be
-cut at the first release.
+The first published version. This section is the whole history until then.
 
 ### breaking
 
@@ -38,8 +37,8 @@ cut at the first release.
 - **agent-stream, undo-machine** — removed. Nothing in the workspace used them.
 
 - **Coaching** uses a violet palette, Bricolage Grotesque headings and Atkinson
-  Hyperlegible body text. Import `@labs/ui/styles/brands/coaching.css` after
-  `@labs/ui/styles.css` to enable `data-brand="coaching"`.
+  Hyperlegible body text. Import `@markusnisslconsulting/ui/styles/brands/coaching.css` after
+  `@markusnisslconsulting/ui/styles.css` to enable `data-brand="coaching"`.
 
 ### fixed
 
@@ -348,7 +347,7 @@ cut at the first release.
   caller owns validation, the request and the consent text.
 - **Section** — `layout="beside"` places the heading next to the content, and
   `eyebrow` puts a short line above it.
-- **Styles** — `@labs/ui/styles/visually-hidden.css` is a separate file for sites
+- **Styles** — `@markusnisslconsulting/ui/styles/visually-hidden.css` is a separate file for sites
   that use components without `styles.css`. Fields set their own text colour, so
   they stay readable on a dark section.
 - **ArticleCard and ServiceCard** — `renderLink` takes a router link in place of
@@ -359,7 +358,7 @@ cut at the first release.
   them; a custom `--uix-button-accent-bg` keeps its own hue on hover.
 
 - **Modern** is available in the Storybook brand selector and through
-  `@labs/ui/styles/brands/modern.css` with `data-brand="modern"`.
+  `@markusnisslconsulting/ui/styles/brands/modern.css` with `data-brand="modern"`.
 - **Stepper** accepts `Stepper.Step` children alongside the existing array API.
 
 - **SegmentedControl** — custom Option children with a string value now
@@ -378,13 +377,13 @@ cut at the first release.
 - **PageHeader, Badge and Button** — optional hero, eyebrow and link variants.
   Existing prop defaults are unchanged.
 
-- **DirectionProvider** — exported from `@labs/ui` for applications to pair with
+- **DirectionProvider** — exported from `@markusnisslconsulting/ui` for applications to pair with
   the DOM `dir` attribute at the root or in a section with its own direction.
 
 - **Workbench** — logo downloads, typography and colour specimens, writing guidance, and a composed workshop example. Guides include runnable preference and form examples with their source.
 
 - **brand** — local Atkinson Hyperlegible and Bricolage Grotesque assets, font
-  licenses, logo variants and generated Labs/Tailwind mappings in `@labs/brand`.
+  licenses, logo variants and generated Labs/Tailwind mappings in `@markusnisslconsulting/brand`.
   Site and Storybook now load the consulting body/display faces. Generic UI
   consumers opt into the brand adapter; existing component APIs are unchanged.
 
@@ -529,8 +528,8 @@ cut at the first release.
   tells the reader the opposite of the truth and swallows the clicks it looks
   like it is inviting.
 - **Dialog, AlertDialog, Field, `useFieldMessages`** — exported from the
-  package root. They were reachable only as `@labs/ui/components/Dialog`;
-  `import { Dialog } from "@labs/ui"` did not compile while every other
+  package root. They were reachable only as `@markusnisslconsulting/ui/components/Dialog`;
+  `import { Dialog } from "@markusnisslconsulting/ui"` did not compile while every other
   component did. A gate now checks the barrel against the directory.
 - **EmptyState** — the place where a list or table would be, when there is
   nothing to show. A polite `role="status"`, because the text usually
@@ -656,7 +655,7 @@ window in which this section matters.
   token registry and the API surface. Four tools and one resource over stdio;
   it answers only from files that already have a gate behind them, which is
   the constraint rather than a convenience — there is no second source to go
-  stale. Not part of `@labs/ui`; a separate private package.
+  stale. Not part of `@markusnisslconsulting/ui`; a separate private package.
 - **Release process** — a change to `packages/ui/api-surface.md` now requires
   a `CHANGELOG.md` entry, enforced in CI against the same base `nx affected`
   uses. The surface file made "which component moved" a line in a diff; this

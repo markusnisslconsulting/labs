@@ -229,10 +229,10 @@ describe("component API contract", () => {
    * Added because three had quietly fallen out of it: `Dialog` — with
    * `AlertDialog` — and `Field`, with its `useFieldMessages`. Each was a
    * finished, documented component with stories and an inventory entry, and
-   * `import { Dialog } from "@labs/ui"` did not compile while every other
+   * `import { Dialog } from "@markusnisslconsulting/ui"` did not compile while every other
    * component did.
    *
-   * The subpath export saved it from being fatal: `@labs/ui/components/Dialog`
+   * The subpath export saved it from being fatal: `@markusnisslconsulting/ui/components/Dialog`
    * always worked, because the exports map is a wildcard. That is exactly
    * why nothing noticed. A wildcard cannot drift, so the gates aimed at
    * packaging all passed, and the barrel — which is a hand-maintained list —

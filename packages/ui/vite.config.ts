@@ -13,7 +13,7 @@ const src = fileURLToPath(new URL("./src", import.meta.url));
  * One entry per component, not a single bundle.
  *
  * Rollup emits a CSS file per entry that imports one, so
- * `@labs/ui/components/Badge` pulls Badge.css and nothing else. A single
+ * `@markusnisslconsulting/ui/components/Badge` pulls Badge.css and nothing else. A single
  * entry would concatenate all of it into one stylesheet again and undo
  * the split.
  */
@@ -38,7 +38,7 @@ const componentEntries = Object.fromEntries(
  * `import "./X.css"` from the emitted JS, which would leave consumers of
  * the built package importing stylesheets by hand — exactly the coupling
  * the split exists to remove. This puts the import back so
- * `import { Badge } from "@labs/ui/components/Badge"` carries Badge.css in
+ * `import { Badge } from "@markusnisslconsulting/ui/components/Badge"` carries Badge.css in
  * the built output as it does from source.
  *
  * It reads the component's source, which is authoritative about what the

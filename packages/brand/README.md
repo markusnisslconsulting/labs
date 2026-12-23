@@ -1,6 +1,6 @@
 # Consulting brand assets
 
-`@labs/brand` is the versioned identity source for Labs and a portable asset
+`@markusnisslconsulting/brand` is the versioned identity source for Labs and a portable asset
 package for the main site. It contains local font files, logo variants, colour
 mapping and consumer-specific styles. It has no React or Tailwind runtime
 dependency. `src/index.ts` owns the mapping; `brand:generate` updates its CSS
@@ -11,8 +11,8 @@ adapters and `brand:build` rejects drift.
 Import the UI styles, then the consulting adapter once at the application entry:
 
 ```ts
-import "@labs/ui/styles.css";
-import "@labs/brand/labs.css";
+import "@markusnisslconsulting/ui/styles.css";
+import "@markusnisslconsulting/brand/labs.css";
 ```
 
 The adapter fills existing semantic roles and a few component slots, such as the hover colours. It applies to an unbranded root and
@@ -34,39 +34,37 @@ is claimed.
 
 ## Main-site adoption
 
-Build with `pnpm nx run-many -t build --projects=ui,brand`, then run `pnpm pack` in
-`dist/packages/ui` and `packages/brand/dist`. The consuming repository commits
-both tarballs and installs them with `file:`. No build or runtime import may
-point to a sibling checkout.
+Install both packages from npm. No build or runtime import may point to a sibling
+checkout.
 
 A Tailwind 4 site that serves the faces from its own URLs imports:
 
 ```css
 @layer theme, tokens, base, components, print, overrides, utilities;
 @import "tailwindcss";
-@import "@labs/ui/styles/tokens/typed.css";
-@import "@labs/ui/styles/tokens/primitive.css";
-@import "@labs/ui/styles/tokens/semantic.css";
-@import "@labs/ui/styles/visually-hidden.css";
-@import "@labs/brand/ui.css";
-@import "@labs/brand/site.css";
+@import "@markusnisslconsulting/ui/styles/tokens/typed.css";
+@import "@markusnisslconsulting/ui/styles/tokens/primitive.css";
+@import "@markusnisslconsulting/ui/styles/tokens/semantic.css";
+@import "@markusnisslconsulting/ui/styles/visually-hidden.css";
+@import "@markusnisslconsulting/brand/ui.css";
+@import "@markusnisslconsulting/brand/site.css";
 ```
 
 `site.css` holds the Tailwind theme and the responsive editorial values, `ui.css`
 maps the brand to the UI library. `tailwind.css` and `labs.css` are the same two
-files with the bundled fonts. `@labs/ui/styles.css` adds element defaults, such
+files with the bundled fonts. `@markusnisslconsulting/ui/styles.css` adds element defaults, such
 as paragraph spacing, that would change a site with its own. The site's unlayered
 rules win over component styles, so scope them away from a component's content,
 including a global `:focus-visible` rule: a field draws its ring on the wrapper of
 `.uix-field-input`.
 
 Bundle the packages for server rendering, because components import their CSS:
-`ssr: { noExternal: [/^@labs\//] }` in the Vite configuration.
+`ssr: { noExternal: [/^@markusnisslconsulting\//] }` in the Vite configuration.
 
 The consulting site and public Labs pages share `consulting.editorial` and
 `consulting.narrow`. Edit these in `src/index.ts`, regenerate both adapters, and
 inspect **Foundations / Typography / Public Pages** in Storybook. The UI adapter
-`@labs/ui/styles/editorial.css` scopes the public hierarchy to opt-in classes.
+`@markusnisslconsulting/ui/styles/editorial.css` scopes the public hierarchy to opt-in classes.
 Embedded tools and control labels keep their UI sizes.
 
 ## Colour mapping
@@ -88,6 +86,7 @@ compatibility copies. A test verifies them against this package's navy asset.
 
 ## Provenance and licenses
 
+The [license file](./LICENSE) lists the terms for logos, fonts and code.
 `provenance.json` records the source revision and asset hashes. Font bytes are
 unchanged from the main site's local assets. The copied CSS was consolidated to
 declare Bricolage's actual variable-weight range.

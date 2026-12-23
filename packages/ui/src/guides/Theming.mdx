@@ -14,8 +14,8 @@ with those settings and use a component slot for a small local adjustment.
 Import these styles once, in this order, at the application entry:
 
 ```tsx
-import "@labs/ui/styles.css";
-import "@labs/brand/labs.css";
+import "@markusnisslconsulting/ui/styles.css";
+import "@markusnisslconsulting/brand/labs.css";
 ```
 
 The adapter loads the local fonts and sets the base palette on an unbranded
@@ -27,8 +27,8 @@ Use `data-brand="coaching"` or `data-brand="modern"` on the root or section.
 The toolbar switches brands independently of light and dark mode.
 
 ```tsx
-import "@labs/ui/styles/brands/coaching.css";
-import "@labs/ui/styles/brands/modern.css";
+import "@markusnisslconsulting/ui/styles/brands/coaching.css";
+import "@markusnisslconsulting/ui/styles/brands/modern.css";
 ```
 
 ## Choose a theme
@@ -66,7 +66,7 @@ density on the section or an ancestor takes precedence over that default:
 </section>
 ```
 
-Here `Button` is imported from `@labs/ui/components/Button`. Nested brand scopes
+Here `Button` is imported from `@markusnisslconsulting/ui/components/Button`. Nested brand scopes
 resolve their own accent aliases and density-derived spacing. Avoid adding a
 brand attribute only to change colour: it can change type and geometry too.
 
@@ -87,7 +87,7 @@ styles and local custom-property overrides still need to target the popup.
 Use the same direction for the DOM and the interaction provider:
 
 ```tsx
-import { DirectionProvider } from "@labs/ui";
+import { DirectionProvider } from "@markusnisslconsulting/ui";
 
 <DirectionProvider direction={direction}>
   <div dir={direction}>{children}</div>

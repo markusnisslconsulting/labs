@@ -28,7 +28,10 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { allTokens, type TokenDescriptor } from "@labs/ui/tokens.registry";
+import {
+  allTokens,
+  type TokenDescriptor,
+} from "@markusnisslconsulting/ui/tokens.registry";
 
 const OUT = "packages/ui/tokens";
 const BRANDS = "packages/ui/src/styles/brands";

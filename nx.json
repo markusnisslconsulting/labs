@@ -95,7 +95,7 @@
   },
   "defaultBase": "main",
   "release": {
-    "projects": ["ui", "reorder-desk"],
+    "projects": ["ui", "brand"],
     "version": {
       "currentVersionResolver": "git-tag",
       "fallbackCurrentVersionResolver": "disk"

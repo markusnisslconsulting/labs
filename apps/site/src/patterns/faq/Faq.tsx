@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
-import { Accordion, type AccordionProps } from "@labs/ui/components/Accordion";
-import { Section } from "@labs/ui/components/Section";
+import {
+  Accordion,
+  type AccordionProps,
+} from "@markusnisslconsulting/ui/components/Accordion";
+import { Section } from "@markusnisslconsulting/ui/components/Section";
 
 export type FaqItem = { id: string; question: ReactNode; answer: ReactNode };
 

@@ -19,7 +19,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = process.cwd();
 
 if (!existsSync(path.join(root, "dist/packages/ui/index.js"))) {
-  throw new Error("Build @labs/ui before running the consumer probe.");
+  throw new Error(
+    "Build @markusnisslconsulting/ui before running the consumer probe.",
+  );
 }
 
 const consumerRoot = mkdtempSync(path.join(tmpdir(), "labs-consumer-"));
@@ -70,7 +72,7 @@ writeFileSync(
     private: true,
     type: "module",
     dependencies: {
-      "@labs/ui": `file:${path.join(root, "dist/packages/ui")}`,
+      "@markusnisslconsulting/ui": `file:${path.join(root, "dist/packages/ui")}`,
       react: version("react"),
       "react-dom": version("react-dom"),
     },
@@ -110,7 +112,10 @@ function build(entry) {
 if (
   /@import["']/.test(
     readFileSync(
-      path.join(consumerRoot, "node_modules/@labs/ui/styles.css"),
+      path.join(
+        consumerRoot,
+        "node_modules/@markusnisslconsulting/ui/styles.css",
+      ),
       "utf8",
     ),
   )
@@ -156,7 +161,7 @@ for (const [label, built] of [
 }
 
 /* The barrel must cost no more than the subpath. If it does, importing
-   from "@labs/ui" is a penalty and every consumer has to know to reach
+   from "@markusnisslconsulting/ui" is a penalty and every consumer has to know to reach
    for the deep path instead — which is the coupling the exports map
    exists to remove. */
 if (barrel.css.length !== subpath.css.length) {

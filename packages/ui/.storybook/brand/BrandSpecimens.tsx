@@ -1,9 +1,9 @@
 /// <reference types="vite/client" />
 import { useState, type CSSProperties } from "react";
-import { consulting } from "@labs/brand";
-import navyLogo from "@labs/brand/logos/navy.webp";
-import whiteLogo from "@labs/brand/logos/white.webp";
-import blackLogo from "@labs/brand/logos/black.webp";
+import { consulting } from "@markusnisslconsulting/brand";
+import navyLogo from "@markusnisslconsulting/brand/logos/navy.webp";
+import whiteLogo from "@markusnisslconsulting/brand/logos/white.webp";
+import blackLogo from "@markusnisslconsulting/brand/logos/black.webp";
 import { Columns } from "../../src/components/Columns";
 import { Stack } from "../../src/components/Stack";
 import { Cluster } from "../../src/components/Cluster";

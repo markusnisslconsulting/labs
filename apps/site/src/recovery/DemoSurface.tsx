@@ -1,5 +1,5 @@
 import { Suspense, useRef, type ComponentType } from "react";
-import { Stack } from "@labs/ui/components/Stack";
+import { Stack } from "@markusnisslconsulting/ui/components/Stack";
 import { useSiteStrings } from "../i18n/SiteStrings";
 import { DemoLoadError } from "./DemoLoadError";
 import { RecoveryBoundary } from "./RecoveryBoundary";

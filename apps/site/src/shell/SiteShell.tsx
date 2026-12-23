@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link, useLocation } from "react-router";
-import { Button } from "@labs/ui/components/Button";
-import { SiteHeader } from "@labs/ui/components/SiteHeader";
-import { SiteBand } from "@labs/ui/components/SiteBand";
-import { SiteFooter } from "@labs/ui/components/SiteFooter";
+import { Button } from "@markusnisslconsulting/ui/components/Button";
+import { SiteHeader } from "@markusnisslconsulting/ui/components/SiteHeader";
+import { SiteBand } from "@markusnisslconsulting/ui/components/SiteBand";
+import { SiteFooter } from "@markusnisslconsulting/ui/components/SiteFooter";
 import { useSiteStrings } from "../i18n/SiteStrings";
 import { Navigation } from "./Navigation";
 import { RouteMetadata } from "./RouteMetadata";

@@ -10,7 +10,7 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   base: "./",
-  ssr: { noExternal: ["@labs/ui"] },
+  ssr: { noExternal: ["@markusnisslconsulting/ui"] },
   root: fileURLToPath(new URL(".", import.meta.url)),
   plugins: [
     react(),

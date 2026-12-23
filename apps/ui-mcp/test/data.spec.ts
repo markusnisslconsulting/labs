@@ -1,7 +1,7 @@
 /** Compare parsed metadata with the checked source exports. */
 import { describe, expect, it } from "vitest";
 
-import { KEYBOARD_MAP, allTokens } from "@labs/ui";
+import { KEYBOARD_MAP, allTokens } from "@markusnisslconsulting/ui";
 import {
   workspaceRoot,
   loadApiSurface,

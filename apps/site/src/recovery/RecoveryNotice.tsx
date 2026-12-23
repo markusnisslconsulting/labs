@@ -1,10 +1,10 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router";
-import { Alert } from "@labs/ui/components/Alert";
-import { Button } from "@labs/ui/components/Button";
-import { Cluster } from "@labs/ui/components/Cluster";
-import { PageHeader } from "@labs/ui/components/PageHeader";
-import { Stack } from "@labs/ui/components/Stack";
+import { Alert } from "@markusnisslconsulting/ui/components/Alert";
+import { Button } from "@markusnisslconsulting/ui/components/Button";
+import { Cluster } from "@markusnisslconsulting/ui/components/Cluster";
+import { PageHeader } from "@markusnisslconsulting/ui/components/PageHeader";
+import { Stack } from "@markusnisslconsulting/ui/components/Stack";
 import { useSiteStrings } from "../i18n/SiteStrings";
 
 export function RecoveryNotice({

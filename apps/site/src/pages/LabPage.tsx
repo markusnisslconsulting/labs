@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Link, useLocation, useParams } from "react-router";
-import { Button } from "@labs/ui/components/Button";
-import { Cluster } from "@labs/ui/components/Cluster";
-import { PageHeader } from "@labs/ui/components/PageHeader";
-import { Panel } from "@labs/ui/components/Panel";
-import { Stack } from "@labs/ui/components/Stack";
+import { Button } from "@markusnisslconsulting/ui/components/Button";
+import { Cluster } from "@markusnisslconsulting/ui/components/Cluster";
+import { PageHeader } from "@markusnisslconsulting/ui/components/PageHeader";
+import { Panel } from "@markusnisslconsulting/ui/components/Panel";
+import { Stack } from "@markusnisslconsulting/ui/components/Stack";
 import { catalogBySlug, demoComponents, storybookHref } from "../catalog";
 import { catalogReturn } from "../catalog/filters";
 import { localize } from "../catalog/localize";

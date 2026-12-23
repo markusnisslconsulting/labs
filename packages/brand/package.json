@@ -1,7 +1,15 @@
 {
-  "name": "@labs/brand",
-  "version": "1.0.0",
+  "name": "@markusnisslconsulting/brand",
+  "version": "0.1.0",
   "private": true,
+  "description": "Brand tokens, fonts and logos of Markus Nissl Consulting",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/markusnisslconsulting/labs.git",
+    "directory": "packages/brand"
+  },
+  "homepage": "https://labs.markusnissl.com/storybook/",
   "type": "module",
   "sideEffects": [
     "*.css"

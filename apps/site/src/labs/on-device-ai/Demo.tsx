@@ -1,13 +1,13 @@
-import { Tabs } from "@labs/ui/components/Tabs";
-import { Avatar } from "@labs/ui/components/Avatar";
+import { Tabs } from "@markusnisslconsulting/ui/components/Tabs";
+import { Avatar } from "@markusnisslconsulting/ui/components/Avatar";
 import lamp from "./lamp.svg";
-import { Cluster } from "@labs/ui/components/Cluster";
-import { Button } from "@labs/ui/components/Button";
-import { Stack } from "@labs/ui/components/Stack";
-import { TextField } from "@labs/ui/components/TextField";
-import { Textarea } from "@labs/ui/components/Textarea";
-import { Select } from "@labs/ui/components/Select";
-import { Checkbox } from "@labs/ui/components/Checkbox";
+import { Cluster } from "@markusnisslconsulting/ui/components/Cluster";
+import { Button } from "@markusnisslconsulting/ui/components/Button";
+import { Stack } from "@markusnisslconsulting/ui/components/Stack";
+import { TextField } from "@markusnisslconsulting/ui/components/TextField";
+import { Textarea } from "@markusnisslconsulting/ui/components/Textarea";
+import { Select } from "@markusnisslconsulting/ui/components/Select";
+import { Checkbox } from "@markusnisslconsulting/ui/components/Checkbox";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useStrings } from "./strings";
 

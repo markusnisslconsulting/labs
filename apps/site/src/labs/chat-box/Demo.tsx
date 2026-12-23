@@ -1,16 +1,16 @@
 import "./music.css";
-import { Avatar } from "@labs/ui/components/Avatar";
-import { Cluster } from "@labs/ui/components/Cluster";
+import { Avatar } from "@markusnisslconsulting/ui/components/Avatar";
+import { Cluster } from "@markusnisslconsulting/ui/components/Cluster";
 import { Playback } from "./Playback";
 import record from "./record.svg";
-import { Badge } from "@labs/ui/components/Badge";
-import { Button } from "@labs/ui/components/Button";
-import { Checkbox } from "@labs/ui/components/Checkbox";
-import { Panel } from "@labs/ui/components/Panel";
-import { Select } from "@labs/ui/components/Select";
-import { Stack } from "@labs/ui/components/Stack";
-import { Tabs } from "@labs/ui/components/Tabs";
-import { Textarea } from "@labs/ui/components/Textarea";
+import { Badge } from "@markusnisslconsulting/ui/components/Badge";
+import { Button } from "@markusnisslconsulting/ui/components/Button";
+import { Checkbox } from "@markusnisslconsulting/ui/components/Checkbox";
+import { Panel } from "@markusnisslconsulting/ui/components/Panel";
+import { Select } from "@markusnisslconsulting/ui/components/Select";
+import { Stack } from "@markusnisslconsulting/ui/components/Stack";
+import { Tabs } from "@markusnisslconsulting/ui/components/Tabs";
+import { Textarea } from "@markusnisslconsulting/ui/components/Textarea";
 import { useEffect, useRef, useState } from "react";
 import { A2UIRenderer } from "./A2UIRenderer";
 import {

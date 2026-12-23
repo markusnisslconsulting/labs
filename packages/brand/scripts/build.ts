@@ -37,7 +37,11 @@ if (!generate) {
       {
         name: manifest.name,
         version: manifest.version,
-        private: true,
+        description: manifest.description,
+        license: manifest.license,
+        repository: manifest.repository,
+        homepage: manifest.homepage,
+        publishConfig: { access: "public" },
         type: "module",
         sideEffects: ["*.css"],
         exports: {
@@ -50,5 +54,6 @@ if (!generate) {
     ).replaceAll("./src/", "./") + "\n",
   );
   cpSync(join(root, "README.md"), join(dist, "README.md"));
+  cpSync(join(root, "LICENSE"), join(dist, "LICENSE"));
   cpSync(join(root, "provenance.json"), join(dist, "provenance.json"));
 }

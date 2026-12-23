@@ -1,7 +1,15 @@
 {
-  "name": "@labs/ui",
-  "version": "1.0.0",
+  "name": "@markusnisslconsulting/ui",
+  "version": "0.1.0",
   "private": true,
+  "description": "Accessible React components and design tokens, built on Base UI",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/markusnisslconsulting/labs.git",
+    "directory": "packages/ui"
+  },
+  "homepage": "https://labs.markusnissl.com/storybook/",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
@@ -23,7 +31,7 @@
     "lucide-react": "^1.94.0"
   },
   "publishConfig": {
-    "access": "restricted",
+    "access": "public",
     "exports": {
       ".": {
         "types": "./index.d.ts",
@@ -46,6 +54,6 @@
     "@labs/tools": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "@labs/brand": "workspace:*"
+    "@markusnisslconsulting/brand": "workspace:*"
   }
 }

@@ -1,11 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
-import { Button } from "@labs/ui/components/Button";
-import { Badge } from "@labs/ui/components/Badge";
-import { Card } from "@labs/ui/components/Card";
-import { Chip } from "@labs/ui/components/Chip";
-import { Cluster } from "@labs/ui/components/Cluster";
-import { Stack } from "@labs/ui/components/Stack";
+import { Button } from "@markusnisslconsulting/ui/components/Button";
+import { Badge } from "@markusnisslconsulting/ui/components/Badge";
+import { Card } from "@markusnisslconsulting/ui/components/Card";
+import { Chip } from "@markusnisslconsulting/ui/components/Chip";
+import { Cluster } from "@markusnisslconsulting/ui/components/Cluster";
+import { Stack } from "@markusnisslconsulting/ui/components/Stack";
 import type { CatalogEntry } from "../catalog/schema";
 import { localize } from "../catalog/localize";
 import { entryExecutions } from "../catalog/filters";

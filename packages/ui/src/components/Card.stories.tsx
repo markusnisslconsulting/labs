@@ -1,4 +1,4 @@
-import { consulting } from "@labs/brand";
+import { consulting } from "@markusnisslconsulting/brand";
 import { expect } from "storybook/test";
 import { NARROW } from "../../.storybook/modes";
 import type { Meta, StoryObj } from "@storybook/react-vite";

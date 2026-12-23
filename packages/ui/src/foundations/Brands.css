@@ -13,7 +13,8 @@
     height: var(--uix-space-6);
     aspect-ratio: 600 / 291;
     background: currentColor;
-    mask: url("@labs/brand/logos/navy.webp") center / contain no-repeat;
+    mask: url("@markusnisslconsulting/brand/logos/navy.webp") center / contain
+      no-repeat;
   }
   .brand-example-raised {
     box-shadow: var(--uix-elevation-raised);

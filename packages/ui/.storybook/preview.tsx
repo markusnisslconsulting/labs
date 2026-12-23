@@ -16,7 +16,7 @@ import { Usage } from "./Usage";
 import { LabsDocs } from "./LabsDocs";
 // Establish the layer order before PageSections imports any component CSS.
 import "../src/styles.css";
-import "@labs/brand/labs.css";
+import "@markusnisslconsulting/brand/labs.css";
 import "../src/styles/brands/coaching.css";
 import "../src/styles/brands/modern.css";
 import "./preview.css";

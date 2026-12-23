@@ -23,12 +23,12 @@ importers:
       '@labs/tools':
         specifier: workspace:*
         version: link:tooling/build
-      '@labs/ui':
-        specifier: workspace:*
-        version: link:packages/ui
       '@labs/ui-catalog':
         specifier: workspace:*
         version: link:packages/ui-catalog
+      '@markusnisslconsulting/ui':
+        specifier: workspace:*
+        version: link:packages/ui
       '@nx/devkit':
         specifier: 24.1.1
         version: 24.1.1(nx@24.1.1(@swc/core@1.16.1)(typescript@6.0.3))
@@ -155,13 +155,13 @@ importers:
       '@ag-ui/core':
         specifier: 1.0.6
         version: 1.0.6(zod@4.6.7)
-      '@labs/brand':
-        specifier: workspace:*
-        version: link:../../packages/brand
       '@labs/reorder-desk':
         specifier: workspace:*
         version: link:../../packages/reorder-desk
-      '@labs/ui':
+      '@markusnisslconsulting/brand':
+        specifier: workspace:*
+        version: link:../../packages/brand
+      '@markusnisslconsulting/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       lucide-react:
@@ -205,7 +205,7 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@labs/ui':
+      '@markusnisslconsulting/ui':
         specifier: workspace:*
         version: link:../../packages/ui
 
@@ -226,12 +226,12 @@ importers:
         specifier: ^1.94.0
         version: 1.94.0(@types/react@19.3.4)(react@19.3.1)
     devDependencies:
-      '@labs/brand':
-        specifier: workspace:*
-        version: link:../brand
       '@labs/tools':
         specifier: workspace:*
         version: link:../../tooling/build
+      '@markusnisslconsulting/brand':
+        specifier: workspace:*
+        version: link:../brand
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -265,12 +265,12 @@ importers:
 
   tooling/checks:
     devDependencies:
-      '@labs/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
       '@labs/ui-catalog':
         specifier: workspace:*
         version: link:../../packages/ui-catalog
+      '@markusnisslconsulting/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@nx/devkit':
         specifier: 24.1.1
         version: 24.1.1(nx@24.1.1(@swc/core@1.16.1)(typescript@6.0.3))
@@ -292,7 +292,7 @@ importers:
 
   tooling/fixtures/consumers:
     devDependencies:
-      '@labs/ui':
+      '@markusnisslconsulting/ui':
         specifier: workspace:*
         version: link:../../../packages/ui
       react:

@@ -18,7 +18,7 @@ build or runtime imports depend on that checkout. Upstream font licenses travel
 with the artifact and the assembled workbench.
 
 One mapping generates separate Labs semantic CSS and Tailwind theme CSS. Labs
-loads the adapter at the site and Storybook entry points; generic `@labs/ui`
+loads the adapter at the site and Storybook entry points; generic `@markusnisslconsulting/ui`
 consumers can continue choosing their own brand/font delivery. The main site can
 adopt a packed version independently. Installing it in that application remains
 a separate adoption change, documented in the package README.

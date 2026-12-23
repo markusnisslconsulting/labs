@@ -1,9 +1,9 @@
-import { Slider } from "@labs/ui/components/Slider";
-import { Badge } from "@labs/ui/components/Badge";
-import { Stack } from "@labs/ui/components/Stack";
-import { Cluster } from "@labs/ui/components/Cluster";
+import { Slider } from "@markusnisslconsulting/ui/components/Slider";
+import { Badge } from "@markusnisslconsulting/ui/components/Badge";
+import { Stack } from "@markusnisslconsulting/ui/components/Stack";
+import { Cluster } from "@markusnisslconsulting/ui/components/Cluster";
 import type { ReactNode } from "react";
-import mark from "@labs/brand/logos/white.webp";
+import mark from "@markusnisslconsulting/brand/logos/white.webp";
 import product from "./roastery.svg";
 import { useStrings } from "./strings";
 

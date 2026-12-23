@@ -1,4 +1,4 @@
-import { consulting } from "@labs/brand";
+import { consulting } from "@markusnisslconsulting/brand";
 import { create } from "storybook/theming";
 
 export function labsTheme(theme: unknown, prefersDark = false) {

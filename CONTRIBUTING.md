@@ -100,9 +100,12 @@ changing manager features in `.storybook/main.ts`.
 
 ## Releases and decisions
 
-`pnpm nx release --dry-run` previews the package version and changelog changes
-configured in `nx.json`. Publishing and production deployment require separate
-authorization.
+`@markusnisslconsulting/ui` and `@markusnisslconsulting/brand` share one version. To release them, set
+the version in both `package.json` files, date the changelog section, merge to
+`main` and push the tag `vX.Y.Z`. The tag starts `.github/workflows/npm.yml`,
+which publishes through npm's trusted publishing; no npm token is stored. While
+the version starts with 0, a breaking change needs a new minor version.
+Publishing and production deployment require separate authorization.
 
 Record substantial architectural decisions in `docs/adr/` with their context,
 decision and consequences. Keep setup instructions and operational claims aligned

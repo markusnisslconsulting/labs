@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
-import { consulting } from "@labs/brand";
-import whiteLogo from "@labs/brand/logos/white.webp";
+import { consulting } from "@markusnisslconsulting/brand";
+import whiteLogo from "@markusnisslconsulting/brand/logos/white.webp";
 
 export function ConsultingLogo() {
   return (

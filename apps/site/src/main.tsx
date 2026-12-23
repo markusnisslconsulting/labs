@@ -4,9 +4,9 @@ import { BrowserRouter } from "react-router";
 
 // The design tokens and demo surfaces live with the components they
 // style; the shell adds layout on top.
-import "@labs/ui/styles.css";
-import "@labs/brand/labs.css";
-import "@labs/ui/styles/editorial.css";
+import "@markusnisslconsulting/ui/styles.css";
+import "@markusnisslconsulting/brand/labs.css";
+import "@markusnisslconsulting/ui/styles/editorial.css";
 import "./styles.css";
 
 // Load the layer-order declaration before App imports component CSS.

@@ -1,6 +1,6 @@
-import { Badge } from "@labs/ui/components/Badge";
-import { Card } from "@labs/ui/components/Card";
-import { Stack } from "@labs/ui/components/Stack";
+import { Badge } from "@markusnisslconsulting/ui/components/Badge";
+import { Card } from "@markusnisslconsulting/ui/components/Card";
+import { Stack } from "@markusnisslconsulting/ui/components/Stack";
 import type { WorkbenchReference } from "../catalog/workbench";
 import { storybookHref } from "../catalog/workbench";
 import { useSiteStrings } from "../i18n/SiteStrings";

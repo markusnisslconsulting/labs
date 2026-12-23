@@ -98,10 +98,14 @@ export function importViolation(
   if (
     !development &&
     tags.includes("env:neutral") &&
-    ["react", "react-dom", "@labs/ui"].includes(name)
+    ["react", "react-dom", "@markusnisslconsulting/ui"].includes(name)
   )
     return "Neutral packages must not depend on presentation code.";
-  if (!development && tags.includes("env:node") && name === "@labs/ui")
+  if (
+    !development &&
+    tags.includes("env:node") &&
+    name === "@markusnisslconsulting/ui"
+  )
     return "Read the catalog contract instead of importing browser components.";
   const target = owners.find((entry) => entry.manifest.name === name);
   if (

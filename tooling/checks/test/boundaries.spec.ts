@@ -22,11 +22,19 @@ describe("workspace import boundaries", () => {
       "@labs/tools/vite-public-modules",
       "Build tooling",
     ],
-    ["packages/reorder-desk/src/probe.ts", "@labs/ui", "Neutral packages"],
+    [
+      "packages/reorder-desk/src/probe.ts",
+      "@markusnisslconsulting/ui",
+      "Neutral packages",
+    ],
     ["packages/ui-catalog/src/probe.ts", "react", "Neutral packages"],
     ["packages/reorder-desk/src/probe.ts", "node:fs", "Node APIs"],
     ["apps/site/src/probe.ts", "node:fs", "Node APIs"],
-    ["apps/site/src/probe.ts", "@labs/ui/i18n", "public package export"],
+    [
+      "apps/site/src/probe.ts",
+      "@markusnisslconsulting/ui/i18n",
+      "public package export",
+    ],
     ["apps/site/src/probe.ts", "@base-ui/react", "Declare @base-ui/react"],
     [
       "apps/site/src/labs/chat-box/probe.ts",
@@ -53,7 +61,7 @@ describe("workspace import boundaries", () => {
     ["apps/site/src/probe.ts", "virtual:labs-workbench"],
     ["apps/site/vite.config.ts", "@labs/tools/vite-layer-order"],
     ["packages/ui/.storybook/main.ts", "@labs/tools/vite-public-modules"],
-    ["apps/site/src/probe.ts", "@labs/ui/components/Button"],
+    ["apps/site/src/probe.ts", "@markusnisslconsulting/ui/components/Button"],
     ["packages/reorder-desk/test/probe.spec.ts", "vitest"],
     ["packages/ui/src/components/probe.ts", "react"],
   ])("accepts %s importing %s", async (file, specifier) => {
@@ -86,15 +94,19 @@ describe("workspace import boundaries", () => {
     const from = resolve("apps/site/src/probe.ts");
     expect(
       ts.resolveModuleName(
-        "@labs/ui/components/Button",
+        "@markusnisslconsulting/ui/components/Button",
         from,
         parsed.options,
         ts.sys,
       ).resolvedModule,
     ).toBeDefined();
     expect(
-      ts.resolveModuleName("@labs/ui/i18n", from, parsed.options, ts.sys)
-        .resolvedModule,
+      ts.resolveModuleName(
+        "@markusnisslconsulting/ui/i18n",
+        from,
+        parsed.options,
+        ts.sys,
+      ).resolvedModule,
     ).toBeUndefined();
   });
 });

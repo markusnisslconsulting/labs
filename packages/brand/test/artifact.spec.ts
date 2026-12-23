@@ -84,7 +84,7 @@ it("preserves the library's current accessible palette and adds no semantic role
 it("builds an isolated consumer from the artifact's public exports with local font and logo assets", async () => {
   const root = mkdtempSync(join(tmpdir(), "labs-brand-consumer-"));
   roots.push(root);
-  const packageRoot = join(root, "node_modules/@labs/brand");
+  const packageRoot = join(root, "node_modules/@markusnisslconsulting/brand");
   mkdirSync(packageRoot, { recursive: true });
   execFileSync("pnpm", ["pack", "--pack-destination", root], {
     cwd: "packages/brand/dist",
@@ -105,7 +105,7 @@ it("builds an isolated consumer from the artifact's public exports with local fo
   );
   writeFileSync(
     join(root, "entry.js"),
-    'import "@labs/brand/labs.css"; import logo from "@labs/brand/logos/navy.webp"; import { consulting } from "@labs/brand"; document.body.dataset.brandName = consulting.fonts.body; const image = new Image(); image.src = logo; document.body.append(image);',
+    'import "@markusnisslconsulting/brand/labs.css"; import logo from "@markusnisslconsulting/brand/logos/navy.webp"; import { consulting } from "@markusnisslconsulting/brand"; document.body.dataset.brandName = consulting.fonts.body; const image = new Image(); image.src = logo; document.body.append(image);',
   );
   const result = await build({
     root,

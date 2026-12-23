@@ -9,6 +9,6 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@labs/ui": "workspace:*"
+    "@markusnisslconsulting/ui": "workspace:*"
   }
 }

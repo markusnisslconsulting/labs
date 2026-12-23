@@ -1,5 +1,5 @@
 import { Meta, Canvas } from "@storybook/addon-docs/blocks";
-import { consulting } from "@labs/brand";
+import { consulting } from "@markusnisslconsulting/brand";
 import * as BrandStories from "./Brands.stories";
 
 <Meta of={BrandStories} />
@@ -7,7 +7,7 @@ import * as BrandStories from "./Brands.stories";
 # Brands
 
 The consulting brand uses Atkinson Hyperlegible for body text and controls, and
-Bricolage Grotesque for display text. Both fonts load locally from `@labs/brand`.
+Bricolage Grotesque for display text. Both fonts load locally from `@markusnisslconsulting/brand`.
 Choose **Consulting**, **Coaching** or **Modern** in the brand toolbar to apply that design across stories and Docs. Light and dark mode are independent.
 
 - [Coaching](?path=/docs/foundations-coaching--docs&globals=brand:coaching) combines violet surfaces, rounded controls, generous spacing and soft shadows.
@@ -21,9 +21,9 @@ Load the coaching stylesheet once and set `data-brand="coaching"` on the page or
 The density toolbar can override the default spacing.
 
 ```tsx
-import "@labs/ui/styles.css";
-import "@labs/brand/fonts.css";
-import "@labs/ui/styles/brands/coaching.css";
+import "@markusnisslconsulting/ui/styles.css";
+import "@markusnisslconsulting/brand/fonts.css";
+import "@markusnisslconsulting/ui/styles/brands/coaching.css";
 ```
 
 ## Use the modern mapping
@@ -31,14 +31,14 @@ import "@labs/ui/styles/brands/coaching.css";
 Set `data-brand="modern"` on the page or a section.
 
 ```tsx
-import "@labs/ui/styles.css";
-import "@labs/brand/fonts.css";
-import "@labs/ui/styles/brands/modern.css";
+import "@markusnisslconsulting/ui/styles.css";
+import "@markusnisslconsulting/brand/fonts.css";
+import "@markusnisslconsulting/ui/styles/brands/modern.css";
 ```
 
 ## Use the consulting mapping
 
-Import the UI styles and then `@labs/brand/labs.css` once. It sets existing
+Import the UI styles and then `@markusnisslconsulting/brand/labs.css` once. It sets existing
 semantic roles on an unbranded root or a `data-brand="consulting"` scope.
 The separate package also supplies font-only CSS and a Tailwind adapter for the
 main site. Applications can consume a versioned package without a sibling

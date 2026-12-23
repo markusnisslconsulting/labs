@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useLocation } from "react-router";
-import { SiteBand } from "@labs/ui/components/SiteBand";
+import { SiteBand } from "@markusnisslconsulting/ui/components/SiteBand";
 import { catalogReturn } from "../catalog/filters";
 import { RecoveryBoundary } from "./RecoveryBoundary";
 import { RecoveryNotice } from "./RecoveryNotice";

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Stack } from "@labs/ui/components/Stack";
+import { Stack } from "@markusnisslconsulting/ui/components/Stack";
 import "./DemoFrame.css";
 
 export function DemoFrame({

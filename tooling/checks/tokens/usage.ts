@@ -37,7 +37,7 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
 
-import { allTokens } from "@labs/ui/tokens.registry";
+import { allTokens } from "@markusnisslconsulting/ui/tokens.registry";
 
 import {
   declarations,
