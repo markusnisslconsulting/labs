@@ -8,13 +8,12 @@ permissions:
   contents: read
 
 jobs:
-  publish:
+  pack:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
-      # npm exchanges this identity for a short-lived publishing permission.
-      id-token: write
+      actions: read
     steps:
       - uses: actions/checkout@v7
         with:
@@ -26,17 +25,54 @@ jobs:
             version=$(node -p "require('./packages/$name/package.json').version")
             test "v$version" = "$GITHUB_REF_NAME"
           done
+      - name: Check that CI passed for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&branch=main&event=push&status=success" --jq .total_count)
+          test "$passed" -gt 0
       - uses: ./.github/actions/setup
       - run: pnpm nx run-many -t build package-check --projects=ui,brand
+      - name: Pack
+        run: |
+          mkdir -p dist/npm
+          npm pack ./dist/packages/ui ./packages/brand/dist --ignore-scripts --pack-destination dist/npm
+      - uses: actions/upload-artifact@v7
+        with:
+          name: npm-packages
+          path: dist/npm/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  # Only this job can publish, so it runs neither the build nor its dependencies.
+  publish:
+    needs: pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: npm-packages
+          path: packages
+          digest-mismatch: error
       - name: Publish
         run: |
-          for folder in dist/packages/ui packages/brand/dist; do
-            name=$(node -p "require('./$folder/package.json').name")
-            version=$(node -p "require('./$folder/package.json').version")
+          for file in packages/*.tgz; do
+            name=$(tar -xOzf "$file" package/package.json | jq -r .name)
+            version=$(tar -xOzf "$file" package/package.json | jq -r .version)
+            status=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/${name/\//%2f}/$version")
             # A rerun continues with the package that is still missing.
-            if npm view "$name@$version" version >/dev/null 2>&1; then
-              echo "$name@$version is already published"
-            else
-              npm publish "./$folder"
-            fi
+            case "$status" in
+              200) echo "$name@$version is already published" ;;
+              404) npm publish "./$file" --ignore-scripts ;;
+              *) echo "npm answered $status for $name@$version"; exit 1 ;;
+            esac
           done

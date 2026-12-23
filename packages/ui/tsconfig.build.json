@@ -4,10 +4,17 @@
     "noEmit": false,
     "emitDeclarationOnly": true,
     "declaration": true,
-    "declarationMap": true,
+    "declarationMap": false,
     "outDir": "../../dist/packages/ui",
     "rootDir": "src"
   },
   "include": ["src"],
-  "exclude": ["src/examples", "src/**/*.stories.tsx", "src/**/*.spec.ts"]
+  "exclude": [
+    "src/examples",
+    "src/audit",
+    "src/guides",
+    "src/foundations",
+    "src/**/*.stories.tsx",
+    "src/**/*.spec.ts"
+  ]
 }

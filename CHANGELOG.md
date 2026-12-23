@@ -625,12 +625,6 @@ The first published version. This section is the whole history until then.
   still covers the short-fixed-list case the `datalist` version was good at,
   and costs a fraction of this.
 
-  Free to do now, and it will not be later: nothing in this workspace is
-  published yet.
-
-Nothing yet; nothing is published. The first published version starts the
-window in which this section matters.
-
 ### internal
 
 - **Deployment** — consumes the exact successful CI artifact, retains versioned assets, verifies FTPS transfers, and restores prior entry files when promotion or browser smoke checks fail. Private journals support recovery after interrupted jobs; manual rollback selects a retained CI run and attempt.

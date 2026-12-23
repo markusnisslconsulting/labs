@@ -55,5 +55,4 @@ if (!generate) {
   );
   cpSync(join(root, "README.md"), join(dist, "README.md"));
   cpSync(join(root, "LICENSE"), join(dist, "LICENSE"));
-  cpSync(join(root, "provenance.json"), join(dist, "provenance.json"));
 }

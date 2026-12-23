@@ -39,6 +39,16 @@
         "{workspaceRoot}/apps/site/public/logo.webp",
         "{workspaceRoot}/packages/ui/.storybook/public/logo.webp"
       ]
+    },
+    "package-check": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "dependsOn": ["build"],
+      "options": {
+        "cwd": "packages/brand/dist",
+        "command": "pnpm exec publint --strict"
+      },
+      "inputs": ["default"]
     }
   }
 }

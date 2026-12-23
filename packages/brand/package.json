@@ -16,8 +16,7 @@
   ],
   "files": [
     "src",
-    "README.md",
-    "provenance.json"
+    "README.md"
   ],
   "exports": {
     ".": "./src/index.ts",

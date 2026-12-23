@@ -87,7 +87,7 @@ compatibility copies. A test verifies them against this package's navy asset.
 ## Provenance and licenses
 
 The [license file](./LICENSE) lists the terms for logos, fonts and code.
-`provenance.json` records the source revision and asset hashes. Font bytes are
+The repository's `provenance.json` records the source revision and asset hashes. Font bytes are
 unchanged from the main site's local assets. The copied CSS was consolidated to
 declare Bricolage's actual variable-weight range.
 
