@@ -116,6 +116,7 @@ describe("CI comparison", () => {
     const comparison = resolveComparison(f.root, {
       eventName: "push",
       event: { before: f.initial, after: head },
+      verified: f.initial,
     });
     expect(comparison.mode).toBe("affected");
     const output = execFileSync(
@@ -197,11 +198,12 @@ describe("CI comparison", () => {
     expect(
       resolveComparison(f.root, { ...push, verified: f.initial }).base,
     ).toBe(f.initial);
-    // Neither an unknown commit nor the pushed head may narrow the range.
+    // Without a usable verified commit, earlier changes may be unchecked.
     for (const verified of ["", "a".repeat(40), head])
-      expect(resolveComparison(f.root, { ...push, verified }).base).toBe(
-        cancelled,
-      );
+      expect(resolveComparison(f.root, { ...push, verified })).toMatchObject({
+        mode: "all",
+        base: cancelled,
+      });
   });
 
   it("compares the tested pull request merge with the event base rather than a moving branch ref", () => {

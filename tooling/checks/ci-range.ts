@@ -113,7 +113,11 @@ export function resolveComparison(
         verified,
         "Compare every commit since the last successful run",
       );
-    return result("affected", base, "Compare every commit in the push");
+    return result(
+      "all",
+      base,
+      "No successful run to compare with: check all projects",
+    );
   }
   if (options.eventName === "pull_request") {
     const event = pullRequest.parse(options.event);
