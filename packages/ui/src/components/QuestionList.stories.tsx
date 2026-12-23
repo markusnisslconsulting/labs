@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent } from "storybook/test";
 import { NARROW } from "../../.storybook/modes";
@@ -46,5 +47,23 @@ export const Toggle: StoryObj = {
     await expect(answer).not.toBeVisible();
     await userEvent.click(canvas.getByText(/What should we bring/));
     await expect(answer).toBeVisible();
+  },
+};
+
+export const Spacing: StoryObj = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <QuestionList
+      style={{ "--uix-question-list-pad-y": "1.5rem" } as CSSProperties}
+    >
+      <QuestionList.Item question="Who should join?">
+        Invite someone who works in the office every day.
+      </QuestionList.Item>
+    </QuestionList>
+  ),
+  play: async ({ canvas }) => {
+    const summary = canvas.getByText("Who should join?").closest("summary")!;
+    await expect(getComputedStyle(summary).paddingBlockStart).toBe("24px");
   },
 };

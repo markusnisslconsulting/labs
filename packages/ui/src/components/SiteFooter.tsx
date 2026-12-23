@@ -16,6 +16,14 @@ export type SiteFooterProps = SiteFooterOwnProps &
  * **Use it for** closing site links and a publisher credit outside main. **Reach for something else when** actions belong to a single Card.
  *
  * Accessibility: Place the content information landmark outside main and give its navigation a distinct name.
+ *
+ * ### Theming
+ *
+ * | Token | Default | Meaning |
+ * | --- | --- | --- |
+ * | `--uix-siteband-gutter` | `clamp(var(--uix-gap-lg), 5%, 4rem)` | Distance between the content and the band's edge |
+ * | `--uix-siteband-compact-pad-y` | `var(--uix-gap-md)` | Padding above and below the content of a compact band |
+ * | `--uix-measure-app` | `80rem` | Widest the content grows, gutters included |
  */
 export function SiteFooter({
   identity,

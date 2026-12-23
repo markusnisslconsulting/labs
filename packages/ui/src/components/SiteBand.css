@@ -4,13 +4,17 @@
     overflow-wrap: anywhere;
     background: var(--uix-bg-page);
     color: var(--uix-text-primary);
-    --uix-page-gutter: clamp(var(--uix-gap-lg), 5%, 4rem);
+    --uix-page-gutter: var(
+      --uix-siteband-gutter,
+      clamp(var(--uix-gap-lg), 5%, 4rem)
+    );
+    --uix-section-title-font-size: clamp(2rem, 4cqi, 3.6rem);
   }
   .uix-site-band > .uix-container {
     padding-block: clamp(2.25rem, 5cqi, 4.5rem);
   }
   .uix-site-band[data-spacing="compact"] > .uix-container {
-    padding-block: var(--uix-gap-md);
+    padding-block: var(--uix-siteband-compact-pad-y, var(--uix-gap-md));
   }
   .uix-site-band[data-uix-surface="white"] {
     background: var(--uix-bg-surface);
@@ -34,8 +38,5 @@
     --uix-focus-halo: var(--uix-bg-masthead);
     --uix-ink: var(--uix-text-on-masthead);
     background: var(--uix-bg-masthead);
-  }
-  .uix-site-band .uix-section-title {
-    font-size: clamp(2rem, 4cqi, 3.6rem);
   }
 }

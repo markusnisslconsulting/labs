@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Container } from "./Container";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
@@ -115,5 +116,27 @@ export const Component: StoryObj = {
     await expect(band).toHaveAttribute("data-uix-surface", "navy");
     await expect(band).toHaveAttribute("data-spacing", "compact");
     await expect(getComputedStyle(band).colorScheme).toContain("dark");
+  },
+};
+
+export const GutterAndPadding: StoryObj = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <div
+      style={
+        {
+          "--uix-siteband-gutter": "3rem",
+          "--uix-siteband-compact-pad-y": "0.5rem",
+        } as CSSProperties
+      }
+    >
+      <SiteBand spacing="compact">Book an intro call</SiteBand>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const style = getComputedStyle(canvas.getByText("Book an intro call"));
+    await expect(style.paddingInlineStart).toBe("48px");
+    await expect(style.paddingBlockStart).toBe("8px");
   },
 };

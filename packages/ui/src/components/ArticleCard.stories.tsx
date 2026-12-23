@@ -1,6 +1,6 @@
 import { Card } from "./Card";
 import { Stack } from "./Stack";
-import type { ComponentPropsWithRef } from "react";
+import type { ComponentPropsWithRef, CSSProperties } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent } from "storybook/test";
 import { NARROW } from "../../.storybook/modes";
@@ -11,6 +11,7 @@ const meta = {
   title: "Patterns/Website/ArticleCard",
   component: ArticleCard,
   tags: ["autodocs", "stable"],
+  args: { alignRows: false },
 } satisfies Meta<typeof ArticleCard>;
 export default meta;
 export const English: StoryObj = {
@@ -114,4 +115,81 @@ export const Standard: StoryObj = {
       </Card.Body>
     </Card>
   ),
+};
+
+/** The titles and summaries start level, however long the text above them is. */
+export const AlignedRows: StoryObj = {
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(2, minmax(0, 14rem))",
+        columnGap: "var(--uix-gap-lg)",
+      }}
+    >
+      <ArticleCard
+        alignRows
+        title="Measure the Doors First"
+        href="#doors"
+        meta="Moving"
+        cover={<div style={{ background: "var(--uix-bg-tint)" }} />}
+      >
+        What to measure before moving day.
+      </ArticleCard>
+      <ArticleCard
+        alignRows
+        title="Daylight Reaches Further Than You Think in Most Offices"
+        href="#daylight"
+        meta="Lighting, published in the spring edition"
+      >
+        Which desks can do without a lamp until noon?
+      </ArticleCard>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const tops = (nodes: HTMLElement[]) =>
+      nodes.map((node) => Math.round(node.getBoundingClientRect().top));
+    const titles = tops(canvas.getAllByRole("heading"));
+    await expect(titles[0]).toBe(titles[1]);
+    const summaries = tops([
+      canvas.getByText(/^What to measure/),
+      canvas.getByText(/^Which desks/),
+    ]);
+    await expect(summaries[0]).toBe(summaries[1]);
+  },
+};
+export const OwnProportions: StoryObj = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <ArticleCard
+      variant="featured"
+      title="Measure the Doors First"
+      href="#doors"
+      meta="Moving"
+      cover={<span>Cover</span>}
+      style={
+        {
+          "--uix-card-media-ratio": "16 / 9",
+          "--uix-card-pad-x": "0",
+          "--uix-article-card-title-font-size": "2rem",
+          "--uix-article-card-gap": "0",
+        } as CSSProperties
+      }
+    >
+      What to measure before moving day.
+    </ArticleCard>
+  ),
+  play: async ({ canvas }) => {
+    await expect(
+      getComputedStyle(canvas.getByText("Cover").parentElement!).aspectRatio,
+    ).toBe("16 / 9");
+    await expect(getComputedStyle(canvas.getByRole("link")).fontSize).toBe(
+      "32px",
+    );
+    const meta = canvas.getByText("Moving").getBoundingClientRect();
+    const title = canvas.getByRole("heading").getBoundingClientRect();
+    await expect(title.top).toBeCloseTo(meta.bottom, 0);
+  },
 };

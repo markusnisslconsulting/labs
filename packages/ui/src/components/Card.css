@@ -31,7 +31,7 @@
   }
 
   .uix-card-header {
-    padding: var(--uix-gap-lg) var(--uix-gap-xl);
+    padding: var(--uix-gap-lg) var(--uix-card-pad-x, var(--uix-gap-xl));
     border-bottom: 1px solid var(--uix-border-subtle);
     font-weight: var(--uix-weight-ui);
   }
@@ -50,7 +50,8 @@
   }
 
   .uix-card-body {
-    padding: var(--uix-gap-xl);
+    padding: var(--uix-card-pad-y, var(--uix-gap-xl))
+      var(--uix-card-pad-x, var(--uix-gap-xl));
   }
 
   /* The body's padding is the spacing; a trailing paragraph used to add
@@ -65,7 +66,7 @@
   }
 
   .uix-card-footer {
-    padding: var(--uix-gap-md) var(--uix-gap-xl);
+    padding: var(--uix-gap-md) var(--uix-card-pad-x, var(--uix-gap-xl));
     border-top: 1px solid var(--uix-border-subtle);
     color: var(--uix-text-secondary);
   }

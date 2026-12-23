@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { exampleHref } from "../../.storybook/examplePages";
 import { expect, userEvent, fn } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -270,4 +271,59 @@ export const CallsToAction: StoryObj = {
       ))}
     </>
   ),
+};
+
+/** A link looks like the button beside it, and a wrapped label keeps off the edges. */
+export const LinksAndWrappedLabels: StoryObj = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <>
+      <Button>Save</Button>
+      {/* eslint-disable-next-line jsx-a11y/anchor-has-content -- Button supplies the link text. */}
+      <Button renderAs={<a href="#save" />}>Open</Button>
+      <Button style={{ inlineSize: "8rem" }}>
+        Compare every floor plan we have received so far
+      </Button>
+    </>
+  ),
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole("button", { name: "Save" });
+    const link = canvas.getByRole("link", { name: "Open" });
+    for (const property of ["fontFamily", "textAlign", "height"] as const)
+      await expect(getComputedStyle(link)[property]).toBe(
+        getComputedStyle(button)[property],
+      );
+    await expect(button.getBoundingClientRect().height).toBeCloseTo(40, 1);
+    const wrapped = canvas.getByRole("button", { name: /Compare/ });
+    await expect(
+      parseFloat(getComputedStyle(wrapped).paddingBlockStart),
+    ).toBeGreaterThan(0);
+  },
+};
+
+export const CustomLabel: StoryObj = {
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: () => (
+    <div
+      style={
+        {
+          "--uix-button-font": "var(--uix-font-display)",
+          "--uix-button-lg-font-size": "1rem",
+          "--uix-button-lg-pad-x": "1.25rem",
+          "--uix-button-lg-gap": "1.25rem",
+        } as CSSProperties
+      }
+    >
+      <Button size="lg" trailing="→">
+        Book an intro call
+      </Button>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const style = getComputedStyle(canvas.getByRole("button"));
+    await expect(style.fontSize).toBe("16px");
+    await expect(style.paddingInlineStart).toBe("20px");
+    await expect(style.columnGap).toBe("20px");
+  },
 };
