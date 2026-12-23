@@ -169,6 +169,10 @@ test("consecutive filter events compose before a route transition renders", asyn
   page,
 }) => {
   await page.goto("/?q=web");
+  // The events below bypass Playwright's own waiting.
+  await expect(
+    page.getByRole("button", { name: "agents", exact: true }),
+  ).toBeVisible();
   await page.evaluate(() => {
     const tag = [...document.querySelectorAll("button")].find(
       (button) => button.textContent === "agents",
