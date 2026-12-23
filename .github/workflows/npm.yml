@@ -1,4 +1,4 @@
-name: Publish to npm
+name: Stage npm packages
 
 on:
   push:
@@ -44,8 +44,9 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  # Only this job can publish, so it runs neither the build nor its dependencies.
-  publish:
+  # Only this job can reach npm, so it runs neither the build nor its dependencies.
+  # A maintainer approves each staged version on npm before it becomes public.
+  stage:
     needs: pack
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -63,7 +64,7 @@ jobs:
           name: npm-packages
           path: packages
           digest-mismatch: error
-      - name: Publish
+      - name: Stage
         run: |
           for file in packages/*.tgz; do
             name=$(tar -xOzf "$file" package/package.json | jq -r .name)
@@ -72,7 +73,7 @@ jobs:
             # A rerun continues with the package that is still missing.
             case "$status" in
               200) echo "$name@$version is already published" ;;
-              404) npm publish "./$file" --ignore-scripts ;;
+              404) npm stage publish "./$file" --access public ;;
               *) echo "npm answered $status for $name@$version"; exit 1 ;;
             esac
           done

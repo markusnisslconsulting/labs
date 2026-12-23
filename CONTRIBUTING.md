@@ -103,7 +103,9 @@ changing manager features in `.storybook/main.ts`.
 `@markusnisslconsulting/ui` and `@markusnisslconsulting/brand` share one version. To release them, set
 the version in both `package.json` files, date the changelog section, merge to
 `main`, wait until CI has passed there and push the tag `vX.Y.Z`. The tag starts `.github/workflows/npm.yml`,
-which publishes through npm's trusted publishing; no npm token is stored. While
+which stages both packages on npm through trusted publishing; no npm token is
+stored. A maintainer approves each package under **Staged Packages** on npm, and
+only then is the version public. While
 the version starts with 0, a breaking change needs a new minor version.
 Publishing and production deployment require separate authorization.
 
