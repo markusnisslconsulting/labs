@@ -97,7 +97,7 @@ async function storyFinished(page: Page, id: string) {
     .toBe(`${id} finished`);
 }
 
-test("manager navigation keeps stable URLs while all runtime files belong to its release", async ({
+test("manager navigation and all runtime files stay inside its release", async ({
   page,
 }) => {
   const requests: string[] = [];
@@ -118,7 +118,7 @@ test("manager navigation keeps stable URLs while all runtime files belong to its
   await storyFinished(page, "components-button--solid-accent");
   await page.getByRole("row", { name: "Outline", exact: true }).click();
   await expect(page).toHaveURL(
-    /\/storybook\/\?path=\/story\/components-button--outline$/,
+    /\/storybook\/index\.html\?path=\/story\/components-button--outline$/,
   );
   await storyFinished(page, "components-button--outline");
   await expect(preview.locator(".uix-button").first()).toBeVisible();
@@ -126,10 +126,11 @@ test("manager navigation keeps stable URLs while all runtime files belong to its
   const destination = await skip.evaluate(
     (link: HTMLAnchorElement) => link.href,
   );
-  expect(new URL(destination).pathname).toBe("/storybook/");
+  const manager = `/releases/${readManifest().releaseId}/storybook/index.html`;
+  expect(new URL(destination).pathname).toBe(manager);
   await skip.focus();
   await page.keyboard.press("Enter");
-  expect(new URL(page.url()).pathname).toBe("/storybook/");
+  expect(new URL(page.url()).pathname).toBe(manager);
   await page.getByRole("row", { name: "Docs", exact: true }).click();
   await expect(
     preview.getByRole("heading", { name: "Button", exact: true }).first(),

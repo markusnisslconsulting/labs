@@ -7,9 +7,7 @@ local `dist/release` artifact. Validation failures preserve the previous artifac
 The version 2 manifest records the source commit, release identifier and whether
 the checkout had local changes. Site and Storybook files live under
 `releases/<source-sha>-<build-digest>/`; stable entry documents select that release.
-This includes Storybook's non-hashed manager files and story index. Entry generation
-keeps fragment navigation unchanged and checks the generated Storybook assignment
-before qualifying its index URL. See [ADR 0019](../../docs/adr/0019-release-asset-isolation.md).
+This includes Storybook's non-hashed manager files and story index. See [ADR 0019](../../docs/adr/0019-release-asset-isolation.md).
 
 The assembler excludes root build metadata (`project.json`, `preview-stats.json`
 and the site's route-generation input), rejects symlinks and non-regular files,
@@ -30,8 +28,8 @@ mount Storybook at `/storybook/`, and serve existing assets
 without SPA fallback. Unknown document routes return the 404 document with HTTP
 404; missing assets and Storybook paths return error responses. Trailing slashes
 on catalog routes redirect to their canonical path. Dotfiles cannot be fetched.
-The published `/storybook/iframe.html` forwards to its release-specific document
-with the original query and fragment. The preview also checks file hashes before
+`/storybook/` and `/storybook/iframe.html` redirect into the current release with
+the original query and fragment, as do Storybook links into a deleted release. The preview also checks file hashes before
 listening and supports GET and HEAD.
 
 The Apache policy uses [local error documents](https://httpd.apache.org/docs/2.4/custom-error.html)

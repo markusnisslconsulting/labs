@@ -12,12 +12,7 @@ import {
 import { dirname, join, resolve } from "node:path";
 import { routeSchema, manifestSchema } from "./schema.ts";
 import { artifactContentIssues, isPublicArtifact } from "./artifact-policy.ts";
-import {
-  iframeEntry,
-  managerEntry,
-  qualifyRuntime,
-  siteEntry,
-} from "./entries.ts";
+import { siteEntry } from "./entries.ts";
 
 export function apacheRules(routes: string[], releasePath: string) {
   const names = routes
@@ -41,8 +36,12 @@ export function apacheRules(routes: string[], releasePath: string) {
     "RewriteRule (^|/)\\. - [R=404,END]",
     // Older deployments can leave build metadata in the shared public root.
     "RewriteRule ^(?:catalog-routes|storybook/(?:project|preview-stats))\\.json$ - [R=404,END]",
-    "RewriteRule ^storybook$ /storybook/ [R=308,END]",
-    "RewriteRule ^storybook/$ storybook/index.html [END]",
+    // Storybook's own files use relative addresses, so it opens inside its release.
+    `RewriteRule ^storybook(?:/(?:index\\.html)?)?$ /${releasePath}/storybook/index.html [R=302,END]`,
+    `RewriteRule ^storybook/iframe\\.html$ /${releasePath}/storybook/iframe.html [R=302,END]`,
+    // Links into a deleted release open the current one.
+    "RewriteCond %{REQUEST_FILENAME} !-f",
+    `RewriteRule ^releases/[^/]+/storybook/(index|iframe)\\.html$ /${releasePath}/storybook/$1.html [R=302,END]`,
     ...(names.length
       ? [
           `RewriteRule ^(${names.join("|")})/$ /$1 [R=308,END]`,
@@ -168,19 +167,7 @@ export async function assemble(options: {
     const releaseRoot = join(publicRoot, releasePath);
     await rename(immutable, releaseRoot);
     const prefix = `/${releasePath}`;
-    await qualifyRuntime(join(releaseRoot, "storybook"), `${prefix}/storybook`);
     await mkdir(join(publicRoot, "storybook"));
-    await writeFile(
-      join(publicRoot, "storybook/index.html"),
-      managerEntry(
-        await readFile(join(releaseRoot, "storybook/index.html"), "utf8"),
-        `${prefix}/storybook`,
-      ),
-    );
-    await writeFile(
-      join(publicRoot, "storybook/iframe.html"),
-      iframeEntry(`${prefix}/storybook`),
-    );
     // Existing public schema and identity URLs are part of the published contract.
     for (const path of [
       "favicon.svg",

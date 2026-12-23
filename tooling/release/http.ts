@@ -41,6 +41,7 @@ function respond(
 export function staticHandler(
   root: string,
   documents: Record<string, string> = {},
+  release?: string,
 ) {
   const directory = resolve(root);
   const routes = Object.keys(documents);
@@ -67,16 +68,23 @@ export function staticHandler(
       respond(request, response, 404, "Not found");
       return;
     }
-    const redirect =
-      path === "/storybook"
-        ? "/storybook/"
-        : path !== "/" &&
-            path.endsWith("/") &&
-            routes.includes(path.slice(0, -1))
-          ? path.slice(0, -1)
-          : undefined;
+    const entry =
+      /^\/(?:releases\/[^/]+\/)?storybook\/(index|iframe)\.html$/.exec(
+        /^\/storybook\/?$/.test(path) ? "/storybook/index.html" : path,
+      );
+    const forwarded =
+      entry &&
+      release &&
+      !(await stat(resolve(directory, path.slice(1)))
+        .then((found) => found.isFile())
+        .catch(() => false));
+    const redirect = forwarded
+      ? `/releases/${release}/storybook/${entry[1]}.html`
+      : path !== "/" && path.endsWith("/") && routes.includes(path.slice(0, -1))
+        ? path.slice(0, -1)
+        : undefined;
     if (redirect) {
-      response.writeHead(308, {
+      response.writeHead(forwarded ? 302 : 308, {
         Location: redirect + (query === undefined ? "" : `?${query}`),
         "Cache-Control": "no-store",
       });
@@ -84,11 +92,7 @@ export function staticHandler(
       return;
     }
     let status = 200;
-    let target = routes.includes(path)
-      ? documents[path]!
-      : path === "/storybook/"
-        ? "storybook/index.html"
-        : path.slice(1);
+    let target = routes.includes(path) ? documents[path]! : path.slice(1);
     try {
       let file = resolve(directory, target || "index.html");
       let found = await stat(file)

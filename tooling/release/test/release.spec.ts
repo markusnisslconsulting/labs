@@ -40,7 +40,7 @@ async function fixture() {
   await mkdir(join(storybook, "sb-manager"));
   await writeFile(
     join(storybook, "sb-manager/globals-runtime.js"),
-    'var STORY_INDEX_PATH = "./index.json"; new URL("iframe.html", base); var SERVICES = "./services/";',
+    "var build = 1;",
   );
   await writeFile(join(storybook, "index.json"), "{}");
   await writeFile(
@@ -88,8 +88,12 @@ async function fixture() {
     dirty: false,
   };
 }
-async function start(root: string, documents: Record<string, string>) {
-  const server = createServer(staticHandler(root, documents));
+async function start(
+  root: string,
+  documents: Record<string, string>,
+  release: string,
+) {
+  const server = createServer(staticHandler(root, documents, release));
   servers.push(server);
   server.listen(0, "127.0.0.1");
   await once(server, "listening");
@@ -203,18 +207,12 @@ describe("assembled release", () => {
     );
     expect(index).toContain(`${prefix}/assets/main-12345678.js`);
     expect(index).toContain('href="#main"');
-    const runtime = await readFile(
-      join(
-        options.output,
-        `public${prefix}/storybook/sb-manager/globals-runtime.js`,
+    expect(
+      await readFile(
+        join(options.output, `public${prefix}/storybook/index.html`),
+        "utf8",
       ),
-      "utf8",
-    );
-    expect(runtime).toContain(`${prefix}/storybook/index.json`);
-    expect(runtime).toContain(
-      `new URL("${prefix}/storybook/iframe.html", base)`,
-    );
-    expect(runtime).toContain(`"${prefix}/storybook/services/"`);
+    ).toBe(await readFile(join(options.storybook, "index.html"), "utf8"));
     expect(first.files["assets/main-12345678.js"]).toBeUndefined();
     expect(
       first.files["storybook/sb-manager/globals-runtime.js"],
@@ -222,38 +220,11 @@ describe("assembled release", () => {
     expect((await assemble(options)).releaseId).toBe(first.releaseId);
     await writeFile(
       join(options.storybook, "sb-manager/globals-runtime.js"),
-      'var STORY_INDEX_PATH = "./index.json"; new URL("iframe.html", base); var SERVICES = "./services/"; /* next build */',
+      "var build = 2;",
     );
     const second = await assemble(options);
     expect(second.releaseId).not.toBe(first.releaseId);
     expect(second.sourceSha).toBe(first.sourceSha);
-  });
-
-  it("fails closed on a changed Storybook runtime while preserving the previous artifact", async () => {
-    const options = await fixture();
-    const original = await assemble(options);
-    await writeFile(
-      join(options.storybook, "sb-manager/globals-runtime.js"),
-      "var newRuntime = true;",
-    );
-    await expect(assemble(options)).rejects.toThrow(
-      "Unsupported Storybook address of index.json",
-    );
-    await writeFile(
-      join(options.storybook, "sb-manager/globals-runtime.js"),
-      'var STORY_INDEX_PATH = "./index.json"; new URL("iframe.html", base);',
-    );
-    await expect(assemble(options)).rejects.toThrow(
-      "Unsupported Storybook address of services",
-    );
-    await writeFile(
-      join(options.storybook, "sb-manager/globals-runtime.js"),
-      'var STORY_INDEX_PATH = "./index.json"; new URL("iframe.html", base); var A = "./services/", B = `./services/`;',
-    );
-    await expect(assemble(options)).rejects.toThrow(
-      "Unsupported Storybook address of services in globals-runtime.js",
-    );
-    expect(await verifyRelease(options.output)).toEqual(original);
   });
 
   it("rejects a substituted release identifier even when the file hashes match", async () => {
@@ -272,7 +243,9 @@ describe("assembled release", () => {
     const options = await fixture();
     const manifest = await assemble(options);
     expect(manifestSchema.parse(manifest).sourceSha).toBe(options.sourceSha);
-    expect(manifest.files["storybook/iframe.html"]).toBeDefined();
+    expect(
+      manifest.files[`releases/${manifest.releaseId}/storybook/iframe.html`],
+    ).toBeDefined();
     expect(manifest.files["storybook/project.json"]).toBeUndefined();
     expect(manifest.files["storybook/preview-stats.json"]).toBeUndefined();
     expect(manifest.files["catalog-routes.json"]).toBeUndefined();
@@ -418,6 +391,7 @@ describe("assembled release", () => {
     const base = await start(
       join(options.output, "public"),
       routeDocuments(manifest.routes, manifest.releaseId),
+      manifest.releaseId,
     );
     for (const route of [
       "/",
@@ -455,12 +429,22 @@ describe("assembled release", () => {
     });
     expect(redirect.status).toBe(308);
     expect(redirect.headers.get("location")).toBe("/demo?query=kept");
-    const storybook = await fetch(base + "/storybook?path=/docs/example", {
-      redirect: "manual",
-    });
-    expect(storybook.headers.get("location")).toBe(
-      "/storybook/?path=/docs/example",
-    );
+    const current = `/releases/${manifest.releaseId}/storybook`;
+    const gone = `/releases/${"c".repeat(40)}-${"d".repeat(16)}/storybook`;
+    for (const [from, to] of [
+      ["/storybook", "/index.html"],
+      ["/storybook/", "/index.html"],
+      ["/storybook/iframe.html", "/iframe.html"],
+      [`${gone}/index.html`, "/index.html"],
+    ]) {
+      const response = await fetch(`${base}${from}?path=/docs/example`, {
+        redirect: "manual",
+      });
+      expect(response.status, from).toBe(302);
+      expect(response.headers.get("location"), from).toBe(
+        `${current}${to}?path=/docs/example`,
+      );
+    }
   });
   it("supports HEAD and denies writes, malformed encodings and escaping symlinks", async () => {
     const options = await fixture();
@@ -473,6 +457,7 @@ describe("assembled release", () => {
     const base = await start(
       root,
       routeDocuments(manifest.routes, manifest.releaseId),
+      manifest.releaseId,
     );
     const head = await fetch(base + "/demo", { method: "HEAD" });
     expect(head.status).toBe(200);

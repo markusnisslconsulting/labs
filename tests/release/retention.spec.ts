@@ -32,6 +32,7 @@ test("retained assets keep open site and manager tabs usable after entry replace
   let handler = staticHandler(
     live,
     routeDocuments(oldManifest.routes, oldManifest.releaseId),
+    oldManifest.releaseId,
   );
   const server = createServer((request, response) => {
     void handler(request, response);
@@ -79,6 +80,7 @@ test("retained assets keep open site and manager tabs usable after entry replace
     handler = staticHandler(
       live,
       routeDocuments(nextManifest.routes, nextManifest.releaseId),
+      nextManifest.releaseId,
     );
 
     await site.locator('a[href="/webmcp"]').first().click();
@@ -156,6 +158,7 @@ test("retained assets keep open site and manager tabs usable after entry replace
     handler = staticHandler(
       live,
       routeDocuments(oldManifest.routes, oldManifest.releaseId),
+      oldManifest.releaseId,
     );
     const restored = await currentSite.reload();
     expect(await restored!.text()).toContain(
@@ -167,7 +170,9 @@ test("retained assets keep open site and manager tabs usable after entry replace
     await expect(currentSite.getByTestId("reorder-point")).toHaveText(
       "1,240 units",
     );
-    await current.reload();
+    await current.goto(
+      `${origin}/storybook/?path=/story/components-button--solid-accent`,
+    );
     await expect(
       current
         .frameLocator("#storybook-preview-iframe")
@@ -200,6 +205,22 @@ test("retained assets keep open site and manager tabs usable after entry replace
         ),
       ),
     );
+    // A link into a release that no longer exists opens the current one.
+    await rm(join(live, `releases/${nextManifest.releaseId}`), {
+      recursive: true,
+    });
+    await current.goto(
+      `${origin}/releases/${nextManifest.releaseId}/storybook/index.html?path=/docs/components-button--docs`,
+    );
+    expect(new URL(current.url()).pathname).toBe(
+      `/releases/${oldManifest.releaseId}/storybook/index.html`,
+    );
+    await expect(
+      current
+        .frameLocator("#storybook-preview-iframe")
+        .getByRole("heading", { name: "Button", exact: true })
+        .first(),
+    ).toBeVisible();
     expect(failures).toEqual([]);
   } finally {
     await context.close();
