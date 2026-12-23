@@ -27,7 +27,7 @@
  *
  * Usage: tsx tooling/checks/stories/snapshots.ts [report|check|write-budget]
  */
-import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = "packages/ui/src";
@@ -170,6 +170,10 @@ const overshot = [...byComponent.entries()]
   .filter(([component, shots]) => shots.length > 1 && !MULTI_SHOT[component]);
 
 const mode = process.argv[2] ?? "report";
+const budget = JSON.parse(readFileSync(BUDGET, "utf8")) as {
+  note: string;
+  ceiling: number;
+};
 
 if (mode === "report") {
   console.log("Snapshot budget\n");
@@ -205,27 +209,13 @@ if (mode === "report") {
 }
 
 if (mode === "write-budget") {
-  /* The note is the audit trail — it carries why the ceiling last moved,
-     which is the only part of this file a reviewer can judge. The first
-     version of this writer replaced it with a default on every write, so
-     raising the ceiling silently erased the reason the previous one was
-     chosen. Kept when it exists; the reason for a move is then a
-     deliberate edit next to the number, which is the point. */
-  const previous = existsSync(BUDGET)
-    ? (JSON.parse(readFileSync(BUDGET, "utf8")).note as string | undefined)
-    : undefined;
-
+  /* The note says why the ceiling last moved. It is kept here, so the reason
+     for a move is a deliberate edit next to the number. */
   writeFileSync(
     BUDGET,
     `${JSON.stringify(
       {
-        note:
-          previous ??
-          "ESTIMATED snapshots per full build (snapshotted stories x modes). This model has " +
-            "under-counted twice against real builds (240 and 204 measured vs 114 and 100 " +
-            "estimated), so treat it as a regression guard, not a bill forecast. " +
-            "The check fails when this is exceeded, so a rise in the bill arrives as a " +
-            "reviewable diff. Run `nx run ui:snapshot-budget-write` after an intentional change.",
+        note: budget.note,
         ceiling: total,
       },
       null,
@@ -243,9 +233,6 @@ if (mode === "check") {
       `${uncovered.length} component(s) have no snapshotted story: ${uncovered.join(", ")}`,
     );
   }
-  const committed = existsSync(BUDGET)
-    ? (JSON.parse(readFileSync(BUDGET, "utf8")).ceiling as number)
-    : Infinity;
   for (const [component, shots] of overshot) {
     failures.push(
       `${component} photographs ${shots.length} stories (` +
@@ -254,9 +241,9 @@ if (mode === "check") {
         `to MULTI_SHOT with the reason one frame cannot hold them.`,
     );
   }
-  if (total > committed) {
+  if (total > budget.ceiling) {
     failures.push(
-      `estimated snapshots ${total} exceed the committed ceiling ${committed}. ` +
+      `estimated snapshots ${total} exceed the committed ceiling ${budget.ceiling}. ` +
         `Either consolidate variants into a matrix story or raise the ceiling deliberately.`,
     );
   }
@@ -267,7 +254,7 @@ if (mode === "check") {
   }
   console.log(
     `Snapshot budget passed — ${total} projected snapshots ` +
-      `(ceiling ${committed === Infinity ? "unset" : committed}), ` +
+      `(ceiling ${budget.ceiling}), ` +
       `${uncovered.length} without coverage, ${overshot.length} with more ` +
       `than one.`,
   );

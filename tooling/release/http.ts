@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { readFile, realpath, stat } from "node:fs/promises";
-import { extname, resolve, sep } from "node:path";
+import { readFile, realpath } from "node:fs/promises";
+import { extname, join, resolve, sep } from "node:path";
 
 const types: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -45,6 +45,18 @@ export function staticHandler(
 ) {
   const directory = resolve(root);
   const routes = Object.keys(documents);
+  /** A file whose real path is inside the root, or undefined. */
+  async function publicFile(target: string) {
+    try {
+      const file = await realpath(join(directory, target));
+      if (!file.startsWith((await realpath(directory)) + sep)) return undefined;
+      return { body: await readFile(file), type: types[extname(file)] };
+    } catch (error) {
+      const { code = "" } = error as NodeJS.ErrnoException;
+      if (["ENOENT", "ENOTDIR", "EISDIR"].includes(code)) return undefined;
+      throw error;
+    }
+  }
   return async (request: IncomingMessage, response: ServerResponse) => {
     if (!["GET", "HEAD"].includes(request.method ?? "")) {
       response.setHeader("Allow", "GET, HEAD");
@@ -68,10 +80,7 @@ export function staticHandler(
       respond(request, response, 404, "Not found");
       return;
     }
-    const redirect =
-      path !== "/" && path.endsWith("/") && routes.includes(path.slice(0, -1))
-        ? path.slice(0, -1)
-        : undefined;
+    const redirect = routes.find((route) => path === `${route}/`);
     if (redirect) {
       response.writeHead(308, {
         Location: redirect + (query === undefined ? "" : `?${query}`),
@@ -81,17 +90,14 @@ export function staticHandler(
       return;
     }
     let status = 200;
-    let target = routes.includes(path) ? documents[path]! : path.slice(1);
+    const target = routes.includes(path) ? documents[path]! : path.slice(1);
     try {
-      let file = resolve(directory, target || "index.html");
-      let found = await stat(file)
-        .then((entry) => entry.isFile())
-        .catch(() => false);
+      let file = await publicFile(target || "index.html");
       const entry =
         /^\/(?:releases\/[^/]+\/)?storybook\/(index|iframe)\.html$/.exec(
           /^\/storybook\/?$/.test(path) ? "/storybook/index.html" : path,
         )?.[1];
-      if (!found && release && entry) {
+      if (!file && release && entry) {
         response.writeHead(302, {
           Location:
             `/releases/${release}/storybook/${entry}.html` +
@@ -102,7 +108,7 @@ export function staticHandler(
         return;
       }
       if (
-        !found &&
+        !file &&
         routes.length &&
         !path.startsWith("/storybook/") &&
         path !== "/releases" &&
@@ -110,26 +116,14 @@ export function staticHandler(
         !extname(path) &&
         request.headers.accept?.includes("text/html")
       ) {
-        target = "404.html";
-        file = resolve(directory, target);
+        file = await publicFile("404.html");
         status = 404;
-        found = await stat(file)
-          .then((entry) => entry.isFile())
-          .catch(() => false);
       }
-      if (
-        !found ||
-        !(await realpath(file)).startsWith((await realpath(directory)) + sep)
-      ) {
+      if (!file?.type) {
         respond(request, response, 404, "Not found");
         return;
       }
-      const type = types[extname(file)];
-      if (!type) {
-        respond(request, response, 404, "Not found");
-        return;
-      }
-      respond(request, response, status, await readFile(file), type);
+      respond(request, response, status, file.body, file.type);
     } catch {
       respond(request, response, 500, "Unable to serve the preview");
     }

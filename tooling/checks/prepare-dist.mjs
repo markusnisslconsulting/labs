@@ -30,7 +30,6 @@ import {
   existsSync,
   readdirSync,
   readFileSync,
-  statSync,
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
@@ -106,6 +105,12 @@ async function minifyCss(text) {
 cpSync(join(packageDir, "README.md"), join(distDir, "README.md"));
 cpSync("LICENSE", join(distDir, "LICENSE"));
 
+/** Paths below `dir` of every file with this extension. */
+const filesIn = (dir, extension) =>
+  readdirSync(dir, { recursive: true, encoding: "utf8" })
+    .filter((file) => file.endsWith(extension))
+    .map((file) => join(dir, file));
+
 const copied = [];
 for (const relative of ["src/styles.css", "src/styles", "tokens"]) {
   const from = join(packageDir, relative);
@@ -132,91 +137,70 @@ for (const relative of ["src/styles.css", "src/styles", "tokens"]) {
  * is the polite name for "your types describe files you did not ship".
  */
 let stripped = 0;
-function stripCssImports(dir) {
-  for (const entry of readdirSync(dir)) {
-    const path = join(dir, entry);
-    if (statSync(path).isDirectory()) {
-      stripCssImports(path);
-      continue;
-    }
-    if (!entry.endsWith(".d.ts")) continue;
-    const before = readFileSync(path, "utf8");
-    const after = before
-      .replace(/^\s*import\s+["'][^"']+\.css["'];?\s*$/gm, "")
-      // Give relative specifiers their extension. TypeScript emits
-      // `from "./components/Button"`, which a bundler resolves and Node's
-      // ESM resolver does not — so the types worked for a Vite consumer
-      // and failed for anyone on node16 module resolution. The emitted
-      // JavaScript already carries the extension; only the declarations
-      // did not.
-      // Two shapes, and the second was missing. `from "./X"` covers what
-      // TypeScript writes for an import you wrote yourself. `import("./X")`
-      // is what it writes for an *inferred* type — and it inferred one the
-      // day `SplitButton.Item = Menu.Item` was added, emitting
-      // `import("./Menu").MenuItemProps` with no extension while the
-      // explicit import two lines above it was rewritten correctly. attw
-      // caught it; nothing else would have, because a bundler resolves
-      // both.
-      .replace(
-        /(\bfrom\s*["']|\bimport\(\s*["'])(\.\.?\/[^"']+?)(["'])/g,
-        (whole, head, spec, tail) =>
-          // Only a real extension counts. Matching /\.[a-z]+$/ treated
-          // "./tokens.registry" as already extended, because the file name
-          // itself contains a dot — and that one specifier was the last
-          // thing attw complained about.
-          /\.(js|mjs|cjs|json|css)$/.test(spec)
-            ? whole
-            : `${head}${spec}.js${tail}`,
-      );
-    if (after !== before) {
-      writeFileSync(path, after);
-      stripped += 1;
-    }
+for (const path of filesIn(distDir, ".d.ts")) {
+  const before = readFileSync(path, "utf8");
+  const after = before
+    .replace(/^\s*import\s+["'][^"']+\.css["'];?\s*$/gm, "")
+    // Give relative specifiers their extension. TypeScript emits
+    // `from "./components/Button"`, which a bundler resolves and Node's
+    // ESM resolver does not — so the types worked for a Vite consumer
+    // and failed for anyone on node16 module resolution. The emitted
+    // JavaScript already carries the extension; only the declarations
+    // did not.
+    // Two shapes, and the second was missing. `from "./X"` covers what
+    // TypeScript writes for an import you wrote yourself. `import("./X")`
+    // is what it writes for an *inferred* type — and it inferred one the
+    // day `SplitButton.Item = Menu.Item` was added, emitting
+    // `import("./Menu").MenuItemProps` with no extension while the
+    // explicit import two lines above it was rewritten correctly. attw
+    // caught it; nothing else would have, because a bundler resolves
+    // both.
+    .replace(
+      /(\bfrom\s*["']|\bimport\(\s*["'])(\.\.?\/[^"']+?)(["'])/g,
+      (whole, head, spec, tail) =>
+        // Only a real extension counts. Matching /\.[a-z]+$/ treated
+        // "./tokens.registry" as already extended, because the file name
+        // itself contains a dot — and that one specifier was the last
+        // thing attw complained about.
+        /\.(js|mjs|cjs|json|css)$/.test(spec)
+          ? whole
+          : `${head}${spec}.js${tail}`,
+    );
+  if (after !== before) {
+    writeFileSync(path, after);
+    stripped += 1;
   }
 }
-stripCssImports(distDir);
 
 /** Minify every copied stylesheet, in place. */
 let cssBefore = 0;
 let cssAfter = 0;
-async function minifyTree(dir) {
-  for (const entry of readdirSync(dir)) {
-    const path = join(dir, entry);
-    if (statSync(path).isDirectory()) {
-      await minifyTree(path);
-      continue;
-    }
-    if (!entry.endsWith(".css")) continue;
-    const before = readFileSync(path, "utf8");
-    const after = await minifyCss(before);
-    cssBefore += before.length;
-    cssAfter += after.length;
-    writeFileSync(path, after);
-  }
-}
-await minifyTree(join(distDir, "styles"));
-const entry = join(distDir, "styles.css");
-if (existsSync(entry)) {
-  const before = readFileSync(entry, "utf8");
+async function minifyFile(path) {
+  const before = readFileSync(path, "utf8");
   const after = await minifyCss(before);
   cssBefore += before.length;
   cssAfter += after.length;
-  // The declaration has to survive, and it has to be first: whatever
-  // opens a layer first decides the order, so losing it is a silent
-  // precedence change rather than an error.
-  if (
-    !after
-      .trimStart()
-      .startsWith("@layer tokens,base,components,print,overrides;")
-  ) {
-    console.error(
-      `${entry}: the cascade layer declaration did not survive minification. ` +
-        `The minifier dropped or reordered it, which changes precedence ` +
-        `without failing anything downstream.`,
-    );
-    process.exit(1);
-  }
-  writeFileSync(entry, after);
+  writeFileSync(path, after);
+  return after;
+}
+for (const path of filesIn(join(distDir, "styles"), ".css"))
+  await minifyFile(path);
+const entry = join(distDir, "styles.css");
+const styles = await minifyFile(entry);
+// The declaration has to survive, and it has to be first: whatever
+// opens a layer first decides the order, so losing it is a silent
+// precedence change rather than an error.
+if (
+  !styles
+    .trimStart()
+    .startsWith("@layer tokens,base,components,print,overrides;")
+) {
+  console.error(
+    `${entry}: the cascade layer declaration did not survive minification. ` +
+      `The minifier dropped or reordered it, which changes precedence ` +
+      `without failing anything downstream.`,
+  );
+  process.exit(1);
 }
 
 console.log(

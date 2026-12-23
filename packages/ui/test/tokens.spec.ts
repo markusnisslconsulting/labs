@@ -69,12 +69,7 @@ function withoutConditionals(source: string): string {
 function rootDeclarations(path: string): Map<string, string> {
   const source = withoutConditionals(strip(readFileSync(path, "utf8")));
   const map = new Map<string, string>();
-  // Anchored on :root, then any comma-separated companions. The previous
-  // pattern required the brace to follow :root directly, so a selector
-  // list did not match at all and the check below never even saw it.
-  for (const block of source.matchAll(
-    /(:root(?:\s*,\s*[^{,]+)*)\s*\{([^}]*)\}/g,
-  )) {
+  for (const block of source.matchAll(/(:root[^{}]*)\{([^}]*)\}/g)) {
     // A selector list counts when :root is one of its parts. The density
     // roles are declared on ":root, [data-density]" so that a subtree
     // carrying the attribute re-resolves them against its own multiplier,
