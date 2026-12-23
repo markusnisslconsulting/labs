@@ -24,6 +24,7 @@ export function Navigation() {
   const location = useLocation();
   const action = useNavigationType();
   const positions = useRef(new Map<string, Position>());
+  const save = useRef(() => {});
   const previous = useRef<{ key: string; pathname: string } | null>(null);
 
   useLayoutEffect(() => {
@@ -31,6 +32,8 @@ export function Navigation() {
     window.history.scrollRestoration = "manual";
     positions.current = new Map(stored());
     const store = () => {
+      // The scroll event of the last movement may still be pending.
+      save.current();
       try {
         sessionStorage.setItem(STORE, JSON.stringify([...positions.current]));
       } catch {
@@ -88,7 +91,7 @@ export function Navigation() {
       }
     }
     previous.current = { key: location.key, pathname: location.pathname };
-    const save = () => {
+    const savePosition = () => {
       positions.current.set(entry, {
         x: window.scrollX,
         y: window.scrollY,
@@ -100,12 +103,13 @@ export function Navigation() {
       if (positions.current.size > 100)
         positions.current.delete(positions.current.keys().next().value!);
     };
-    save();
-    window.addEventListener("scroll", save, { passive: true });
-    document.addEventListener("focusin", save);
+    save.current = savePosition;
+    savePosition();
+    window.addEventListener("scroll", savePosition, { passive: true });
+    document.addEventListener("focusin", savePosition);
     return () => {
-      window.removeEventListener("scroll", save);
-      document.removeEventListener("focusin", save);
+      window.removeEventListener("scroll", savePosition);
+      document.removeEventListener("focusin", savePosition);
     };
   }, [location.key, location.pathname, location.hash, action]);
   return null;

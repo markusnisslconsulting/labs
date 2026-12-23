@@ -135,6 +135,12 @@ export function resolveComparison(
       "Manual run: all projects, with an explicit changelog base",
     );
   }
+  if (options.eventName === "schedule")
+    return result(
+      "all",
+      commit(root, "HEAD^"),
+      "Nightly run: all projects, with the latest commit's changelog",
+    );
   if (options.eventName)
     throw new Error(`Unsupported verification event: ${options.eventName}`);
   if (options.base) {
