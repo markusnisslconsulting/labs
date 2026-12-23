@@ -109,6 +109,33 @@ test("nothing that cannot be operated is printed", async ({ page }) => {
   ).toBe("none");
 });
 
+test("a dark form prints its answers dark on white", async ({ page }) => {
+  await openStory(page, "components-form--order-request", {
+    globals: "theme:dark",
+  });
+  const scope = page.getByRole("textbox", {
+    name: "What we should roast",
+    exact: true,
+  });
+  await scope.fill("One line of the order.\n".repeat(12));
+  await page.getByText("Fixed", { exact: true }).click();
+  await page.emulateMedia({ media: "print" });
+
+  const field = await scope.evaluate((el) => ({
+    hidden: el.scrollHeight - el.clientHeight,
+    placeholder: getComputedStyle(el, "::placeholder").color,
+    channels: getComputedStyle(el)
+      .color.match(/[\d.]+/g)!
+      .slice(0, 3),
+  }));
+  expect(field.hidden, "text is cut off on paper").toBeLessThanOrEqual(1);
+  expect(field.placeholder).toBe("rgba(0, 0, 0, 0)");
+  expect(Math.max(...field.channels.map(Number))).toBeLessThan(128);
+  await expect(
+    page.locator(".uix-radio-input:checked + .uix-radio-dot"),
+  ).toHaveCSS("print-color-adjust", "exact");
+});
+
 test("a tooltip's text is dropped and its trigger is kept", async ({
   page,
 }) => {

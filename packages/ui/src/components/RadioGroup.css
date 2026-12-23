@@ -27,6 +27,12 @@
     flex-shrink: 0;
   }
 
+  /* The input is clipped away, so the dot shows its focus. */
+  .uix-radio-input:focus-visible + .uix-radio-dot {
+    outline: var(--uix-focus-width) solid var(--uix-focus-ring);
+    outline-offset: var(--uix-focus-offset);
+  }
+
   .uix-radio-input:checked + .uix-radio-dot {
     border-color: var(--uix-accent);
     background: radial-gradient(

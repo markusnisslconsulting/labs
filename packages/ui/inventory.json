@@ -2594,6 +2594,7 @@
       "parts": [],
       "slots": [
         { "token": "--uix-field-pad-y", "default": "0" },
+        { "token": "--uix-field-max-width", "default": "24rem" },
         {
           "token": "--uix-field-radius",
           "default": "var(--uix-radius-control)"

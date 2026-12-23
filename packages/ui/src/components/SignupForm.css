@@ -19,6 +19,12 @@
   .uix-signup-form-row > .uix-button {
     flex: 1 0 auto;
   }
+  /* As tall as the field beside it. */
+  @media (pointer: coarse) {
+    .uix-signup-form-row > .uix-button {
+      min-block-size: max(var(--uix-control-md), 2.75rem);
+    }
+  }
   .uix-signup-form .uix-field-row:has([aria-invalid="true"]) {
     border-color: var(--uix-status-danger);
   }

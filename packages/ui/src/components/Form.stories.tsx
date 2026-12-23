@@ -1,15 +1,17 @@
-import { useState, type FormEvent } from "react";
+import { useState, type CSSProperties, type FormEvent } from "react";
 import { expect, userEvent, waitFor } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Button } from "./Button";
 import { Checkbox } from "./Checkbox";
+import { Cluster } from "./Cluster";
 import { Combobox } from "./Combobox";
 import { RadioGroup } from "./RadioGroup";
 import { Form } from "./Form";
 import { NumberField } from "./NumberField";
 import { Select } from "./Select";
 import { TagInput } from "./TagInput";
+import { Textarea } from "./Textarea";
 import { TextField } from "./TextField";
 
 const meta = {
@@ -110,6 +112,95 @@ export const AnErrorWithNoField: Story = {
       </Form.Actions>
     </Form>
   ),
+};
+
+/**
+ * A long form in a native `form`, with the browser's own checks.
+ *
+ * `--uix-field-max-width: none` on the form lets every field fill the column,
+ * and a `Cluster` puts short options on one line.
+ */
+export const OrderRequest: StoryObj = {
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: function Render() {
+    const [sent, setSent] = useState("");
+    return (
+      <form
+        style={
+          {
+            display: "grid",
+            gap: "var(--uix-gap-lg)",
+            maxWidth: "32rem",
+            "--uix-field-max-width": "none",
+          } as CSSProperties
+        }
+        onSubmit={(event) => {
+          event.preventDefault();
+          const data = [...new FormData(event.currentTarget)];
+          setSent(data.map(([name, value]) => `${name}=${value}`).join(", "));
+        }}
+      >
+        <TextField name="company" label="Company" required />
+        <Textarea
+          name="scope"
+          label="What we should roast"
+          hint="Beans, roast and amount."
+          placeholder="For example 20 kg of a light Ethiopian roast"
+        />
+        <Select
+          name="leftover"
+          label="Leftover beans"
+          options={[
+            { value: "return", label: "Send them back" },
+            { value: "donate", label: "Donate them" },
+          ]}
+        />
+        <RadioGroup name="price" legend="Price" required>
+          <Cluster gap="lg">
+            <RadioGroup.Option value="kilo">Per kilo</RadioGroup.Option>
+            <RadioGroup.Option value="fixed">Fixed</RadioGroup.Option>
+          </Cluster>
+        </RadioGroup>
+        <TextField name="start" label="First delivery" type="date" />
+        <Checkbox name="news" label="Send me the tasting dates" />
+        <Form.Actions>
+          <Button type="submit">Request</Button>
+        </Form.Actions>
+        <p role="status">{sent}</p>
+      </form>
+    );
+  },
+};
+
+/** The browser holds back an incomplete form and sends every field by name. */
+export const NativeSubmission: StoryObj = {
+  tags: ["!dev"],
+  parameters: { chromatic: { disableSnapshot: true } },
+  render: OrderRequest.render,
+  play: async ({ canvas }) => {
+    const request = canvas.getByRole("button", { name: "Request" });
+    await userEvent.type(
+      canvas.getByRole("textbox", { name: "Company" }),
+      "Lindgren",
+    );
+    await userEvent.click(request);
+    await expect(canvas.getByRole("status")).toBeEmptyDOMElement();
+
+    await userEvent.click(canvas.getByRole("radio", { name: "Fixed" }));
+    await userEvent.type(
+      canvas.getByRole("textbox", { name: "What we should roast" }),
+      "Espresso",
+    );
+    await userEvent.selectOptions(
+      canvas.getByRole("combobox", { name: "Leftover beans" }),
+      "donate",
+    );
+    await userEvent.click(canvas.getByRole("checkbox"));
+    await userEvent.click(request);
+    await expect(canvas.getByRole("status")).toHaveTextContent(
+      "company=Lindgren, scope=Espresso, leftover=donate, price=fixed, start=, news=on",
+    );
+  },
 };
 
 /** Grouped fields, as a real fieldset with a legend. */

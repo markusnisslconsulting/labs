@@ -9,7 +9,7 @@
     grid-template-columns: minmax(0, 1fr);
     min-inline-size: 0;
     gap: var(--uix-gap-sm);
-    max-width: 24rem;
+    max-width: var(--uix-field-max-width, 24rem);
   }
 
   /* A control with no messages lays out as if it had no wrapper. */
@@ -89,6 +89,13 @@
     color: var(--uix-text-primary);
     border: 1px solid var(--uix-border-subtle);
     border-radius: var(--uix-field-radius, var(--uix-radius-control));
+  }
+
+  /* A finger needs 44px whatever the density. */
+  @media (pointer: coarse) {
+    .uix-field-row {
+      min-height: max(var(--uix-control-md), 2.75rem);
+    }
   }
 
   .uix-field-row:focus-within {

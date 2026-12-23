@@ -41,7 +41,7 @@ interface RadioGroupOwnProps {
 
 const RadioContext = createContext<Pick<
   RadioGroupOwnProps,
-  "name" | "value" | "defaultValue" | "disabled" | "onValueChange"
+  "name" | "value" | "defaultValue" | "disabled" | "required" | "onValueChange"
 > | null>(null);
 
 export type RadioOptionProps = Omit<
@@ -65,6 +65,9 @@ export type RadioGroupProps = RadioGroupOwnProps &
  *
  * Radio group as a `fieldset` with a real `legend` — the platform's
  * own grouping semantics. Arrow keys move between options natively.
+ *
+ * Options stack. For short ones on one line, pass `RadioGroup.Option`s
+ * inside a `Cluster` as the children.
  *
  * Accessibility: a real `fieldset` with a real `legend`, so the group's
  * name is announced once and each option inherits it. The platform gives
@@ -131,7 +134,7 @@ export function RadioGroup({
         ) : null}
       </legend>
       <RadioContext.Provider
-        value={{ name, value, defaultValue, disabled, onValueChange }}
+        value={{ name, value, defaultValue, disabled, required, onValueChange }}
       >
         {children ??
           options?.map((option) => (
@@ -163,6 +166,7 @@ function RadioOptionPart({
   children,
   name,
   disabled,
+  required,
   onChange,
   checked,
   defaultChecked,
@@ -180,6 +184,8 @@ function RadioOptionPart({
         {...rest}
         name={group?.name ?? name}
         disabled={group?.disabled || disabled}
+        /* The browser checks a radio, not the fieldset around it. */
+        required={group?.required || required}
         checked={selected}
         defaultChecked={
           selected !== undefined

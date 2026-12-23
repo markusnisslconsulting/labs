@@ -22,7 +22,7 @@ the implementation: it holds every component's exported signatures with
 the prose stripped, and `nx run ui:api-surface` fails when it drifts. If
 that file changed, this one needs an entry.
 
-## Unreleased
+## 0.2.0 — 2026-12-23
 
 ### added
 
@@ -41,6 +41,8 @@ that file changed, this one needs an entry.
   `--uix-steps-number-bg` fills the number.
 - **SiteBand, SiteHeader, SiteFooter** — `--uix-siteband-gutter` and
   `--uix-siteband-compact-pad-y`, which can be set on the header or footer.
+- **Field, TextField, Textarea, Select** — `--uix-field-max-width` sets the width
+  limit; `none` on a form lets its fields fill the column.
 
 ### fixed
 
@@ -48,6 +50,13 @@ that file changed, this one needs an entry.
   44 pixels high, and the button is as wide.
 - **Button** — a link rendered as a button uses the interface typeface and centres
   a wrapped label, as a button does. A wrapped label no longer touches the edges.
+- **Fields, Checkbox, RadioGroup, SignupForm** — at least 44px tall on touch
+  screens, in every density.
+- **RadioGroup** — keyboard focus is visible, and `required` holds back a native
+  form until an option is chosen.
+- **Print** — every theme prints with its light colours. Fields print without
+  placeholders, a textarea prints all of its text, and checked options stay
+  recognizable.
 
 ## 0.1.1 — 2026-12-23
 

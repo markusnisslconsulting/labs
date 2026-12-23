@@ -60,6 +60,12 @@
       align-items: center;
     }
 
+    @media (pointer: coarse) {
+      .uix-select {
+        block-size: max(var(--uix-control-md), 2.75rem);
+      }
+    }
+
     .uix-select::picker(select) {
       /* Two things were asked for here: stop using the browser's option
          list, and make the menu the width of the field. This block does the

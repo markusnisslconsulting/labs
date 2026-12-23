@@ -45,6 +45,7 @@ export interface TextFieldProps extends Omit<
  * | Token | Default | Meaning |
  * | --- | --- | --- |
  * | `--uix-field-pad-y` | `0` | Extra vertical padding inside a field; height comes from --uix-control-md |
+ * | `--uix-field-max-width` | `24rem` | Field width limit; `none` fills the column |
  * | `--uix-field-radius` | `var(--uix-radius-control)` | Field corner radius |
  */
 export function TextField({

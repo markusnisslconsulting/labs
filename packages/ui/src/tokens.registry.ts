@@ -298,6 +298,7 @@ export const componentTokens: TokenDescriptor[] = [
   t("--uix-chip-active-fg", "var(--uix-text-on-inverse)", "component", "color", "Active chip label"),
   t("--uix-chip-bg", "var(--uix-bg-subtle)", "component", "color", "Chip background"),
   t("--uix-chip-fg", "var(--uix-text-secondary)", "component", "color", "Chip label"),
+  t("--uix-field-max-width", "24rem", "component", "space", "Field width limit; none fills the column"),
   t("--uix-field-pad-y", "0", "component", "space", "Extra vertical padding inside a field; height comes from --uix-control-md"),
   t("--uix-field-radius", "var(--uix-radius-control)", "component", "radius", "Field corner radius"),
   t("--uix-panel-accent", "var(--uix-accent)", "component", "color", "Panel label dot"),

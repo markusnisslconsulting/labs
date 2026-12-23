@@ -11,6 +11,12 @@
     cursor: pointer;
   }
 
+  @media (pointer: coarse) {
+    .uix-check {
+      min-block-size: max(var(--uix-control-sm), 2.75rem);
+    }
+  }
+
   .uix-radio-input {
     position: absolute;
     width: 1px;
