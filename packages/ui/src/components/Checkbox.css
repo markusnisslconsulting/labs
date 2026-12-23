@@ -17,6 +17,12 @@
     color: var(--uix-text-primary);
   }
 
+  @media (pointer: coarse) {
+    .uix-checkbox {
+      min-block-size: max(var(--uix-control-sm), 2.75rem);
+    }
+  }
+
   /* Colour, not opacity: an opacity cannot be measured against the
      surface behind it, and a dimmed accent fill reads as a checked box
      seen through fog rather than one that cannot be changed. */

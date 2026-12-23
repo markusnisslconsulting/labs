@@ -1884,6 +1884,17 @@
       }
     },
     "field": {
+      "max-width": {
+        "$type": "dimension",
+        "$value": "24rem",
+        "$description": "Field width limit; none fills the column",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-field-max-width",
+            "tier": "component"
+          }
+        }
+      },
       "pad-y": {
         "$type": "dimension",
         "$value": "0",

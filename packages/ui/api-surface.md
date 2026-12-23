@@ -1423,6 +1423,7 @@ declare function RadioOptionPart({
   children,
   name,
   disabled,
+  required,
   onChange,
   checked,
   defaultChecked,

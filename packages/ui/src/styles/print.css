@@ -12,6 +12,11 @@
 
 @layer print {
   @media print {
+    /* Paper is white in every theme. */
+    :root {
+      color-scheme: only light;
+    }
+
     /* Ink. A filled surface costs a page of toner and buys nothing on
        white paper; the borders below carry the structure instead. */
     html,
@@ -20,6 +25,7 @@
     .uix-panel,
     .uix-alert,
     .uix-banner,
+    .uix-field-row,
     .uix-table th,
     .uix-chip,
     .uix-badge {
@@ -47,6 +53,34 @@
       border: 1px solid currentColor;
     }
 
+    .uix-field-row {
+      border-color: var(--uix-border-strong);
+      box-shadow: none;
+      outline: none;
+    }
+
+    /* On paper a placeholder reads as an answer. */
+    .uix-field-input::placeholder {
+      color: transparent;
+    }
+
+    .uix-field-affordance {
+      display: none;
+    }
+
+    /* Paper cannot scroll, so all of the text shows. */
+    .uix-textarea {
+      block-size: auto !important;
+      field-sizing: content;
+    }
+
+    /* Browsers leave fills out, and here the fill is the answer. */
+    .uix-checkbox-indicator,
+    .uix-radio-dot {
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
     /* Nothing here can be operated on paper, and each of them would print
        over the content it floats above. */
     .uix-toaster,
@@ -66,6 +100,8 @@
     .uix-panel,
     .uix-alert,
     .uix-banner,
+    .uix-field,
+    .uix-radiogroup,
     tr {
       break-inside: avoid;
     }
