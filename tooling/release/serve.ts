@@ -10,6 +10,7 @@ const server = createServer(
   staticHandler(
     resolve(directory, "public"),
     routeDocuments(manifest.routes, manifest.releaseId),
+    manifest.releaseId,
   ),
 );
 server.listen(port, "127.0.0.1", () =>

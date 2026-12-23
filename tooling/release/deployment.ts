@@ -185,9 +185,9 @@ export async function deployRelease(options: {
     "index.html",
     "404.html",
     ".htaccess",
-    "storybook/index.html",
-    "storybook/iframe.html",
     "storybook/index.json",
+    `${namespace}storybook/index.html`,
+    `${namespace}storybook/iframe.html`,
   ])
     if (!files.includes(required))
       throw new Error("Release is missing a required entry");
