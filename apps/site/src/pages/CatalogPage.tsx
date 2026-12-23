@@ -146,7 +146,7 @@ export function CatalogPage({
       )}
       {visible.length ? (
         <Columns
-          min={home ? "md" : "lg"}
+          min={home ? undefined : "lg"}
           renderAs={<ul />}
           className="lab-list plain-list demo-list"
         >
