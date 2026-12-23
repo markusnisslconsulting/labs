@@ -1,18 +1,4 @@
 @layer overrides {
-  .lab-demo .demo-task h3,
-  .lab-demo .record-heading {
-    font: var(--mn-card-weight) var(--uix-font-size-400)/1.25
-      var(--uix-font-display);
-    margin: 0;
-  }
-  .record-controls {
-    align-items: start;
-  }
-  .lab-demo .uix-stack > p.record-summary {
-    color: var(--uix-text-primary);
-    font-size: 1rem;
-    font-weight: var(--uix-weight-ui);
-  }
   .record-list > li {
     padding-block: var(--uix-gap-sm);
     border-block-start: 1px solid var(--uix-border-subtle);

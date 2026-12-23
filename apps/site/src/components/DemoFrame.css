@@ -36,6 +36,25 @@
     letter-spacing: var(--mn-card-tracking);
     margin: 0;
   }
+  .demo-window .uix-section .uix-section-title {
+    font-size: var(--mn-subheading);
+  }
+  .demo-window .uix-section .uix-section .uix-section-title,
+  .demo-window .uix-panel .uix-section-title {
+    font-size: var(--mn-card-title);
+  }
+  .demo-window .uix-panel .uix-section .uix-section .uix-section-title,
+  .demo-window .uix-section .uix-accordion .uix-section-title,
+  .demo-window .uix-steps-item :is(h2, h3, h4) {
+    font-size: 1rem;
+    letter-spacing: normal;
+  }
+  .demo-window .uix-steps-item:not([aria-current]) :is(h2, h3, h4) {
+    color: var(--uix-text-secondary);
+  }
+  .demo-window .uix-field > .uix-segmented {
+    justify-self: start;
+  }
   .shop-split,
   .stock-overview {
     display: grid;
