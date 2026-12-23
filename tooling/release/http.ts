@@ -68,23 +68,12 @@ export function staticHandler(
       respond(request, response, 404, "Not found");
       return;
     }
-    const entry =
-      /^\/(?:releases\/[^/]+\/)?storybook\/(index|iframe)\.html$/.exec(
-        /^\/storybook\/?$/.test(path) ? "/storybook/index.html" : path,
-      );
-    const forwarded =
-      entry &&
-      release &&
-      !(await stat(resolve(directory, path.slice(1)))
-        .then((found) => found.isFile())
-        .catch(() => false));
-    const redirect = forwarded
-      ? `/releases/${release}/storybook/${entry[1]}.html`
-      : path !== "/" && path.endsWith("/") && routes.includes(path.slice(0, -1))
+    const redirect =
+      path !== "/" && path.endsWith("/") && routes.includes(path.slice(0, -1))
         ? path.slice(0, -1)
         : undefined;
     if (redirect) {
-      response.writeHead(forwarded ? 302 : 308, {
+      response.writeHead(308, {
         Location: redirect + (query === undefined ? "" : `?${query}`),
         "Cache-Control": "no-store",
       });
@@ -98,6 +87,20 @@ export function staticHandler(
       let found = await stat(file)
         .then((entry) => entry.isFile())
         .catch(() => false);
+      const entry =
+        /^\/(?:releases\/[^/]+\/)?storybook\/(index|iframe)\.html$/.exec(
+          /^\/storybook\/?$/.test(path) ? "/storybook/index.html" : path,
+        )?.[1];
+      if (!found && release && entry) {
+        response.writeHead(302, {
+          Location:
+            `/releases/${release}/storybook/${entry}.html` +
+            (query === undefined ? "" : `?${query}`),
+          "Cache-Control": "no-store",
+        });
+        response.end();
+        return;
+      }
       if (
         !found &&
         routes.length &&
