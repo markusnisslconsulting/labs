@@ -114,8 +114,14 @@ export function Drawing({
             ),
           )}
         </svg>
+        {/* The non-breaking hyphen keeps part numbers on one line. */}
         {partRows.map((id, index) =>
-          node(id, s.partOption(partName(id)), 0, top(index, partRows.length)),
+          node(
+            id,
+            s.partOption(partName(id)).replace("-", "\u2011"),
+            0,
+            top(index, partRows.length),
+          ),
         )}
         {machines.map((machine) =>
           node(machine, machine, 1, machineTop(machine)),
