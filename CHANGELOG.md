@@ -22,6 +22,10 @@ the implementation: it holds every component's exported signatures with
 the prose stripped, and `nx run ui:api-surface` fails when it drifts. If
 that file changed, this one needs an entry.
 
+## 0.1.1 — 2026-12-23
+
+No change to the components. The first version staged by the release workflow.
+
 ## 0.1.0 — 2026-12-23
 
 The first published version. This section is the whole history until then.

@@ -66,14 +66,16 @@ jobs:
           digest-mismatch: error
       - name: Stage
         run: |
+          failed=0
           for file in packages/*.tgz; do
             name=$(tar -xOzf "$file" package/package.json | jq -r .name)
             version=$(tar -xOzf "$file" package/package.json | jq -r .version)
             status=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/${name/\//%2f}/$version")
-            # A rerun continues with the package that is still missing.
+            # Try both: on a rerun, npm rejects the one that is already staged.
             case "$status" in
               200) echo "$name@$version is already published" ;;
-              404) npm stage publish "./$file" --access public ;;
-              *) echo "npm answered $status for $name@$version"; exit 1 ;;
+              404) npm stage publish "./$file" --access public || failed=1 ;;
+              *) echo "npm answered $status for $name@$version"; failed=1 ;;
             esac
           done
+          exit $failed
