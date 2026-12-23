@@ -309,6 +309,9 @@ export const CustomLabel: StoryObj = {
       style={
         {
           "--uix-button-font": "var(--uix-font-display)",
+          "--uix-button-font-weight": "500",
+          "--uix-button-line-height": "1.25",
+          "--uix-button-pad-x": "2rem",
           "--uix-button-lg-font-size": "1rem",
           "--uix-button-lg-pad-x": "1.25rem",
           "--uix-button-lg-gap": "1.25rem",
@@ -318,10 +321,17 @@ export const CustomLabel: StoryObj = {
       <Button size="lg" trailing="→">
         Book an intro call
       </Button>
+      <Button>Send</Button>
     </div>
   ),
   play: async ({ canvas }) => {
-    const style = getComputedStyle(canvas.getByRole("button"));
+    const send = getComputedStyle(canvas.getByRole("button", { name: "Send" }));
+    await expect(send.fontWeight).toBe("500");
+    await expect(send.lineHeight).toBe("20px");
+    await expect(send.paddingInlineStart).toBe("32px");
+    const style = getComputedStyle(
+      canvas.getByRole("button", { name: /Book/ }),
+    );
     await expect(style.fontSize).toBe("16px");
     await expect(style.paddingInlineStart).toBe("20px");
     await expect(style.columnGap).toBe("20px");

@@ -12,7 +12,8 @@
     /* A link rendered as a button inherits prose settings; a button does not. */
     font-family: var(--uix-button-font, var(--uix-font-ui));
     font-size: var(--uix-button-font-size, inherit);
-    font-weight: var(--uix-weight-ui);
+    font-weight: var(--uix-button-font-weight, var(--uix-weight-ui));
+    line-height: var(--uix-button-line-height, inherit);
     text-align: center;
     cursor: pointer;
     border: 1px solid transparent;
@@ -26,7 +27,7 @@
       (var(--_height) - 2px - 1lh) / 2,
       var(--uix-gap-xs)
     );
-    padding-inline: var(--uix-gap-xl);
+    padding-inline: var(--uix-button-pad-x, var(--uix-gap-xl));
     border-radius: var(--uix-button-radius, var(--uix-radius-control));
   }
 

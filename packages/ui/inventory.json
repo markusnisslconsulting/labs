@@ -363,7 +363,13 @@
           "default": "var(--uix-radius-control)"
         },
         { "token": "--uix-button-font", "default": "var(--uix-font-ui)" },
+        {
+          "token": "--uix-button-font-weight",
+          "default": "var(--uix-weight-ui)"
+        },
+        { "token": "--uix-button-line-height", "default": "inherit" },
         { "token": "--uix-button-font-size", "default": "inherit" },
+        { "token": "--uix-button-pad-x", "default": "var(--uix-gap-xl)" },
         {
           "token": "--uix-button-lg-font-size",
           "default": "var(--uix-font-size-500)"

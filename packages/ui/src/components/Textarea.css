@@ -24,6 +24,9 @@
        has rows, so the floor only decides how short an empty one gets — and
        a field shorter than every other field is not what was wanted. */
     padding-block: 0;
+    /* The control carries the inline padding, so its scrollbar and resize
+       handle sit in the corner of the frame. */
+    padding-inline: 0;
   }
 
   .uix-textarea {
@@ -32,6 +35,7 @@
     block-size: auto;
     min-block-size: 0;
     padding-block: var(--uix-gap-sm);
+    padding-inline: var(--uix-gap-md);
     /* Inherited rather than set. The line-height tokens are primitives, and
        a component naming one is what `tokens.spec.ts` forbids — measured by
        that gate the moment this file was written. `base.css` already sets it
