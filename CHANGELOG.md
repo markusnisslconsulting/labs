@@ -26,9 +26,10 @@ that file changed, this one needs an entry.
 
 ### added
 
-- **Button** — `--uix-button-font` and `--uix-button-font-size`, and
-  `--uix-button-lg-font-size`, `--uix-button-lg-pad-x` and
-  `--uix-button-lg-gap` for the large size.
+- **Button** — `--uix-button-font`, `--uix-button-font-weight` and
+  `--uix-button-line-height` for every size, `--uix-button-font-size` and
+  `--uix-button-pad-x` for the medium one, and `--uix-button-lg-font-size`,
+  `--uix-button-lg-pad-x` and `--uix-button-lg-gap` for the large one.
 - **Card** — `--uix-card-pad-x` and `--uix-card-pad-y`.
 - **ArticleCard** — `alignRows` lines up cover, meta, title and summary with the
   cards beside it. `--uix-article-card-title-font-size` and
@@ -50,6 +51,8 @@ that file changed, this one needs an entry.
   44 pixels high, and the button is as wide.
 - **Button** — a link rendered as a button uses the interface typeface and centres
   a wrapped label, as a button does. A wrapped label no longer touches the edges.
+- **Textarea** — the scrollbar and the resize handle sit at the edge of the frame,
+  not beside the text.
 - **Fields, Checkbox, RadioGroup, SignupForm** — at least 44px tall on touch
   screens, in every density.
 - **RadioGroup** — keyboard focus is visible, and `required` holds back a native

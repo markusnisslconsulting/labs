@@ -1670,6 +1670,28 @@
           }
         }
       },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{semantic.weight.ui}",
+        "$description": "Button label weight, every size",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-button-font-weight",
+            "tier": "component"
+          }
+        }
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "inherit",
+        "$description": "Line height of a wrapped button label, every size",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-button-line-height",
+            "tier": "component"
+          }
+        }
+      },
       "font-size": {
         "$type": "dimension",
         "$value": "inherit",
@@ -1677,6 +1699,17 @@
         "$extensions": {
           "com.markusnissl.labs": {
             "cssVariable": "--uix-button-font-size",
+            "tier": "component"
+          }
+        }
+      },
+      "pad-x": {
+        "$type": "dimension",
+        "$value": "{semantic.gap.xl}",
+        "$description": "Button horizontal padding, md",
+        "$extensions": {
+          "com.markusnissl.labs": {
+            "cssVariable": "--uix-button-pad-x",
             "tier": "component"
           }
         }

@@ -84,7 +84,10 @@ export type ButtonProps = ButtonOwnProps &
  * | `--uix-button-outline-fg` | `var(--uix-text-primary)` | Outline button label |
  * | `--uix-button-radius` | `var(--uix-radius-control)` | Button corner radius, md |
  * | `--uix-button-font` | `var(--uix-font-ui)` | Label typeface, every size |
+ * | `--uix-button-font-weight` | `var(--uix-weight-ui)` | Label weight, every size |
+ * | `--uix-button-line-height` | `inherit` | Line height of a wrapped label, every size |
  * | `--uix-button-font-size` | `inherit` | Label size, md |
+ * | `--uix-button-pad-x` | `var(--uix-gap-xl)` | Horizontal padding, md |
  * | `--uix-button-lg-font-size` | `var(--uix-font-size-500)` | Label size, lg |
  * | `--uix-button-lg-pad-x` | `var(--uix-gap-2xl)` | Horizontal padding, lg |
  * | `--uix-button-lg-gap` | `var(--uix-gap-sm)` | Gap between label and icon, lg |

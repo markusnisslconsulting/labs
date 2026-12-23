@@ -50,7 +50,7 @@
   }
   /* Takes the free width of a shared row. Once wrapped, each has its own. */
   .uix-section-content {
-    flex: 999 1 var(--uix-section-content-min, 24rem);
+    flex: 99999 1 var(--uix-section-content-min, 24rem);
     min-inline-size: 0;
   }
 

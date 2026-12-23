@@ -36,6 +36,8 @@
   .uix-steps[data-variant="plain"] .uix-steps-number {
     border-color: transparent;
     font-family: var(--uix-font-code);
+    font-size: var(--uix-text-ui);
+    line-height: var(--uix-leading-display);
     letter-spacing: var(--uix-tracking-ui);
   }
   .uix-steps[data-variant="plain"] .uix-steps-number::before {
@@ -45,6 +47,7 @@
   .uix-steps[data-variant="plain"][data-layout="columns"] .uix-steps-number {
     inline-size: auto;
     block-size: auto;
+    border: 0;
     justify-items: start;
   }
   .uix-steps[data-layout="list"] > li:not(:last-child)::before {
