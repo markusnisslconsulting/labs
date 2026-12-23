@@ -48,6 +48,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       # On main, that is everything since the last successful run.
       - name: Verify the changes
+        timeout-minutes: 12
         if: env.COMPLETE != 'true'
         run: pnpm gates --affected
       - name: Verify the complete workspace
