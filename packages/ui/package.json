@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
-    "lucide-react": "^1.94.0"
+    "lucide-react": "^1.96.0"
   },
   "publishConfig": {
     "access": "public",
